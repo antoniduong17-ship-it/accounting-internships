@@ -630,6 +630,33 @@
   },
   {
    "abroad": false,
+   "board": "workday/itw.wd5/External",
+   "company": "ITW",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T18:52:16Z",
+   "graduation": "",
+   "id": "workday/itw.wd5/External:JR11718",
+   "kind": "company",
+   "more": "/job/Troy---701-S-Ridge-Ave/Accounting-Intern---Summer-of-2027_JR11718",
+   "pay": "",
+   "places": [
+    "Troy - 701 S Ridge Ave"
+   ],
+   "posted": "2026-12-16",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [],
+   "title": "Accounting Intern - Summer of 2027",
+   "url": "https://itw.wd5.myworkdayjobs.com/External/job/Troy---701-S-Ridge-Ave/Accounting-Intern---Summer-of-2027_JR11718"
+  },
+  {
+   "abroad": false,
    "board": "workday/gevernova.wd5/Vernova_ExternalSite",
    "company": "GE Vernova",
    "deadline": "2027-02-01",
@@ -778,6 +805,33 @@
    ],
    "title": "Spring/Summer 2027 Intern, Real Property Tax",
    "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Austin/Summer-2027-Intern--Real-Property-Tax_R0020739-2"
+  },
+  {
+   "abroad": false,
+   "board": "workday/globelife.wd5/Globe-Life-Careers",
+   "company": "Globe Life",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T18:52:26Z",
+   "graduation": "",
+   "id": "workday/globelife.wd5/Globe-Life-Careers:JR101616",
+   "kind": "company",
+   "more": "/job/McKinney-TX/Internal-Audit-Intern---2027-Summer-Internship_JR101616",
+   "pay": "",
+   "places": [
+    "MCK-Henneman Way"
+   ],
+   "posted": "2026-12-14",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [],
+   "title": "Internal Audit Intern - 2027 Summer Internship",
+   "url": "https://globelife.wd5.myworkdayjobs.com/Globe-Life-Careers/job/McKinney-TX/Internal-Audit-Intern---2027-Summer-Internship_JR101616"
   },
   {
    "abroad": false,
@@ -1267,6 +1321,35 @@
    ],
    "title": "2027 Finance and Accounting Advisory Services Consulting Internship",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2027-Finance-and-Accounting-Advisory-Services-Consulting-Internship_JR-03095"
+  },
+  {
+   "abroad": false,
+   "board": "workday/hysteryale.wd1/Hyster-YaleCareers",
+   "company": "Hyster-Yale",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T18:52:34Z",
+   "graduation": "",
+   "id": "workday/hysteryale.wd1/Hyster-YaleCareers:R8650",
+   "kind": "company",
+   "more": "/job/HY-US-Greenville-NC-Headquarters/XMLNAME-2027-Summer-Accounting-Intern_R8650",
+   "pay": "",
+   "places": [
+    "HY US Greenville, NC"
+   ],
+   "posted": "2026-12-11",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "NC"
+   ],
+   "title": "2027 Summer Accounting Intern",
+   "url": "https://hysteryale.wd1.myworkdayjobs.com/Hyster-YaleCareers/job/HY-US-Greenville-NC-Headquarters/XMLNAME-2027-Summer-Accounting-Intern_R8650"
   },
   {
    "abroad": false,
@@ -3445,6 +3528,31 @@
    ],
    "title": "2027 Staff Accountant Intern",
    "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/St-Louis-MO/XMLNAME-2027-Staff-Accountant-Intern_JR100031"
+  },
+  {
+   "abroad": false,
+   "board": "workday/itw.wd5/External",
+   "company": "ITW",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T18:52:16Z",
+   "graduation": "",
+   "id": "workday/itw.wd5/External:JR10124-1",
+   "kind": "company",
+   "more": "/job/Appleton-1635-W-Spencer/Accounting-Intern_JR10124-1",
+   "pay": "",
+   "places": [
+    "Appleton-1635 W Spencer"
+   ],
+   "posted": "2026-09-18",
+   "read": true,
+   "remote": false,
+   "seasons": [],
+   "states": [],
+   "title": "Accounting Intern",
+   "url": "https://itw.wd5.myworkdayjobs.com/External/job/Appleton-1635-W-Spencer/Accounting-Intern_JR10124-1"
   },
   {
    "abroad": false,
