@@ -26,6 +26,7 @@ NOT_ACCOUNTING = re.compile(
 NOT_INTERN = re.compile(
     r"\b(senior|sr\.?|manager|director|supervisor|partner|principal|lead|experienced|vice president|vp|recruiter"
     r"|coordinator|internal audit (?:associate|analyst)|new grad(?:uate)?|full[- ]time (?:associate|analyst|staff)|associate)\b", re.I)
+LAW_STUDENT = re.compile(r"\b(?:JD|J\.D\.?|LLM|LL\.M\.?|law)(?!\w)", re.I)      # "Boston - Tax JD - Intern"
 REALLY_INTERN = re.compile(r"\b(interns?|internships?|co-?ops?|externs?|externships?|summer leadership)\b", re.I)
 
 
@@ -37,6 +38,8 @@ def is_match(title, kind):
     if NOT_INTERN.search(title) and not REALLY_INTERN.search(title):
         return False
     if re.search(r"\b(manager|director|recruiter|coordinator|supervisor|returnship)\b", title, re.I):
+        return False
+    if LAW_STUDENT.search(title):
         return False
     # Take the misleading phrases out first: "Software Assurance" goes,
     # but "Tax and Software Assurance" still matches on "Tax".
@@ -158,7 +161,7 @@ CITIES = {
     "oklahoma city": "OK", "omaha": "NE", "orlando": "FL", "overland park": "KS", "philadelphia": "PA",
     "phoenix": "AZ", "pittsburgh": "PA", "raleigh": "NC", "richmond": "VA", "sacramento": "CA",
     "salt lake city": "UT", "san antonio": "TX", "san diego": "CA", "san francisco": "CA", "san jose": "CA",
-    "scottsdale": "AZ", "seattle": "WA", "st. louis": "MO", "st louis": "MO", "stamford": "CT", "tampa": "FL",
+    "schenectady": "NY", "scottsdale": "AZ", "seattle": "WA", "st. louis": "MO", "st louis": "MO", "stamford": "CT", "tampa": "FL",
     "tulsa": "OK", "washington dc": "DC", "washington d.c.": "DC", "walnut creek": "CA", "century city": "CA",
     "washington": "DC", "west palm beach": "FL", "providence": "RI", "manhattan": "NY", "long island": "NY", "melville": "NY",
 }
@@ -191,6 +194,7 @@ def place(text, cities=None):
     raw = clean(text)
     text = re.sub(r"\s*\([^)]*\)\s*$", "", raw)
     text = re.sub(r"^([^,]+?)\s+([A-Z]{2})\s+(USA?)$", r"\1, \2, \3", text)      # "Chicago IL USA"
+    text = re.sub(r"^USA?\s+([A-Z]{2})\s+(.+)$", r"\2, \1", text)                    # "US TX Austin"
     text = re.sub(r"^USA?-[A-Z]+\s+(.+?)\s+([A-Z]{2})-.*$", r"\1, \2", text)       # "USA-CORP Westmont IL-Westmont - 700 Oakmont"
     if not text or re.fullmatch(r"\d+ locations?", text, re.I):
         return "", ""

@@ -75,6 +75,14 @@ def set_places(job, places, cities=None):
     job["remote"] = any(p.startswith("Remote") for p in job["places"])
 
 
+def place_from_title(job, cities=None):
+    """Some boards leave the place blank and put it in the title instead."""
+    if not job["places"]:
+        city, state = parse.city_in_title(job["title"], cities)
+        if city:
+            job.update(places=[city], states=[state])
+
+
 def set_deadline(job, value):
     """Keep real closing dates only. Many boards fill in 'one year from now'."""
     posted = job.get("posted")
@@ -140,10 +148,7 @@ def add_detail(job, board):
     set_deadline(job, d.get("deadline"))
     if d.get("abroad"):
         job["abroad"] = True
-    if not job["places"]:
-        city, state = parse.city_in_title(job["title"], board.get("cities"))
-        if city:
-            job.update(places=[city], states=[state])
+    place_from_title(job, board.get("cities"))
     read_text(job, d.get("text"))
     job["read"] = True
 
@@ -255,6 +260,8 @@ def run(args):
     cities = {b["key"]: b.get("cities") for b in all_boards}
     for j in old_jobs:
         set_places(j, j["places"], cities[j["board"]])
+        if j.get("read"):
+            place_from_title(j, cities[j["board"]])
     # If the cache was lost, spread the re-reading of known postings over three days.
     for j in old_jobs:
         if j.get("read") and j["id"] not in seen_detail:

@@ -39,6 +39,11 @@ class Matching(unittest.TestCase):
         self.assertFalse(parse.is_match("Resource Management Intern", "firm"))
         self.assertFalse(parse.is_match("2027 Business Technology Advisory Consulting Intern", "firm"))
 
+    def test_law_student_roles_are_not_accounting(self):
+        for title in ("Boston - Tax JD - Intern - Summer 2027", "Tax LLM Intern", "Tax Law Internship"):
+            self.assertFalse(parse.is_match(title, "firm"), title)
+        self.assertTrue(parse.is_match("Boston - Tax - Intern - Summer 2027", "firm"))
+
     def test_returnships_are_not_internships(self):
         self.assertFalse(parse.is_match("2027 | Americas | Returnship Program | Dallas | Internal Audit | Seasonal Intern", "company"))
 
@@ -96,7 +101,7 @@ class Places(unittest.TestCase):
                 ("Century City California", ("Century City, CA", "CA")),
                 ("Seattle, Washington", ("Seattle, WA", "WA")), ("Albuquerque, New Mexico", ("Albuquerque, NM", "NM")),
                 ("Princeton - NJ - US", ("Princeton, NJ", "NJ")), ("Dublin, OH", ("Dublin, OH", "OH")),
-                ("New York", ("New York, NY", "NY")), ("Chicago IL USA", ("Chicago, IL", "IL")),
+                ("New York", ("New York, NY", "NY")), ("Chicago IL USA", ("Chicago, IL", "IL")), ("US TX Austin", ("Austin, TX", "TX")),
                 ("USA-CORP Westmont IL-Westmont - 700 Oakmont", ("Westmont, IL", "IL")),
                 ("Washington DC USA", ("Washington, DC", "DC")), ("Denver Tech Center", ("Denver, CO", "CO")), ("Chicago-Riverside Plaza", ("Chicago, IL", "IL"))):
             self.assertEqual(parse.place(text), want, text)
