@@ -3114,6 +3114,43 @@
   },
   {
    "abroad": false,
+   "also": [],
+   "board": "paylocity/9081e476-2050-4074-82a6-a592149019aa",
+   "company": "Construction Management & Builders",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:20:56Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "paylocity/9081e476-2050-4074-82a6-a592149019aa:4581028",
+   "kind": "company",
+   "more": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028",
+   "pay": "",
+   "places": [
+    "Beverly, MA"
+   ],
+   "posted": "2026-10-14",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Beverly, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Summer 2027 Accounting Intern",
+   "topic": "accounting",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028"
+  },
+  {
+   "abroad": false,
    "areas": [
     "chicago"
    ],
@@ -3215,43 +3252,6 @@
    "title": "2028 Tax Operations and Innovation Intern",
    "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2028-Tax-Operations-and-Innovation-Intern_JR-02308-1"
-  },
-  {
-   "abroad": false,
-   "also": [],
-   "board": "paylocity/9081e476-2050-4074-82a6-a592149019aa",
-   "company": "Construction Management & Builders",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T20:20:56Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "paylocity/9081e476-2050-4074-82a6-a592149019aa:4581028",
-   "kind": "company",
-   "more": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028",
-   "pay": "",
-   "places": [
-    "Beverly, MA"
-   ],
-   "posted": "2026-10-13",
-   "read": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "spots": {
-    "boston": [
-     "Beverly, MA"
-    ]
-   },
-   "states": [
-    "MA"
-   ],
-   "title": "Summer 2027 Accounting Intern",
-   "topic": "accounting",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028"
   },
   {
    "abroad": false,
@@ -4158,6 +4158,154 @@
    "title": "Campus 2028 Spring Tax Intern",
    "topic": "accounting",
    "url": "https://job-boards.greenhouse.io/frazierdeeter/jobs/7978823003"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "avature/forvis.avature.net/campuscareers",
+   "company": "Forvis Mazars",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T21:28:05Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "avature/forvis.avature.net/campuscareers:15248",
+   "kind": "firm",
+   "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Summer-2028-Chicago/15248",
+   "pay": "$35/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-08-07",
+   "read": true,
+   "seasons": [
+    "Summer 2028"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "Intern Tax Summer 2028 | Chicago",
+   "topic": "accounting",
+   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Summer-2028-Chicago/15248"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "avature/forvis.avature.net/campuscareers",
+   "company": "Forvis Mazars",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T21:28:05Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "avature/forvis.avature.net/campuscareers:15247",
+   "kind": "firm",
+   "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Summer-2028-Chicago/15247",
+   "pay": "$35/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-08-07",
+   "read": true,
+   "seasons": [
+    "Summer 2028"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "Intern Audit Summer 2028 | Chicago",
+   "topic": "accounting",
+   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Summer-2028-Chicago/15247"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "avature/forvis.avature.net/campuscareers",
+   "company": "Forvis Mazars",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T21:28:05Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "avature/forvis.avature.net/campuscareers:14824",
+   "kind": "firm",
+   "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Winter-2028-Chicago/14824",
+   "pay": "$35/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-06-09",
+   "read": true,
+   "seasons": [
+    "Winter 2028"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "Intern Tax Winter 2028 | Chicago",
+   "topic": "accounting",
+   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Winter-2028-Chicago/14824"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "avature/forvis.avature.net/campuscareers",
+   "company": "Forvis Mazars",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T21:28:05Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "avature/forvis.avature.net/campuscareers:14823",
+   "kind": "firm",
+   "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Winter-2028-Chicago/14823",
+   "pay": "$35/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-06-09",
+   "read": true,
+   "seasons": [
+    "Winter 2028"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "Intern Audit Winter 2028 | Chicago",
+   "topic": "accounting",
+   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Winter-2028-Chicago/14823"
   },
   {
    "abroad": false,
