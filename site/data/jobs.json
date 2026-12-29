@@ -260,6 +260,33 @@
   },
   {
    "abroad": false,
+   "board": "workday/kbi.wd5/Kontoor",
+   "company": "Kontoor Brands",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T18:04:34Z",
+   "graduation": "",
+   "id": "workday/kbi.wd5/Kontoor:R-20261216-0023",
+   "kind": "company",
+   "more": "/job/Greensboro-NC/Summer-Intern--Corporate-Financial-Reporting_R-20261216-0023",
+   "pay": "",
+   "places": [
+    "Greensboro, NC"
+   ],
+   "posted": "2026-12-21",
+   "read": true,
+   "remote": false,
+   "seasons": [],
+   "states": [
+    "NC"
+   ],
+   "title": "Summer Intern, Corporate Financial Reporting",
+   "url": "https://kbi.wd5.myworkdayjobs.com/Kontoor/job/Greensboro-NC/Summer-Intern--Corporate-Financial-Reporting_R-20261216-0023"
+  },
+  {
+   "abroad": false,
    "board": "workday/novoco.wd108/Novogradac",
    "company": "Novogradac",
    "deadline": "",
@@ -400,6 +427,60 @@
    ],
    "title": "Summer 2027 Intern, Real Property Tax",
    "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Scottsdale/Summer-2027-Intern--Real-Property-Tax_R0020765-1"
+  },
+  {
+   "abroad": false,
+   "board": "workday/kbi.wd5/Kontoor",
+   "company": "Kontoor Brands",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T18:04:34Z",
+   "graduation": "",
+   "id": "workday/kbi.wd5/Kontoor:R-20261216-0019",
+   "kind": "company",
+   "more": "/job/Greensboro-NC/Summer-Intern--Internal-Audit_R-20261216-0019",
+   "pay": "",
+   "places": [
+    "Usca, NC"
+   ],
+   "posted": "2026-12-17",
+   "read": true,
+   "remote": false,
+   "seasons": [],
+   "states": [
+    "NC"
+   ],
+   "title": "Summer Intern, Internal Audit",
+   "url": "https://kbi.wd5.myworkdayjobs.com/Kontoor/job/Greensboro-NC/Summer-Intern--Internal-Audit_R-20261216-0019"
+  },
+  {
+   "abroad": false,
+   "board": "workday/kbi.wd5/Kontoor",
+   "company": "Kontoor Brands",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T18:04:34Z",
+   "graduation": "",
+   "id": "workday/kbi.wd5/Kontoor:R-20261216-0015",
+   "kind": "company",
+   "more": "/job/Greensboro-NC/Summer-Intern---CI-Process-Adherence-Audit_R-20261216-0015",
+   "pay": "",
+   "places": [
+    "Usca, NC"
+   ],
+   "posted": "2026-12-17",
+   "read": true,
+   "remote": false,
+   "seasons": [],
+   "states": [
+    "NC"
+   ],
+   "title": "Summer Intern - CI Process Adherence Audit",
+   "url": "https://kbi.wd5.myworkdayjobs.com/Kontoor/job/Greensboro-NC/Summer-Intern---CI-Process-Adherence-Audit_R-20261216-0015"
   },
   {
    "abroad": false,
@@ -3567,6 +3648,7 @@
    "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Ohio---Cleveland-Rehmann-Office/Audit-Tax-Internship-Cleveland--2027-_R-100546"
   },
   {
+   "abroad": false,
    "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
    "company": "Rehmann",
    "deadline": "",
@@ -3585,6 +3667,7 @@
    ],
    "posted": "2026-09-09",
    "read": true,
+   "remote": false,
    "seasons": [
     "2027"
    ],
@@ -3835,6 +3918,7 @@
    "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Michigan---Ann-Arbor-Rehmann-Office/Audit-Tax-Internship-Ann-Arbor--2027-_R-100536"
   },
   {
+   "abroad": false,
    "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
    "company": "Rehmann",
    "deadline": "",
@@ -3853,6 +3937,7 @@
    ],
    "posted": "2026-09-09",
    "read": true,
+   "remote": false,
    "seasons": [
     "2027"
    ],
