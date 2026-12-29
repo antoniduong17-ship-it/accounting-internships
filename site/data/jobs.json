@@ -2,20 +2,20 @@
  "jobs": [
   {
    "abroad": false,
-   "board": "workday/ryan.wd1/RyanCareers",
-   "company": "Ryan",
+   "board": "workday/wattswater.wd5/Intern-External",
+   "company": "Watts Water",
    "deadline": "",
    "fields": [
-    "Tax"
+    "Audit"
    ],
-   "firstSeen": "2026-12-29T17:28:33Z",
+   "firstSeen": "2026-12-29T17:51:53Z",
    "graduation": "",
-   "id": "workday/ryan.wd1/RyanCareers:R0020765-1",
-   "kind": "firm",
-   "more": "/job/Scottsdale/Summer-2027-Intern--Real-Property-Tax_R0020765-1",
+   "id": "workday/wattswater.wd5/Intern-External:10017949",
+   "kind": "company",
+   "more": "/job/North-Andover-MA/Internal-Audit-Intern--Summer-2027_10017949",
    "pay": "",
    "places": [
-    "Scottsdale, AZ"
+    "North Andover, MA"
    ],
    "posted": "",
    "remote": false,
@@ -23,10 +23,10 @@
     "Summer 2027"
    ],
    "states": [
-    "AZ"
+    "MA"
    ],
-   "title": "Summer 2027 Intern, Real Property Tax",
-   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Scottsdale/Summer-2027-Intern--Real-Property-Tax_R0020765-1"
+   "title": "Internal Audit Intern, Summer 2027",
+   "url": "https://wattswater.wd5.myworkdayjobs.com/Intern-External/job/North-Andover-MA/Internal-Audit-Intern--Summer-2027_10017949"
   },
   {
    "abroad": false,
@@ -138,34 +138,6 @@
    ],
    "title": "Staff Accountant Intern",
    "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Petaluma-CA/Staff-Accountant-Intern_JR100052"
-  },
-  {
-   "abroad": false,
-   "board": "workday/armaninollp.wd1/Armanino",
-   "company": "Armanino",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T16:59:05Z",
-   "graduation": "",
-   "id": "workday/armaninollp.wd1/Armanino:JR104212",
-   "kind": "firm",
-   "more": "/job/Austin-Texas/Winter-2028-Audit-Intern--Austin-_JR104212",
-   "pay": "",
-   "places": [
-    "Austin, TX"
-   ],
-   "posted": "",
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Winter 2028 Audit Intern (Austin)",
-   "url": "https://armaninollp.wd1.myworkdayjobs.com/Armanino/job/Austin-Texas/Winter-2028-Audit-Intern--Austin-_JR104212"
   },
   {
    "abroad": false,
@@ -456,6 +428,35 @@
   },
   {
    "abroad": false,
+   "board": "workday/ryan.wd1/RyanCareers",
+   "company": "Ryan",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T17:28:33Z",
+   "graduation": "",
+   "id": "workday/ryan.wd1/RyanCareers:R0020765-1",
+   "kind": "firm",
+   "more": "/job/Scottsdale/Summer-2027-Intern--Real-Property-Tax_R0020765-1",
+   "pay": "",
+   "places": [
+    "Scottsdale, AZ"
+   ],
+   "posted": "2026-12-17",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "AZ"
+   ],
+   "title": "Summer 2027 Intern, Real Property Tax",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Scottsdale/Summer-2027-Intern--Real-Property-Tax_R0020765-1"
+  },
+  {
+   "abroad": false,
    "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
    "company": "BDO",
    "deadline": "",
@@ -597,6 +598,31 @@
    ],
    "title": "Accounting Intern",
    "url": "https://marmon.wd501.myworkdayjobs.com/Marmon_Internships/job/Chicago-IL/Accounting-Intern_JR0000047582"
+  },
+  {
+   "abroad": false,
+   "board": "workday/gevernova.wd5/Vernova_ExternalSite",
+   "company": "GE Vernova",
+   "deadline": "2027-02-01",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T17:51:45Z",
+   "graduation": "",
+   "id": "workday/gevernova.wd5/Vernova_ExternalSite:R5058664-3",
+   "kind": "company",
+   "more": "/job/Schenectady/Finance-Intern---Cost---Operations-Accounting_R5058664-3",
+   "pay": "",
+   "places": [
+    "Schenectady"
+   ],
+   "posted": "2026-12-16",
+   "read": true,
+   "remote": false,
+   "seasons": [],
+   "states": [],
+   "title": "Finance Intern – Cost & Operations Accounting",
+   "url": "https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite/job/Schenectady/Finance-Intern---Cost---Operations-Accounting_R5058664-3"
   },
   {
    "abroad": false,
@@ -1926,7 +1952,7 @@
    "more": "/job/Westmont-IL/Accounting-Summer-2027-Internship---Westmont--IL_REQ547122",
    "pay": "",
    "places": [
-    "Westmont, IL"
+    "USA-CORP Westmont IL-Westmont - 700 Oakmont"
    ],
    "posted": "2026-11-18",
    "read": true,
@@ -4339,6 +4365,33 @@
    ],
    "title": "Winter 2028 Tax Intern (Dallas)",
    "url": "https://armaninollp.wd1.myworkdayjobs.com/Armanino/job/Dallas-Texas/Winter-2028-Tax-Intern--Dallas-_JR104214"
+  },
+  {
+   "abroad": false,
+   "board": "workday/armaninollp.wd1/Armanino",
+   "company": "Armanino",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T16:59:05Z",
+   "graduation": "",
+   "id": "workday/armaninollp.wd1/Armanino:JR104212",
+   "kind": "firm",
+   "more": "/job/Austin-Texas/Winter-2028-Audit-Intern--Austin-_JR104212",
+   "pay": "",
+   "places": [
+    "US TX Austin"
+   ],
+   "posted": "2026-08-14",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Winter 2028"
+   ],
+   "states": [],
+   "title": "Winter 2028 Audit Intern (Austin)",
+   "url": "https://armaninollp.wd1.myworkdayjobs.com/Armanino/job/Austin-Texas/Winter-2028-Audit-Intern--Austin-_JR104212"
   },
   {
    "abroad": false,
