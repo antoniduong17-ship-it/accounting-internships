@@ -2127,85 +2127,6 @@
   {
    "abroad": false,
    "also": [],
-   "board": "greenhouse/thebrattlegroup",
-   "company": "Brattle Group",
-   "deadline": "",
-   "fields": [
-    "Finance"
-   ],
-   "firstSeen": "2026-12-29T20:02:09Z",
-   "gpa": "3.7 or higher",
-   "graduates": [],
-   "graduation": "",
-   "id": "greenhouse/thebrattlegroup:4757511005",
-   "kind": "company",
-   "more": "4757511005",
-   "pay": "$1,850/wk",
-   "places": [
-    "Chicago, IL"
-   ],
-   "posted": "2026-11-20",
-   "read": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "spots": {
-    "chicago": [
-     "Chicago, IL"
-    ]
-   },
-   "states": [
-    "IL"
-   ],
-   "suits": true,
-   "title": "Research Analyst Intern (Economics & Finance) - Summer 2027",
-   "topic": "finance",
-   "url": "https://job-boards.greenhouse.io/thebrattlegroup/jobs/4757511005"
-  },
-  {
-   "abroad": false,
-   "also": [],
-   "board": "greenhouse/icapitalnetwork",
-   "company": "iCapital Network",
-   "deadline": "",
-   "fields": [
-    "Finance"
-   ],
-   "firstSeen": "2026-12-29T20:02:09Z",
-   "gpa": "",
-   "graduates": [
-    "2029-01",
-    "2029-12"
-   ],
-   "graduation": "2029",
-   "id": "greenhouse/icapitalnetwork:8937982002",
-   "kind": "company",
-   "more": "8937982002",
-   "pay": "$43.50/hr",
-   "places": [
-    "New York City, NY"
-   ],
-   "posted": "2026-11-18",
-   "read": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "spots": {
-    "nyc": [
-     "New York City, NY"
-    ]
-   },
-   "states": [
-    "NY"
-   ],
-   "suits": true,
-   "title": "Corporate Finance - Summer 2027 Intern",
-   "topic": "finance",
-   "url": "https://job-boards.greenhouse.io/icapitalnetwork/jobs/8937982002"
-  },
-  {
-   "abroad": false,
-   "also": [],
    "board": "adp/d6e4c144-c430-43ec-afea-c5b61d6b649d",
    "company": "National Basketball Players Association",
    "deadline": "",
@@ -2779,44 +2700,6 @@
    "title": "District Six Accounting Co-op Spring 2027",
    "topic": "accounting",
    "url": "https://massanf.taleo.net/careersection/ex/jobdetail.ftl?job=260007UM&lang=en"
-  },
-  {
-   "abroad": false,
-   "also": [],
-   "board": "greenhouse/sharkninjaoperatingllc",
-   "company": "SharkNinja",
-   "deadline": "",
-   "fields": [
-    "Finance"
-   ],
-   "firstSeen": "2026-12-29T20:02:09Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "greenhouse/sharkninjaoperatingllc:4727554006",
-   "kind": "company",
-   "more": "4727554006",
-   "pay": "$26–35/hr",
-   "places": [
-    "Needham, MA"
-   ],
-   "posted": "2026-11-10",
-   "read": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "spots": {
-    "boston": [
-     "Needham, MA"
-    ]
-   },
-   "states": [
-    "MA"
-   ],
-   "suits": true,
-   "title": "Summer 2027: Commercial Finance Internship, Americas (May through August)",
-   "topic": "finance",
-   "url": "https://job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4727554006"
   },
   {
    "abroad": false,
@@ -3554,43 +3437,6 @@
   },
   {
    "abroad": false,
-   "also": [],
-   "board": "paylocity/9081e476-2050-4074-82a6-a592149019aa",
-   "company": "Construction Management & Builders",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T20:20:56Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "paylocity/9081e476-2050-4074-82a6-a592149019aa:4581028",
-   "kind": "company",
-   "more": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028",
-   "pay": "",
-   "places": [
-    "Beverly, MA"
-   ],
-   "posted": "2026-10-14",
-   "read": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "spots": {
-    "boston": [
-     "Beverly, MA"
-    ]
-   },
-   "states": [
-    "MA"
-   ],
-   "title": "Summer 2027 Accounting Intern",
-   "topic": "accounting",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028"
-  },
-  {
-   "abroad": false,
    "areas": [
     "chicago"
    ],
@@ -4087,7 +3933,6 @@
   },
   {
    "abroad": false,
-   "also": [],
    "areas": [
     "boston"
    ],
@@ -4098,7 +3943,7 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T17:03:28Z",
-   "gpa": "3.2 preferred",
+   "gpa": "",
    "graduates": [],
    "graduation": "",
    "id": "workday/novoco.wd108/Novogradac:JR100054",
@@ -4640,27 +4485,27 @@
   {
    "abroad": false,
    "also": [],
-   "board": "smartrecruiters/Wabtec",
-   "company": "Wabtec",
+   "board": "avature/forvis.avature.net/campuscareers",
+   "company": "Forvis Mazars",
    "deadline": "",
    "fields": [
-    "Finance"
+    "Tax"
    ],
-   "firstSeen": "2026-12-29T20:42:08Z",
-   "gpa": "3.5 or higher",
+   "firstSeen": "2026-12-29T21:28:05Z",
+   "gpa": "3.0 or higher",
    "graduates": [],
    "graduation": "",
-   "id": "smartrecruiters/Wabtec:3743990014653567",
-   "kind": "company",
-   "more": "https://jobs.smartrecruiters.com/Wabtec/3743990014653567-summer-2027-finance-internship",
-   "pay": "$16–23/hr",
+   "id": "avature/forvis.avature.net/campuscareers:15248",
+   "kind": "firm",
+   "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Summer-2028-Chicago/15248",
+   "pay": "$35/hr",
    "places": [
     "Chicago, IL"
    ],
-   "posted": "2026-08-18",
+   "posted": "2026-08-07",
    "read": true,
    "seasons": [
-    "Summer 2027"
+    "Summer 2028"
    ],
    "spots": {
     "chicago": [
@@ -4670,10 +4515,120 @@
    "states": [
     "IL"
    ],
-   "suits": true,
-   "title": "Summer 2027 Finance Internship",
-   "topic": "finance",
-   "url": "https://jobs.smartrecruiters.com/Wabtec/3743990014653567-summer-2027-finance-internship"
+   "title": "Intern Tax Summer 2028 | Chicago",
+   "topic": "accounting",
+   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Summer-2028-Chicago/15248"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "avature/forvis.avature.net/campuscareers",
+   "company": "Forvis Mazars",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T21:28:05Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "avature/forvis.avature.net/campuscareers:15247",
+   "kind": "firm",
+   "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Summer-2028-Chicago/15247",
+   "pay": "$35/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-08-07",
+   "read": true,
+   "seasons": [
+    "Summer 2028"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "Intern Audit Summer 2028 | Chicago",
+   "topic": "accounting",
+   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Summer-2028-Chicago/15247"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "avature/forvis.avature.net/campuscareers",
+   "company": "Forvis Mazars",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T21:28:05Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "avature/forvis.avature.net/campuscareers:14824",
+   "kind": "firm",
+   "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Winter-2028-Chicago/14824",
+   "pay": "$35/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-06-09",
+   "read": true,
+   "seasons": [
+    "Winter 2028"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "Intern Tax Winter 2028 | Chicago",
+   "topic": "accounting",
+   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Winter-2028-Chicago/14824"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "avature/forvis.avature.net/campuscareers",
+   "company": "Forvis Mazars",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T21:28:05Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "avature/forvis.avature.net/campuscareers:14823",
+   "kind": "firm",
+   "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Winter-2028-Chicago/14823",
+   "pay": "$35/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-06-09",
+   "read": true,
+   "seasons": [
+    "Winter 2028"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "Intern Audit Winter 2028 | Chicago",
+   "topic": "accounting",
+   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Winter-2028-Chicago/14823"
   },
   {
    "abroad": false,
