@@ -560,13 +560,15 @@
    "more": "/job/Schenectady/Finance-Intern---Cost---Operations-Accounting_R5058664-3",
    "pay": "",
    "places": [
-    "Schenectady"
+    "Schenectady, NY"
    ],
    "posted": "2026-12-16",
    "read": true,
    "remote": false,
    "seasons": [],
-   "states": [],
+   "states": [
+    "NY"
+   ],
    "title": "Finance Intern – Cost & Operations Accounting",
    "url": "https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite/job/Schenectady/Finance-Intern---Cost---Operations-Accounting_R5058664-3"
   },
@@ -3578,13 +3580,17 @@
    "kind": "firm",
    "more": "/job/Audit-Tax-Internship-Lansing--2027-_R-100545",
    "pay": "",
-   "places": [],
+   "places": [
+    "Lansing, MI"
+   ],
    "posted": "2026-09-09",
    "read": true,
    "seasons": [
     "2027"
    ],
-   "states": [],
+   "states": [
+    "MI"
+   ],
    "title": "Audit/Tax Internship Lansing (2027)",
    "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Audit-Tax-Internship-Lansing--2027-_R-100545"
   },
@@ -3842,13 +3848,17 @@
    "kind": "firm",
    "more": "/job/Audit-Tax-Internship-Orlando--2027-_R-100535",
    "pay": "",
-   "places": [],
+   "places": [
+    "Orlando, FL"
+   ],
    "posted": "2026-09-09",
    "read": true,
    "seasons": [
     "2027"
    ],
-   "states": [],
+   "states": [
+    "FL"
+   ],
    "title": "Audit/Tax Internship Orlando (2027)",
    "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Audit-Tax-Internship-Orlando--2027-_R-100535"
   },
@@ -4422,7 +4432,7 @@
    "more": "/job/Austin-Texas/Winter-2028-Audit-Intern--Austin-_JR104212",
    "pay": "",
    "places": [
-    "US TX Austin"
+    "Austin, TX"
    ],
    "posted": "2026-08-14",
    "read": true,
@@ -4430,7 +4440,9 @@
    "seasons": [
     "Winter 2028"
    ],
-   "states": [],
+   "states": [
+    "TX"
+   ],
    "title": "Winter 2028 Audit Intern (Austin)",
    "url": "https://armaninollp.wd1.myworkdayjobs.com/Armanino/job/Austin-Texas/Winter-2028-Audit-Intern--Austin-_JR104212"
   },
