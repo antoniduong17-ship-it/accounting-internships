@@ -2,6 +2,32 @@
  "jobs": [
   {
    "abroad": false,
+   "board": "workday/signetjewelers.wd1/signetcorporatecareers",
+   "company": "Signet Jewelers",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T20:24:10Z",
+   "graduation": "",
+   "id": "workday/signetjewelers.wd1/signetcorporatecareers:84366",
+   "kind": "company",
+   "more": "/job/Support-Center---Akron-OH/Internal-Audit-Intern--Hybrid-_REQ_84366",
+   "pay": "",
+   "places": [
+    "Support Center Akron, OH"
+   ],
+   "posted": "",
+   "remote": false,
+   "seasons": [],
+   "states": [
+    "OH"
+   ],
+   "title": "Internal Audit Intern, Hybrid _REQ",
+   "url": "https://signetjewelers.wd1.myworkdayjobs.com/signetcorporatecareers/job/Support-Center---Akron-OH/Internal-Audit-Intern--Hybrid-_REQ_84366"
+  },
+  {
+   "abroad": false,
    "board": "workday/novoco.wd108/Novogradac",
    "company": "Novogradac",
    "deadline": "",
@@ -26,6 +52,59 @@
    ],
    "title": "Staff Accountant Intern",
    "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Petaluma-CA/Staff-Accountant-Intern_JR100052"
+  },
+  {
+   "abroad": false,
+   "board": "workday/caresource.wd1/CareSource",
+   "company": "CareSource",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T20:24:02Z",
+   "graduation": "",
+   "id": "workday/caresource.wd1/CareSource:R14355",
+   "kind": "company",
+   "more": "/job/Remote/XMLNAME-2027-Summer-Internship-Program---Internal-Audit_R14355",
+   "pay": "",
+   "places": [
+    "Remote"
+   ],
+   "posted": "",
+   "remote": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [],
+   "title": "2027 Summer Internship Program - Internal Audit",
+   "url": "https://caresource.wd1.myworkdayjobs.com/CareSource/job/Remote/XMLNAME-2027-Summer-Internship-Program---Internal-Audit_R14355"
+  },
+  {
+   "abroad": false,
+   "board": "workday/caresource.wd1/CareSource",
+   "company": "CareSource",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:24:02Z",
+   "graduation": "",
+   "id": "workday/caresource.wd1/CareSource:R14354",
+   "kind": "company",
+   "more": "/job/Remote/XMLNAME-2027-Summer-Internship-Program---Accounting_R14354",
+   "pay": "$42–67k/yr",
+   "places": [
+    "Dayton WFH"
+   ],
+   "posted": "2026-12-29",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [],
+   "title": "2027 Summer Internship Program - Accounting",
+   "url": "https://caresource.wd1.myworkdayjobs.com/CareSource/job/Remote/XMLNAME-2027-Summer-Internship-Program---Accounting_R14354"
   },
   {
    "abroad": false,
@@ -765,7 +844,7 @@
    "read": true,
    "remote": false,
    "seasons": [
-    "2027"
+    "Summer 2027"
    ],
    "states": [
     "MN"
@@ -2004,34 +2083,6 @@
   },
   {
    "abroad": false,
-   "board": "workday/globalfoundries.wd1/External",
-   "company": "GlobalFoundries",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T20:13:01Z",
-   "graduation": "",
-   "id": "workday/globalfoundries.wd1/External:JR-2604483",
-   "kind": "company",
-   "more": "/job/USA---Texas---Austin/SEC-Reporting---Accounting-Intern--Summer-2027-_JR-2604483",
-   "pay": "",
-   "places": [
-    "Austin, TX"
-   ],
-   "posted": "2026-11-28",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "SEC Reporting & Accounting Intern (Summer 2027)",
-   "url": "https://globalfoundries.wd1.myworkdayjobs.com/External/job/USA---Texas---Austin/SEC-Reporting---Accounting-Intern--Summer-2027-_JR-2604483"
-  },
-  {
-   "abroad": false,
    "board": "greenhouse/opensesame",
    "company": "OpenSesame",
    "deadline": "2027-02-14",
@@ -2396,6 +2447,35 @@
    ],
    "title": "2027 Compensation Accounting Intern",
    "url": "https://job-boards.greenhouse.io/schonfeld/jobs/8171705"
+  },
+  {
+   "abroad": false,
+   "board": "workday/signetjewelers.wd1/signetcorporatecareers",
+   "company": "Signet Jewelers",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T20:24:10Z",
+   "graduation": "",
+   "id": "workday/signetjewelers.wd1/signetcorporatecareers:84365",
+   "kind": "company",
+   "more": "/job/Support-Center---Akron-OH/Internal-Audit-Intern--Hybrid-_REQ_84365",
+   "pay": "$19–20/hr",
+   "places": [
+    "Support Center, OH"
+   ],
+   "posted": "2026-11-03",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "OH"
+   ],
+   "title": "Internal Audit Intern (Hybrid)",
+   "url": "https://signetjewelers.wd1.myworkdayjobs.com/signetcorporatecareers/job/Support-Center---Akron-OH/Internal-Audit-Intern--Hybrid-_REQ_84365"
   },
   {
    "abroad": false,
@@ -3413,6 +3493,35 @@
    ],
    "title": "2027 Staff Accountant Intern",
    "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Andover-MA/XMLNAME-2027-Staff-Accountant-Intern_JR100054"
+  },
+  {
+   "abroad": false,
+   "board": "workday/globalfoundries.wd1/External",
+   "company": "GlobalFoundries",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:13:01Z",
+   "graduation": "",
+   "id": "workday/globalfoundries.wd1/External:JR-2604483",
+   "kind": "company",
+   "more": "/job/USA---Texas---Austin/SEC-Reporting---Accounting-Intern--Summer-2027-_JR-2604483",
+   "pay": "$20–40/hr",
+   "places": [
+    "Austin, TX"
+   ],
+   "posted": "2026-10-01",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "TX"
+   ],
+   "title": "SEC Reporting & Accounting Intern (Summer 2027)",
+   "url": "https://globalfoundries.wd1.myworkdayjobs.com/External/job/USA---Texas---Austin/SEC-Reporting---Accounting-Intern--Summer-2027-_JR-2604483"
   },
   {
    "abroad": false,
