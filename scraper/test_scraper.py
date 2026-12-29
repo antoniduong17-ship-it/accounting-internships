@@ -97,8 +97,15 @@ class Places(unittest.TestCase):
                 ("Seattle, Washington", ("Seattle, WA", "WA")), ("Albuquerque, New Mexico", ("Albuquerque, NM", "NM")),
                 ("Princeton - NJ - US", ("Princeton, NJ", "NJ")), ("Dublin, OH", ("Dublin, OH", "OH")),
                 ("New York", ("New York, NY", "NY")), ("Chicago IL USA", ("Chicago, IL", "IL")),
+                ("USA-CORP Westmont IL-Westmont - 700 Oakmont", ("Westmont, IL", "IL")),
                 ("Washington DC USA", ("Washington, DC", "DC")), ("Denver Tech Center", ("Denver, CO", "CO")), ("Chicago-Riverside Plaza", ("Chicago, IL", "IL"))):
             self.assertEqual(parse.place(text), want, text)
+
+    def test_reading_a_stored_place_again_changes_nothing(self):
+        for text in ("Boston, MA", "USA-NY-New York City-66 Hudson Blvd E", "Remote - United States", "Remote, MA", "Philadelphia (Malvern), PA",
+                     "Washington", "Seattle, Washington", "New York", "United States", "Massachusetts", "Denver Tech Center", "Southfield"):
+            once = parse.place(text)
+            self.assertEqual(parse.place(once[0]), once, text)
 
     def test_city_only_boards(self):
         self.assertEqual(parse.place("Wakefield", {"Wakefield": "MA"}), ("Wakefield, MA", "MA"))

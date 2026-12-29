@@ -191,6 +191,7 @@ def place(text, cities=None):
     raw = clean(text)
     text = re.sub(r"\s*\([^)]*\)\s*$", "", raw)
     text = re.sub(r"^([^,]+?)\s+([A-Z]{2})\s+(USA?)$", r"\1, \2, \3", text)      # "Chicago IL USA"
+    text = re.sub(r"^USA?-[A-Z]+\s+(.+?)\s+([A-Z]{2})-.*$", r"\1, \2", text)       # "USA-CORP Westmont IL-Westmont - 700 Oakmont"
     if not text or re.fullmatch(r"\d+ locations?", text, re.I):
         return "", ""
     if re.search(r"\bnew mexico\b", text, re.I) is None and ABROAD.search(text) and not _state_in(text):

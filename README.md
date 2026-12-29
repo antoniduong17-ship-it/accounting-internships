@@ -17,6 +17,7 @@ If a board can't be read, its last known postings stay up and the page says when
 
 - GitHub starts scheduled runs when it has room, so a run can be late or skipped.
 - Most boards are read on every run. Workday hosts many of the employers. For those, the script reads the sitemaps Workday publishes for crawlers and the job pages themselves, slowly, a few employers per run with the longest-waiting first. A full round takes an hour or two.
+- For its largest employers, a Workday sitemap lists only the newest 100 postings. New internships are caught, but one posted before this site started following that employer can be missing.
 - Workday sometimes turns automated readers away. The script then stops asking until the next run, and doesn't try to get around it.
 - GitHub pauses scheduled runs in a public repository after 60 days without activity. Updates to the list count as activity. If it ever pauses, turn it back on in the Actions tab.
 

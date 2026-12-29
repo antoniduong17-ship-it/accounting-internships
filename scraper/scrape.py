@@ -251,6 +251,10 @@ def run(args):
     # Forget boards we stopped following and postings the rules no longer accept.
     old_jobs = [j for j in old_jobs if j["board"] in keys and parse.is_match(j["title"], kinds[j["board"]])]
 
+    # Apply today's place rules to postings stored under older ones.
+    cities = {b["key"]: b.get("cities") for b in all_boards}
+    for j in old_jobs:
+        set_places(j, j["places"], cities[j["board"]])
     # If the cache was lost, spread the re-reading of known postings over three days.
     for j in old_jobs:
         if j.get("read") and j["id"] not in seen_detail:
