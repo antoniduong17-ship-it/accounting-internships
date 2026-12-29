@@ -2,6 +2,118 @@
  "jobs": [
   {
    "abroad": false,
+   "board": "workday/ryan.wd1/RyanCareers",
+   "company": "Ryan",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T17:28:33Z",
+   "graduation": "",
+   "id": "workday/ryan.wd1/RyanCareers:R0020765-1",
+   "kind": "firm",
+   "more": "/job/Scottsdale/Summer-2027-Intern--Real-Property-Tax_R0020765-1",
+   "pay": "",
+   "places": [
+    "Scottsdale, AZ"
+   ],
+   "posted": "",
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "AZ"
+   ],
+   "title": "Summer 2027 Intern, Real Property Tax",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Scottsdale/Summer-2027-Intern--Real-Property-Tax_R0020765-1"
+  },
+  {
+   "abroad": false,
+   "board": "workday/ryan.wd1/RyanCareers",
+   "company": "Ryan",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T17:28:33Z",
+   "graduation": "",
+   "id": "workday/ryan.wd1/RyanCareers:R0020764-1",
+   "kind": "firm",
+   "more": "/job/Austin/Summer-2027-Intern--Complex-Property-Tax_R0020764-1",
+   "pay": "",
+   "places": [
+    "Austin, TX"
+   ],
+   "posted": "",
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "TX"
+   ],
+   "title": "Summer 2027 Intern, Complex Property Tax",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Austin/Summer-2027-Intern--Complex-Property-Tax_R0020764-1"
+  },
+  {
+   "abroad": false,
+   "board": "workday/ryan.wd1/RyanCareers",
+   "company": "Ryan",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T17:28:33Z",
+   "graduation": "",
+   "id": "workday/ryan.wd1/RyanCareers:R0020756",
+   "kind": "firm",
+   "more": "/job/Washington/Summer-2027-Intern--Real-Property-Tax_R0020756",
+   "pay": "",
+   "places": [
+    "Washington"
+   ],
+   "posted": "",
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "WA"
+   ],
+   "title": "Summer 2027 Intern, Real Property Tax",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Washington/Summer-2027-Intern--Real-Property-Tax_R0020756"
+  },
+  {
+   "abroad": false,
+   "board": "workday/ryan.wd1/RyanCareers",
+   "company": "Ryan",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T17:28:33Z",
+   "graduation": "",
+   "id": "workday/ryan.wd1/RyanCareers:R0020739-2",
+   "kind": "firm",
+   "more": "/job/Austin/Summer-2027-Intern--Real-Property-Tax_R0020739-2",
+   "pay": "",
+   "places": [
+    "Austin, TX"
+   ],
+   "posted": "",
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "TX"
+   ],
+   "title": "Summer 2027 Intern, Real Property Tax",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Austin/Summer-2027-Intern--Real-Property-Tax_R0020739-2"
+  },
+  {
+   "abroad": false,
    "board": "workday/novoco.wd108/Novogradac",
    "company": "Novogradac",
    "deadline": "",
@@ -26,59 +138,6 @@
    ],
    "title": "Staff Accountant Intern",
    "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Petaluma-CA/Staff-Accountant-Intern_JR100052"
-  },
-  {
-   "board": "workday/cliftonlarsonallen.wd115/CLA",
-   "company": "CLA",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T16:58:50Z",
-   "graduation": "",
-   "id": "workday/cliftonlarsonallen.wd115/CLA:R16808-1",
-   "kind": "firm",
-   "more": "/job/Bloomington-IL/Tax-Intern---Spring-2028---Bloomington-Champaign-Peoria--IL_R16808-1",
-   "pay": "",
-   "places": [],
-   "posted": "",
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "IL"
-   ],
-   "title": "Tax Intern - Winter 2028 - Bloomington/Champaign/Peoria, IL",
-   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Bloomington-IL/Tax-Intern---Spring-2028---Bloomington-Champaign-Peoria--IL_R16808-1"
-  },
-  {
-   "abroad": false,
-   "board": "workday/cliftonlarsonallen.wd115/CLA",
-   "company": "CLA",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T16:58:50Z",
-   "graduation": "",
-   "id": "workday/cliftonlarsonallen.wd115/CLA:R14895",
-   "kind": "firm",
-   "more": "/job/Albuquerque-NM/Tax-Audit-Interns---Summer-2027---Albuquerque--NM_R14895",
-   "pay": "",
-   "places": [
-    "Albuquerque, NM"
-   ],
-   "posted": "",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "NM"
-   ],
-   "title": "Tax/Audit Interns - Summer 2027 - Albuquerque, NM",
-   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Albuquerque-NM/Tax-Audit-Interns---Summer-2027---Albuquerque--NM_R14895"
   },
   {
    "abroad": false,
@@ -1294,6 +1353,37 @@
   },
   {
    "abroad": false,
+   "board": "workday/cliftonlarsonallen.wd115/CLA",
+   "company": "CLA",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T16:58:50Z",
+   "graduation": "",
+   "id": "workday/cliftonlarsonallen.wd115/CLA:R16808-1",
+   "kind": "firm",
+   "more": "/job/Bloomington-IL/Tax-Intern---Spring-2028---Bloomington-Champaign-Peoria--IL_R16808-1",
+   "pay": "$25–35/hr",
+   "places": [
+    "Bloomington, IL",
+    "Champaign, IL",
+    "Peoria, IL"
+   ],
+   "posted": "2026-12-08",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Winter 2028"
+   ],
+   "states": [
+    "IL"
+   ],
+   "title": "Tax Intern - Winter 2028 - Bloomington/Champaign/Peoria, IL",
+   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Bloomington-IL/Tax-Intern---Spring-2028---Bloomington-Champaign-Peoria--IL_R16808-1"
+  },
+  {
+   "abroad": false,
    "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
    "company": "BDO",
    "deadline": "",
@@ -1543,34 +1633,6 @@
   },
   {
    "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100151",
-   "kind": "firm",
-   "more": "/job/San-Mateo-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100151",
-   "pay": "",
-   "places": [
-    "San Mateo, CA"
-   ],
-   "posted": "2026-12-01",
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/San-Mateo-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100151"
-  },
-  {
-   "abroad": false,
    "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
    "company": "BDO",
    "deadline": "",
@@ -1736,62 +1798,6 @@
    ],
    "title": "2028 Tax Internship - Full Time",
    "url": "https://job-boards.greenhouse.io/tjtinterns/jobs/5163436007"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100152",
-   "kind": "firm",
-   "more": "/job/Walnut-Creek-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100152",
-   "pay": "",
-   "places": [
-    "Walnut Creek, CA"
-   ],
-   "posted": "2026-11-28",
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Walnut-Creek-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100152"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100051",
-   "kind": "firm",
-   "more": "/job/Petaluma-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100051",
-   "pay": "",
-   "places": [
-    "Petaluma, CA"
-   ],
-   "posted": "2026-11-28",
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Petaluma-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100051"
   },
   {
    "abroad": false,
@@ -3431,6 +3437,36 @@
    ],
    "title": "Tour de Withum Leadership Program 2027",
    "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/East-Brunswick/Tour-de-Withum-Leadership-Program-2027_JR-100577"
+  },
+  {
+   "abroad": false,
+   "board": "workday/cliftonlarsonallen.wd115/CLA",
+   "company": "CLA",
+   "deadline": "",
+   "fields": [
+    "Tax",
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T16:58:50Z",
+   "graduation": "",
+   "id": "workday/cliftonlarsonallen.wd115/CLA:R14895",
+   "kind": "firm",
+   "more": "/job/Albuquerque-NM/Tax-Audit-Interns---Summer-2027---Albuquerque--NM_R14895",
+   "pay": "",
+   "places": [
+    "Albuquerque, NM"
+   ],
+   "posted": "2026-09-11",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "NM"
+   ],
+   "title": "Tax/Audit Interns - Summer 2027 - Albuquerque, NM",
+   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Albuquerque-NM/Tax-Audit-Interns---Summer-2027---Albuquerque--NM_R14895"
   },
   {
    "abroad": false,
