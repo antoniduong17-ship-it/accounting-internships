@@ -289,6 +289,35 @@
   },
   {
    "abroad": false,
+   "board": "workday/globalfoundries.wd1/External",
+   "company": "GlobalFoundries",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:13:01Z",
+   "graduation": "",
+   "id": "workday/globalfoundries.wd1/External:JR-2604482",
+   "kind": "company",
+   "more": "/job/USA---Texas---Richardson/Corporate-Accounting-Analyst-Intern--Summer-2027-_JR-2604482",
+   "pay": "$20–40/hr",
+   "places": [
+    "Richardson, TX"
+   ],
+   "posted": "2026-12-23",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "TX"
+   ],
+   "title": "Corporate Accounting Analyst Intern (Summer 2027)",
+   "url": "https://globalfoundries.wd1.myworkdayjobs.com/External/job/USA---Texas---Richardson/Corporate-Accounting-Analyst-Intern--Summer-2027-_JR-2604482"
+  },
+  {
+   "abroad": false,
    "board": "workday/kbi.wd5/Kontoor",
    "company": "Kontoor Brands",
    "deadline": "",
@@ -1972,6 +2001,34 @@
    ],
    "title": "2028 Tax Internship - Full Time",
    "url": "https://job-boards.greenhouse.io/tjtinterns/jobs/5163436007"
+  },
+  {
+   "abroad": false,
+   "board": "workday/globalfoundries.wd1/External",
+   "company": "GlobalFoundries",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:13:01Z",
+   "graduation": "",
+   "id": "workday/globalfoundries.wd1/External:JR-2604483",
+   "kind": "company",
+   "more": "/job/USA---Texas---Austin/SEC-Reporting---Accounting-Intern--Summer-2027-_JR-2604483",
+   "pay": "",
+   "places": [
+    "Austin, TX"
+   ],
+   "posted": "2026-11-28",
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "TX"
+   ],
+   "title": "SEC Reporting & Accounting Intern (Summer 2027)",
+   "url": "https://globalfoundries.wd1.myworkdayjobs.com/External/job/USA---Texas---Austin/SEC-Reporting---Accounting-Intern--Summer-2027-_JR-2604483"
   },
   {
    "abroad": false,
