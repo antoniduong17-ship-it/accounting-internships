@@ -84,7 +84,7 @@ function writeAddress() {
     const text = Array.isArray(v) ? v.join("~") : v;
     if (text && !(k === "sort" && v === "new") && !(k === "view" && v === "all")) p.set(k, text);
   }
-  history.replaceState(null, "", p.size ? "#" + p : location.pathname + location.search);
+  history.replaceState(null, "", String(p) ? "#" + p : location.pathname + location.search);
 }
 
 // ---------- filtering ----------
@@ -210,7 +210,7 @@ function emptyMessage() {
 
 function seasonsInUse() {
   const all = [...new Set([...jobs.flatMap(j => j.seasons), ...pick.season.filter(s => s !== NO_SEASON)])];
-  const rank = s => { const p = s.split(" "); return Number(p.at(-1)) * 10 + (p.length === 2 ? SEASON_ORDER[p[0]] ?? 8 : 9); };
+  const rank = s => { const p = s.split(" "); return Number(p[p.length - 1]) * 10 + (p.length === 2 ? SEASON_ORDER[p[0]] ?? 8 : 9); };
   return all.sort((a, b) => rank(a) - rank(b));
 }
 function drawChecks(id, name, options) {

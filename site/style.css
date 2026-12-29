@@ -59,7 +59,7 @@ h1 { margin: 0; font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); font-weight: 750
 /* ---------- filters ---------- */
 .rail { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 2px; margin: -2px; }
 .search { position: relative; display: block; }
-.search .icon { position: absolute; left: .7rem; top: 50%; translate: 0 -50%; color: var(--soft); pointer-events: none; }
+.search .icon { position: absolute; left: .7rem; top: 50%; transform: translateY(-50%); color: var(--soft); pointer-events: none; }
 .search input { width: 100%; height: 2.75rem; padding: 0 .6rem 0 2.3rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); }
 .search input::placeholder { color: var(--soft); opacity: 1; }
 .toggle { display: none; }
@@ -133,7 +133,7 @@ select { height: 2.5rem; padding: 0 .5rem; border: 1px solid var(--rule); border
 .sources { list-style: none; margin: .4rem 0 0; padding: 0; columns: 2 17rem; column-gap: 2rem; }
 .sources li { display: flex; gap: .6rem; justify-content: space-between; padding: .25rem 0; border-bottom: 1px solid var(--rule); break-inside: avoid; font-size: .95rem; }
 .sources li span:last-child { text-align: right; }
-.toast { position: fixed; left: 50%; bottom: 1.2rem; translate: -50% 0; z-index: 9; display: flex; gap: 1rem; align-items: center; padding: .7rem 1rem; border-radius: 6px; background: var(--ink); color: var(--desk); }
+.toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 9; display: flex; gap: 1rem; align-items: center; padding: .7rem 1rem; border-radius: 6px; background: var(--ink); color: var(--desk); }
 .toast button { border: 0; background: none; padding: 0; color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
 
 /* ---------- narrower ---------- */
@@ -168,7 +168,7 @@ select { height: 2.5rem; padding: 0 .5rem; border: 1px solid var(--rule); border
   .more { padding: .3rem 1rem; }
   .more button { min-height: 2.75rem; }
   .empty { padding: 2rem 1rem; }
-  .toast { left: 1rem; right: 1rem; translate: none; justify-content: space-between; }
+  .toast { left: 1rem; right: 1rem; transform: none; justify-content: space-between; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .job { transition: background-color .12s; }
