@@ -8,6 +8,93 @@
    "fields": [
     "Accounting"
    ],
+   "firstSeen": "2026-12-29T20:50:19Z",
+   "graduation": "",
+   "id": "workday/novoco.wd108/Novogradac:JR100964",
+   "kind": "firm",
+   "more": "/job/Petaluma-CA/XMLNAME-2028-Staff-Accountant-Intern_JR100964",
+   "pay": "$30/hr",
+   "places": [
+    "Petaluma, CA"
+   ],
+   "posted": "2026-12-29",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "2028"
+   ],
+   "states": [
+    "CA"
+   ],
+   "title": "2028 Staff Accountant Intern",
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Petaluma-CA/XMLNAME-2028-Staff-Accountant-Intern_JR100964"
+  },
+  {
+   "abroad": false,
+   "board": "workday/novoco.wd108/Novogradac",
+   "company": "Novogradac",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:50:19Z",
+   "graduation": "",
+   "id": "workday/novoco.wd108/Novogradac:JR100963",
+   "kind": "firm",
+   "more": "/job/Walnut-Creek-CA/XMLNAME-2028-Staff-Accountant-Intern_JR100963",
+   "pay": "$31/hr",
+   "places": [
+    "Walnut Creek, CA"
+   ],
+   "posted": "2026-12-29",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "2028"
+   ],
+   "states": [
+    "CA"
+   ],
+   "title": "2028 Staff Accountant Intern",
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Walnut-Creek-CA/XMLNAME-2028-Staff-Accountant-Intern_JR100963"
+  },
+  {
+   "abroad": false,
+   "board": "workday/novoco.wd108/Novogradac",
+   "company": "Novogradac",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:50:19Z",
+   "graduation": "",
+   "id": "workday/novoco.wd108/Novogradac:JR100962",
+   "kind": "firm",
+   "more": "/job/San-Mateo-CA/XMLNAME-2028-Staff-Accountant-Intern_JR100962",
+   "pay": "$32/hr",
+   "places": [
+    "San Mateo, CA"
+   ],
+   "posted": "2026-12-29",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "2028"
+   ],
+   "states": [
+    "CA"
+   ],
+   "title": "2028 Staff Accountant Intern",
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/San-Mateo-CA/XMLNAME-2028-Staff-Accountant-Intern_JR100962"
+  },
+  {
+   "abroad": false,
+   "board": "workday/novoco.wd108/Novogradac",
+   "company": "Novogradac",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
    "firstSeen": "2026-12-29T17:26:07Z",
    "graduation": "",
    "id": "workday/novoco.wd108/Novogradac:JR100052",
@@ -26,6 +113,84 @@
    ],
    "title": "Staff Accountant Intern",
    "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Petaluma-CA/Staff-Accountant-Intern_JR100052"
+  },
+  {
+   "abroad": false,
+   "board": "workday/godirect.wd5/voya_jobs",
+   "company": "Voya",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:49:40Z",
+   "graduation": "",
+   "id": "workday/godirect.wd5/voya_jobs:JR0033495",
+   "kind": "company",
+   "more": "/job/Atlanta-GA/Accounting-Operations-Intern_JR0033495",
+   "pay": "",
+   "places": [
+    "Atlanta, GA"
+   ],
+   "posted": "",
+   "remote": false,
+   "seasons": [],
+   "states": [
+    "GA"
+   ],
+   "title": "Accounting Operations Intern",
+   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Atlanta-GA/Accounting-Operations-Intern_JR0033495"
+  },
+  {
+   "abroad": false,
+   "board": "workday/godirect.wd5/voya_jobs",
+   "company": "Voya",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:49:40Z",
+   "graduation": "",
+   "id": "workday/godirect.wd5/voya_jobs:JR0033476",
+   "kind": "company",
+   "more": "/job/Atlanta-GA/Financial-Reporting-Intern_JR0033476",
+   "pay": "",
+   "places": [
+    "Atlanta, GA"
+   ],
+   "posted": "",
+   "remote": false,
+   "seasons": [],
+   "states": [
+    "GA"
+   ],
+   "title": "Financial Reporting Intern",
+   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Atlanta-GA/Financial-Reporting-Intern_JR0033476"
+  },
+  {
+   "abroad": false,
+   "board": "workday/godirect.wd5/voya_jobs",
+   "company": "Voya",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T20:49:40Z",
+   "graduation": "",
+   "id": "workday/godirect.wd5/voya_jobs:JR0033470",
+   "kind": "company",
+   "more": "/job/Hartford-CT/Internal-Audit-Intern_JR0033470",
+   "pay": "",
+   "places": [
+    "Hartford, CT"
+   ],
+   "posted": "",
+   "remote": false,
+   "seasons": [],
+   "states": [
+    "CT"
+   ],
+   "title": "Internal Audit Intern",
+   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Hartford-CT/Internal-Audit-Intern_JR0033470"
   },
   {
    "abroad": false,
@@ -398,6 +563,33 @@
    ],
    "title": "Corporate Accounting Analyst Intern (Summer 2027)",
    "url": "https://globalfoundries.wd1.myworkdayjobs.com/External/job/USA---Texas---Richardson/Corporate-Accounting-Analyst-Intern--Summer-2027-_JR-2604482"
+  },
+  {
+   "abroad": false,
+   "board": "workday/parsons.wd5/Search",
+   "company": "Parsons",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T20:49:33Z",
+   "graduation": "",
+   "id": "workday/parsons.wd5/Search:R189390",
+   "kind": "company",
+   "more": "/job/US---Remote-Any-Location/SOX-Intern-Summer-2027--6-months-_R189390",
+   "pay": "$19.86–34.76/hr",
+   "places": [
+    "Remote"
+   ],
+   "posted": "2026-12-21",
+   "read": true,
+   "remote": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [],
+   "title": "SOX Intern Summer 2027 (6 months)",
+   "url": "https://parsons.wd5.myworkdayjobs.com/Search/job/US---Remote-Any-Location/SOX-Intern-Summer-2027--6-months-_R189390"
   },
   {
    "abroad": false,
@@ -917,6 +1109,35 @@
    ],
    "title": "Spring/Summer 2027 Intern, Real Property Tax",
    "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Austin/Summer-2027-Intern--Real-Property-Tax_R0020739-2"
+  },
+  {
+   "abroad": false,
+   "board": "workday/ryan.wd1/RyanCareers",
+   "company": "Ryan",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T20:49:51Z",
+   "graduation": "",
+   "id": "workday/ryan.wd1/RyanCareers:R0015214",
+   "kind": "firm",
+   "more": "/job/Houston/Summer-2025-Tax-Consulting-Intern---Houston--TX_R0015214",
+   "pay": "",
+   "places": [
+    "Houston, TX"
+   ],
+   "posted": "2026-12-14",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "TX"
+   ],
+   "title": "Summer 2027 Severance Tax Consulting Intern - Houston, TX",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Houston/Summer-2025-Tax-Consulting-Intern---Houston--TX_R0015214"
   },
   {
    "abroad": false,
@@ -2084,6 +2305,34 @@
    ],
    "title": "2028 Tax Internship - Full Time",
    "url": "https://job-boards.greenhouse.io/tjtinterns/jobs/5163436007"
+  },
+  {
+   "abroad": false,
+   "board": "workday/ryan.wd1/RyanCareers",
+   "company": "Ryan",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T20:49:51Z",
+   "graduation": "",
+   "id": "workday/ryan.wd1/RyanCareers:R0020746-1",
+   "kind": "firm",
+   "more": "/job/Sacramento/Summer-2027-Intern--Real-Property-Tax_R0020746-1",
+   "pay": "",
+   "places": [
+    "Sacramento, CA"
+   ],
+   "posted": "2026-11-28",
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "CA"
+   ],
+   "title": "Summer 2027 Intern, Real Property Tax",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Sacramento/Summer-2027-Intern--Real-Property-Tax_R0020746-1"
   },
   {
    "abroad": false,
