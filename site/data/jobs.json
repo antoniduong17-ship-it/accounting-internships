@@ -2535,6 +2535,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "board": "workday/hcsc.wd1/HCSC_External",
    "company": "HCSC",
    "deadline": "",
@@ -2551,10 +2552,10 @@
    "id": "workday/hcsc.wd1/HCSC_External:R0059488",
    "kind": "company",
    "more": "/job/IL---Chicago/Early-Careers---Internal-Auditor-Intern_R0059488",
-   "partial": true,
    "pay": "$19.13–34.17/hr",
    "places": [
-    "Chicago, IL"
+    "Chicago, IL",
+    "Richardson, TX"
    ],
    "posted": "2026-10-29",
    "read": true,
@@ -2565,7 +2566,8 @@
     ]
    },
    "states": [
-    "IL"
+    "IL",
+    "TX"
    ],
    "title": "Early Careers - Internal Auditor Intern",
    "topic": "accounting",
