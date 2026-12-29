@@ -16,7 +16,6 @@ import urllib.error
 import urllib.request
 from email.utils import parsedate_to_datetime
 from urllib.parse import quote, unquote, urljoin
-from urllib.robotparser import RobotFileParser
 
 import near
 import parse
@@ -57,6 +56,8 @@ def fetch(url, body=None, raw=False, headers=None):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=TIMEOUT) as r:
                 body = r.read()
+                if r.status == 202:         # how some sites answer when they want a browser
+                    raise RuntimeError("The site checks for robots")
                 if r.headers.get("Content-Encoding") == "gzip":
                     body = gzip.decompress(body)
                 text = body.decode("utf-8", "replace")
@@ -74,8 +75,35 @@ def fetch(url, body=None, raw=False, headers=None):
             time.sleep(2)               # a passing server error is worth one more try
 
 
+class Robots:
+    """One site's robots.txt, read as RFC 9309 says: the group that names us or else the one
+    for everybody, and in it the longest rule that fits. Python's own reader has no wildcards."""
+
+    def __init__(self, text):
+        groups, names, naming = {}, [], False
+        for line in text.splitlines():
+            key, _, value = (part.strip() for part in line.partition("#")[0].partition(":"))
+            key = key.lower()
+            if key == "user-agent":
+                names = (names if naming else []) + [value.lower()]
+                groups.setdefault(value.lower(), [])
+                naming = True
+            elif key in ("allow", "disallow", "crawl-delay"):
+                naming = False
+                for name in names:
+                    groups[name].append((key, value))
+        ours = groups.get("internship-list", groups.get("*", []))
+        self.wait = next((float(v) for k, v in ours if k == "crawl-delay" and re.match(r"\d+(\.\d+)?$", v)), 0)
+        self.rules = [(len(v), k == "allow", re.compile(re.sub(r"\\\$$", "$", re.escape(unquote(v)).replace(r"\*", ".*"))))
+                      for k, v in ours if k != "crawl-delay" and v]
+
+    def allows(self, url):
+        path = "/" + unquote("/".join(url.split("/")[3:]))
+        return max(((size, yes) for size, yes, rule in self.rules if rule.match(path)), default=(0, True))[1]
+
+
 def day(value):
-    """YYYY-MM-DD from an ISO string, a timestamp, 'Dec 1, 2026', '1 Dec 2026' or '12/1/2026'."""
+    """YYYY-MM-DD from an ISO string, a timestamp, 'Dec 1, 2026', '1 Dec 2026', '12/1/2026' or '12/01/26'."""
     if isinstance(value, (int, float)):
         return time.strftime("%Y-%m-%d", time.gmtime(value / 1000 if value > 10 ** 11 else value))
     value = str(value or "").strip()
@@ -83,7 +111,7 @@ def day(value):
     if m:
         return m[0]
     value = re.sub(r"^\w{3} (\w{3} \d\d) [\d:]+ \w+ (\d{4})$", r"\1, \2", value)       # "Thu Dec 24 02:00:00 UTC 2026"
-    for form in ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%m/%d/%Y"):
+    for form in ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%m/%d/%Y", "%m/%d/%y"):
         try:
             return time.strftime("%Y-%m-%d", time.strptime(value, form))
         except ValueError:
@@ -104,7 +132,7 @@ def days_ago(text):
 
 def job_posting(page):
     """The JobPosting facts many job pages carry for search engines, or {}."""
-    for m in re.finditer(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", page, re.S | re.I):
+    for m in re.finditer(r"<script[^>]*application/ld(?:\+|&#x2B;)json[^>]*>(.*?)</script>", page, re.S | re.I):
         try:
             found = json.loads(m[1], strict=False)
         except ValueError:
@@ -124,16 +152,31 @@ def page_text(page, start=None):
 
 def page_detail(board, url, start=None):
     """Works for any system whose job pages are ordinary web pages."""
-    page = fetch(url, raw=True)
+    return page_facts(fetch(url, raw=True), start)
+
+
+def page_facts(page, start=None):
     info = job_posting(page)
     spots = info.get("jobLocation") or []
-    places = []
+    places, countries = [], []
     for spot in spots if isinstance(spots, list) else [spots]:
         address = (spot or {}).get("address") or {}
         places.append(address if isinstance(address, str)
                       else ", ".join(address[k] for k in ("addressLocality", "addressRegion") if isinstance(address.get(k), str)))
+        country = address.get("addressCountry") if isinstance(address, dict) else ""
+        countries.append(country.get("name") if isinstance(country, dict) else country)
     return {"title": info.get("title"), "posted": day(info.get("datePosted")), "deadline": day(info.get("validThrough")),
-            "places": [p for p in places if p], "text": info.get("description") or page_text(page, start)}
+            "places": [p for p in places if p], "text": (info.get("description") or page_text(page, start)) + salary(info),
+            "abroad": bool(countries) and all(c and not re.match(r"(US|USA|U\.S\..*|United States.*)$", str(c), re.I) for c in countries)}
+
+
+def salary(info):
+    """' Pay: $19 - $22 per hour' from a posting's facts, when its own text leaves pay out."""
+    pay = info.get("baseSalary") if isinstance(info.get("baseSalary"), dict) else {}
+    value = pay.get("value") if isinstance(pay.get("value"), dict) else pay
+    unit = {"HOUR": "per hour", "YEAR": "per year"}.get(str(value.get("unitText")).upper())
+    low, high = value.get("minValue") or value.get("value"), value.get("maxValue") or value.get("value")
+    return " Pay: $%s - $%s %s" % (low, high, unit) if unit and low and high and "$" not in str(info.get("description")) else ""
 
 
 def squash(text):
@@ -142,77 +185,114 @@ def squash(text):
 
 
 # ---------- Workday ----------
-# Each Workday site's robots.txt publishes a sitemap of its openings and lets
-# crawlers read the job pages, which carry standard JobPosting data. Those are
-# what this reads. The search feed behind the page is more complete for very
-# large employers but often turns automated callers away; when it does, we
-# stop asking it for the rest of the run. All calls share one slow queue.
+# An employer's robots.txt opens or closes each of its Workday sites to crawlers.
+# An open one has a sitemap of its openings, and job pages with standard
+# JobPosting data. Those are what this reads. The search feed behind the page is
+# more complete for very large employers but often turns automated callers away;
+# when it does, we stop asking it for the rest of the run.
+# Workday spreads employers over data centers (wd1, wd5, wd12...). They refuse
+# together when we go too fast in total, and the busy ones often refuse machines
+# like GitHub's at any speed. So there is one slow pace for all of them, and one
+# that refuses us is left alone for a while as the others are read.
 
 class Paused(Exception):
-    """This run has made its share of Workday calls."""
+    """This run is out of time, or has given up on one of Workday's data centers."""
 
 
-class Queue:
-    """Spaces the calls out, and rests when Workday says we are going too fast."""
-    def __init__(self, seconds, calls, rests=0, rest=75):
-        self.seconds, self.left, self.rests, self.rest = seconds, calls, rests, rest
-        self.next, self.until, self.lock = 0.0, float("inf"), threading.Lock()
-        self.refused = 0            # refusals in a row
-        self.search_refused = 0     # refusals by the search feed this run
+class WorkdayCalls:
+    """Spaces the calls out, and leaves a data center alone for longer each time in a row that it refuses us."""
+    def __init__(self, seconds=4.0, patience=5, until=float("inf")):
+        self.seconds, self.patience, self.until = seconds, patience, until
+        self.next = 0.0
+        self.refused, self.free, self.search_refused = {}, {}, {}      # by data center
 
-    def wait(self):
-        with self.lock:
-            if self.left <= 0 or self.next > self.until or time.monotonic() > self.until:
-                raise Paused()
-            self.left -= 1
-            time.sleep(max(0.0, self.next - time.monotonic()))
-            self.next = time.monotonic() + self.seconds
+    def rest(self, address):
+        """Seconds a data center still has to be left alone. Endless once it has refused us too often in this run."""
+        center = data_center(address)
+        if self.refused.get(center, 0) >= self.patience:
+            return float("inf")
+        return max(0.0, self.free.get(center, 0.0) - time.monotonic())
 
-    def refusal(self, after=0):
-        """One employer may always refuse; two in a row means it is us, so rest,
-        or stop until the next run once we are out of rests."""
-        self.refused += 1
-        if self.refused >= 2:
-            if self.rests:
-                self.rests -= 1
-                self.next = time.monotonic() + max(self.rest, after)
-            else:
-                self.left = 0
+    def wait(self, address):
+        start = max(self.next, time.monotonic() + self.rest(address))
+        if start > self.until or start == float("inf"):
+            raise Paused()
+        time.sleep(max(0.0, start - time.monotonic()))
+        self.next = time.monotonic() + self.seconds
+
+    def answer(self, address):
+        if not address.endswith("/robots.txt"):         # an answer to that says nothing about the rest
+            self.refused[data_center(address)] = 0
+
+    def refusal(self, address, after=0):
+        center = data_center(address)
+        self.refused[center] = self.refused.get(center, 0) + 1
+        self.free[center] = time.monotonic() + max(after, min(120, 7.5 * 2 ** self.refused[center]))
 
 
-workday_queue = Queue(seconds=4.0, calls=50, rests=3)
+workday_calls = WorkdayCalls()
+
+
+def data_center(address):
+    """'wd5' from a board or an address."""
+    return re.search(r"\bwd\d+\b", address)[0]
+
+
+RULES_AGAIN = 30            # days before reading an employer's robots.txt again
 SITEMAP_FULL = 100          # a sitemap this long has probably been cut off
 STUDENT = re.compile(r"\bintern(?:s|ships?)?\b|\bco-?op\b|\bstudent|\bcampus|\bearly (?:career|talent)", re.I)
 SEASONAL = re.compile(r"\bseasonal|\btemporary", re.I)
 
 
 def _workday_base(board):
-    host, site = board["board"].split("/", 1)
-    tenant = board.get("tenant") or host.split(".")[0]
+    """The addresses of the search feed and of the public site. board is HOST/SITE, or
+    HOST/EMPLOYER/SITE for the few on myworkdaysite.com."""
+    host, *employer, site = board["board"].split("/")
+    if employer:
+        root = "https://%s.myworkdaysite.com" % host
+        return "%s/wday/cxs/%s/%s" % (root, employer[0], site), "%s/recruiting/%s/%s" % (root, employer[0], site)
     root = "https://%s.myworkdayjobs.com" % host
-    return "%s/wday/cxs/%s/%s" % (root, tenant, site), "%s/%s" % (root, site)
+    return "%s/wday/cxs/%s/%s" % (root, board.get("tenant") or host.split(".")[0], site), "%s/%s" % (root, site)
 
 
 def _workday_read(url):
-    workday_queue.wait()
+    workday_calls.wait(url)
     try:
-        text = fetch(url, raw=True)
+        page = fetch(url, raw=True)
     except RateLimited as e:
-        workday_queue.refusal(e.after)
+        workday_calls.refusal(url, e.after)
         raise
-    workday_queue.refused = 0
-    return text
+    except Exception:
+        workday_calls.answer(url)
+        raise
+    workday_calls.answer(url)
+    return page
+
+
+def _workday_rules(board, public):
+    """Stop unless the employer's robots.txt lets us in. What it said is kept in board["rules"] for a month."""
+    if (board.get("rules") or {}).get("read", "") < day(time.time() - RULES_AGAIN * 86400):
+        try:
+            text = _workday_read("/".join(public.split("/")[:3]) + "/robots.txt")
+        except (Gone, RuntimeError) as e:
+            if not re.search(r"\b4\d\d\b", str(e)):
+                raise
+            text = ""                    # there is no such file, as on myworkdaysite.com, so there are no rules
+        board["rules"] = {"read": day(time.time()), "open": Robots(text.lower()).allows(public.lower() + "/sitemap.xml")}
+    if not board["rules"]["open"]:
+        raise RuntimeError("The employer's robots.txt asks programs to stay out")
 
 
 def _workday_search(url, body=None):
     """The search feed. None when it has nothing for us or is turning us away."""
-    if workday_queue.search_refused >= 2:
+    refused, center = workday_calls.search_refused, data_center(url)
+    if refused.get(center, 0) >= 2:
         return None
-    workday_queue.wait()
+    workday_calls.wait(url)
     try:
         return fetch(url, body)
     except RateLimited:
-        workday_queue.search_refused += 1
+        refused[center] = refused.get(center, 0) + 1
     except (Gone, RuntimeError):
         pass
     return None
@@ -256,6 +336,7 @@ def workday(board):
     api, public = _workday_base(board)
     firm = board["kind"] == "firm"
     seen = set()
+    _workday_rules(board, public)
 
     # "/job/Boston-MA/Tax-Intern_R1", or "/job/Tax-Intern_R1" when no place is given
     everything = re.findall(r"<loc>\s*([^<\s]+)", _workday_read(public + "/siteMap.xml"))
@@ -334,7 +415,8 @@ def oracle(board):
         for offset in range(0, 300, 100):
             got = fetch("https://%s/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations"
                         "&finder=findReqs;siteNumber=%s,facetsList=NONE,limit=100,offset=%d,keyword=%s,sortBy=RELEVANCY" % (host, quote(site), offset, words))
-            rows = (got.get("items") or [{}])[0].get("requisitionList") or []
+            found = (got.get("items") or [{}])[0]
+            rows = found.get("requisitionList") or []
             for j in rows:
                 if j["Id"] not in seen:
                     seen.add(j["Id"])
@@ -343,7 +425,7 @@ def oracle(board):
                            "places": [j.get("PrimaryLocation")] + [s.get("Name") for s in j.get("secondaryLocations") or []],
                            "posted": day(j.get("PostedDate")), "more": str(j["Id"]),
                            "abroad": (j.get("PrimaryLocationCountry") or "US") != "US"}
-            if len(rows) < 100:
+            if not rows or offset + 100 >= (found.get("TotalJobsCount") or 0):         # a full page can have fewer than 100
                 break
 
 
@@ -563,9 +645,18 @@ def facts_detail(board, url):
 
 
 def successfactors(board):
-    """board is the careers site's address. Its sitemap lists every opening by a link
-    that runs the town, title, state and zip code together."""
-    for link in re.findall(r"<loc>\s*([^<\s]+/job/[^<\s]+/\d+)/?\s*</loc>", fetch("https://%s/sitemap.xml" % board["board"], raw=True)):
+    """board is the careers site's address. Its sitemap lists every opening, either in full
+    or by a link that runs the town, title, state and zip code together."""
+    page = fetch("https://%s/sitemap.xml" % board["board"], raw=True)
+    for item in re.findall(r"<item>.*?</item>", page, re.S):
+        item = item.partition("<description>")[0] + item.rpartition("</description>")[2]
+        fact = {k: html.unescape(v).strip() for k, v in re.findall(r"<(title|link|g:id|g:location)>(.*?)</\1>", item, re.S)}
+        where = fact.get("g:location", "")                                             # "Boston, MA, US, 02110"
+        spot = [w.strip() for w in where.split(",") if not re.search(r"\d", w)]
+        country = spot.pop() if len(spot) > 2 or spot[-1:] == ["US"] else "US"
+        yield {"id": fact["g:id"], "title": fact["title"].replace(" (%s)" % where, ""), "url": fact["link"], "more": fact["link"],
+               "places": [", ".join(spot)] if country == "US" else [], "abroad": country != "US"}
+    for link in re.findall(r"<loc>\s*([^<\s]+/job/[^<\s]+/\d+)/?\s*</loc>", page):
         link = html.unescape(link) + "/"
         slug, job_id = link.split("/job/")[1].split("/")[:2]
         text, state = re.match(r"(.*?)(?:-([A-Z]{2})(?:-\d{5}(?:-\d{4})?)?)?$", unquote(slug)).groups()
@@ -604,6 +695,68 @@ def jobvite(board):
 
 def jobvite_detail(board, url):
     return page_detail(board, url, 'class="jv-job-detail-description"')
+
+
+def eightfold(board):
+    """board: HOST/DOMAIN/KIND. A site has one of two kinds of search, "apply" or "pcsx"; the other answers 403."""
+    host, domain, kind = board["board"].split("/")
+    path = {"apply": "apply/v2/jobs?domain=%s&num=10&query=intern&start=%d", "pcsx": "pcsx/search?domain=%s&location=&query=intern&start=%d"}[kind]
+    seen = set()
+    for start in range(0, 150, 10):
+        found = fetch("https://%s/api/%s" % (host, path % (domain, start)))
+        found = found.get("data") or found
+        fresh = [job for job in found.get("positions") or [] if job["id"] not in seen]
+        for job in fresh:
+            seen.add(job["id"])
+            url = "https://%s/careers/job/%s" % (host, job["id"])
+            yield {"id": str(job["id"]), "title": job["name"], "url": url, "more": url, "posted": day(job.get("postedTs") or job.get("t_create") or ""),
+                   "places": job.get("locations") or [job.get("location") or ""]}
+        if not fresh or len(seen) >= (found.get("count") or 0):
+            break
+
+
+def eightfold_detail(board, url):
+    # The list has every office. The closing date on the page is filled in by the system.
+    return dict(page_detail(board, url), places=[], deadline="")
+
+
+def neogov(board):
+    """governmentjobs.com, where many public agencies post. board: the agency's name in the
+    address. The list gives street and town only, so the board says which state it is in."""
+    page = fetch("https://www.governmentjobs.com/careers/home/index?agency=%s&sort=PositionTitle&isDescendingSort=false&keyword=intern" % board["board"],
+                 raw=True, headers={"X-Requested-With": "XMLHttpRequest"})
+    for row in page.split('<li class="list-item"')[1:]:
+        link = re.search(r'<a[^>]*href="(/careers/[^"]+/jobs/(\d+)/[^"]*)"[^>]*>(.*?)</a>', row, re.S)
+        spot = re.search(r'class="list-meta">\s*<li>(.*?)</li>', row, re.S)
+        if link:
+            url = "https://www.governmentjobs.com" + link[1]
+            yield {"id": link[2], "title": squash(link[3]), "url": url, "more": url, "places": ["%s, %s" % (squash(spot[1]), board["state"])] if spot else []}
+
+
+def neogov_detail(board, url):
+    text = squash(page_text(fetch(url, raw=True), 'id="info"').split('id="details-benefits"')[0])
+    dates = [re.search(name + r" (\d+/\d+/\d{4})", text) for name in ("Opening Date", "Closing Date")]
+    return {"posted": day(dates[0] and dates[0][1]), "deadline": day(dates[1] and dates[1][1]), "text": text}
+
+
+def applicantpro(board):
+    """board: NAME/ID, where ID is the "domain_id" in the source of https://NAME.applicantpro.com/jobs/."""
+    for job in fetch("https://%s.applicantpro.com/core/jobs/%s?getParams=%%7B%%7D" % tuple(board["board"].split("/")))["data"]["jobs"]:
+        yield {"id": str(job["id"]), "title": job["title"], "url": job["jobUrl"], "more": job["jobUrl"], "places": [job.get("jobLocation") or ""]}
+
+
+BOROUGHS = {"New York": "New York City", "Kings": "Brooklyn", "Queens": "Queens", "Bronx": "Bronx", "Richmond": "Staten Island"}
+
+
+def nystate(board):
+    """New York State's own site: one table with every agency's vacancies and the county each is in."""
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", fetch("https://%s/public/vacancyTable.cfm" % board["board"], raw=True), re.S):
+        cells = [squash(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(cells) == 7:
+            number, title, _, posted, closes, _, county = cells
+            url = "https://%s/public/vacancyDetailsView.cfm?id=%s" % (board["board"], number)
+            yield {"id": number, "title": title, "url": url, "more": url, "posted": day(posted), "deadline": day(closes),
+                   "places": ["%s, NY" % BOROUGHS.get(county, county + " County")]}
 
 
 def kpmg(board):
@@ -683,7 +836,7 @@ def taleo(board):
     """board is HOST/SECTION/PORTAL, from the address of the careers page and the "portalNo" in it."""
     host, section, portal = board["board"].split("/")
     seen = set()
-    for words in ("intern", "co-op"):
+    for words in ("intern", "internship", "co-op"):
         for number in range(1, 5):
             got = fetch("https://%s/careersection/rest/jobboard/searchjobs?lang=en&portal=%s" % (host, portal), {
                 "multilineEnabled": False, "pageNo": number, "sortingSelection": {"sortBySelectionParam": "3", "ascendingSortingOrder": "false"},
@@ -692,13 +845,16 @@ def taleo(board):
                 headers={"tz": "GMT-05:00"})
             rows = got.get("requisitionList") or []
             for j in rows:
-                title, places, posted = (j.get("column") or [])[:3]
                 if j["contestNo"] not in seen:
                     seen.add(j["contestNo"])
+                    # The title comes first. Employers choose the other columns: places like '["Massachusetts-Boston"]',
+                    # the day it was posted, or the day it closes.
+                    title, *others = j["column"]
+                    places = next((json.loads(c) for c in others if str(c).startswith('["')), [])
+                    dated = next((day(c) for c in others if day(c)), "")
                     url = "https://%s/careersection/%s/jobdetail.ftl?job=%s&lang=en" % (host, section, j["contestNo"])
-                    yield {"id": j["contestNo"], "title": title, "url": url, "more": url, "posted": day(posted),
-                           # "Massachusetts-Boston"
-                           "places": [", ".join(reversed(p.split("-", 1))) for p in json.loads(places)]}
+                    yield {"id": j["contestNo"], "title": title, "url": url, "more": url, "posted" if dated <= day(time.time()) else "deadline": dated,
+                           "places": [", ".join(reversed(p.split("-", 1))) for p in places] or board.get("places", [])}
             if len(rows) < got.get("pagingData", {}).get("pageSize", 25):
                 break
 
@@ -734,6 +890,78 @@ def radancy(board):
                 break
 
 
+def sitemap(board):
+    """For other careers sites that give programs a list of their job pages. board is
+    that list's address. The links have the title in them but not always the town,
+    so a posting's own page settles where it is."""
+    address = "https://" + board["board"]
+    if not allowed(address):
+        raise RuntimeError("The site's robots.txt no longer allows reading this list")
+    links = links_in(fetch(address, raw=True))
+    if not links:
+        raise RuntimeError("The site's list came back empty")
+    if all(re.search(r"\.xml(\.gz)?$", link.split("?")[0]) for link in links):         # a list of lists
+        links = [link for part in ([x for x in links if "job" in x.split("/", 3)[-1].lower()] or links)[:40] for link in links_in(fetch(part, raw=True))]
+    jobs = [x for x in links if re.search(r"/(?:jobs?|(?:job-?)?postings?|job-?(?:details?|offers?)|positions?|openings?|vacanc\w+)/", x, re.I)]
+    seen = set()
+    for link in jobs or [x for x in links if re.search(r"\d{5}", x)]:
+        parts = [unquote(p) for p in link.split("?")[0].split("/")[3:] if p]
+        slug = next((p for p in reversed(parts) if parse.is_internship(words_of(p))), "")
+        number = next((p for p in reversed(parts) if p != slug and re.search(r"\d{3}", p)), slug)
+        if slug and number not in seen:
+            seen.add(number)
+            yield {"id": number, "title": words_of(slug), "url": link, "more": link, "guess": True, "partial": True, "places": []}
+
+
+def words_of(slug):
+    """'accounting intern' from 'accounting-intern' or 'accounting-intern5001'."""
+    return re.sub(r"[-_+]+", " ", re.sub(r"(?<=[a-z])\d{4,}$", "", slug))
+
+
+def links_in(text):
+    return [quote(html.unescape(link), safe="%/:=&?~#+!$,;'@()*[]") for link in re.findall(r"<loc>\s*(?:<!\[CDATA\[)?\s*([^<\s\]]+)", text)]
+
+
+def sitemap_detail(board, url):
+    if not allowed(url):
+        return None
+    page = fetch(url, raw=True)
+    detail = page_facts(page)
+    # Phenom, which runs many of these sites, also has a block of data with every office in it.
+    block = re.search(r'"jobDetail"\s*:\s*(?=\{"status")', page)
+    job = (json.JSONDecoder().raw_decode(page, block.end())[0].get("data") or {}).get("job") or {} if block else {}
+    offices = [o.get("cityStateCountry") or o.get("cityState") or "" if isinstance(o, dict) else o for o in job.get("multi_location") or []]
+    if not detail["title"] and job.get("title"):
+        detail = {"title": job["title"], "posted": day(job.get("postedDate")), "places": [job.get("cityStateCountry") or job.get("location") or ""],
+                  "text": job.get("description"), "abroad": not re.match(r"US|United States", job.get("country") or "US")}
+    if not detail["title"]:
+        detail = shown_facts(page, url)
+    if len(offices) > 1:
+        detail["places"] = offices
+    ends = day(job.get("postingEndDate") or job.get("endDate"))
+    if ends and not detail.get("deadline") and not parse.deadline(parse.clean(detail["text"])):
+        detail["deadline"] = ends
+    if not board.get("dates", True):        # this site fills in the same dates on every page
+        detail.update(posted="", deadline="")
+    return detail
+
+
+def shown_facts(page, url):
+    """The title and towns a visitor sees, for a job page without the standard facts."""
+    address = re.findall(r"\w+", unquote(url).lower())
+    for heading in re.finditer(r"<h1\b[^>]*>(.*?)</h1>", page, re.S | re.I):
+        title = re.sub(r" Jobs and Careers at .*", "", squash(heading[1]))
+        words = re.findall(r"\w+", title.lower())
+        if sum(w in address for w in words) * 2 > len(words):
+            rest = page_text(page[heading.end():])
+            named = [re.sub(r"^Locations?:? ", "", squash(m[2])) for m in
+                     re.finditer(r'<(\w+)\b[^>]*class="[^"]*location[^"]*"[^>]*>(.*?)</\1>', rest[:8000], re.S | re.I)]
+            posted = re.search(r"\bposted:?(?:<[^>]*>|\s)*(\w{3,9}\.? \d+, \d{4}|\d+/\d+/\d{4})", rest[:8000], re.I)
+            return {"title": title, "posted": day(posted[1].replace(".", "")) if posted else "", "text": rest,
+                    "places": list(dict.fromkeys(p for p in named if re.match(r"(?!City, State)[A-Z][\w .'-]+, *[A-Z]", p)))}
+    raise Gone("No longer a posting")
+
+
 # ---------- small firms' own careers pages ----------
 
 rules = {}
@@ -743,16 +971,13 @@ def allowed(url):
     """Whether the site's robots.txt lets us read this address. Also keeps to the pause it asks for."""
     root, host = "/".join(url.split("/")[:3]), url.split("/")[2]
     if root not in rules:
-        book = RobotFileParser()
         try:
-            book.parse(fetch(root + "/robots.txt", raw=True).splitlines())
+            rules[root] = Robots(fetch(root + "/robots.txt", raw=True))
         except Gone:
-            book.parse([])
-        wait = book.crawl_delay("internship-list")
-        if wait:
-            PACE[host], free_at[host] = wait, time.monotonic() + wait
-        rules[root] = book
-    return rules[root].can_fetch("internship-list", url)
+            rules[root] = Robots("")
+        if rules[root].wait:
+            PACE[host], free_at[host] = rules[root].wait, time.monotonic() + rules[root].wait
+    return rules[root].allows(url)
 
 
 INLINE = r"(?:a|b|strong|em|i|u|span|font|small|sup|mark|br|wbr)\b"
@@ -799,8 +1024,10 @@ def own_page_detail(board, url):
 
 
 READERS = {f.__name__: f for f in (workday, oracle, greenhouse, lever, ashby, smartrecruiters, successfactors, workable, bamboohr, recruitee, pinpoint, breezy,
-                                   clearcompany, teamtailor, paylocity, adp, jazzhr, jobvite, kpmg, avature, talnet, taleo, radancy, page)}
+                                   clearcompany, teamtailor, paylocity, adp, jazzhr, jobvite, eightfold, neogov, applicantpro, nystate, kpmg, avature, talnet, taleo,
+                                   radancy, sitemap, page)}
 DETAILS = {"workday": workday_detail, "oracle": oracle_detail, "greenhouse": greenhouse_detail, "smartrecruiters": facts_detail, "successfactors": facts_detail,
            "workable": workable_detail, "bamboohr": bamboohr_detail, "adp": adp_detail, "breezy": page_detail,
-           "paylocity": page_detail, "jazzhr": jazzhr_detail, "jobvite": jobvite_detail, "kpmg": kpmg_detail, "avature": avature_detail,
+           "paylocity": page_detail, "jazzhr": jazzhr_detail, "jobvite": jobvite_detail, "eightfold": eightfold_detail, "neogov": neogov_detail,
+           "applicantpro": page_detail, "nystate": page_detail, "kpmg": kpmg_detail, "avature": avature_detail, "sitemap": sitemap_detail,
            "talnet": talnet_detail, "taleo": taleo_detail, "radancy": page_detail, "page": own_page_detail}

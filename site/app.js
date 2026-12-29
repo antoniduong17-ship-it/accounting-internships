@@ -170,7 +170,10 @@ const matching = skip => everything().filter(j => inView(j, pick.view) && tests.
 const filterCount = () => pick.area.length + pick.stop.length + pick.field.length + pick.season.length + pick.kind.length + (pick.only ? 1 : 0) + (pick.grad ? 1 : 0) + (pick.train ? 1 : 0);
 
 // ---------- order and groups ----------
-const topPay = j => { const v = Math.max(...(j.pay.match(/[\d.]+/g) || [0]).map(Number)); return /\/yr$/.test(j.pay) ? v * 1000 / 2080 : v; };
+const topPay = j => {
+  const v = Math.max(...(j.pay.replace(/,/g, "").match(/[\d.]+/g) || [0]).map(Number));
+  return { yr: v * 1000 / 2080, mo: v * 12 / 2080, wk: v / 40 }[j.pay.slice(-2)] || v;
+};
 const postedOn = j => j.posted || j.firstSeen.slice(0, 10);
 const nearest = j => Math.min(...[...(j.spots.boston || []), ...(j.spots.mass || [])].map(p => milesTo(p) ?? 999), 9999);
 const SORTS = {
@@ -292,7 +295,7 @@ function rowsOf(g) {
   let ul = el("ul"), finance = false;
   for (const j of g.jobs) {
     if (pick.sort === "place" && !finance && j.fields[0] === "Finance" && g.jobs[0].fields[0] !== "Finance") {
-      finance = true; parts.push(ul, el("p", { class: "sub" }, "Finance roles that ask for accounting students")); ul = el("ul");
+      finance = true; parts.push(ul, el("p", { class: "sub" }, "Finance roles that suit accounting students")); ul = el("ul");
     }
     const key = g.name + "|" + j.company, all = counts.get(j.company), n = (shown.get(j.company) || 0) + 1;
     shown.set(j.company, n);
@@ -444,13 +447,14 @@ function drawSources() {
   $("maybe").querySelector("ul").replaceChildren(...maybe.map(m => el("li", null, el("span", null, el("a", { ...away(m.url) }, m.title), ", " + m.company), el("span", null, m.places.map(cityOf).join(", ")))));
 }
 // Employers to ask or look up by hand, in the places you've chosen.
+const ASK = ["Openings found by hand", "Known to take interns", "Others whose job lists can't be read here"], askGroup = f => f.open ? 0 : f.takes ? 1 : 2;
 function drawAsk() {
   const words = pick.q.toLowerCase().split(/\s+/), text = f => [f.name, f.note, ...f.places].join(" ").toLowerCase();
   const found = pick.view !== "all" ? [] : (status.ask || []).filter(f => isLink(f.url) && tests.place(f) && tests.kind(f) && tests.train(f) && words.every(w => text(f).includes(w)))
-    .sort((a, b) => b.takes - a.takes || nearest(a) - nearest(b));
-  const open = expanded.has("ask") || found.length <= PER_ASK + 2, shown = open ? found : found.slice(0, PER_ASK), out = [];
-  for (const [takes, text] of [[true, "Small firms that take interns but don't post dates"], [false, "Employers whose job lists can't be read here"]]) {
-    const some = shown.filter(f => f.takes === takes);
+    .sort((a, b) => askGroup(a) - askGroup(b) || nearest(a) - nearest(b));
+  const few = Math.max(PER_ASK, found.filter(f => f.open).length), open = expanded.has("ask") || found.length <= few + 2, shown = open ? found : found.slice(0, few), out = [];
+  ASK.forEach((text, group) => {
+    const some = shown.filter(f => askGroup(f) === group);
     if (some.length) out.push(el("p", { class: "sub" }, text), el("ul", null, some.map(f => {
       const areas = areasShown(f);
       return el("li", { class: "firm" },
@@ -458,8 +462,8 @@ function drawAsk() {
         el("p", { class: "at" }, placesOf(f, areas.length === 1 && pick.area.length + pick.stop.length > 0 ? areas[0] : "")),
         el("p", null, f.note));
     })));
-  }
-  if (!open) out.push(el("p", { class: "more" }, el("button", { type: "button", class: "link", onclick: () => { expanded.add("ask"); drawAsk(); } }, `Show ${found.length - PER_ASK} more`)));
+  });
+  if (!open) out.push(el("p", { class: "more" }, el("button", { type: "button", class: "link", onclick: () => { expanded.add("ask"); drawAsk(); } }, `Show ${found.length - few} more`)));
   $("ask").hidden = !found.length;
   $("ask").querySelector(".n").textContent = found.length;
   $("ask").querySelector("h2 + *, .head + *").replaceChildren(...out);

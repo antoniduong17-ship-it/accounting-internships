@@ -3,7 +3,6 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
    "board": "successfactors/careers.turnerconstruction.com",
    "company": "Turner Construction",
    "deadline": "",
@@ -34,6 +33,7 @@
    "states": [
     "IL"
    ],
+   "suits": true,
    "title": "Summer 2027 Intern - Operational Finance - Chicago",
    "topic": "finance",
    "url": "https://careers.turnerconstruction.com/job/Chicago-Summer-2027-Intern-Operational-Finance-Chicago-IL-60603/1461298300/"
@@ -41,7 +41,6 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
    "board": "successfactors/careers.turnerconstruction.com",
    "company": "Turner Construction",
    "deadline": "",
@@ -70,9 +69,47 @@
    "states": [
     "MA"
    ],
+   "suits": true,
    "title": "Intern - Operational Finance",
    "topic": "finance",
    "url": "https://careers.turnerconstruction.com/job/Boston-Intern-Operational-Finance-MA-02110/1461159900/"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "sitemap/jobs.bmo.com/global/en/sitemap_index.xml",
+   "company": "BMO",
+   "deadline": "2027-01-14",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T21:28:50Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "sitemap/jobs.bmo.com/global/en/sitemap_index.xml:R260032862",
+   "kind": "company",
+   "more": "https://jobs.bmo.com/global/en/job/R260032862/US-Corporate-Audit-Analyst-Summer-2027-Co-op-Internship-10-Weeks",
+   "pay": "$45–95k/yr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-29",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "US Corporate Audit Analyst, Summer 2027 (Co-op/Internship) - 10 Weeks",
+   "topic": "accounting",
+   "url": "https://jobs.bmo.com/global/en/job/R260032862/US-Corporate-Audit-Analyst-Summer-2027-Co-op-Internship-10-Weeks"
   },
   {
    "abroad": false,
@@ -178,7 +215,6 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
    "board": "page/www.ejccpa.com/careers",
    "company": "E.J. Callahan & Associates",
    "deadline": "",
@@ -209,6 +245,7 @@
    "states": [
     "MA"
    ],
+   "suits": true,
    "title": "Summer 2028 Internship",
    "topic": "plain",
    "url": "https://www.ejccpa.com/summerinternship"
@@ -216,7 +253,6 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
    "board": "page/www.ejccpa.com/careers",
    "company": "E.J. Callahan & Associates",
    "deadline": "",
@@ -247,6 +283,7 @@
    "states": [
     "MA"
    ],
+   "suits": true,
    "title": "Spring 2028 Co-op",
    "topic": "plain",
    "url": "https://www.ejccpa.com/spring2027coop"
@@ -254,7 +291,6 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
    "board": "page/www.ejccpa.com/careers",
    "company": "E.J. Callahan & Associates",
    "deadline": "",
@@ -285,6 +321,7 @@
    "states": [
     "MA"
    ],
+   "suits": true,
    "title": "Fall 2027 Co-op",
    "topic": "plain",
    "url": "https://www.ejccpa.com/fall2027coop"
@@ -311,7 +348,9 @@
    ],
    "posted": "2026-12-29",
    "read": true,
-   "seasons": [],
+   "seasons": [
+    "Summer 2027"
+   ],
    "spots": {
     "boston": [
      "Boston, MA"
@@ -327,7 +366,6 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
    "board": "oracle/iapiqy.fa.ocs.oraclecloud.com/CX_1",
    "company": "Massport",
    "deadline": "",
@@ -358,6 +396,7 @@
    "states": [
     "MA"
    ],
+   "suits": true,
    "title": "Financial Associate Intern",
    "topic": "finance",
    "url": "https://iapiqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/335"
@@ -401,7 +440,6 @@
   },
   {
    "abroad": false,
-   "asks": true,
    "board": "workday/godirect.wd5/voya_jobs",
    "company": "Voya",
    "deadline": "",
@@ -431,6 +469,7 @@
    "states": [
     "NY"
    ],
+   "suits": true,
    "title": "Treasury and Capital Management Intern",
    "topic": "finance",
    "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/New-York-NY/Treasury-and-Capital-Management-Intern_JR0033513"
@@ -625,7 +664,6 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
    "board": "jobvite/panynj",
    "company": "Port Authority of New York and New Jersey",
    "deadline": "",
@@ -645,7 +683,9 @@
    ],
    "posted": "2026-12-23",
    "read": true,
-   "seasons": [],
+   "seasons": [
+    "Summer 2027"
+   ],
    "spots": {
     "nyc": [
      "New York City, NY"
@@ -654,6 +694,7 @@
    "states": [
     "NY"
    ],
+   "suits": true,
    "title": "Summer Intern, Management & Budget",
    "topic": "finance",
    "url": "https://jobs.jobvite.com/panynj/job/oj2gBfwW"
@@ -736,6 +777,44 @@
   {
    "abroad": false,
    "also": [],
+   "board": "sitemap/careers.franklintempleton.com/earlycareers/us/en/sitemap.xml",
+   "company": "Franklin Templeton",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T22:56:51Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "sitemap/careers.franklintempleton.com/earlycareers/us/en/sitemap.xml:FTGFTMUS869867EARLYCAREERSENUS",
+   "kind": "company",
+   "more": "https://careers.franklintempleton.com/earlycareers/us/en/job/FTGFTMUS869867EARLYCAREERSENUS/Intern-Global-Fund-Expense-Budgets",
+   "pay": "$28/hr",
+   "places": [
+    "Boston, MA"
+   ],
+   "posted": "2026-12-18",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "suits": true,
+   "title": "Intern - Global Fund Expense & Budgets",
+   "topic": "finance",
+   "url": "https://careers.franklintempleton.com/earlycareers/us/en/job/FTGFTMUS869867EARLYCAREERSENUS/Intern-Global-Fund-Expense-Budgets"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "greenhouse/t2earlycareers",
    "company": "Take Two",
    "deadline": "",
@@ -755,7 +834,9 @@
    ],
    "posted": "2026-12-18",
    "read": true,
-   "seasons": [],
+   "seasons": [
+    "Summer 2027"
+   ],
    "spots": {
     "nyc": [
      "New York City, NY"
@@ -868,7 +949,9 @@
    ],
    "posted": "2026-12-17",
    "read": true,
-   "seasons": [],
+   "seasons": [
+    "Summer 2027"
+   ],
    "spots": {
     "nyc": [
      "New York City, NY"
@@ -928,7 +1011,7 @@
     "chicago"
    ],
    "board": "workday/marmon.wd501/Marmon_Internships",
-   "company": "Marmon",
+   "company": "Marmon Holdings",
    "deadline": "",
    "fields": [
     "Accounting"
@@ -959,6 +1042,43 @@
    "title": "Accounting Intern",
    "topic": "accounting",
    "url": "https://marmon.wd501.myworkdayjobs.com/Marmon_Internships/job/Chicago-IL/Accounting-Intern_JR0000047582"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "workable/evolv-technology",
+   "company": "Evolv Technology",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T22:12:14Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workable/evolv-technology:238B72EFD8",
+   "kind": "company",
+   "more": "238B72EFD8",
+   "pay": "$20–27/hr",
+   "places": [
+    "Waltham, MA"
+   ],
+   "posted": "2026-12-16",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Waltham, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Accounting Intern (Summer '27)",
+   "topic": "accounting",
+   "url": "https://apply.workable.com/j/238B72EFD8"
   },
   {
    "abroad": false,
@@ -1257,6 +1377,44 @@
   {
    "abroad": false,
    "also": [],
+   "board": "successfactors/jobs.ferrarausa.com",
+   "company": "Ferrara Candy",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T22:57:29Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "successfactors/jobs.ferrarausa.com:1458567800",
+   "kind": "company",
+   "more": "https://jobs.ferrarausa.com/job/Chicago-Finance-Internship-Program-2027-IL-60290/1458567800/",
+   "pay": "$25/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-14",
+   "read": true,
+   "seasons": [
+    "2027"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "suits": true,
+   "title": "Finance Internship Program 2027",
+   "topic": "finance",
+   "url": "https://jobs.ferrarausa.com/job/Chicago-Finance-Internship-Program-2027-IL-60290/1458567800/"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "oracle/jpmc.fa.oraclecloud.com/CX_1001",
    "company": "JPMorganChase",
    "deadline": "2027-02-28",
@@ -1282,7 +1440,7 @@
    "posted": "2026-12-13",
    "read": true,
    "seasons": [
-    "2027"
+    "Summer 2027"
    ],
    "spots": {
     "chicago": [
@@ -1301,7 +1459,6 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
    "board": "oracle/eljs.fa.us2.oraclecloud.com/CX",
    "company": "Tiffany & Co.",
    "deadline": "",
@@ -1330,9 +1487,48 @@
    "states": [
     "NY"
    ],
+   "suits": true,
    "title": "Internship - Global Financial Systems",
    "topic": "finance",
    "url": "https://eljs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/64171"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "workday/ardian.wd103/ArdianCareers",
+   "company": "Ardian",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T22:47:53Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/ardian.wd103/ArdianCareers:JR1002367",
+   "kind": "company",
+   "more": "/job/New-York/Corporate-Finance-Intern_JR1002367",
+   "pay": "",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-09",
+   "read": true,
+   "seasons": [
+    "2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "suits": true,
+   "title": "Corporate Finance Intern - January 2027 | NYC",
+   "topic": "finance",
+   "url": "https://ardian.wd103.myworkdayjobs.com/ArdianCareers/job/New-York/Corporate-Finance-Intern_JR1002367"
   },
   {
    "abroad": false,
@@ -1417,7 +1613,6 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
    "board": "jobvite/panynj",
    "company": "Port Authority of New York and New Jersey",
    "deadline": "",
@@ -1437,7 +1632,9 @@
    ],
    "posted": "2026-12-07",
    "read": true,
-   "seasons": [],
+   "seasons": [
+    "Summer 2027"
+   ],
    "spots": {
     "nyc": [
      "New York City, NY"
@@ -1446,6 +1643,7 @@
    "states": [
     "NY"
    ],
+   "suits": true,
    "title": "Summer Intern, Finance",
    "topic": "finance",
    "url": "https://jobs.jobvite.com/panynj/job/ogPbBfwB"
@@ -1565,7 +1763,6 @@
   },
   {
    "abroad": false,
-   "asks": true,
    "board": "workday/iheartmedia.wd5/External_iHM",
    "company": "iHeartMedia",
    "deadline": "",
@@ -1597,9 +1794,48 @@
    "states": [
     "NY"
    ],
+   "suits": true,
    "title": "Finance Intern",
    "topic": "finance",
    "url": "https://iheartmedia.wd5.myworkdayjobs.com/External_iHM/job/New-York-NY-55th-St/Finance-Intern_Req39813-3"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "nystate/statejobs.ny.gov",
+   "company": "New York State",
+   "deadline": "2027-01-06",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T22:56:59Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "nystate/statejobs.ny.gov:229890",
+   "kind": "company",
+   "listed": "2027-01-06",
+   "more": "https://statejobs.ny.gov/public/vacancyDetailsView.cfm?id=229890",
+   "pay": "$23.87–26.96/hr",
+   "places": [
+    "Queens, NY"
+   ],
+   "posted": "2026-12-01",
+   "read": true,
+   "seasons": [
+    "Spring 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "Queens, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Student Assistant (Audit Division Intern)",
+   "topic": "accounting",
+   "url": "https://statejobs.ny.gov/public/vacancyDetailsView.cfm?id=229890"
   },
   {
    "abroad": false,
@@ -1652,7 +1888,6 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
    "board": "greenhouse/robinhood",
    "company": "Robinhood",
    "deadline": "2027-01-01",
@@ -1687,6 +1922,7 @@
    "states": [
     "NY"
    ],
+   "suits": true,
    "title": "Financial Analyst Intern (Summer 2027)",
    "topic": "finance",
    "url": "https://boards.greenhouse.io/robinhood/jobs/8430220?t=gh_src=&gh_jid=8430220"
@@ -1760,7 +1996,9 @@
    ],
    "posted": "2026-11-27",
    "read": true,
-   "seasons": [],
+   "seasons": [
+    "Summer 2027"
+   ],
    "spots": {
     "nyc": [
      "New York City, NY"
@@ -1885,6 +2123,123 @@
    "title": "Internal Audit Intern, Summer 2027",
    "topic": "accounting",
    "url": "https://wattswater.wd5.myworkdayjobs.com/Intern-External/job/North-Andover-MA/Internal-Audit-Intern--Summer-2027_10017949"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "greenhouse/thebrattlegroup",
+   "company": "Brattle Group",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T20:02:09Z",
+   "gpa": "3.7 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "greenhouse/thebrattlegroup:4757511005",
+   "kind": "company",
+   "more": "4757511005",
+   "pay": "$1,850/wk",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-11-20",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "suits": true,
+   "title": "Research Analyst Intern (Economics & Finance) - Summer 2027",
+   "topic": "finance",
+   "url": "https://job-boards.greenhouse.io/thebrattlegroup/jobs/4757511005"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "greenhouse/icapitalnetwork",
+   "company": "iCapital Network",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T20:02:09Z",
+   "gpa": "",
+   "graduates": [
+    "2029-01",
+    "2029-12"
+   ],
+   "graduation": "2029",
+   "id": "greenhouse/icapitalnetwork:8937982002",
+   "kind": "company",
+   "more": "8937982002",
+   "pay": "$43.50/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-11-18",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "suits": true,
+   "title": "Corporate Finance - Summer 2027 Intern",
+   "topic": "finance",
+   "url": "https://job-boards.greenhouse.io/icapitalnetwork/jobs/8937982002"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "adp/d6e4c144-c430-43ec-afea-c5b61d6b649d",
+   "company": "National Basketball Players Association",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T22:12:04Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "adp/d6e4c144-c430-43ec-afea-c5b61d6b649d:9200917714887_65",
+   "kind": "company",
+   "more": "9200917714887_65",
+   "pay": "$26/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-11-18",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "suits": true,
+   "title": "Finance Intern Summer",
+   "topic": "finance",
+   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d6e4c144-c430-43ec-afea-c5b61d6b649d&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=522255"
   },
   {
    "abroad": false,
@@ -2118,6 +2473,44 @@
   },
   {
    "abroad": false,
+   "also": [],
+   "board": "workday/tapestry.wd108/Tapestry_Careers",
+   "company": "Tapestry",
+   "deadline": "2027-01-01",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T22:49:45Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/tapestry.wd108/Tapestry_Careers:JR20962",
+   "kind": "company",
+   "more": "/job/New-York-New-York-USA-Corporate-Headquarters/Summer-Finance-Internship_JR20962",
+   "pay": "$20/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-11-13",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "suits": true,
+   "title": "Summer Finance Internship",
+   "topic": "finance",
+   "url": "https://tapestry.wd108.myworkdayjobs.com/Tapestry_Careers/job/New-York-New-York-USA-Corporate-Headquarters/Summer-Finance-Internship_JR20962"
+  },
+  {
+   "abroad": false,
    "areas": [
     "boston"
    ],
@@ -2159,7 +2552,6 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
    "board": "lever/duetti",
    "company": "Duetti",
    "deadline": "",
@@ -2191,6 +2583,7 @@
    "states": [
     "NY"
    ],
+   "suits": true,
    "title": "2027 Summer Internship - Finance",
    "topic": "finance",
    "url": "https://jobs.lever.co/duetti/aee1e9fa-c54c-4d49-8da2-1c522ca7e7ba"
@@ -2313,6 +2706,46 @@
   {
    "abroad": false,
    "also": [],
+   "board": "workday/entegris.wd1/EntegrisCareers",
+   "company": "Entegris",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T22:58:28Z",
+   "gpa": "",
+   "graduates": [
+    "2027-12",
+    ""
+   ],
+   "graduation": "Dec 2027 or later",
+   "id": "workday/entegris.wd1/EntegrisCareers:REQ-15845",
+   "kind": "company",
+   "more": "/job/Billerica-MA/Internal-Audit-Intern_REQ-15845",
+   "pay": "$20–30/hr",
+   "places": [
+    "Billerica, MA"
+   ],
+   "posted": "2026-11-10",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Billerica, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Internal Audit Intern",
+   "topic": "accounting",
+   "url": "https://entegris.wd1.myworkdayjobs.com/EntegrisCareers/job/Billerica-MA/Internal-Audit-Intern_REQ-15845"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "taleo/massanf.taleo.net/ex/101430233",
    "company": "Commonwealth of Massachusetts",
    "deadline": "",
@@ -2346,6 +2779,44 @@
    "title": "District Six Accounting Co-op Spring 2027",
    "topic": "accounting",
    "url": "https://massanf.taleo.net/careersection/ex/jobdetail.ftl?job=260007UM&lang=en"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "greenhouse/sharkninjaoperatingllc",
+   "company": "SharkNinja",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T20:02:09Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "greenhouse/sharkninjaoperatingllc:4727554006",
+   "kind": "company",
+   "more": "4727554006",
+   "pay": "$26–35/hr",
+   "places": [
+    "Needham, MA"
+   ],
+   "posted": "2026-11-10",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Needham, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "suits": true,
+   "title": "Summer 2027: Commercial Finance Internship, Americas (May through August)",
+   "topic": "finance",
+   "url": "https://job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4727554006"
   },
   {
    "abroad": false,
@@ -2502,80 +2973,6 @@
   },
   {
    "abroad": false,
-   "board": "workday/vialto.wd107/VialtoExternalCareers",
-   "company": "Vialto Partners",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T20:30:34Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "workday/vialto.wd107/VialtoExternalCareers:REQ908942",
-   "kind": "firm",
-   "more": "/job/Chicago/Vialto-Private-Tax---Winter-Intern--Chicago_REQ908942",
-   "pay": "$23.56–32.10/hr",
-   "places": [
-    "Chicago, IL"
-   ],
-   "posted": "2026-11-02",
-   "read": true,
-   "seasons": [],
-   "spots": {
-    "chicago": [
-     "Chicago, IL"
-    ]
-   },
-   "states": [
-    "IL"
-   ],
-   "title": "Vialto Private Tax - Winter Intern- Chicago",
-   "topic": "accounting",
-   "url": "https://vialto.wd107.myworkdayjobs.com/VialtoExternalCareers/job/Chicago/Vialto-Private-Tax---Winter-Intern--Chicago_REQ908942"
-  },
-  {
-   "abroad": false,
-   "also": [],
-   "board": "workday/hcsc.wd1/HCSC_External",
-   "company": "HCSC",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T20:43:51Z",
-   "gpa": "3.0 or higher",
-   "graduates": [
-    "2027-12",
-    "2028-06"
-   ],
-   "graduation": "Dec 2027 – Jun 2028",
-   "id": "workday/hcsc.wd1/HCSC_External:R0059488",
-   "kind": "company",
-   "more": "/job/IL---Chicago/Early-Careers---Internal-Auditor-Intern_R0059488",
-   "pay": "$19.13–34.17/hr",
-   "places": [
-    "Chicago, IL",
-    "Richardson, TX"
-   ],
-   "posted": "2026-10-29",
-   "read": true,
-   "seasons": [],
-   "spots": {
-    "chicago": [
-     "Chicago, IL"
-    ]
-   },
-   "states": [
-    "IL",
-    "TX"
-   ],
-   "title": "Early Careers - Internal Auditor Intern",
-   "topic": "accounting",
-   "url": "https://hcsc.wd1.myworkdayjobs.com/HCSC_External/job/IL---Chicago/Early-Careers---Internal-Auditor-Intern_R0059488"
-  },
-  {
-   "abroad": false,
    "areas": [
     "nyc"
    ],
@@ -2617,7 +3014,46 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
+   "board": "sitemap/careers.hcsc.com/sitemap.xml",
+   "company": "HCSC",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T20:43:51Z",
+   "gpa": "3.0 or higher",
+   "graduates": [
+    "2027-12",
+    "2028-06"
+   ],
+   "graduation": "Dec 2027 – Jun 2028",
+   "id": "sitemap/careers.hcsc.com/sitemap.xml:102631076224",
+   "kind": "company",
+   "more": "https://careers.hcsc.com/job/chicago/early-careers-internal-auditor-intern/43046/102631076224",
+   "pay": "$19.13–34.17/hr",
+   "places": [
+    "Chicago, IL",
+    "Richardson, TX"
+   ],
+   "posted": "2026-10-29",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL",
+    "TX"
+   ],
+   "title": "Early Careers - Internal Auditor Intern",
+   "topic": "accounting",
+   "url": "https://careers.hcsc.com/job/chicago/early-careers-internal-auditor-intern/43046/102631076224"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "greenhouse/hasbro",
    "company": "Hasbro",
    "deadline": "",
@@ -2650,6 +3086,7 @@
     "MA",
     "WA"
    ],
+   "suits": true,
    "title": "2027 Summer Finance Internships",
    "topic": "finance",
    "url": "https://job-boards.greenhouse.io/hasbro/jobs/4470038009"
@@ -3259,7 +3696,43 @@
   {
    "abroad": false,
    "also": [],
-   "asks": true,
+   "board": "paylocity/9081e476-2050-4074-82a6-a592149019aa",
+   "company": "Construction Management & Builders",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:20:56Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "paylocity/9081e476-2050-4074-82a6-a592149019aa:4581028",
+   "kind": "company",
+   "more": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028",
+   "pay": "",
+   "places": [
+    "Beverly, MA"
+   ],
+   "posted": "2026-10-13",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Beverly, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Summer 2027 Accounting Intern",
+   "topic": "accounting",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "greenhouse/arcesiumllc",
    "company": "Arcesium",
    "deadline": "",
@@ -3273,7 +3746,7 @@
    "id": "greenhouse/arcesiumllc:5262557007",
    "kind": "company",
    "more": "5262557007",
-   "pay": "",
+   "pay": "$5,500/mo",
    "places": [
     "New York City, NY"
    ],
@@ -3288,6 +3761,7 @@
    "states": [
     "NY"
    ],
+   "suits": true,
    "title": "Finance Intern",
    "topic": "finance",
    "url": "https://job-boards.greenhouse.io/arcesiumllc/jobs/5262557007"
@@ -3613,6 +4087,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "boston"
    ],
@@ -3623,7 +4098,7 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T17:03:28Z",
-   "gpa": "",
+   "gpa": "3.2 preferred",
    "graduates": [],
    "graduation": "",
    "id": "workday/novoco.wd108/Novogradac:JR100054",
@@ -3653,7 +4128,6 @@
   },
   {
    "abroad": false,
-   "asks": true,
    "board": "workday/ankura.wd5/Ankura",
    "company": "Ankura",
    "deadline": "",
@@ -3685,6 +4159,7 @@
    "states": [
     "NY"
    ],
+   "suits": true,
    "title": "University Intern, Disputes & Economics - Financial Services Disputes",
    "topic": "finance",
    "url": "https://ankura.wd5.myworkdayjobs.com/Ankura/job/New-York-NY/University-Intern--Disputes---Economics---Financial-Services-Disputes_R104995"
@@ -4165,27 +4640,27 @@
   {
    "abroad": false,
    "also": [],
-   "board": "avature/forvis.avature.net/campuscareers",
-   "company": "Forvis Mazars",
+   "board": "smartrecruiters/Wabtec",
+   "company": "Wabtec",
    "deadline": "",
    "fields": [
-    "Tax"
+    "Finance"
    ],
-   "firstSeen": "2026-12-29T21:28:05Z",
-   "gpa": "3.0 or higher",
+   "firstSeen": "2026-12-29T20:42:08Z",
+   "gpa": "3.5 or higher",
    "graduates": [],
    "graduation": "",
-   "id": "avature/forvis.avature.net/campuscareers:15248",
-   "kind": "firm",
-   "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Summer-2028-Chicago/15248",
-   "pay": "$35/hr",
+   "id": "smartrecruiters/Wabtec:3743990014653567",
+   "kind": "company",
+   "more": "https://jobs.smartrecruiters.com/Wabtec/3743990014653567-summer-2027-finance-internship",
+   "pay": "$16–23/hr",
    "places": [
     "Chicago, IL"
    ],
-   "posted": "2026-08-07",
+   "posted": "2026-08-18",
    "read": true,
    "seasons": [
-    "Summer 2028"
+    "Summer 2027"
    ],
    "spots": {
     "chicago": [
@@ -4195,120 +4670,10 @@
    "states": [
     "IL"
    ],
-   "title": "Intern Tax Summer 2028 | Chicago",
-   "topic": "accounting",
-   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Summer-2028-Chicago/15248"
-  },
-  {
-   "abroad": false,
-   "also": [],
-   "board": "avature/forvis.avature.net/campuscareers",
-   "company": "Forvis Mazars",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T21:28:05Z",
-   "gpa": "3.0 or higher",
-   "graduates": [],
-   "graduation": "",
-   "id": "avature/forvis.avature.net/campuscareers:15247",
-   "kind": "firm",
-   "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Summer-2028-Chicago/15247",
-   "pay": "$35/hr",
-   "places": [
-    "Chicago, IL"
-   ],
-   "posted": "2026-08-07",
-   "read": true,
-   "seasons": [
-    "Summer 2028"
-   ],
-   "spots": {
-    "chicago": [
-     "Chicago, IL"
-    ]
-   },
-   "states": [
-    "IL"
-   ],
-   "title": "Intern Audit Summer 2028 | Chicago",
-   "topic": "accounting",
-   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Summer-2028-Chicago/15247"
-  },
-  {
-   "abroad": false,
-   "also": [],
-   "board": "avature/forvis.avature.net/campuscareers",
-   "company": "Forvis Mazars",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T21:28:05Z",
-   "gpa": "3.0 or higher",
-   "graduates": [],
-   "graduation": "",
-   "id": "avature/forvis.avature.net/campuscareers:14824",
-   "kind": "firm",
-   "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Winter-2028-Chicago/14824",
-   "pay": "$35/hr",
-   "places": [
-    "Chicago, IL"
-   ],
-   "posted": "2026-06-09",
-   "read": true,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "spots": {
-    "chicago": [
-     "Chicago, IL"
-    ]
-   },
-   "states": [
-    "IL"
-   ],
-   "title": "Intern Tax Winter 2028 | Chicago",
-   "topic": "accounting",
-   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Winter-2028-Chicago/14824"
-  },
-  {
-   "abroad": false,
-   "also": [],
-   "board": "avature/forvis.avature.net/campuscareers",
-   "company": "Forvis Mazars",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T21:28:05Z",
-   "gpa": "3.0 or higher",
-   "graduates": [],
-   "graduation": "",
-   "id": "avature/forvis.avature.net/campuscareers:14823",
-   "kind": "firm",
-   "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Winter-2028-Chicago/14823",
-   "pay": "$35/hr",
-   "places": [
-    "Chicago, IL"
-   ],
-   "posted": "2026-06-09",
-   "read": true,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "spots": {
-    "chicago": [
-     "Chicago, IL"
-    ]
-   },
-   "states": [
-    "IL"
-   ],
-   "title": "Intern Audit Winter 2028 | Chicago",
-   "topic": "accounting",
-   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Winter-2028-Chicago/14823"
+   "suits": true,
+   "title": "Summer 2027 Finance Internship",
+   "topic": "finance",
+   "url": "https://jobs.smartrecruiters.com/Wabtec/3743990014653567-summer-2027-finance-internship"
   },
   {
    "abroad": false,

@@ -15,7 +15,7 @@ GitHub Actions checks for new postings about every 10 minutes and republishes th
 | New York City | The five boroughs |
 | Chicago | The city, not its suburbs |
 
-It lists internships and co-ops whose title says tax, audit or accounting, and at accounting firms also advisory work and leadership programs. Two other kinds are listed only when the posting asks for accounting students: finance internships, and an accounting firm's plain "Summer 2028 Internship".
+It lists internships and co-ops whose title says tax, audit or accounting, and at accounting firms also advisory work and leadership programs. Two other kinds are listed only when the posting asks for accounting students, or describes work such as journal entries, reconciliations and month-end close: finance internships, and an accounting firm's plain "Summer 2028 Internship".
 
 Postings that are only remote are left out.
 
@@ -35,9 +35,13 @@ If a board can't be read, its last known postings stay up, and the page says whe
 | Accounting firms, and companies with something open nearby | Every run, about 10 minutes apart |
 | Other companies, and employers whose own website is read | About once an hour |
 | Small firms' own careers pages | Every 3 hours |
-| Employers on Workday | A few dozen each run, so a full round takes a few hours |
+| Employers on Workday | A group each run, so a full round takes several hours. Accounting firms and companies with something open nearby come up more often |
 
-Workday hosts about a quarter of the employers and has to be read slowly, so it has a job of its own in the workflow. The script reads the sitemaps Workday publishes for crawlers and the job pages themselves, a few seconds apart, and rests when Workday asks. For its largest employers a sitemap lists only 100 postings, so a few can be missed.
+Workday hosts about a quarter of the employers and has to be read slowly, so it has a job of its own in the workflow. The script reads the sitemaps Workday publishes for crawlers and the job pages themselves, one every four seconds.
+
+Workday spreads employers over several data centers, and the busiest ones often refuse GitHub's machines. A data center that refuses is left alone for a while, longer each time, and employers in the others are read in the meantime. The log of each `workday` job says how that went.
+
+A Workday sitemap lists at most 100 postings, so a few can be missed at the largest employers. Many of those also list every opening on a careers site of their own, and then that site is read instead.
 
 What each run learns is kept in `scraper/state/`, which lives in the Actions cache and not in git. If the cache is lost, the next runs start again from the published list.
 
@@ -45,7 +49,9 @@ GitHub starts scheduled runs when it has room and often skips them. So each run 
 
 ## Sites that don't want to be read
 
-The readers keep to each site's `robots.txt`, including any pause it asks for, and never try to get past a login, a block or a rate limit. Employers that can't be read that way are listed on the page under "Worth checking yourself", with a link to their careers page.
+The readers keep to each site's `robots.txt`, including any pause it asks for, and never try to get past a login, a block or a rate limit. On Workday, each employer's `robots.txt` says which of its job sites programs may read. It is checked about once a month, and a closed site is left alone. Employers that can't be read that way are listed on the page under "Worth checking yourself", with a link to their careers page.
+
+Job exchanges such as the National Labor Exchange have many of these postings too, but their terms don't allow showing them elsewhere, so they aren't used.
 
 ## Add or remove an employer
 
@@ -60,6 +66,7 @@ The readers keep to each site's `robots.txt`, including any pause it asks for, a
 | `ats` | Job page address | `board` |
 | --- | --- | --- |
 | `workday` | `https://HOST.myworkdayjobs.com/SITE` | `HOST/SITE`, such as `example.wd1/Careers` |
+| `workday` | `https://HOST.myworkdaysite.com/recruiting/NAME/SITE` | `HOST/NAME/SITE` |
 | `greenhouse` | `https://job-boards.greenhouse.io/NAME` | `NAME` |
 | `lever` | `https://jobs.lever.co/NAME` | `NAME` |
 | `ashby` | `https://jobs.ashbyhq.com/NAME` | `NAME` |
@@ -76,17 +83,18 @@ The readers keep to each site's `robots.txt`, including any pause it asks for, a
 | `successfactors` | `https://HOST/job/Town-Title-ST-ZIP/ID/`, with a list at `https://HOST/sitemap.xml` | `HOST` |
 | `paylocity` | `https://recruiting.paylocity.com/recruiting/jobs/All/ID` | `ID` |
 | `adp` | `https://workforcenow.adp.com/…?cid=CID&ccId=CCID` | `CID/CCID`, or `CID` alone |
+| `sitemap` | A careers site of the employer's own, with a sitemap that lists its job pages and has their titles in the addresses | The sitemap's address without `https://` |
 
-`clearcompany`, `avature`, `talnet`, `taleo`, `radancy` and `kpmg` each serve one to six employers here. Their readers in `scraper/boards.py` say what `board` means for them.
+`eightfold`, `neogov`, `applicantpro`, `clearcompany`, `avature`, `talnet`, `taleo`, `radancy`, `nystate` and `kpmg` each serve a few employers here. Their readers in `scraper/boards.py` say what `board` means for them.
 
-If a board gives town names without states, add them: `"cities": {"Wakefield": "MA"}`.
+If a board gives town names without states, add them: `"cities": {"Wakefield": "MA"}`. Two more settings are for single systems. `"dates": false` ignores the dates on a `sitemap` site that puts the same ones on every page, and `"places": ["Boston, MA"]` gives the office for a `taleo` list that doesn't name one.
 
 Two values of `ats` stand for something other than a job system:
 
 - `page` is a small firm's own careers page. `board` is its address without `https://`, and `places` lists its offices. The reader looks for a short line that names an internship and a year or a kind of accounting work. `skip` lists lines to ignore because they are always there.
 - `none` is an employer that only a person can check. It needs `url` and `places`.
 
-Either can have a `note`, shown on the page. An employer with a note appears under "Worth checking yourself". For `none`, `"takes": true` puts it with the small firms that take interns, and `until` is the last day to show it.
+Either can have a `note`, shown on the page. An employer with a note appears under "Worth checking yourself". For `none`, `"takes": true` puts it with the employers known to take interns. `until` is for an opening that someone found by hand: it comes first in the list and is shown through that day.
 
 Then try it:
 

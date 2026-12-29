@@ -4,7 +4,7 @@ Everything here is a pure function, so it can be tested without a network.
 """
 import html
 import re
-from datetime import date
+from datetime import date, timedelta
 
 # ---------- is this an accounting internship? ----------
 
@@ -74,11 +74,20 @@ def topic(title, kind):
     return "finance" if FINANCE.search(title) and not NOT_FINANCE.search(title) else ""
 
 
+ACCOUNTING_WORK = (r"journal entr(?:y|ies)", r"(?:month|quarter|year)[- ]?end clos\w+|financial close", r"reconcil(?:e|iation)s?", r"general ledger",
+                   r"accounts? (?:payable|receivable)", r"accruals?", r"gaap", r"tax (?:returns?|filings?|compliance|provisions?)",
+                   r"financial statements?", r"sox|internal controls?", r"fund accounting|net asset values?",
+                   r"cost accounting|standard cost\w*|inventory valuations?|purchase price variances?")
+
+
 def wants_accounting(text):
-    """True when a description names accounting as something to be studying."""
+    """True when a description names accounting as something to be studying, or the work is plainly accounting."""
+    text = re.sub(r"\b(?:e\.g|i\.e)\.", "such as", clean(text), flags=re.I)        # those dots don't end the sentence
+    if sum(bool(re.search(r"\b(?:%s)\b" % work, text, re.I)) for work in ACCOUNTING_WORK) >= 3:
+        return True
     study = (r"(?:major\w*|degrees?|bachelor\w*|b\.?s\.?|b\.?a\.?|undergrad\w*|stud(?:y|ying|ies|ents?)|pursuing|enrolled|concentrat\w*|coursework"
              r"|disciplines?|fields?|programs?|background|knowledge|courses?|classes)")
-    return bool(re.search(r"\b%s\b[^.;!?]{0,160}\baccount(?:ing|ancy)\b|\baccount(?:ing|ancy)\b[^.;!?]{0,90}\b%s\b" % (study, study), clean(text), re.I))
+    return bool(re.search(r"\b%s\b[^.;!?]{0,160}\baccount(?:ing|ancy)\b|\baccount(?:ing|ancy)\b[^.;!?]{0,90}\b%s\b" % (study, study), text, re.I))
 
 
 def fields(title):
@@ -135,13 +144,13 @@ def _seasons(text):
     return found
 
 
-def seasons(title, description=""):
+def seasons(title, description="", posted=""):
     """['Summer 2027', 'Winter 2028'], or ['2027'] when only a year is given."""
-    title = clean(title)
+    title, description = clean(title), clean(description)
+    years = sorted(set(re.findall(r"\b20(?:2[5-9]|3\d)\b", title)))
     found = _seasons(title)
     if not found and description:
-        found = _described_seasons(clean(description))
-    years = sorted(set(re.findall(r"\b20(?:2[5-9]|3\d)\b", title)))
+        found = _described_seasons(description) or _start_date(description, posted) or (set() if years else _next_summer(title, description, posted))
     words = {w.title().replace("Autumn", "Fall") for w in re.findall(r"\b" + SEASON + r"\b", title, re.I)}
     if not _seasons(title) and len(years) == 1 and words:      # "2027 NextGen Summer Internship"
         found = {(w, int(years[0])) for w in words}
@@ -164,6 +173,29 @@ def _described_seasons(text):
             for m in re.finditer(months % (first, last), text, re.I):
                 found.add((name, int(m[2])))
     return found if len(found) <= 2 else set()
+
+
+STARTS = {"january": "Spring", "february": "Spring", "may": "Summer", "june": "Summer", "july": "Summer", "august": "Fall", "september": "Fall"}
+
+
+def _start_date(text, posted=""):
+    """The season of 'The start date will be Thursday, June 3, 2027'. A date soon after the posting's own is when applying starts."""
+    soon = (date.fromisoformat(posted) + timedelta(days=21)).isoformat() if posted else ""
+    for m in re.finditer(r"\b(?:start|begin|commenc|duration|runs?\b)[^.;!?]{0,90}?\b(%s)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)" % "|".join(STARTS), text, re.I):
+        sentence = re.split(r"[.;!?:]\s", text[max(0, m.start() - 80):m.start()])[-1] + m[0]
+        if "%s-%02d-%02d" % (m[3], MONTHS[m[1][:3].lower()], int(m[2])) > soon and not re.search(
+                r"\bappl(?:y|ication)|review|interview|recruit|graduat|\bpost|hiring|enrol|deadline", sentence, re.I):
+            return {(STARTS[m[1].lower()], int(m[3]))}
+    return set()
+
+
+def _next_summer(title, text, posted):
+    """A "summer internship" without a year, posted from August to April, is for the summer that comes next."""
+    other = re.search(r"\b(?:fall|autumn|spring|winter|semester|january|february|co-?op)\b", text, re.I)
+    if posted and posted[5:7] not in ("05", "06", "07") and (re.search(r"\bsummer\b", title, re.I) or (
+            re.search(r"\bsummer\b[^.;!?]{0,20}\bintern", text, re.I) and not other)):
+        return {("Summer", int(posted[:4]) + (posted[5:7] > "07"))}
+    return set()
 
 
 def season_over(names, today=None):
@@ -217,7 +249,9 @@ ABROAD = re.compile(
     r"|philippines|manila|mexico(?! city, mo)|brazil|germany|france|spain|italy|poland|netherlands|belgium|switzerland|luxembourg|austria|sweden|denmark|norway"
     r"|china|shanghai|beijing|hong kong|singapore|malaysia|japan|tokyo|korea|taiwan|thailand|vietnam|indonesia|australia|sydney|melbourne|new zealand"
     r"|paris|amsterdam|berlin|munich|frankfurt|zurich|geneva|madrid|barcelona|milan|stockholm|copenhagen|warsaw|prague|budapest|abu dhabi|riyadh|tel aviv|s[aã]o paulo|bogot[aá]|montevideo"
-    r"|israel|uae|dubai|saudi arabia|south africa|egypt|nigeria|kenya|cayman islands|bermuda|costa rica|colombia|argentina|chile|hungary|romania|czech\w*|portugal|turkey|pakistan)\b", re.I)
+    r"|israel|uae|dubai|saudi arabia|south africa|egypt|nigeria|kenya|cayman islands|bermuda|costa rica|colombia|argentina|chile|hungary|romania|czech\w*|portugal|turkey|pakistan"
+    r"|peru|ecuador|guatemala|greece|finland|bulgaria|serbia|ukraine|qatar|kuwait|morocco|ghana|bangladesh|sri lanka|krak[oó]w|wroc[lł]aw|belfast|mississauga|monterrey|guadalajara"
+    r"|bangkok|jakarta|kuala lumpur|subang|ho chi minh|hanoi|taipei|seoul|osaka|shenzhen|guangzhou|chengdu|foshan)\b", re.I)
 
 
 def city_in_title(title, cities=None):
@@ -374,8 +408,8 @@ REGION = re.compile(r"\b(%s)\b" % "|".join(re.escape(w) for w in sorted([*STATE_
 
 
 def pay(text, states=()):
-    """'$30–40/hr' or '$62–80k/yr' when the posting states pay, else ''. Many postings
-    give a range for each region; states says which ones are this posting's."""
+    """'$30–40/hr', '$62–80k/yr', '$1,850/wk' or '$5,500/mo' when the posting states pay, else ''.
+    Many postings give a range for each region; states says which ones are this posting's."""
     text = re.sub(r"\$[\d.,\s$–-]+(?:million|billion|mm\b|bn?\b)", " ", clean(text), flags=re.I)
     ours, general, covered = ([], []), ([], []), set()             # hourly and yearly amounts
 
@@ -406,6 +440,7 @@ def pay(text, states=()):
     if not any(ours + general):
         look(MONEY + r"\s*(?:usd)?\s*(?:(?:/|per|an|a)\s*(?:hr|hour)|hourly)\b")
         look(r"\b(?:hourly|pay rate)\b[^$.]{0,40}" + MONEY)
+        look(r"\b(?:rate|pay|wages?|compensation|salary)\s*(?:is|of|:)\s*" + MONEY)
     hourly, yearly = ours if any(ours) and covered >= set(states) else (ours[0] + general[0], ours[1] + general[1])
 
     def show(v):
@@ -419,6 +454,12 @@ def pay(text, states=()):
     if yearly:
         a, b = round(min(yearly) / 1000), round(max(yearly) / 1000)
         return "$%dk/yr" % a if a == b else "$%d–%dk/yr" % (a, b)
+    for unit, short, low, high in (("week", "wk", 400, 4000), ("month", "mo", 1600, 16000)):
+        m = (re.search(MONEY + r"\s*(?:usd)?\s*(?:/|per|an?)\s*%s\b" % unit, text, re.I)
+             or re.search(r"\b%sly\b(?: [a-z-]+){0,8}:? ?" % unit + MONEY, text, re.I))
+        extra = m and re.search(r"housing|relocat|commut|transit|parking|benefit|allowance|bonus|reimburs|credit", text[max(0, m.start() - 40):m.end() + 40], re.I)
+        if m and not extra and low <= int(m[1].replace(",", "")) <= high:
+            return "$%s/%s" % ("{:,}".format(int(m[1].replace(",", ""))), short)
     return ""
 
 
