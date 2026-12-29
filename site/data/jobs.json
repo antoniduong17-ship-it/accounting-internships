@@ -2,512 +2,554 @@
  "jobs": [
   {
    "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
+   "also": [],
+   "asks": true,
+   "board": "successfactors/careers.turnerconstruction.com",
+   "company": "Turner Construction",
    "deadline": "",
    "fields": [
-    "Accounting"
+    "Finance"
    ],
-   "firstSeen": "2026-12-29T20:50:19Z",
+   "firstSeen": "2026-12-29T21:20:20Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100964",
-   "kind": "firm",
-   "more": "/job/Petaluma-CA/XMLNAME-2028-Staff-Accountant-Intern_JR100964",
-   "pay": "$30/hr",
-   "places": [
-    "Petaluma, CA"
-   ],
-   "posted": "2026-12-29",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2028"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "2028 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Petaluma-CA/XMLNAME-2028-Staff-Accountant-Intern_JR100964"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T20:50:19Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100963",
-   "kind": "firm",
-   "more": "/job/Walnut-Creek-CA/XMLNAME-2028-Staff-Accountant-Intern_JR100963",
-   "pay": "$31/hr",
-   "places": [
-    "Walnut Creek, CA"
-   ],
-   "posted": "2026-12-29",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2028"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "2028 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Walnut-Creek-CA/XMLNAME-2028-Staff-Accountant-Intern_JR100963"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T20:50:19Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100962",
-   "kind": "firm",
-   "more": "/job/San-Mateo-CA/XMLNAME-2028-Staff-Accountant-Intern_JR100962",
-   "pay": "$32/hr",
-   "places": [
-    "San Mateo, CA"
-   ],
-   "posted": "2026-12-29",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2028"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "2028 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/San-Mateo-CA/XMLNAME-2028-Staff-Accountant-Intern_JR100962"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:26:07Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100052",
-   "kind": "firm",
-   "more": "/job/Petaluma-CA/Staff-Accountant-Intern_JR100052",
-   "pay": "$29/hr",
-   "places": [
-    "Petaluma, CA"
-   ],
-   "posted": "2026-12-29",
-   "read": true,
-   "remote": false,
-   "seasons": [],
-   "states": [
-    "CA"
-   ],
-   "title": "Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Petaluma-CA/Staff-Accountant-Intern_JR100052"
-  },
-  {
-   "abroad": false,
-   "board": "workday/hec.wd5/hilcorp_energy_company",
-   "company": "Hilcorp",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T21:15:49Z",
-   "graduation": "",
-   "id": "workday/hec.wd5/hilcorp_energy_company:R005834-1",
+   "id": "successfactors/careers.turnerconstruction.com:1461298300",
    "kind": "company",
-   "more": "/job/Houston-TX/I-26075---Accounting-Part-Time-Intern_R005834-1",
-   "pay": "",
+   "more": "https://careers.turnerconstruction.com/job/Chicago-Summer-2027-Intern-Operational-Finance-Chicago-IL-60603/1461298300/",
+   "pay": "$24–29/hr",
    "places": [
-    "Houston, TX"
+    "Chicago, IL"
    ],
    "posted": "",
-   "remote": false,
-   "seasons": [],
-   "states": [
-    "TX"
+   "read": true,
+   "seasons": [
+    "Summer 2027"
    ],
-   "title": "I 26075 - Accounting Part Time Intern",
-   "url": "https://hec.wd5.myworkdayjobs.com/hilcorp_energy_company/job/Houston-TX/I-26075---Accounting-Part-Time-Intern_R005834-1"
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "Summer 2027 Intern - Operational Finance - Chicago",
+   "topic": "finance",
+   "url": "https://careers.turnerconstruction.com/job/Chicago-Summer-2027-Intern-Operational-Finance-Chicago-IL-60603/1461298300/"
   },
   {
    "abroad": false,
-   "board": "workday/caresource.wd1/CareSource",
-   "company": "CareSource",
+   "also": [],
+   "asks": true,
+   "board": "successfactors/careers.turnerconstruction.com",
+   "company": "Turner Construction",
    "deadline": "",
    "fields": [
-    "Accounting"
+    "Finance"
    ],
-   "firstSeen": "2026-12-29T20:24:02Z",
+   "firstSeen": "2026-12-29T21:20:20Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/caresource.wd1/CareSource:R14354",
+   "id": "successfactors/careers.turnerconstruction.com:1461159900",
    "kind": "company",
-   "more": "/job/Remote/XMLNAME-2027-Summer-Internship-Program---Accounting_R14354",
-   "pay": "$42–67k/yr",
+   "more": "https://careers.turnerconstruction.com/job/Boston-Intern-Operational-Finance-MA-02110/1461159900/",
+   "pay": "$22–26/hr",
    "places": [
-    "Dayton WFH"
+    "Boston, MA"
    ],
-   "posted": "2026-12-29",
+   "posted": "",
    "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [],
-   "title": "2027 Summer Internship Program - Accounting",
-   "url": "https://caresource.wd1.myworkdayjobs.com/CareSource/job/Remote/XMLNAME-2027-Summer-Internship-Program---Accounting_R14354"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ehzq.fa.us2.oraclecloud.com/CX_1",
-   "company": "Grant Thornton",
-   "deadline": "2027-01-03",
-   "fields": [
-    "Advisory"
-   ],
-   "firstSeen": "2026-12-29T18:37:42Z",
-   "graduation": "",
-   "id": "oracle/ehzq.fa.us2.oraclecloud.com/CX_1:115706",
-   "kind": "firm",
-   "more": "115706",
-   "pay": "",
-   "places": [
-    "Houston, TX"
-   ],
-   "posted": "2026-12-29",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
+   "seasons": [],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
    "states": [
-    "TX"
+    "MA"
    ],
-   "title": "Valuation & Modeling Intern - Summer 2027",
-   "url": "https://ehzq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/115706"
+   "title": "Intern - Operational Finance",
+   "topic": "finance",
+   "url": "https://careers.turnerconstruction.com/job/Boston-Intern-Operational-Finance-MA-02110/1461159900/"
   },
   {
    "abroad": false,
-   "board": "workday/ryan.wd1/RyanCareers",
-   "company": "Ryan",
+   "also": [],
+   "board": "pinpoint/weiweico",
+   "company": "Wei, Wei & Co",
    "deadline": "",
    "fields": [
     "Tax"
    ],
-   "firstSeen": "2026-12-29T17:28:33Z",
+   "firstSeen": "2026-12-29T20:42:31Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/ryan.wd1/RyanCareers:R0020764-1",
+   "id": "pinpoint/weiweico:71672",
    "kind": "firm",
-   "more": "/job/Austin/Summer-2027-Intern--Complex-Property-Tax_R0020764-1",
-   "pay": "",
+   "pay": "$15–16.50/hr",
    "places": [
-    "Austin, TX"
+    "Queens, NY"
    ],
-   "posted": "2026-12-28",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Summer 2027 Intern, Complex Property Tax",
-   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Austin/Summer-2027-Intern--Complex-Property-Tax_R0020764-1"
-  },
-  {
-   "abroad": false,
-   "board": "workday/ryan.wd1/RyanCareers",
-   "company": "Ryan",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:28:33Z",
-   "graduation": "",
-   "id": "workday/ryan.wd1/RyanCareers:R0020756",
-   "kind": "firm",
-   "more": "/job/Washington/Summer-2027-Intern--Real-Property-Tax_R0020756",
-   "pay": "$23.70–27.50/hr",
-   "places": [
-    "Washington, DC"
-   ],
-   "posted": "2026-12-28",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "DC"
-   ],
-   "title": "Summer 2027 Intern, Real Property Tax",
-   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Washington/Summer-2027-Intern--Real-Property-Tax_R0020756"
-  },
-  {
-   "abroad": false,
-   "board": "workday/godirect.wd5/voya_jobs",
-   "company": "Voya",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T20:49:40Z",
-   "graduation": "",
-   "id": "workday/godirect.wd5/voya_jobs:JR0033495",
-   "kind": "company",
-   "more": "/job/Atlanta-GA/Accounting-Operations-Intern_JR0033495",
-   "pay": "$23–27/hr",
-   "places": [
-    "Atlanta, GA"
-   ],
-   "posted": "2026-12-28",
-   "read": true,
-   "remote": false,
+   "posted": "",
    "seasons": [],
+   "spots": {
+    "nyc": [
+     "Queens, NY"
+    ]
+   },
    "states": [
-    "GA"
+    "NY"
    ],
-   "title": "Accounting Operations Intern",
-   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Atlanta-GA/Accounting-Operations-Intern_JR0033495"
+   "title": "Tax Internship",
+   "topic": "accounting",
+   "url": "https://weiweico.pinpointhq.com/en/postings/0d5f35ab-45fc-4798-8535-6758f09f5213"
   },
   {
    "abroad": false,
-   "board": "workday/godirect.wd5/voya_jobs",
-   "company": "Voya",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T20:49:40Z",
-   "graduation": "",
-   "id": "workday/godirect.wd5/voya_jobs:JR0033476",
-   "kind": "company",
-   "more": "/job/Atlanta-GA/Financial-Reporting-Intern_JR0033476",
-   "pay": "$23–27/hr",
-   "places": [
-    "Atlanta, GA"
-   ],
-   "posted": "2026-12-28",
-   "read": true,
-   "remote": false,
-   "seasons": [],
-   "states": [
-    "GA"
-   ],
-   "title": "Financial Reporting Intern",
-   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Atlanta-GA/Financial-Reporting-Intern_JR0033476"
-  },
-  {
-   "abroad": false,
-   "board": "workday/godirect.wd5/voya_jobs",
-   "company": "Voya",
+   "also": [],
+   "board": "pinpoint/weiweico",
+   "company": "Wei, Wei & Co",
    "deadline": "",
    "fields": [
     "Audit"
    ],
-   "firstSeen": "2026-12-29T20:49:40Z",
+   "firstSeen": "2026-12-29T20:42:31Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/godirect.wd5/voya_jobs:JR0033470",
-   "kind": "company",
-   "more": "/job/Hartford-CT/Internal-Audit-Intern_JR0033470",
-   "pay": "$23–27/hr",
+   "id": "pinpoint/weiweico:48865",
+   "kind": "firm",
+   "pay": "$16.50/hr",
    "places": [
-    "Hartford, CT"
+    "Queens, NY"
    ],
-   "posted": "2026-12-28",
-   "read": true,
-   "remote": false,
+   "posted": "",
    "seasons": [],
+   "spots": {
+    "nyc": [
+     "Queens, NY"
+    ]
+   },
    "states": [
-    "CT"
+    "NY"
    ],
-   "title": "Internal Audit Intern",
-   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Hartford-CT/Internal-Audit-Intern_JR0033470"
+   "title": "Audit Internship",
+   "topic": "accounting",
+   "url": "https://weiweico.pinpointhq.com/en/postings/fa67936f-8cdc-42a9-ae40-96b5eaf3b9ce"
   },
   {
    "abroad": false,
-   "board": "workday/cliftonlarsonallen.wd115/CLA",
-   "company": "CLA",
+   "board": "page/www.statueofliberty.org/career-opportunities/",
+   "company": "Statue of Liberty-Ellis Island Foundation",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T21:19:49Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "page/www.statueofliberty.org/career-opportunities/:accounting-and-admin-intern-2027",
+   "kind": "company",
+   "more": "https://www.statueofliberty.org/wp-content/uploads/2026/12/Accounting-and-Admin-Intern-2027.pdf",
+   "pay": "",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "",
+   "seasons": [
+    "2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Accounting and Admin Intern 2027",
+   "topic": "accounting",
+   "url": "https://www.statueofliberty.org/wp-content/uploads/2026/12/Accounting-and-Admin-Intern-2027.pdf"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "asks": true,
+   "board": "page/www.ejccpa.com/careers",
+   "company": "E.J. Callahan & Associates",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:42:29Z",
+   "gpa": "3.5 preferred",
+   "graduates": [],
+   "graduation": "",
+   "id": "page/www.ejccpa.com/careers:summer-2028-internship",
+   "kind": "firm",
+   "more": "https://www.ejccpa.com/summerinternship",
+   "pay": "$30/hr",
+   "places": [
+    "Wakefield, MA"
+   ],
+   "posted": "",
+   "read": true,
+   "seasons": [
+    "Summer 2028"
+   ],
+   "spots": {
+    "boston": [
+     "Wakefield, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Summer 2028 Internship",
+   "topic": "plain",
+   "url": "https://www.ejccpa.com/summerinternship"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "asks": true,
+   "board": "page/www.ejccpa.com/careers",
+   "company": "E.J. Callahan & Associates",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:42:29Z",
+   "gpa": "3.5 preferred",
+   "graduates": [],
+   "graduation": "",
+   "id": "page/www.ejccpa.com/careers:spring-2028-co-op",
+   "kind": "firm",
+   "more": "https://www.ejccpa.com/spring2027coop",
+   "pay": "$30/hr",
+   "places": [
+    "Wakefield, MA"
+   ],
+   "posted": "",
+   "read": true,
+   "seasons": [
+    "Spring 2028"
+   ],
+   "spots": {
+    "boston": [
+     "Wakefield, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Spring 2028 Co-op",
+   "topic": "plain",
+   "url": "https://www.ejccpa.com/spring2027coop"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "asks": true,
+   "board": "page/www.ejccpa.com/careers",
+   "company": "E.J. Callahan & Associates",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:42:29Z",
+   "gpa": "3.5 preferred",
+   "graduates": [],
+   "graduation": "",
+   "id": "page/www.ejccpa.com/careers:fall-2027-co-op",
+   "kind": "firm",
+   "more": "https://www.ejccpa.com/fall2027coop",
+   "pay": "$30/hr",
+   "places": [
+    "Wakefield, MA"
+   ],
+   "posted": "",
+   "read": true,
+   "seasons": [
+    "Fall 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Wakefield, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Fall 2027 Co-op",
+   "topic": "plain",
+   "url": "https://www.ejccpa.com/fall2027coop"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "oracle/iapiqy.fa.ocs.oraclecloud.com/CX_1",
+   "company": "Massport",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T21:20:09Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "oracle/iapiqy.fa.ocs.oraclecloud.com/CX_1:337",
+   "kind": "company",
+   "more": "337",
+   "pay": "Up to $22/hr",
+   "places": [
+    "Boston, MA"
+   ],
+   "posted": "2026-12-29",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Staff Accountant Co-Op",
+   "topic": "accounting",
+   "url": "https://iapiqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/337"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "asks": true,
+   "board": "oracle/iapiqy.fa.ocs.oraclecloud.com/CX_1",
+   "company": "Massport",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T20:20:56Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "oracle/iapiqy.fa.ocs.oraclecloud.com/CX_1:335",
+   "kind": "company",
+   "more": "335",
+   "pay": "Up to $22/hr",
+   "places": [
+    "Boston, MA"
+   ],
+   "posted": "2026-12-29",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Financial Associate Intern",
+   "topic": "finance",
+   "url": "https://iapiqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/335"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "oracle/iapiqy.fa.ocs.oraclecloud.com/CX_1",
+   "company": "Massport",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:20:56Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "oracle/iapiqy.fa.ocs.oraclecloud.com/CX_1:334",
+   "kind": "company",
+   "more": "334",
+   "pay": "Up to $22/hr",
+   "places": [
+    "Boston, MA"
+   ],
+   "posted": "2026-12-29",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Staff Accountant Intern",
+   "topic": "accounting",
+   "url": "https://iapiqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/334"
+  },
+  {
+   "abroad": false,
+   "asks": true,
+   "board": "workday/godirect.wd5/voya_jobs",
+   "company": "Voya",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T20:56:26Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/godirect.wd5/voya_jobs:JR0033513",
+   "kind": "company",
+   "more": "/job/New-York-NY/Treasury-and-Capital-Management-Intern_JR0033513",
+   "partial": true,
+   "pay": "$23–27/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-28",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Treasury and Capital Management Intern",
+   "topic": "finance",
+   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/New-York-NY/Treasury-and-Capital-Management-Intern_JR0033513"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "smartrecruiters/CityOfNewYork",
+   "company": "City of New York",
    "deadline": "",
    "fields": [
     "Tax",
     "Audit"
    ],
-   "firstSeen": "2026-12-29T16:58:50Z",
+   "firstSeen": "2026-12-29T21:20:05Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/cliftonlarsonallen.wd115/CLA:R16810-1",
-   "kind": "firm",
-   "more": "/job/Indianapolis-IN/Tax-and-Audit-Intern---Spring-2028---Indianapolis--IN_R16810-1",
-   "pay": "",
-   "places": [
-    "Indianapolis, IN"
-   ],
-   "posted": "2026-12-28",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "IN"
-   ],
-   "title": "Tax and Audit Intern - Winter 2028 - Indianapolis, IN",
-   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Indianapolis-IN/Tax-and-Audit-Intern---Spring-2028---Indianapolis--IN_R16810-1"
-  },
-  {
-   "abroad": false,
-   "board": "workday/caresource.wd1/CareSource",
-   "company": "CareSource",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T20:24:02Z",
-   "graduation": "",
-   "id": "workday/caresource.wd1/CareSource:R14355",
+   "id": "smartrecruiters/CityOfNewYork:3743990017624191",
    "kind": "company",
-   "more": "/job/Remote/XMLNAME-2027-Summer-Internship-Program---Internal-Audit_R14355",
-   "pay": "$42–67k/yr",
+   "more": "https://jobs.smartrecruiters.com/CityOfNewYork/3743990017624191-tax-audit-intern",
+   "pay": "$17–19.50/hr",
    "places": [
-    "Remote"
-   ],
-   "posted": "2026-12-28",
-   "read": true,
-   "remote": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [],
-   "title": "2027 Summer Internship Program - Internal Audit",
-   "url": "https://caresource.wd1.myworkdayjobs.com/CareSource/job/Remote/XMLNAME-2027-Summer-Internship-Program---Internal-Audit_R14355"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/CX_1",
-   "company": "Cummins",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:17:25Z",
-   "graduation": "",
-   "id": "oracle/fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/CX_1:2444378",
-   "kind": "company",
-   "more": "2444378",
-   "pay": "",
-   "places": [
-    "Columbus, IN"
+    "New York City, NY"
    ],
    "posted": "2026-12-25",
    "read": true,
-   "remote": false,
    "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
-    "IN"
+    "NY"
    ],
-   "title": "Accounting Summer Internship Positions",
-   "url": "https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2444378"
+   "title": "Tax Audit Intern",
+   "topic": "accounting",
+   "url": "https://jobs.smartrecruiters.com/CityOfNewYork/3743990017624191-tax-audit-intern"
   },
   {
    "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
+   "also": [],
+   "board": "successfactors/jobs.rwe.com",
+   "company": "RWE",
    "deadline": "",
    "fields": [
     "Accounting"
    ],
-   "firstSeen": "2026-12-29T17:03:28Z",
+   "firstSeen": "2026-12-29T21:19:44Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100947",
-   "kind": "firm",
-   "more": "/job/Philadelphia-Malvern-PA/XMLNAME-2028-Staff-Accountant-Intern_JR100947",
-   "pay": "$27/hr",
+   "id": "successfactors/jobs.rwe.com:1460791133",
+   "kind": "company",
+   "more": "https://jobs.rwe.com/RWE/job/Chicago-GL-Accounting-Intern%2C-Summer-2027-IL-60654-4704/1460791133/",
+   "pay": "$25–35/hr",
    "places": [
-    "Philadelphia (Malvern), PA"
+    "Chicago, IL"
    ],
-   "posted": "2026-12-23",
+   "posted": "2026-12-24",
    "read": true,
-   "remote": false,
    "seasons": [
-    "2028"
+    "Summer 2027"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
-    "PA"
+    "IL"
    ],
-   "title": "2028 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Philadelphia-Malvern-PA/XMLNAME-2028-Staff-Accountant-Intern_JR100947"
+   "title": "GL Accounting Intern, Summer 2027",
+   "topic": "accounting",
+   "url": "https://jobs.rwe.com/RWE/job/Chicago-GL-Accounting-Intern%2C-Summer-2027-IL-60654-4704/1460791133/"
   },
   {
    "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
+   "also": [],
+   "board": "successfactors/jobs.rwe.com",
+   "company": "RWE",
    "deadline": "",
    "fields": [
-    "Accounting"
+    "Tax"
    ],
-   "firstSeen": "2026-12-29T17:03:28Z",
+   "firstSeen": "2026-12-29T21:19:44Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100946",
-   "kind": "firm",
-   "more": "/job/Naples-FL/XMLNAME-2028-Staff-Accountant-Intern_JR100946",
-   "pay": "$27/hr",
+   "id": "successfactors/jobs.rwe.com:1460711733",
+   "kind": "company",
+   "more": "https://jobs.rwe.com/RWE/job/Chicago-Tax-Intern%2C-Summer-2027-IL-60654-4704/1460711733/",
+   "pay": "$25–35/hr",
    "places": [
-    "Naples, FL"
+    "Chicago, IL"
    ],
-   "posted": "2026-12-23",
+   "posted": "2026-12-24",
    "read": true,
-   "remote": false,
    "seasons": [
-    "2028"
+    "Summer 2027"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
-    "FL"
+    "IL"
    ],
-   "title": "2028 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Naples-FL/XMLNAME-2028-Staff-Accountant-Intern_JR100946"
+   "title": "Tax Intern, Summer 2027",
+   "topic": "accounting",
+   "url": "https://jobs.rwe.com/RWE/job/Chicago-Tax-Intern%2C-Summer-2027-IL-60654-4704/1460711733/"
   },
   {
    "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
+   "areas": [
+    "chicago"
    ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100945",
-   "kind": "firm",
-   "more": "/job/Austin-TX/XMLNAME-2028-Staff-Accountant-Intern_JR100945",
-   "pay": "$27/hr",
-   "places": [
-    "Austin, TX"
-   ],
-   "posted": "2026-12-23",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2028"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "2028 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Austin-TX/XMLNAME-2028-Staff-Accountant-Intern_JR100945"
-  },
-  {
-   "abroad": false,
    "board": "workday/motorolasolutions.wd5/Careers",
    "company": "Motorola Solutions",
    "deadline": "",
@@ -515,6 +557,8 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T17:11:33Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/motorolasolutions.wd5/Careers:R71708",
    "kind": "company",
@@ -529,218 +573,215 @@
    "seasons": [
     "2027"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "IL"
    ],
    "title": "Global Sales Operations, Accounting (2027 Internship)",
+   "topic": "accounting",
    "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Chicago-IL/Global-Sales-Operations--Accounting--2027-Internship-_R71708"
   },
   {
    "abroad": false,
-   "board": "workday/marvell.wd1/MarvellCareers2",
-   "company": "Marvell",
+   "also": [],
+   "board": "workable/tarte-inc",
+   "company": "tarte",
    "deadline": "",
    "fields": [
     "Accounting"
    ],
-   "firstSeen": "2026-12-29T20:38:18Z",
-   "graduation": "Winter 2027 or later",
-   "id": "workday/marvell.wd1/MarvellCareers2:2604214",
+   "firstSeen": "2026-12-29T20:02:37Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workable/tarte-inc:FEE0E64EE9",
    "kind": "company",
-   "more": "/job/Santa-Clara-CA/Accounting-Intern--BS---Summer-2027_2604214",
-   "pay": "",
+   "more": "FEE0E64EE9",
+   "pay": "$21/hr",
    "places": [
-    "Santa Clara, CA"
+    "New York City, NY"
    ],
    "posted": "2026-12-23",
    "read": true,
-   "remote": false,
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
-    "CA"
+    "NY"
    ],
-   "title": "Accounting Intern, BS - Summer 2027",
-   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers2/job/Santa-Clara-CA/Accounting-Intern--BS---Summer-2027_2604214"
+   "title": "Summer 2027 Accounting Internship",
+   "topic": "accounting",
+   "url": "https://apply.workable.com/j/FEE0E64EE9"
   },
   {
    "abroad": false,
-   "board": "workday/globalfoundries.wd1/External",
-   "company": "GlobalFoundries",
+   "also": [],
+   "asks": true,
+   "board": "jobvite/panynj",
+   "company": "Port Authority of New York and New Jersey",
    "deadline": "",
    "fields": [
-    "Accounting"
+    "Finance"
    ],
-   "firstSeen": "2026-12-29T20:13:01Z",
+   "firstSeen": "2026-12-29T21:19:36Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/globalfoundries.wd1/External:JR-2604482",
+   "id": "jobvite/panynj:oj2gBfwW",
    "kind": "company",
-   "more": "/job/USA---Texas---Richardson/Corporate-Accounting-Analyst-Intern--Summer-2027-_JR-2604482",
-   "pay": "$20–40/hr",
+   "more": "https://jobs.jobvite.com/panynj/job/oj2gBfwW",
+   "pay": "$18.07–30.31/hr",
    "places": [
-    "Richardson, TX"
+    "New York City, NY"
    ],
    "posted": "2026-12-23",
    "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Corporate Accounting Analyst Intern (Summer 2027)",
-   "url": "https://globalfoundries.wd1.myworkdayjobs.com/External/job/USA---Texas---Richardson/Corporate-Accounting-Analyst-Intern--Summer-2027-_JR-2604482"
-  },
-  {
-   "abroad": false,
-   "board": "workday/parsons.wd5/Search",
-   "company": "Parsons",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T20:49:33Z",
-   "graduation": "",
-   "id": "workday/parsons.wd5/Search:R189390",
-   "kind": "company",
-   "more": "/job/US---Remote-Any-Location/SOX-Intern-Summer-2027--6-months-_R189390",
-   "pay": "$19.86–34.76/hr",
-   "places": [
-    "Remote"
-   ],
-   "posted": "2026-12-21",
-   "read": true,
-   "remote": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [],
-   "title": "SOX Intern Summer 2027 (6 months)",
-   "url": "https://parsons.wd5.myworkdayjobs.com/Search/job/US---Remote-Any-Location/SOX-Intern-Summer-2027--6-months-_R189390"
-  },
-  {
-   "abroad": false,
-   "board": "workday/kbi.wd5/Kontoor",
-   "company": "Kontoor Brands",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T18:04:34Z",
-   "graduation": "",
-   "id": "workday/kbi.wd5/Kontoor:R-20261216-0023",
-   "kind": "company",
-   "more": "/job/Greensboro-NC/Summer-Intern--Corporate-Financial-Reporting_R-20261216-0023",
-   "pay": "",
-   "places": [
-    "Greensboro, NC"
-   ],
-   "posted": "2026-12-21",
-   "read": true,
-   "remote": false,
    "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
-    "NC"
+    "NY"
    ],
-   "title": "Summer Intern, Corporate Financial Reporting",
-   "url": "https://kbi.wd5.myworkdayjobs.com/Kontoor/job/Greensboro-NC/Summer-Intern--Corporate-Financial-Reporting_R-20261216-0023"
+   "title": "Summer Intern, Management & Budget",
+   "topic": "finance",
+   "url": "https://jobs.jobvite.com/panynj/job/oj2gBfwW"
   },
   {
    "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
+   "also": [],
+   "board": "greenhouse/dataiku",
+   "company": "Dataiku",
    "deadline": "",
    "fields": [
+    "Tax",
     "Accounting"
    ],
-   "firstSeen": "2026-12-29T17:03:28Z",
+   "firstSeen": "2026-12-29T21:20:13Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100934",
-   "kind": "firm",
-   "more": "/job/Ft-Lauderdale-Plantation-FL/XMLNAME-2028-Staff-Accountant-Intern_JR100934",
-   "pay": "$27/hr",
+   "id": "greenhouse/dataiku:6304228004",
+   "kind": "company",
+   "more": "6304228004",
+   "pay": "",
    "places": [
-    "Ft. Lauderdale (Plantation), FL"
+    "New York City, NY"
    ],
-   "posted": "2026-12-18",
+   "posted": "2026-12-23",
    "read": true,
-   "remote": false,
    "seasons": [
-    "2028"
+    "Summer 2027"
    ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
-    "FL"
+    "NY"
    ],
-   "title": "2028 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Ft-Lauderdale-Plantation-FL/XMLNAME-2028-Staff-Accountant-Intern_JR100934"
+   "title": "Finance Intern, Tax, Treasury and Accounts Payable",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/dataiku/jobs/6304228004"
   },
   {
    "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
+   "also": [],
+   "board": "greenhouse/topelforman",
+   "company": "Topel Forman",
    "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100931",
-   "kind": "firm",
-   "more": "/job/Atlanta-Alpharetta-GA/XMLNAME-2028-Staff-Accountant-Intern_JR100931",
-   "pay": "$27/hr",
-   "places": [
-    "Atlanta (Alpharetta), GA"
-   ],
-   "posted": "2026-12-18",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2028"
-   ],
-   "states": [
-    "GA"
-   ],
-   "title": "2028 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Atlanta-Alpharetta-GA/XMLNAME-2028-Staff-Accountant-Intern_JR100931"
-  },
-  {
-   "abroad": false,
-   "board": "ashby/hudson-pacific-properties",
-   "company": "Hudson Pacific Properties",
-   "deadline": "2027-01-31",
    "fields": [
     "Tax"
    ],
-   "firstSeen": "2026-12-29T17:17:24Z",
+   "firstSeen": "2026-12-29T20:20:54Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "ashby/hudson-pacific-properties:8fb679ab-ff07-4260-828f-8ffdcdbfb39f",
-   "kind": "company",
-   "pay": "$25/hr",
+   "id": "greenhouse/topelforman:8242090003",
+   "kind": "firm",
+   "more": "8242090003",
+   "pay": "$36/hr",
    "places": [
-    "Los Angeles, CA"
+    "Chicago, IL"
    ],
-   "posted": "2026-12-18",
-   "remote": false,
+   "posted": "2026-12-22",
+   "read": true,
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
-    "CA"
+    "IL"
    ],
-   "title": "2027 NextGen Summer Internship - Tax",
-   "url": "https://jobs.ashbyhq.com/hudson-pacific-properties/8fb679ab-ff07-4260-828f-8ffdcdbfb39f"
+   "title": "Professional Corporation Tax Internship",
+   "topic": "accounting",
+   "url": "https://topelforman.com/careers/job-postings/?gh_jid=8242090003"
   },
   {
    "abroad": false,
+   "also": [],
+   "board": "greenhouse/t2earlycareers",
+   "company": "Take Two",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T20:02:09Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "greenhouse/t2earlycareers:8494573",
+   "kind": "company",
+   "more": "8494573",
+   "pay": "$25/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-18",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Tax Intern",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/t2earlycareers/jobs/8494573"
+  },
+  {
+   "abroad": false,
+   "areas": [
+    "boston"
+   ],
    "board": "workday/vrtx.wd501/vertex_careers",
-   "company": "Vertex",
+   "company": "Vertex Pharmaceuticals",
    "deadline": "2027-01-15",
    "fields": [
     "Accounting"
    ],
    "firstSeen": "2026-12-29T17:06:56Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/vrtx.wd501/vertex_careers:REQ-31401-1",
    "kind": "company",
@@ -755,126 +796,21 @@
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
    "states": [
     "MA"
    ],
    "title": "Summer 2027 Intern, Revenue Accounting",
+   "topic": "accounting",
    "url": "https://vrtx.wd501.myworkdayjobs.com/vertex_careers/job/Boston-MA/Summer-2027-Intern--Revenue-Accounting_REQ-31401-1"
   },
   {
    "abroad": false,
-   "board": "workday/ryan.wd1/RyanCareers",
-   "company": "Ryan",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:28:33Z",
-   "graduation": "",
-   "id": "workday/ryan.wd1/RyanCareers:R0020765-1",
-   "kind": "firm",
-   "more": "/job/Scottsdale/Summer-2027-Intern--Real-Property-Tax_R0020765-1",
-   "pay": "",
-   "places": [
-    "Scottsdale, AZ"
-   ],
-   "posted": "2026-12-17",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "AZ"
-   ],
-   "title": "Summer 2027 Intern, Real Property Tax",
-   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Scottsdale/Summer-2027-Intern--Real-Property-Tax_R0020765-1"
-  },
-  {
-   "abroad": false,
-   "board": "workday/kbi.wd5/Kontoor",
-   "company": "Kontoor Brands",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T18:04:34Z",
-   "graduation": "",
-   "id": "workday/kbi.wd5/Kontoor:R-20261216-0019",
-   "kind": "company",
-   "more": "/job/Greensboro-NC/Summer-Intern--Internal-Audit_R-20261216-0019",
-   "pay": "",
-   "places": [
-    "Usca, NC"
-   ],
-   "posted": "2026-12-17",
-   "read": true,
-   "remote": false,
-   "seasons": [],
-   "states": [
-    "NC"
-   ],
-   "title": "Summer Intern, Internal Audit",
-   "url": "https://kbi.wd5.myworkdayjobs.com/Kontoor/job/Greensboro-NC/Summer-Intern--Internal-Audit_R-20261216-0019"
-  },
-  {
-   "abroad": false,
-   "board": "workday/hec.wd5/hilcorp_energy_company",
-   "company": "Hilcorp",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T21:15:49Z",
-   "graduation": "",
-   "id": "workday/hec.wd5/hilcorp_energy_company:R006591-1",
-   "kind": "company",
-   "more": "/job/Houston-TX/I-27007---Accounting-Part-Time-Intern_R006591-1",
-   "pay": "",
-   "places": [
-    "Houston, TX"
-   ],
-   "posted": "2026-12-17",
-   "read": true,
-   "remote": false,
-   "seasons": [],
-   "states": [
-    "TX"
-   ],
-   "title": "I-27007 - Accounting Part-Time Intern",
-   "url": "https://hec.wd5.myworkdayjobs.com/hilcorp_energy_company/job/Houston-TX/I-27007---Accounting-Part-Time-Intern_R006591-1"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:15095",
-   "kind": "firm",
-   "more": "15095",
-   "pay": "$32–45/hr",
-   "places": [
-    "Raleigh, NC"
-   ],
-   "posted": "2026-12-17",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "NC"
-   ],
-   "title": "Assurance Intern - Winter 2028 (Raleigh)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15095"
-  },
-  {
-   "abroad": false,
+   "also": [],
    "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
    "company": "BDO",
    "deadline": "",
@@ -882,11 +818,13 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T17:17:19Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:15083",
    "kind": "firm",
    "more": "15083",
-   "pay": "$32–45/hr",
+   "pay": "$36–40/hr",
    "places": [
     "Boston, MA"
    ],
@@ -896,14 +834,58 @@
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
    "states": [
     "MA"
    ],
    "title": "Tax Intern, Business Incentives Group - Summer 2027 (Boston)",
+   "topic": "accounting",
    "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15083"
   },
   {
    "abroad": false,
+   "also": [],
+   "board": "greenhouse/t2earlycareers",
+   "company": "Take Two",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T20:02:09Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "greenhouse/t2earlycareers:8494688",
+   "kind": "company",
+   "more": "8494688",
+   "pay": "$25/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-17",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Internal Audit Intern",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/t2earlycareers/jobs/8494688"
+  },
+  {
+   "abroad": false,
+   "areas": [
+    "chicago"
+   ],
    "board": "workday/transunion.wd5/TransUnion",
    "company": "TransUnion",
    "deadline": "",
@@ -912,6 +894,8 @@
     "Advisory"
    ],
    "firstSeen": "2026-12-29T17:17:36Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/transunion.wd5/TransUnion:19043639",
    "kind": "company",
@@ -926,43 +910,23 @@
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "IL"
    ],
    "title": "Global Audit and Advisory (GAA) Internship - Summer 2027",
+   "topic": "accounting",
    "url": "https://transunion.wd5.myworkdayjobs.com/TransUnion/job/Chicago-Illinois/Global-Audit-and-Advisory--GAA--Internship---Summer-2027_19043639"
   },
   {
    "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
+   "areas": [
+    "chicago"
    ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100909",
-   "kind": "firm",
-   "more": "/job/St-Louis-MO/XMLNAME-2028-Staff-Accountant-Intern_JR100909",
-   "pay": "$27/hr",
-   "places": [
-    "St. Louis, MO"
-   ],
-   "posted": "2026-12-16",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2028"
-   ],
-   "states": [
-    "MO"
-   ],
-   "title": "2028 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/St-Louis-MO/XMLNAME-2028-Staff-Accountant-Intern_JR100909"
-  },
-  {
-   "abroad": false,
    "board": "workday/marmon.wd501/Marmon_Internships",
    "company": "Marmon",
    "deadline": "",
@@ -970,6 +934,8 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T17:12:05Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/marmon.wd501/Marmon_Internships:JR0000047582",
    "kind": "company",
@@ -982,277 +948,99 @@
    "read": true,
    "remote": false,
    "seasons": [],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "IL"
    ],
    "title": "Accounting Intern",
+   "topic": "accounting",
    "url": "https://marmon.wd501.myworkdayjobs.com/Marmon_Internships/job/Chicago-IL/Accounting-Intern_JR0000047582"
   },
   {
    "abroad": false,
-   "board": "workday/itw.wd5/External",
-   "company": "ITW",
+   "also": [],
+   "board": "adp/f98dcc65-de04-4653-a85c-aa231d5992ae",
+   "company": "Casa Central",
    "deadline": "",
    "fields": [
     "Accounting"
    ],
-   "firstSeen": "2026-12-29T18:52:16Z",
+   "firstSeen": "2026-12-29T21:20:22Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/itw.wd5/External:JR11718",
+   "id": "adp/f98dcc65-de04-4653-a85c-aa231d5992ae:75525865_1",
    "kind": "company",
-   "more": "/job/Troy---701-S-Ridge-Ave/Accounting-Intern---Summer-of-2027_JR11718",
+   "more": "75525865_1",
    "pay": "",
    "places": [
-    "Troy - 701 S Ridge Ave"
+    "Chicago, IL"
    ],
    "posted": "2026-12-16",
    "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [],
-   "title": "Accounting Intern - Summer of 2027",
-   "url": "https://itw.wd5.myworkdayjobs.com/External/job/Troy---701-S-Ridge-Ave/Accounting-Intern---Summer-of-2027_JR11718"
-  },
-  {
-   "abroad": false,
-   "board": "workday/gevernova.wd5/Vernova_ExternalSite",
-   "company": "GE Vernova",
-   "deadline": "2027-02-01",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:51:45Z",
-   "graduation": "",
-   "id": "workday/gevernova.wd5/Vernova_ExternalSite:R5058664-3",
-   "kind": "company",
-   "more": "/job/Schenectady/Finance-Intern---Cost---Operations-Accounting_R5058664-3",
-   "pay": "",
-   "places": [
-    "Schenectady, NY"
-   ],
-   "posted": "2026-12-16",
-   "read": true,
-   "remote": false,
    "seasons": [],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
-    "NY"
+    "IL"
    ],
-   "title": "Finance Intern – Cost & Operations Accounting",
-   "url": "https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite/job/Schenectady/Finance-Intern---Cost---Operations-Accounting_R5058664-3"
+   "title": "Unpaid Accounting Intern",
+   "topic": "accounting",
+   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=f98dcc65-de04-4653-a85c-aa231d5992ae&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=13659"
   },
   {
    "abroad": false,
-   "board": "workday/cliftonlarsonallen.wd115/CLA",
-   "company": "CLA",
+   "board": "workday/invenergyllc.wd1/invenergycareers",
+   "company": "Invenergy",
    "deadline": "",
    "fields": [
-    "Tax",
-    "Audit"
+    "Accounting"
    ],
-   "firstSeen": "2026-12-29T16:58:50Z",
-   "graduation": "",
-   "id": "workday/cliftonlarsonallen.wd115/CLA:R17009-1",
-   "kind": "firm",
-   "more": "/job/Green-Bay-WI/Tax-Intern---Spring-2028---Northeast-WI_R17009-1",
-   "pay": "",
-   "places": [
-    "Green Bay, WI",
-    "Sheboygan, WI",
-    "Oshkosh, WI",
-    "Appleton, WI"
+   "firstSeen": "2026-12-29T20:45:27Z",
+   "gpa": "3.0 preferred",
+   "graduates": [
+    "2026-09",
+    "2027-09"
    ],
-   "posted": "2026-12-16",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "WI"
-   ],
-   "title": "Tax / Audit Intern - Winter 2028 - Northeast WI",
-   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Green-Bay-WI/Tax-Intern---Spring-2028---Northeast-WI_R17009-1"
-  },
-  {
-   "abroad": false,
-   "board": "workday/eisneramper.wd1/EisnerAmperEarlyCareers",
-   "company": "EisnerAmper",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T16:58:20Z",
-   "graduation": "Dec 2027 – Sep 2028",
-   "id": "workday/eisneramper.wd1/EisnerAmperEarlyCareers:Req-8501",
-   "kind": "firm",
-   "more": "/job/Minneapolis/XMLNAME-2027-Tech-Assurance-Summer-Intern_Req-8501",
-   "pay": "",
-   "places": [
-    "Minneapolis, MN"
-   ],
-   "posted": "2026-12-15",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "MN"
-   ],
-   "title": "2027 Tech Assurance Summer Intern",
-   "url": "https://eisneramper.wd1.myworkdayjobs.com/EisnerAmperEarlyCareers/job/Minneapolis/XMLNAME-2027-Tech-Assurance-Summer-Intern_Req-8501"
-  },
-  {
-   "abroad": false,
-   "board": "workday/cliftonlarsonallen.wd115/CLA",
-   "company": "CLA",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T16:58:50Z",
-   "graduation": "",
-   "id": "workday/cliftonlarsonallen.wd115/CLA:R17017-1",
-   "kind": "firm",
-   "more": "/job/Wausau-WI/Tax-Audit-Intern---Spring-2028---Central-WI_R17017-1",
-   "pay": "",
-   "places": [
-    "Wausau, WI",
-    "Marshfield, WI",
-    "Stevens Point, WI"
-   ],
-   "posted": "2026-12-15",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "WI"
-   ],
-   "title": "Tax/Audit Intern - Winter 2028 - Central WI",
-   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Wausau-WI/Tax-Audit-Intern---Spring-2028---Central-WI_R17017-1"
-  },
-  {
-   "abroad": false,
-   "board": "workday/ryan.wd1/RyanCareers",
-   "company": "Ryan",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:28:33Z",
-   "graduation": "",
-   "id": "workday/ryan.wd1/RyanCareers:R0020739-2",
-   "kind": "firm",
-   "more": "/job/Austin/Summer-2027-Intern--Real-Property-Tax_R0020739-2",
-   "pay": "",
-   "places": [
-    "Austin, TX"
-   ],
-   "posted": "2026-12-14",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Spring 2027",
-    "Summer 2027"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Spring/Summer 2027 Intern, Real Property Tax",
-   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Austin/Summer-2027-Intern--Real-Property-Tax_R0020739-2"
-  },
-  {
-   "abroad": false,
-   "board": "workday/ryan.wd1/RyanCareers",
-   "company": "Ryan",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T20:49:51Z",
-   "graduation": "",
-   "id": "workday/ryan.wd1/RyanCareers:R0015214",
-   "kind": "firm",
-   "more": "/job/Houston/Summer-2025-Tax-Consulting-Intern---Houston--TX_R0015214",
-   "pay": "",
-   "places": [
-    "Houston, TX"
-   ],
-   "posted": "2026-12-14",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Summer 2027 Severance Tax Consulting Intern - Houston, TX",
-   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Houston/Summer-2025-Tax-Consulting-Intern---Houston--TX_R0015214"
-  },
-  {
-   "abroad": false,
-   "board": "workday/globelife.wd5/Globe-Life-Careers",
-   "company": "Globe Life",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T18:52:26Z",
-   "graduation": "",
-   "id": "workday/globelife.wd5/Globe-Life-Careers:JR101616",
+   "graduation": "Fall 2026 – Summer 2027",
+   "id": "workday/invenergyllc.wd1/invenergycareers:R11826",
    "kind": "company",
-   "more": "/job/McKinney-TX/Internal-Audit-Intern---2027-Summer-Internship_JR101616",
-   "pay": "",
+   "more": "/job/Chicago-IL/Intern--Accounting_R11826",
+   "partial": true,
+   "pay": "$22–25/hr",
    "places": [
-    "MCK-Henneman Way"
+    "Chicago, IL"
    ],
    "posted": "2026-12-14",
    "read": true,
-   "remote": false,
    "seasons": [
     "Summer 2027"
    ],
-   "states": [],
-   "title": "Internal Audit Intern - 2027 Summer Internship",
-   "url": "https://globelife.wd5.myworkdayjobs.com/Globe-Life-Careers/job/McKinney-TX/Internal-Audit-Intern---2027-Summer-Internship_JR101616"
-  },
-  {
-   "abroad": false,
-   "board": "workday/elevancehealth.wd1/ANT",
-   "company": "Elevance Health",
-   "deadline": "2027-01-15",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:15:38Z",
-   "graduation": "",
-   "id": "workday/elevancehealth.wd1/ANT:JR202207",
-   "kind": "company",
-   "more": "/job/IN-INDIANAPOLIS-220-VIRGINIA-AVE/Tax-Intern---Summer-2027_JR202207",
-   "pay": "",
-   "places": [
-    "Indianapolis, IN"
-   ],
-   "posted": "2026-12-14",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
-    "IN"
+    "IL"
    ],
-   "title": "Tax Intern - Summer 2027",
-   "url": "https://elevancehealth.wd1.myworkdayjobs.com/ANT/job/IN-INDIANAPOLIS-220-VIRGINIA-AVE/Tax-Intern---Summer-2027_JR202207"
+   "title": "Intern, Accounting",
+   "topic": "accounting",
+   "url": "https://invenergyllc.wd1.myworkdayjobs.com/invenergycareers/job/Chicago-IL/Intern--Accounting_R11826"
   },
   {
    "abroad": false,
+   "areas": [
+    "nyc",
+    "chicago"
+   ],
    "board": "workday/crowe.wd12/External_Careers",
    "company": "Crowe",
    "deadline": "2026-12-31",
@@ -1260,17 +1048,19 @@
     "Advisory"
    ],
    "firstSeen": "2026-12-29T16:54:54Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/crowe.wd12/External_Careers:R-71052",
    "kind": "firm",
    "more": "/job/Chicago-IL-USA/Risk-Intern_R-71052",
    "pay": "$27–42/hr",
    "places": [
+    "New York City, NY",
     "Chicago, IL",
     "Washington, DC",
     "Los Angeles, CA",
     "Dallas, TX",
-    "New York, NY",
     "San Francisco, CA",
     "Atlanta, GA"
    ],
@@ -1278,6 +1068,14 @@
    "read": true,
    "remote": false,
    "seasons": [],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "CA",
     "DC",
@@ -1287,10 +1085,16 @@
     "TX"
    ],
    "title": "Risk Intern",
+   "topic": "accounting",
    "url": "https://crowe.wd12.myworkdayjobs.com/External_Careers/job/Chicago-IL-USA/Risk-Intern_R-71052"
   },
   {
    "abroad": false,
+   "areas": [
+    "boston",
+    "nyc",
+    "chicago"
+   ],
    "board": "workday/crowe.wd12/External_Careers",
    "company": "Crowe",
    "deadline": "2026-12-31",
@@ -1298,22 +1102,24 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T16:54:54Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/crowe.wd12/External_Careers:R-51530",
    "kind": "firm",
    "more": "/job/Chicago-IL-USA/Tax-Intern-Winter-2028_R-51530",
    "pay": "$27–42/hr",
    "places": [
+    "Boston, MA",
+    "New York City, NY",
     "Chicago, IL",
     "Louisville, KY",
     "Los Angeles, CA",
-    "New York, NY",
     "Sacramento, CA",
     "San Francisco, CA",
     "Nashville, TN",
     "South Bend, IN",
     "Tampa, FL",
-    "Boston, MA",
     "Boca Raton, FL",
     "Columbus, OH",
     "Dallas, TX",
@@ -1331,6 +1137,17 @@
    "seasons": [
     "Winter 2028"
    ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "CA",
     "CO",
@@ -1346,10 +1163,16 @@
     "TX"
    ],
    "title": "Tax Intern Winter 2028",
+   "topic": "accounting",
    "url": "https://crowe.wd12.myworkdayjobs.com/External_Careers/job/Chicago-IL-USA/Tax-Intern-Winter-2028_R-51530"
   },
   {
    "abroad": false,
+   "areas": [
+    "boston",
+    "nyc",
+    "chicago"
+   ],
    "board": "workday/crowe.wd12/External_Careers",
    "company": "Crowe",
    "deadline": "2026-12-31",
@@ -1357,18 +1180,21 @@
     "Audit"
    ],
    "firstSeen": "2026-12-29T16:54:54Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/crowe.wd12/External_Careers:R-51518",
    "kind": "firm",
    "more": "/job/Chicago-IL-USA/Audit-Intern-Winter-2028_R-51518",
    "pay": "$27–42/hr",
    "places": [
+    "Boston, MA",
+    "New York City, NY",
     "Chicago, IL",
     "Washington, DC",
     "Hartford, CT",
     "Nashville, TN",
     "Atlanta, GA",
-    "Boston, MA",
     "Burlington, VT",
     "Cleveland, OH",
     "Columbus, OH",
@@ -1381,7 +1207,6 @@
     "Livingston, NJ",
     "Louisville, KY",
     "Los Angeles, CA",
-    "New York, NY",
     "Sacramento, CA",
     "San Francisco, CA",
     "South Bend, IN",
@@ -1395,6 +1220,17 @@
    "seasons": [
     "Winter 2028"
    ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "CA",
     "CO",
@@ -1415,709 +1251,291 @@
     "VT"
    ],
    "title": "Audit Intern Winter 2028",
+   "topic": "accounting",
    "url": "https://crowe.wd12.myworkdayjobs.com/External_Careers/job/Chicago-IL-USA/Audit-Intern-Winter-2028_R-51518"
   },
   {
    "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "2027-01-04",
+   "also": [],
+   "board": "oracle/jpmc.fa.oraclecloud.com/CX_1001",
+   "company": "JPMorganChase",
+   "deadline": "2027-02-28",
    "fields": [
     "Tax"
    ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:15064",
-   "kind": "firm",
-   "more": "15064",
-   "pay": "$32–45/hr",
-   "places": [
-    "Woodbridge, NJ"
+   "firstSeen": "2026-12-29T21:20:17Z",
+   "gpa": "",
+   "graduates": [
+    "2027-01",
+    "2029-12"
    ],
-   "posted": "2026-12-14",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2028"
-   ],
-   "states": [
-    "NJ"
-   ],
-   "title": "Tax Intern, Core Tax Services - Summer 2028 (Woodbridge)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15064"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "2027-01-04",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:15063",
-   "kind": "firm",
-   "more": "15063",
-   "pay": "$32–45/hr",
-   "places": [
-    "Philadelphia, PA"
-   ],
-   "posted": "2026-12-14",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2028"
-   ],
-   "states": [
-    "PA"
-   ],
-   "title": "Tax Intern, Core Tax Services - Summer 2028 (Philadelphia)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15063"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "2027-01-04",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:15062",
-   "kind": "firm",
-   "more": "15062",
-   "pay": "$32–45/hr",
-   "places": [
-    "Woodbridge, NJ"
-   ],
-   "posted": "2026-12-14",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2028"
-   ],
-   "states": [
-    "NJ"
-   ],
-   "title": "Assurance Intern - Summer 2028 (Woodbridge)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15062"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "2027-01-04",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:15061",
-   "kind": "firm",
-   "more": "15061",
-   "pay": "$32–45/hr",
-   "places": [
-    "Philadelphia, PA",
-    "Cherry Hill, NJ"
-   ],
-   "posted": "2026-12-14",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2028"
-   ],
-   "states": [
-    "NJ",
-    "PA"
-   ],
-   "title": "Assurance Intern - Summer 2028 (Philadelphia/Cherry Hill)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15061"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "2027-01-04",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:15060",
-   "kind": "firm",
-   "more": "15060",
-   "pay": "$32–45/hr",
-   "places": [
-    "Philadelphia, PA",
-    "Cherry Hill, NJ"
-   ],
-   "posted": "2026-12-14",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "NJ",
-    "PA"
-   ],
-   "title": "Assurance Intern - Winter 2028 (Philadelphia/Cherry Hill)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/15060"
-  },
-  {
-   "abroad": false,
-   "board": "greenhouse/tjtinterns",
-   "company": "Thomas, Judy & Tucker",
-   "deadline": "2027-06-18",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:18Z",
-   "graduation": "",
-   "id": "greenhouse/tjtinterns:5311975007",
-   "kind": "firm",
-   "pay": "",
-   "places": [
-    "Durham, NC",
-    "Greenville, NC",
-    "Raleigh, NC",
-    "Wilmington, NC"
-   ],
-   "posted": "2026-12-14",
-   "remote": false,
-   "seasons": [
-    "2028"
-   ],
-   "states": [
-    "NC"
-   ],
-   "title": "2028 Tax Internship - Part Time",
-   "url": "https://job-boards.greenhouse.io/tjtinterns/jobs/5311975007"
-  },
-  {
-   "abroad": false,
-   "board": "greenhouse/tjtinterns",
-   "company": "Thomas, Judy & Tucker",
-   "deadline": "2027-03-15",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:17:18Z",
-   "graduation": "",
-   "id": "greenhouse/tjtinterns:5191047007",
-   "kind": "firm",
-   "pay": "",
-   "places": [
-    "Raleigh, NC"
-   ],
-   "posted": "2026-12-14",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "NC"
-   ],
-   "title": "2027 Summer Leadership Program",
-   "url": "https://job-boards.greenhouse.io/tjtinterns/jobs/5191047007"
-  },
-  {
-   "abroad": false,
-   "board": "workday/scj.wd5/External_Career_Site",
-   "company": "SC Johnson",
-   "deadline": "2027-01-04",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:11:23Z",
-   "graduation": "",
-   "id": "workday/scj.wd5/External_Career_Site:32660",
+   "graduation": "2027 – 2029",
+   "id": "oracle/jpmc.fa.oraclecloud.com/CX_1001:210812023",
    "kind": "company",
-   "more": "/job/USA---WI---Racine/Finance-Accounting-Intern---Summer-2027_32660",
-   "pay": "",
+   "more": "210812023",
+   "pay": "$34.61/hr",
    "places": [
-    "Racine, WI"
+    "Chicago, IL",
+    "Jersey City, NJ",
+    "Columbus, OH"
    ],
-   "posted": "2026-12-11",
+   "posted": "2026-12-13",
    "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "WI"
-   ],
-   "title": "Finance/Accounting Intern - Summer 2027",
-   "url": "https://scj.wd5.myworkdayjobs.com/External_Career_Site/job/USA---WI---Racine/Finance-Accounting-Intern---Summer-2027_32660"
-  },
-  {
-   "abroad": false,
-   "board": "workday/plantemoran.wd1/pmexternalcareers",
-   "company": "Plante Moran",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T16:54:04Z",
-   "graduation": "",
-   "id": "workday/plantemoran.wd1/pmexternalcareers:JR-03299",
-   "kind": "firm",
-   "more": "/job/Denver-Tech-Center/XMLNAME-2027-Cybersecurity-Consultant-Intern_JR-03299",
-   "pay": "$33–36/hr",
-   "places": [
-    "Denver, CO"
-   ],
-   "posted": "2026-12-11",
-   "read": true,
-   "remote": false,
    "seasons": [
     "2027"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
-    "CO"
+    "IL",
+    "NJ",
+    "OH"
    ],
-   "title": "2027 Audit IT Consultant Intern",
-   "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Denver-Tech-Center/XMLNAME-2027-Cybersecurity-Consultant-Intern_JR-03299"
+   "title": "2027 Corporate Tax Internship - Emerging Talent Program",
+   "topic": "accounting",
+   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210812023"
   },
   {
    "abroad": false,
-   "board": "workday/plantemoran.wd1/pmexternalcareers",
-   "company": "Plante Moran",
+   "also": [],
+   "asks": true,
+   "board": "oracle/eljs.fa.us2.oraclecloud.com/CX",
+   "company": "Tiffany & Co.",
    "deadline": "",
    "fields": [
-    "Accounting",
-    "Advisory"
+    "Finance"
    ],
-   "firstSeen": "2026-12-29T16:54:04Z",
+   "firstSeen": "2026-12-29T20:02:35Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/plantemoran.wd1/pmexternalcareers:JR-03095",
-   "kind": "firm",
-   "more": "/job/Southfield/XMLNAME-2027-Finance-and-Accounting-Advisory-Services-Consulting-Internship_JR-03095",
-   "pay": "$36/hr",
+   "id": "oracle/eljs.fa.us2.oraclecloud.com/CX:64171",
+   "kind": "company",
+   "more": "64171",
+   "pay": "$25/hr",
    "places": [
-    "Southfield, MI"
+    "New York City, NY"
    ],
-   "posted": "2026-12-11",
+   "posted": "2026-12-12",
    "read": true,
-   "remote": false,
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Internship - Global Financial Systems",
+   "topic": "finance",
+   "url": "https://eljs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/64171"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "greenhouse/obracapitalinc",
+   "company": "Obra Capital",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T21:19:46Z",
+   "gpa": "3.7 or higher",
+   "graduates": [
+    "2027-12",
+    "2028-06"
+   ],
+   "graduation": "Dec 2027 or Jun 2028",
+   "id": "greenhouse/obracapitalinc:4545580009",
+   "kind": "company",
+   "more": "4545580009",
+   "pay": "$35/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-09",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "2027 Summer Analyst, Corporate Accounting",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/obracapitalinc/jobs/4545580009"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "greenhouse/mongodb",
+   "company": "MongoDB",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T21:19:50Z",
+   "gpa": "",
+   "graduates": [
+    "2027-09",
+    "2028-06"
+   ],
+   "graduation": "Fall 2027 or Spring 2028",
+   "id": "greenhouse/mongodb:8462947",
+   "kind": "company",
+   "more": "8462947",
+   "pay": "$64–82k/yr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-08",
+   "read": true,
    "seasons": [
     "2027"
    ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
-    "MI"
+    "NY"
    ],
-   "title": "2027 Finance and Accounting Advisory Services Consulting Internship",
-   "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2027-Finance-and-Accounting-Advisory-Services-Consulting-Internship_JR-03095"
+   "title": "2027 - Tax Intern, New York City",
+   "topic": "accounting",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8462947"
   },
   {
    "abroad": false,
-   "board": "workday/hysteryale.wd1/Hyster-YaleCareers",
-   "company": "Hyster-Yale",
+   "also": [],
+   "asks": true,
+   "board": "jobvite/panynj",
+   "company": "Port Authority of New York and New Jersey",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T21:19:36Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "jobvite/panynj:ogPbBfwB",
+   "kind": "company",
+   "more": "https://jobs.jobvite.com/panynj/job/ogPbBfwB",
+   "pay": "$18.07–30.31/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-07",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Summer Intern, Finance",
+   "topic": "finance",
+   "url": "https://jobs.jobvite.com/panynj/job/ogPbBfwB"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "greenhouse/strongpointpartners",
+   "company": "Strongpoint Partners",
    "deadline": "",
    "fields": [
     "Accounting"
    ],
-   "firstSeen": "2026-12-29T18:52:34Z",
+   "firstSeen": "2026-12-29T21:19:42Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/hysteryale.wd1/Hyster-YaleCareers:R8650",
+   "id": "greenhouse/strongpointpartners:5503896008",
    "kind": "company",
-   "more": "/job/HY-US-Greenville-NC-Headquarters/XMLNAME-2027-Summer-Accounting-Intern_R8650",
-   "pay": "",
+   "more": "5503896008",
+   "pay": "$18–20/hr",
    "places": [
-    "HY US Greenville, NC"
+    "Chicago, IL"
    ],
-   "posted": "2026-12-11",
+   "posted": "2026-12-07",
    "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "NC"
-   ],
-   "title": "2027 Summer Accounting Intern",
-   "url": "https://hysteryale.wd1.myworkdayjobs.com/Hyster-YaleCareers/job/HY-US-Greenville-NC-Headquarters/XMLNAME-2027-Summer-Accounting-Intern_R8650"
-  },
-  {
-   "abroad": false,
-   "board": "lever/bpmcpa",
-   "company": "BPM",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "lever/bpmcpa:3dbc6eca-234c-44c6-8dfb-6930e35869b8",
-   "kind": "firm",
-   "pay": "$29–33/hr",
-   "places": [
-    "San Jose, CA",
-    "San Francisco, CA"
-   ],
-   "posted": "2026-12-11",
-   "remote": false,
-   "seasons": [
-    "Winter 2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "Tax Intern (Winter 2027)- Part Time",
-   "url": "https://jobs.lever.co/bpmcpa/3dbc6eca-234c-44c6-8dfb-6930e35869b8"
-  },
-  {
-   "abroad": false,
-   "board": "lever/bpmcpa",
-   "company": "BPM",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "lever/bpmcpa:36c847d2-fd65-48d3-9e8b-17a251b617a9",
-   "kind": "firm",
-   "pay": "$29–33/hr",
-   "places": [
-    "San Jose, CA",
-    "San Francisco, CA"
-   ],
-   "posted": "2026-12-11",
-   "remote": false,
-   "seasons": [
-    "Winter 2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "Tax Intern (Winter 2027) - Full Time",
-   "url": "https://jobs.lever.co/bpmcpa/36c847d2-fd65-48d3-9e8b-17a251b617a9"
-  },
-  {
-   "abroad": false,
-   "board": "greenhouse/robinhood",
-   "company": "Robinhood",
-   "deadline": "2027-01-01",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:17:22Z",
-   "graduation": "Winter 2027 or Spring 2028",
-   "id": "greenhouse/robinhood:8475675",
-   "kind": "company",
-   "pay": "$29/hr",
-   "places": [
-    "Menlo Park, CA"
-   ],
-   "posted": "2026-12-11",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "Financial Reporting Intern (Summer 2027)",
-   "url": "https://boards.greenhouse.io/robinhood/jobs/8475675?t=gh_src=&gh_jid=8475675"
-  },
-  {
-   "abroad": false,
-   "board": "workday/cliftonlarsonallen.wd115/CLA",
-   "company": "CLA",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T16:58:50Z",
-   "graduation": "",
-   "id": "workday/cliftonlarsonallen.wd115/CLA:R17133",
-   "kind": "firm",
-   "more": "/job/Akron-OH/Tax-and-Audit-Intern---Winter-2028---Akron-Canton--OH_R17133",
-   "pay": "",
-   "places": [
-    "Akron, OH",
-    "Canton, OH"
-   ],
-   "posted": "2026-12-08",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "OH"
-   ],
-   "title": "Tax and Audit Intern - Winter 2028 - Akron/Canton, OH",
-   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Akron-OH/Tax-and-Audit-Intern---Winter-2028---Akron-Canton--OH_R17133"
-  },
-  {
-   "abroad": false,
-   "board": "workday/cliftonlarsonallen.wd115/CLA",
-   "company": "CLA",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T16:58:50Z",
-   "graduation": "",
-   "id": "workday/cliftonlarsonallen.wd115/CLA:R17025",
-   "kind": "firm",
-   "more": "/job/Maumee-OH/Tax-and-Audit-Intern---Winter-2028---Western-Ohio_R17025",
-   "pay": "",
-   "places": [
-    "Maumee, OH",
-    "Findlay, OH"
-   ],
-   "posted": "2026-12-08",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "OH"
-   ],
-   "title": "Tax and Audit Intern - Winter 2028 - Western Ohio",
-   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Maumee-OH/Tax-and-Audit-Intern---Winter-2028---Western-Ohio_R17025"
-  },
-  {
-   "abroad": false,
-   "board": "workday/cliftonlarsonallen.wd115/CLA",
-   "company": "CLA",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T16:58:50Z",
-   "graduation": "",
-   "id": "workday/cliftonlarsonallen.wd115/CLA:R16813-1",
-   "kind": "firm",
-   "more": "/job/Dixon-IL/Tax-Intern---Spring-2028---Dixon--IL_R16813-1",
-   "pay": "$25–35/hr",
-   "places": [
-    "Dixon, IL"
-   ],
-   "posted": "2026-12-08",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
+   "seasons": [],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "IL"
    ],
-   "title": "Tax Intern - Winter 2028 - Dixon, IL",
-   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Dixon-IL/Tax-Intern---Spring-2028---Dixon--IL_R16813-1"
+   "title": "Accounting Intern",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/strongpointpartners/jobs/5503896008"
   },
   {
    "abroad": false,
-   "board": "workday/cliftonlarsonallen.wd115/CLA",
-   "company": "CLA",
+   "also": [],
+   "board": "adp/ee890b7a-c9a4-4880-b61b-79abf60f096e",
+   "company": "Illinois Housing Development Authority",
    "deadline": "",
    "fields": [
-    "Tax"
+    "Audit"
    ],
-   "firstSeen": "2026-12-29T16:58:50Z",
+   "firstSeen": "2026-12-29T21:19:39Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/cliftonlarsonallen.wd115/CLA:R16808-1",
-   "kind": "firm",
-   "more": "/job/Bloomington-IL/Tax-Intern---Spring-2028---Bloomington-Champaign-Peoria--IL_R16808-1",
-   "pay": "$25–35/hr",
+   "id": "adp/ee890b7a-c9a4-4880-b61b-79abf60f096e:9200948409474_85",
+   "kind": "company",
+   "more": "9200948409474_85",
+   "pay": "$18–20/hr",
    "places": [
-    "Bloomington, IL",
-    "Champaign, IL",
-    "Peoria, IL"
+    "Chicago, IL"
    ],
-   "posted": "2026-12-08",
+   "posted": "2026-12-04",
    "read": true,
-   "remote": false,
    "seasons": [
-    "Winter 2028"
+    "Summer 2027"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "IL"
    ],
-   "title": "Tax Intern - Winter 2028 - Bloomington/Champaign/Peoria, IL",
-   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Bloomington-IL/Tax-Intern---Spring-2028---Bloomington-Champaign-Peoria--IL_R16808-1"
+   "title": "Internal Audit Intern",
+   "topic": "accounting",
+   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ee890b7a-c9a4-4880-b61b-79abf60f096e&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=526653"
   },
   {
    "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Tax"
+   "areas": [
+    "boston"
    ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:13963",
-   "kind": "firm",
-   "more": "13963",
-   "pay": "$32–45/hr",
-   "places": [
-    "Dallas, TX"
-   ],
-   "posted": "2026-12-08",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2028"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Tax Intern, International Tax Services - Summer 2028 (Dallas)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/13963"
-  },
-  {
-   "abroad": false,
-   "board": "greenhouse/biomedrealty",
-   "company": "BioMed Realty",
-   "deadline": "2027-01-08",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:17:22Z",
-   "graduation": "",
-   "id": "greenhouse/biomedrealty:4734089006",
-   "kind": "company",
-   "pay": "$21–30/hr",
-   "places": [
-    "San Diego, CA"
-   ],
-   "posted": "2026-12-07",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "Internship - Operating Accounting, San Diego (Summer 2027)",
-   "url": "https://job-boards.greenhouse.io/biomedrealty/jobs/4734089006"
-  },
-  {
-   "abroad": false,
-   "board": "greenhouse/biomedrealty",
-   "company": "BioMed Realty",
-   "deadline": "2027-01-08",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:17:22Z",
-   "graduation": "",
-   "id": "greenhouse/biomedrealty:4734087006",
-   "kind": "company",
-   "pay": "$21–30/hr",
-   "places": [
-    "San Diego, CA"
-   ],
-   "posted": "2026-12-07",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "Internship - Construction Accounting, San Diego (Summer 2027)",
-   "url": "https://job-boards.greenhouse.io/biomedrealty/jobs/4734087006"
-  },
-  {
-   "abroad": false,
-   "board": "greenhouse/biomedrealty",
-   "company": "BioMed Realty",
-   "deadline": "2027-01-08",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:17:22Z",
-   "graduation": "",
-   "id": "greenhouse/biomedrealty:4734084006",
-   "kind": "company",
-   "pay": "$21–30/hr",
-   "places": [
-    "San Diego, CA"
-   ],
-   "posted": "2026-12-07",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "Internship - Corporate Accounting, San Diego (Summer 2027)",
-   "url": "https://job-boards.greenhouse.io/biomedrealty/jobs/4734084006"
-  },
-  {
-   "abroad": false,
-   "board": "workday/marmon.wd501/Marmon_Internships",
-   "company": "Marmon",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:12:05Z",
-   "graduation": "",
-   "id": "workday/marmon.wd501/Marmon_Internships:JR0000047391",
-   "kind": "company",
-   "more": "/job/Hartselle-AL/Finance-and-Accounting-Intern_JR0000047391",
-   "pay": "$20–24/hr",
-   "places": [
-    "Hartselle, AL"
-   ],
-   "posted": "2026-12-04",
-   "read": true,
-   "remote": false,
-   "seasons": [],
-   "states": [
-    "AL"
-   ],
-   "title": "Finance and Accounting Intern",
-   "url": "https://marmon.wd501.myworkdayjobs.com/Marmon_Internships/job/Hartselle-AL/Finance-and-Accounting-Intern_JR0000047391"
-  },
-  {
-   "abroad": false,
-   "board": "workday/marmon.wd501/Marmon_Internships",
-   "company": "Marmon",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:12:05Z",
-   "graduation": "",
-   "id": "workday/marmon.wd501/Marmon_Internships:JR0000047372-2",
-   "kind": "company",
-   "more": "/job/Saddle-Brook-NJ/Finance-Systems---Accounts-Payable-Automation-Intern_JR0000047372-2",
-   "pay": "$20–24/hr",
-   "places": [
-    "Saddle Brook, NJ"
-   ],
-   "posted": "2026-12-04",
-   "read": true,
-   "remote": false,
-   "seasons": [],
-   "states": [
-    "NJ"
-   ],
-   "title": "Finance Systems & Accounts Payable Automation Intern",
-   "url": "https://marmon.wd501.myworkdayjobs.com/Marmon_Internships/job/Saddle-Brook-NJ/Finance-Systems---Accounts-Payable-Automation-Intern_JR0000047372-2"
-  },
-  {
-   "abroad": false,
    "board": "workday/vrtx.wd501/vertex_careers",
-   "company": "Vertex",
+   "company": "Vertex Pharmaceuticals",
    "deadline": "2027-01-15",
    "fields": [
     "Tax"
    ],
    "firstSeen": "2026-12-29T17:06:56Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/vrtx.wd501/vertex_careers:REQ-31400-1",
    "kind": "company",
@@ -2132,100 +1550,151 @@
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
    "states": [
     "MA"
    ],
    "title": "Summer 2027 Intern, Tax Department",
+   "topic": "accounting",
    "url": "https://vrtx.wd501.myworkdayjobs.com/vertex_careers/job/Boston-MA/Summer-2027-Intern--Tax-Department_REQ-31400-1"
   },
   {
    "abroad": false,
-   "board": "workday/eisneramper.wd1/EisnerAmperEarlyCareers",
-   "company": "EisnerAmper",
+   "asks": true,
+   "board": "workday/iheartmedia.wd5/External_iHM",
+   "company": "iHeartMedia",
    "deadline": "",
    "fields": [
-    "Tax"
+    "Finance"
    ],
-   "firstSeen": "2026-12-29T16:58:20Z",
-   "graduation": "Dec 2028 – Sep 2029",
-   "id": "workday/eisneramper.wd1/EisnerAmperEarlyCareers:Req-9326",
-   "kind": "firm",
-   "more": "/job/Birmingham/XMLNAME-2028-Tax-Winter-Intern---Affordable-Housing_Req-9326",
+   "firstSeen": "2026-12-29T20:45:03Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/iheartmedia.wd5/External_iHM:Req39813-3",
+   "kind": "company",
+   "more": "/job/New-York-NY-55th-St/Finance-Intern_Req39813-3",
+   "partial": true,
    "pay": "",
    "places": [
-    "Birmingham, AL"
-   ],
-   "posted": "2026-12-02",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "AL"
-   ],
-   "title": "2028 Tax Winter Intern – Affordable Housing",
-   "url": "https://eisneramper.wd1.myworkdayjobs.com/EisnerAmperEarlyCareers/job/Birmingham/XMLNAME-2028-Tax-Winter-Intern---Affordable-Housing_Req-9326"
-  },
-  {
-   "abroad": false,
-   "board": "greenhouse/tactilemedical",
-   "company": "Tactile Medical",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:17:23Z",
-   "graduation": "",
-   "id": "greenhouse/tactilemedical:4528752009",
-   "kind": "company",
-   "pay": "$24/hr",
-   "places": [
-    "Minneapolis, MN"
-   ],
-   "posted": "2026-12-02",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "MN"
-   ],
-   "title": "Accounting Intern",
-   "url": "https://job-boards.greenhouse.io/tactilemedical/jobs/4528752009"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Audit",
-    "Advisory"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:13972",
-   "kind": "firm",
-   "more": "13972",
-   "pay": "$32–45/hr",
-   "places": [
-    "San Jose, CA"
+    "New York City, NY"
    ],
    "posted": "2026-12-01",
    "read": true,
-   "remote": false,
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
-    "CA"
+    "NY"
    ],
-   "title": "Assurance Intern, Technology Risk Assurance - Summer 2027 (San Jose)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/13972"
+   "title": "Finance Intern",
+   "topic": "finance",
+   "url": "https://iheartmedia.wd5.myworkdayjobs.com/External_iHM/job/New-York-NY-55th-St/Finance-Intern_Req39813-3"
   },
   {
    "abroad": false,
+   "also": [],
+   "board": "kpmg/www.kpmguscareers.com",
+   "company": "KPMG",
+   "deadline": "2026-12-31",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T20:02:08Z",
+   "gpa": "3.0 preferred",
+   "graduates": [
+    "2028-11",
+    "2029-09"
+   ],
+   "graduation": "Nov 2028 – Sep 2029",
+   "id": "kpmg/www.kpmguscareers.com:137240",
+   "kind": "firm",
+   "more": "https://www.kpmguscareers.com/jobdetail/?jobId=137240",
+   "pay": "",
+   "places": [
+    "New York City, NY",
+    "Atlanta, GA",
+    "Columbus, OH",
+    "Detroit, MI",
+    "Santa Clara, CA"
+   ],
+   "posted": "2026-12-01",
+   "read": true,
+   "seasons": [
+    "Summer 2028"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "CA",
+    "GA",
+    "MI",
+    "NY",
+    "OH"
+   ],
+   "title": "Audit Intern, Japanese Practice | Multiple Locations Summer 2028",
+   "topic": "accounting",
+   "url": "https://www.kpmguscareers.com/jobdetail/?jobId=137240"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "asks": true,
+   "board": "greenhouse/robinhood",
+   "company": "Robinhood",
+   "deadline": "2027-01-01",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T20:02:09Z",
+   "gpa": "",
+   "graduates": [
+    "2027-01",
+    "2028-06"
+   ],
+   "graduation": "Winter 2027 or Spring 2028",
+   "id": "greenhouse/robinhood:8430220",
+   "kind": "company",
+   "listed": "2027-01-01",
+   "more": "8430220",
+   "pay": "$29/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-01",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Financial Analyst Intern (Summer 2027)",
+   "topic": "finance",
+   "url": "https://boards.greenhouse.io/robinhood/jobs/8430220?t=gh_src=&gh_jid=8430220"
+  },
+  {
+   "abroad": false,
+   "also": [
+    "Chicago, IL"
+   ],
    "board": "greenhouse/robinhood",
    "company": "Robinhood",
    "deadline": "2027-01-01",
@@ -2233,195 +1702,154 @@
     "Audit"
    ],
    "firstSeen": "2026-12-29T17:17:22Z",
+   "gpa": "",
+   "graduates": [
+    "2027-01",
+    "2028-09"
+   ],
    "graduation": "Winter 2027 or Summer 2028",
    "id": "greenhouse/robinhood:8412547",
    "kind": "company",
-   "pay": "$29–33/hr",
+   "listed": "2027-01-01",
+   "more": "8412547",
+   "pay": "$29/hr",
    "places": [
     "Chicago, IL",
     "Menlo Park, CA"
    ],
    "posted": "2026-12-01",
+   "read": true,
    "remote": false,
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "CA",
     "IL"
    ],
    "title": "Internal Audit Intern (Summer 2027)",
+   "topic": "accounting",
    "url": "https://boards.greenhouse.io/robinhood/jobs/8412547?t=gh_src=&gh_jid=8412547"
   },
   {
    "abroad": false,
-   "board": "greenhouse/machinifyinc",
-   "company": "Machinify",
+   "also": [],
+   "board": "adp/21b5e71b-5e64-4d33-b8de-26ea145e664a",
+   "company": "BetaNXT",
    "deadline": "",
    "fields": [
-    "Accounting"
+    "Audit",
+    "Advisory"
    ],
-   "firstSeen": "2026-12-29T17:17:22Z",
+   "firstSeen": "2026-12-29T21:19:32Z",
+   "gpa": "2.5 or higher",
+   "graduates": [],
    "graduation": "",
-   "id": "greenhouse/machinifyinc:4526198009",
+   "id": "adp/21b5e71b-5e64-4d33-b8de-26ea145e664a:9200856170953_14",
    "kind": "company",
-   "pay": "$22/hr",
+   "more": "9200856170953_14",
+   "pay": "$25/hr",
    "places": [
-    "United States"
+    "New York City, NY"
    ],
-   "posted": "2026-12-01",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [],
-   "title": "Finance and Accounting Internship - Summer of 2027",
-   "url": "https://job-boards.greenhouse.io/machinifyinc/jobs/4526198009"
-  },
-  {
-   "abroad": false,
-   "board": "ultipro/recruiting2.ultipro.com/WEA1003WEAV/JobBoard/6cc904ea-2cf8-4e29-8d2e-f318837bd1db",
-   "company": "Weaver",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:17:20Z",
-   "graduation": "",
-   "id": "ultipro/recruiting2.ultipro.com/WEA1003WEAV/JobBoard/6cc904ea-2cf8-4e29-8d2e-f318837bd1db:35b1442f-8515-4105-a428-9ec0d8b6a566",
-   "kind": "firm",
-   "pay": "",
-   "places": [
-    "Midland, TX"
-   ],
-   "posted": "2026-11-30",
-   "remote": false,
-   "seasons": [
-    "Spring 2027"
-   ],
+   "posted": "2026-11-27",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
-    "TX"
+    "NY"
    ],
-   "title": "Audit Intern - Spring 2027 - Midland, TX",
-   "url": "https://recruiting2.ultipro.com/WEA1003WEAV/JobBoard/6cc904ea-2cf8-4e29-8d2e-f318837bd1db/OpportunityDetail?opportunityId=35b1442f-8515-4105-a428-9ec0d8b6a566"
+   "title": "Intern, Enterprise Risk & Audit",
+   "topic": "accounting",
+   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=21b5e71b-5e64-4d33-b8de-26ea145e664a&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=624271"
   },
   {
    "abroad": false,
-   "board": "greenhouse/tjtinterns",
-   "company": "Thomas, Judy & Tucker",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:17:18Z",
-   "graduation": "",
-   "id": "greenhouse/tjtinterns:5261300007",
-   "kind": "firm",
-   "pay": "",
-   "places": [
-    "Raleigh, NC"
-   ],
-   "posted": "2026-11-30",
-   "remote": false,
-   "seasons": [
-    "2028"
-   ],
-   "states": [
-    "NC"
-   ],
-   "title": "2028 Audit Internship - Full Time",
-   "url": "https://job-boards.greenhouse.io/tjtinterns/jobs/5261300007"
-  },
-  {
-   "abroad": false,
-   "board": "greenhouse/tjtinterns",
-   "company": "Thomas, Judy & Tucker",
+   "also": [],
+   "board": "oracle/hcxs.fa.us2.oraclecloud.com/CX_1",
+   "company": "Kroll",
    "deadline": "",
    "fields": [
     "Tax"
    ],
-   "firstSeen": "2026-12-29T17:17:18Z",
-   "graduation": "",
-   "id": "greenhouse/tjtinterns:5163436007",
+   "firstSeen": "2026-12-29T20:20:56Z",
+   "gpa": "3.2 or higher",
+   "graduates": [
+    "2027-12",
+    "2028-07"
+   ],
+   "graduation": "Dec 2027 – Jul 2028",
+   "id": "oracle/hcxs.fa.us2.oraclecloud.com/CX_1:21015487",
    "kind": "firm",
-   "pay": "",
+   "more": "21015487",
+   "pay": "$20–35/hr",
    "places": [
-    "Durham, NC",
-    "Greenville, NC",
-    "Raleigh, NC",
-    "Wilmington, NC"
+    "Boston, MA"
    ],
-   "posted": "2026-11-30",
-   "remote": false,
-   "seasons": [
-    "2028"
-   ],
+   "posted": "2026-11-24",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
    "states": [
-    "NC"
+    "MA"
    ],
-   "title": "2028 Tax Internship - Full Time",
-   "url": "https://job-boards.greenhouse.io/tjtinterns/jobs/5163436007"
+   "title": "Intern, Transfer Pricing",
+   "topic": "accounting",
+   "url": "https://hcxs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/21015487"
   },
   {
    "abroad": false,
-   "board": "greenhouse/opensesame",
-   "company": "OpenSesame",
-   "deadline": "2027-02-14",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:17:22Z",
-   "graduation": "",
-   "id": "greenhouse/opensesame:8418223",
-   "kind": "company",
-   "pay": "$20/hr",
-   "places": [
-    "Remote"
-   ],
-   "posted": "2026-11-25",
-   "remote": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [],
-   "title": "Accounting & Finance Internship - Summer 2027",
-   "url": "https://boards.greenhouse.io/opensesame/jobs/8418223?gh_jid=8418223"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebxr.fa.us2.oraclecloud.com/CX_1",
-   "company": "DTCC",
+   "also": [],
+   "board": "lever/harrisonst",
+   "company": "Harrison Street",
    "deadline": "",
    "fields": [
     "Accounting"
    ],
-   "firstSeen": "2026-12-29T17:17:22Z",
+   "firstSeen": "2026-12-29T21:19:35Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "oracle/ebxr.fa.us2.oraclecloud.com/CX_1:214471",
+   "id": "lever/harrisonst:270f8c23-2116-4be7-87d2-1c5d16be42e7",
    "kind": "company",
-   "more": "214471",
-   "pay": "$27–40/hr",
+   "pay": "",
    "places": [
-    "Tampa, FL",
-    "Jersey City, NJ",
-    "Dallas, TX"
+    "Chicago, IL"
    ],
-   "posted": "2026-11-24",
-   "read": true,
-   "remote": false,
+   "posted": "2026-11-23",
    "seasons": [
-    "2027"
+    "Summer 2027"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
-    "FL",
-    "NJ",
-    "TX"
+    "IL"
    ],
-   "title": "Accounting Intern [2027 Internship Program]",
-   "url": "https://ebxr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/214471"
+   "title": "Summer 2027 Accounting Intern",
+   "topic": "accounting",
+   "url": "https://jobs.lever.co/harrisonst/270f8c23-2116-4be7-87d2-1c5d16be42e7"
   },
   {
    "abroad": false,
+   "areas": [
+    "boston"
+   ],
    "board": "workday/wattswater.wd5/Intern-External",
    "company": "Watts Water",
    "deadline": "",
@@ -2429,6 +1857,8 @@
     "Audit"
    ],
    "firstSeen": "2026-12-29T17:51:53Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/wattswater.wd5/Intern-External:10017949",
    "kind": "company",
@@ -2443,97 +1873,25 @@
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "boston": [
+     "North Andover, MA"
+    ]
+   },
    "states": [
     "MA"
    ],
    "title": "Internal Audit Intern, Summer 2027",
+   "topic": "accounting",
    "url": "https://wattswater.wd5.myworkdayjobs.com/Intern-External/job/North-Andover-MA/Internal-Audit-Intern--Summer-2027_10017949"
   },
   {
    "abroad": false,
-   "board": "workday/sorren.wd12/US",
-   "company": "Sorren",
-   "deadline": "",
-   "fields": [
-    "Tax"
+   "areas": [
+    "boston",
+    "nyc",
+    "chicago"
    ],
-   "firstSeen": "2026-12-29T17:03:11Z",
-   "graduation": "",
-   "id": "workday/sorren.wd12/US:JR100845",
-   "kind": "firm",
-   "more": "/job/Portsmouth-NH/Tax-Intern_JR100845",
-   "pay": "",
-   "places": [
-    "Portsmouth, NH"
-   ],
-   "posted": "2026-11-20",
-   "read": true,
-   "remote": false,
-   "seasons": [],
-   "states": [
-    "NH"
-   ],
-   "title": "Tax Intern",
-   "url": "https://sorren.wd12.myworkdayjobs.com/US/job/Portsmouth-NH/Tax-Intern_JR100845"
-  },
-  {
-   "abroad": false,
-   "board": "greenhouse/fanaticscollectibles",
-   "company": "Fanatics Collectibles",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:17:22Z",
-   "graduation": "",
-   "id": "greenhouse/fanaticscollectibles:4515586009",
-   "kind": "company",
-   "pay": "$27/hr",
-   "places": [
-    "Los Angeles, CA"
-   ],
-   "posted": "2026-11-20",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "Summer 2027 Intern - Accounting & Finance Automation Intern",
-   "url": "https://job-boards.greenhouse.io/fanaticscollectibles/jobs/4515586009"
-  },
-  {
-   "abroad": false,
-   "board": "workday/jll.wd1/jllcareers",
-   "company": "JLL",
-   "deadline": "2027-01-18",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:11:16Z",
-   "graduation": "",
-   "id": "workday/jll.wd1/jllcareers:REQ547122",
-   "kind": "company",
-   "more": "/job/Westmont-IL/Accounting-Summer-2027-Internship---Westmont--IL_REQ547122",
-   "pay": "",
-   "places": [
-    "Westmont, IL"
-   ],
-   "posted": "2026-11-18",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "IL"
-   ],
-   "title": "Accounting Summer 2027 Internship - Westmont, IL",
-   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Westmont-IL/Accounting-Summer-2027-Internship---Westmont--IL_REQ547122"
-  },
-  {
-   "abroad": false,
    "board": "workday/withum.wd108/CR_Career_Site",
    "company": "Withum",
    "deadline": "",
@@ -2541,30 +1899,32 @@
     "Audit"
    ],
    "firstSeen": "2026-12-29T16:54:32Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/withum.wd108/CR_Career_Site:JR-100328",
    "kind": "firm",
    "more": "/job/Princeton/Audit-Spring-Internship-2027_JR-100328",
    "pay": "$25–38/hr",
    "places": [
-    "Princeton, NJ",
-    "Boca Raton, FL",
     "Braintree, MA",
     "Boston, MA",
+    "Burlington, MA",
+    "New York City, NY",
+    "Chicago, IL",
+    "Princeton, NJ",
+    "Boca Raton, FL",
     "Providence, RI",
     "Irvine, CA",
     "Holmdel, NJ",
     "Los Angeles, CA",
-    "New York City, NY",
     "Philadelphia, PA",
     "Carlsbad, CA",
     "San Francisco, CA",
     "San Ramon, CA",
     "Portland, OR",
-    "Burlington, MA",
     "Seattle, WA",
     "Whippany, NJ",
-    "Chicago, IL",
     "East Brunswick, NJ"
    ],
    "posted": "2026-11-17",
@@ -2573,6 +1933,19 @@
    "seasons": [
     "Spring 2027"
    ],
+   "spots": {
+    "boston": [
+     "Braintree, MA",
+     "Boston, MA",
+     "Burlington, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "CA",
     "FL",
@@ -2586,39 +1959,52 @@
     "WA"
    ],
    "title": "Audit Spring Internship 2027",
+   "topic": "accounting",
    "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Audit-Spring-Internship-2027_JR-100328"
   },
   {
    "abroad": false,
-   "board": "workday/eisneramper.wd1/EisnerAmperEarlyCareers",
-   "company": "EisnerAmper",
-   "deadline": "",
+   "also": [],
+   "board": "talnet/cohnreznick.tal.net/vx/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/2/feed",
+   "company": "CohnReznick",
+   "deadline": "2027-03-01",
    "fields": [
-    "Tax"
+    "Advisory"
    ],
-   "firstSeen": "2026-12-29T16:58:20Z",
-   "graduation": "Dec 2027 – Sep 2028",
-   "id": "workday/eisneramper.wd1/EisnerAmperEarlyCareers:Req-8584",
+   "firstSeen": "2026-12-29T20:21:04Z",
+   "gpa": "3.2 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "talnet/cohnreznick.tal.net/vx/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/2/feed:10277",
    "kind": "firm",
-   "more": "/job/San-Francisco/XMLNAME-2027-Tax-Summer-Intern---Private-Client-Services--PCS-_Req-8584",
-   "pay": "",
+   "listed": "2027-03-01",
+   "more": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10277-CFO-Advisory-Summer-2027-Internship-New-York-NY/en-GB",
+   "pay": "$38/hr",
    "places": [
-    "San Francisco, CA"
+    "New York City, NY"
    ],
    "posted": "2026-11-17",
    "read": true,
-   "remote": false,
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
-    "CA"
+    "NY"
    ],
-   "title": "2027 Tax Summer Intern - Private Client Services (PCS)",
-   "url": "https://eisneramper.wd1.myworkdayjobs.com/EisnerAmperEarlyCareers/job/San-Francisco/XMLNAME-2027-Tax-Summer-Intern---Private-Client-Services--PCS-_Req-8584"
+   "title": "CFO Advisory Summer 2027 Internship – New York, NY",
+   "topic": "accounting",
+   "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10277-CFO-Advisory-Summer-2027-Internship-New-York-NY/en-GB"
   },
   {
    "abroad": false,
+   "areas": [
+    "chicago"
+   ],
    "board": "workday/transunion.wd5/TransUnion",
    "company": "TransUnion",
    "deadline": "",
@@ -2626,6 +2012,8 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T17:17:36Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/transunion.wd5/TransUnion:19043080",
    "kind": "company",
@@ -2640,43 +2028,58 @@
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "IL"
    ],
    "title": "Accounting Internship - Summer 2027",
+   "topic": "accounting",
    "url": "https://transunion.wd5.myworkdayjobs.com/TransUnion/job/Chicago-Illinois/Accounting-Internship---Summer-2027_19043080"
   },
   {
    "abroad": false,
-   "board": "workday/ryan.wd1/RyanCareers",
-   "company": "Ryan",
+   "also": [],
+   "board": "greenhouse/iconiqhandshake",
+   "company": "ICONIQ Capital",
    "deadline": "",
    "fields": [
     "Tax"
    ],
-   "firstSeen": "2026-12-29T20:49:51Z",
+   "firstSeen": "2026-12-29T20:02:09Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/ryan.wd1/RyanCareers:R0020746-1",
-   "kind": "firm",
-   "more": "/job/Sacramento/Summer-2027-Intern--Real-Property-Tax_R0020746-1",
-   "pay": "$23.70–27.50/hr",
+   "id": "greenhouse/iconiqhandshake:8391969",
+   "kind": "company",
+   "more": "8391969",
+   "pay": "$45/hr",
    "places": [
-    "Sacramento, CA"
+    "New York City, NY"
    ],
-   "posted": "2026-11-16",
+   "posted": "2026-11-15",
    "read": true,
-   "remote": false,
    "seasons": [
-    "Summer 2027"
+    "2027"
    ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
-    "CA"
+    "NY"
    ],
-   "title": "Summer 2027 Intern, Real Property Tax",
-   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Sacramento/Summer-2027-Intern--Real-Property-Tax_R0020746-1"
+   "title": "2027 Tax Intern",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/iconiqhandshake/jobs/8391969"
   },
   {
    "abroad": false,
+   "also": [],
    "board": "greenhouse/fanaticscollectibles",
    "company": "Fanatics Collectibles",
    "deadline": "",
@@ -2684,26 +2087,39 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T17:17:22Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "greenhouse/fanaticscollectibles:4507797009",
    "kind": "company",
+   "more": "4507797009",
    "pay": "$27/hr",
    "places": [
-    "New York, NY"
+    "New York City, NY"
    ],
    "posted": "2026-11-15",
+   "read": true,
    "remote": false,
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "NY"
    ],
    "title": "Summer 2027 Internship - Accounting & Controllership Intern",
+   "topic": "accounting",
    "url": "https://job-boards.greenhouse.io/fanaticscollectibles/jobs/4507797009"
   },
   {
    "abroad": false,
+   "areas": [
+    "boston"
+   ],
    "board": "workday/ptc.wd1/ptc",
    "company": "PTC",
    "deadline": "",
@@ -2711,6 +2127,8 @@
     "Audit"
    ],
    "firstSeen": "2026-12-29T17:07:39Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/ptc.wd1/ptc:JR113082",
    "kind": "company",
@@ -2725,14 +2143,60 @@
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
    "states": [
     "MA"
    ],
    "title": "IT Internal Audit Intern (Summer 2027)",
+   "topic": "accounting",
    "url": "https://ptc.wd1.myworkdayjobs.com/ptc/job/Boston-MA-USA/Internal-Audit-Intern--Summer-2027-_JR113082"
   },
   {
    "abroad": false,
+   "also": [],
+   "asks": true,
+   "board": "lever/duetti",
+   "company": "Duetti",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T20:02:19Z",
+   "gpa": "",
+   "graduates": [
+    "2028-01",
+    "2028-12"
+   ],
+   "graduation": "2028",
+   "id": "lever/duetti:aee1e9fa-c54c-4d49-8da2-1c522ca7e7ba",
+   "kind": "company",
+   "pay": "$48–58k/yr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-11-13",
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "2027 Summer Internship - Finance",
+   "topic": "finance",
+   "url": "https://jobs.lever.co/duetti/aee1e9fa-c54c-4d49-8da2-1c522ca7e7ba"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "greenhouse/schonfeld",
    "company": "Schonfeld",
    "deadline": "",
@@ -2740,113 +2204,378 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T17:17:22Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "greenhouse/schonfeld:8171705",
    "kind": "company",
+   "more": "8171705",
    "pay": "$100–115k/yr",
    "places": [
-    "New York, NY"
+    "New York City, NY"
    ],
    "posted": "2026-11-13",
+   "read": true,
    "remote": false,
    "seasons": [
     "2027"
    ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "NY"
    ],
    "title": "2027 Compensation Accounting Intern",
+   "topic": "accounting",
    "url": "https://job-boards.greenhouse.io/schonfeld/jobs/8171705"
   },
   {
    "abroad": false,
-   "board": "workday/signetjewelers.wd1/signetcorporatecareers",
-   "company": "Signet Jewelers",
+   "also": [],
+   "board": "greenhouse/iconiqhandshake",
+   "company": "ICONIQ Capital",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:02:09Z",
+   "gpa": "",
+   "graduates": [
+    "2028-03",
+    "2028-06"
+   ],
+   "graduation": "Spring 2028",
+   "id": "greenhouse/iconiqhandshake:8386627",
+   "kind": "company",
+   "more": "8386627",
+   "pay": "$45/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-11-13",
+   "read": true,
+   "seasons": [
+    "2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "2027 Fund Accounting Intern",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/iconiqhandshake/jobs/8386627"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "taleo/aarcorp.taleo.net/aar_mobile/10100010609",
+   "company": "AAR",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T21:20:22Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "taleo/aarcorp.taleo.net/aar_mobile/10100010609:18991",
+   "kind": "company",
+   "more": "https://aarcorp.taleo.net/careersection/aar_mobile/jobdetail.ftl?job=18991&lang=en",
+   "pay": "$22/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-11-12",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "Accounting Intern",
+   "topic": "accounting",
+   "url": "https://aarcorp.taleo.net/careersection/aar_mobile/jobdetail.ftl?job=18991&lang=en"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "taleo/massanf.taleo.net/ex/101430233",
+   "company": "Commonwealth of Massachusetts",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:20:58Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "taleo/massanf.taleo.net/ex/101430233:260007UM",
+   "kind": "company",
+   "more": "https://massanf.taleo.net/careersection/ex/jobdetail.ftl?job=260007UM&lang=en",
+   "pay": "$20–25/hr",
+   "places": [
+    "Boston, MA"
+   ],
+   "posted": "2026-11-10",
+   "read": true,
+   "seasons": [
+    "Spring 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "District Six Accounting Co-op Spring 2027",
+   "topic": "accounting",
+   "url": "https://massanf.taleo.net/careersection/ex/jobdetail.ftl?job=260007UM&lang=en"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "talnet/cohnreznick.tal.net/vx/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/2/feed",
+   "company": "CohnReznick",
+   "deadline": "2027-03-01",
+   "fields": [
+    "Advisory"
+   ],
+   "firstSeen": "2026-12-29T20:21:04Z",
+   "gpa": "3.2 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "talnet/cohnreznick.tal.net/vx/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/2/feed:10214",
+   "kind": "firm",
+   "listed": "2027-03-01",
+   "more": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10214-Valuation-Advisory-Services-VAS-Summer-2027-Internship-Chicago-IL-New-York-NY-Bethesda-MD/en-GB",
+   "pay": "$34–36/hr",
+   "places": [
+    "New York City, NY",
+    "Chicago, IL",
+    "Bethesda"
+   ],
+   "posted": "2026-11-07",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "IL",
+    "NY"
+   ],
+   "title": "Valuation Advisory Services - VAS Summer 2027 Internship – Chicago, IL, New York, NY & Bethesda, MD",
+   "topic": "accounting",
+   "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10214-Valuation-Advisory-Services-VAS-Summer-2027-Internship-Chicago-IL-New-York-NY-Bethesda-MD/en-GB"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "talnet/cohnreznick.tal.net/vx/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/2/feed",
+   "company": "CohnReznick",
+   "deadline": "2027-03-01",
+   "fields": [
+    "Advisory"
+   ],
+   "firstSeen": "2026-12-29T20:21:04Z",
+   "gpa": "3.2 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "talnet/cohnreznick.tal.net/vx/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/2/feed:10218",
+   "kind": "firm",
+   "listed": "2027-03-01",
+   "more": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10218-Restructuring-and-Dispute-Resolution-Advisory-Services-RDR-Summer-2027-Internship-New-York-NY/en-GB",
+   "pay": "$36/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-11-05",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Restructuring and Dispute Resolution Advisory Services - RDR Summer 2027 Internship – New York, NY",
+   "topic": "accounting",
+   "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10218-Restructuring-and-Dispute-Resolution-Advisory-Services-RDR-Summer-2027-Internship-New-York-NY/en-GB"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "talnet/cohnreznick.tal.net/vx/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/2/feed",
+   "company": "CohnReznick",
+   "deadline": "2027-03-01",
+   "fields": [
+    "Advisory"
+   ],
+   "firstSeen": "2026-12-29T20:21:04Z",
+   "gpa": "3.2 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "talnet/cohnreznick.tal.net/vx/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/2/feed:10215",
+   "kind": "firm",
+   "listed": "2027-03-01",
+   "more": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10215-Transaction-Advisory-Services-TAS-Summer-2027-Internship-New-York-NY/en-GB",
+   "pay": "$38/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-11-05",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Transaction Advisory Services - TAS Summer 2027 Internship – New York, NY",
+   "topic": "accounting",
+   "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10215-Transaction-Advisory-Services-TAS-Summer-2027-Internship-New-York-NY/en-GB"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "ashby/blockhouse",
+   "company": "Blockhouse",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:02:06Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "ashby/blockhouse:ffd954f2-ab2d-4a88-a15b-d77dfa05839a",
+   "kind": "company",
+   "pay": "",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-11-05",
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Accounting Intern",
+   "topic": "accounting",
+   "url": "https://jobs.ashbyhq.com/blockhouse/ffd954f2-ab2d-4a88-a15b-d77dfa05839a"
+  },
+  {
+   "abroad": false,
+   "board": "workday/vialto.wd107/VialtoExternalCareers",
+   "company": "Vialto Partners",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T20:30:34Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/vialto.wd107/VialtoExternalCareers:REQ908942",
+   "kind": "firm",
+   "more": "/job/Chicago/Vialto-Private-Tax---Winter-Intern--Chicago_REQ908942",
+   "pay": "$23.56–32.10/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-11-02",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "Vialto Private Tax - Winter Intern- Chicago",
+   "topic": "accounting",
+   "url": "https://vialto.wd107.myworkdayjobs.com/VialtoExternalCareers/job/Chicago/Vialto-Private-Tax---Winter-Intern--Chicago_REQ908942"
+  },
+  {
+   "abroad": false,
+   "board": "workday/hcsc.wd1/HCSC_External",
+   "company": "HCSC",
    "deadline": "",
    "fields": [
     "Audit"
    ],
-   "firstSeen": "2026-12-29T20:24:10Z",
-   "graduation": "",
-   "id": "workday/signetjewelers.wd1/signetcorporatecareers:84365",
+   "firstSeen": "2026-12-29T20:43:51Z",
+   "gpa": "3.0 or higher",
+   "graduates": [
+    "2027-12",
+    "2028-06"
+   ],
+   "graduation": "Dec 2027 – Jun 2028",
+   "id": "workday/hcsc.wd1/HCSC_External:R0059488",
    "kind": "company",
-   "more": "/job/Support-Center---Akron-OH/Internal-Audit-Intern--Hybrid-_REQ_84365",
-   "pay": "$19–20/hr",
+   "more": "/job/IL---Chicago/Early-Careers---Internal-Auditor-Intern_R0059488",
+   "partial": true,
+   "pay": "$19.13–34.17/hr",
    "places": [
-    "Support Center, OH"
+    "Chicago, IL"
    ],
-   "posted": "2026-11-03",
+   "posted": "2026-10-29",
    "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
+   "seasons": [],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
-    "OH"
+    "IL"
    ],
-   "title": "Internal Audit Intern (Hybrid)",
-   "url": "https://signetjewelers.wd1.myworkdayjobs.com/signetcorporatecareers/job/Support-Center---Akron-OH/Internal-Audit-Intern--Hybrid-_REQ_84365"
+   "title": "Early Careers - Internal Auditor Intern",
+   "topic": "accounting",
+   "url": "https://hcsc.wd1.myworkdayjobs.com/HCSC_External/job/IL---Chicago/Early-Careers---Internal-Auditor-Intern_R0059488"
   },
   {
    "abroad": false,
-   "board": "workday/hec.wd5/hilcorp_energy_company",
-   "company": "Hilcorp",
-   "deadline": "",
-   "fields": [
-    "Tax"
+   "areas": [
+    "nyc"
    ],
-   "firstSeen": "2026-12-29T21:15:49Z",
-   "graduation": "",
-   "id": "workday/hec.wd5/hilcorp_energy_company:R006520-1",
-   "kind": "company",
-   "more": "/job/Houston-TX/I-26136---Tax-Intern---Summer-2027_R006520-1",
-   "pay": "",
-   "places": [
-    "Houston, TX"
-   ],
-   "posted": "2026-11-03",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "I-26136 - Tax Intern - Summer 2027",
-   "url": "https://hec.wd5.myworkdayjobs.com/hilcorp_energy_company/job/Houston-TX/I-26136---Tax-Intern---Summer-2027_R006520-1"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:13832",
-   "kind": "firm",
-   "more": "13832",
-   "pay": "$32–45/hr",
-   "places": [
-    "Dallas, TX"
-   ],
-   "posted": "2026-11-03",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Tax Intern, Transfer Pricing - Summer 2027 (Dallas)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/13832"
-  },
-  {
-   "abroad": false,
    "board": "workday/brookfield.wd5/brookfield",
    "company": "Brookfield",
    "deadline": "",
@@ -2854,13 +2583,15 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T18:49:24Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/brookfield.wd5/brookfield:R2053583",
    "kind": "company",
    "more": "/job/New-York-New-York/Intern--Accounting---Real-Estate--12-Months-_R2053583",
    "pay": "$25/hr",
    "places": [
-    "New York, NY"
+    "New York City, NY"
    ],
    "posted": "2026-10-29",
    "read": true,
@@ -2868,14 +2599,64 @@
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "NY"
    ],
    "title": "Intern, Accounting ~ Real Estate (12 Months)",
+   "topic": "accounting",
    "url": "https://brookfield.wd5.myworkdayjobs.com/brookfield/job/New-York-New-York/Intern--Accounting---Real-Estate--12-Months-_R2053583"
   },
   {
    "abroad": false,
+   "also": [],
+   "asks": true,
+   "board": "greenhouse/hasbro",
+   "company": "Hasbro",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T20:02:09Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "greenhouse/hasbro:4470038009",
+   "kind": "company",
+   "more": "4470038009",
+   "pay": "$36–38/hr",
+   "places": [
+    "Boston, MA",
+    "Renton, WA"
+   ],
+   "posted": "2026-10-28",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
+   "states": [
+    "MA",
+    "WA"
+   ],
+   "title": "2027 Summer Finance Internships",
+   "topic": "finance",
+   "url": "https://job-boards.greenhouse.io/hasbro/jobs/4470038009"
+  },
+  {
+   "abroad": false,
+   "areas": [
+    "boston",
+    "chicago"
+   ],
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
    "deadline": "2027-03-31",
@@ -2883,16 +2664,18 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T16:54:04Z",
+   "gpa": "3.0 preferred",
+   "graduates": [],
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-03362",
    "kind": "firm",
    "more": "/job/Southfield/XMLNAME-2027-Expo---Summer-Student-Leadership-Program_JR-03362",
    "pay": "",
    "places": [
-    "Southfield, MI",
-    "Grand Rapids, MI",
     "Wakefield, MA",
     "Chicago, IL",
+    "Southfield, MI",
+    "Grand Rapids, MI",
     "Denver, CO",
     "Columbus, OH"
    ],
@@ -2902,6 +2685,14 @@
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "boston": [
+     "Wakefield, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "CO",
     "IL",
@@ -2910,69 +2701,14 @@
     "OH"
    ],
    "title": "2027 Expo - Summer Student Leadership Program",
+   "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2027-Expo---Summer-Student-Leadership-Program_JR-03362"
   },
   {
    "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Tax"
+   "areas": [
+    "chicago"
    ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:13975",
-   "kind": "firm",
-   "more": "13975",
-   "pay": "$32–45/hr",
-   "places": [
-    "Cleveland, OH",
-    "Akron, OH"
-   ],
-   "posted": "2026-10-26",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "OH"
-   ],
-   "title": "Tax Intern, Core Tax Services - Winter 2028 (Cleveland/Akron)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/13975"
-  },
-  {
-   "abroad": false,
-   "board": "workday/plantemoran.wd1/pmexternalcareers",
-   "company": "Plante Moran",
-   "deadline": "2026-12-31",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T16:54:04Z",
-   "graduation": "",
-   "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02220",
-   "kind": "firm",
-   "more": "/job/Denver-Tech-Center/XMLNAME-2027-Winter-Outsourced-Finance-and-Accounting-Consultant-Intern_JR-02220",
-   "pay": "$36/hr",
-   "places": [
-    "Denver, CO"
-   ],
-   "posted": "2026-10-19",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2027"
-   ],
-   "states": [
-    "CO"
-   ],
-   "title": "2027 Winter Outsourced Finance and Accounting Consultant Intern",
-   "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Denver-Tech-Center/XMLNAME-2027-Winter-Outsourced-Finance-and-Accounting-Consultant-Intern_JR-02220"
-  },
-  {
-   "abroad": false,
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
    "deadline": "",
@@ -2980,6 +2716,8 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T16:54:04Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02307-1",
    "kind": "firm",
@@ -3011,6 +2749,11 @@
    "seasons": [
     "2028"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "CO",
     "IL",
@@ -3018,10 +2761,14 @@
     "OH"
    ],
    "title": "2028 Tax Solutions Group Intern",
+   "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Chicago-Riverside-Plaza/XMLNAME-2028-Tax-Solutions-Group-Intern_JR-02307-1"
   },
   {
    "abroad": false,
+   "areas": [
+    "chicago"
+   ],
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
    "deadline": "",
@@ -3029,6 +2776,8 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T16:54:04Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02306-1",
    "kind": "firm",
@@ -3060,6 +2809,11 @@
    "seasons": [
     "2028"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "CO",
     "IL",
@@ -3067,10 +2821,14 @@
     "OH"
    ],
    "title": "2028 National Tax Office & Transactional Specialist Intern",
+   "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Chicago-Riverside-Plaza/XMLNAME-2028-National-Tax-Office---Transactional-Specialist-Intern_JR-02306-1"
   },
   {
    "abroad": false,
+   "areas": [
+    "chicago"
+   ],
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
    "deadline": "",
@@ -3078,6 +2836,8 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T16:54:04Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02305-1",
    "kind": "firm",
@@ -3109,6 +2869,11 @@
    "seasons": [
     "2028"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "CO",
     "IL",
@@ -3116,10 +2881,14 @@
     "OH"
    ],
    "title": "2028 International Tax Services Intern",
+   "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Chicago-Riverside-Plaza/XMLNAME-2028-International-Tax-Services-Intern_JR-02305-1"
   },
   {
    "abroad": false,
+   "areas": [
+    "chicago"
+   ],
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
    "deadline": "",
@@ -3127,6 +2896,8 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T16:54:04Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02303-1",
    "kind": "firm",
@@ -3158,6 +2929,11 @@
    "seasons": [
     "2028"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "CO",
     "IL",
@@ -3165,10 +2941,15 @@
     "OH"
    ],
    "title": "2028 State and Local Tax (SALT) Intern",
+   "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Chicago-Riverside-Plaza/XMLNAME-2028-State-and-Local-Tax--SALT--Intern_JR-02303-1"
   },
   {
    "abroad": false,
+   "areas": [
+    "boston",
+    "chicago"
+   ],
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
    "deadline": "",
@@ -3177,14 +2958,17 @@
     "Audit"
    ],
    "firstSeen": "2026-12-29T16:54:04Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-01033-1",
    "kind": "firm",
    "more": "/job/Southfield/XMLNAME-2028-Audit-or-Tax-Intern_JR-01033-1",
    "pay": "$36/hr",
    "places": [
-    "Southfield, MI",
     "Wakefield, MA",
+    "Chicago, IL",
+    "Southfield, MI",
     "Traverse City, MI",
     "Toledo, OH",
     "Broomfield, CO",
@@ -3200,7 +2984,6 @@
     "Columbus, OH",
     "Cleveland, OH",
     "Cincinnati, OH",
-    "Chicago, IL",
     "Auburn Hills, MI",
     "Ann Arbor, MI"
    ],
@@ -3210,6 +2993,14 @@
    "seasons": [
     "2028"
    ],
+   "spots": {
+    "boston": [
+     "Wakefield, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "CO",
     "IL",
@@ -3218,10 +3009,14 @@
     "OH"
    ],
    "title": "2028 Audit or Tax Intern",
+   "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2028-Audit-or-Tax-Intern_JR-01033-1"
   },
   {
    "abroad": false,
+   "areas": [
+    "chicago"
+   ],
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
    "deadline": "",
@@ -3230,6 +3025,7 @@
     "Audit"
    ],
    "firstSeen": "2026-12-29T16:54:04Z",
+   "graduates": [],
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-01002",
    "kind": "firm",
@@ -3247,46 +3043,25 @@
    "seasons": [
     "2027"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "IL",
     "MI",
     "OH"
    ],
    "title": "2027 Audit or Tax Japanese Business Services Intern",
+   "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Chicago-Riverside-Plaza/XMLNAME-2027-Audit-or-Tax-Japanese-Business-Services-Intern_JR-01002"
   },
   {
    "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Audit",
-    "Advisory"
+   "areas": [
+    "chicago"
    ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:14417",
-   "kind": "firm",
-   "more": "14417",
-   "pay": "$32–45/hr",
-   "places": [
-    "Dallas, TX"
-   ],
-   "posted": "2026-10-16",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Assurance Intern, Risk Advisory Services - Summer 2027 (Dallas)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/14417"
-  },
-  {
-   "abroad": false,
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
    "deadline": "",
@@ -3294,12 +3069,15 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T16:54:04Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-03336-1",
    "kind": "firm",
    "more": "/job/Southfield/XMLNAME-2028-National-Tax-Office---M-A-Tax-Consulting-Intern_JR-03336-1",
    "pay": "$33–36/hr",
    "places": [
+    "Chicago, IL",
     "Southfield, MI",
     "Schaumburg, IL",
     "Macomb, MI",
@@ -3311,7 +3089,6 @@
     "Columbus, OH",
     "Cleveland, OH",
     "Cincinnati, OH",
-    "Chicago, IL",
     "Auburn Hills, MI"
    ],
    "posted": "2026-10-14",
@@ -3320,6 +3097,11 @@
    "seasons": [
     "2028"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "CO",
     "IL",
@@ -3327,10 +3109,14 @@
     "OH"
    ],
    "title": "2028 National Tax Office - M&A Tax Consulting Intern",
+   "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2028-National-Tax-Office---M-A-Tax-Consulting-Intern_JR-03336-1"
   },
   {
    "abroad": false,
+   "areas": [
+    "chicago"
+   ],
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
    "deadline": "",
@@ -3338,12 +3124,15 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T16:54:04Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-03334-1",
    "kind": "firm",
    "more": "/job/Southfield/XMLNAME-2028-National-Tax-Office---Federal-Tax-Consulting-Intern_JR-03334-1",
    "pay": "$33–36/hr",
    "places": [
+    "Chicago, IL",
     "Southfield, MI",
     "Schaumburg, IL",
     "Macomb, MI",
@@ -3355,7 +3144,6 @@
     "Columbus, OH",
     "Cleveland, OH",
     "Cincinnati, OH",
-    "Chicago, IL",
     "Auburn Hills, MI",
     "Ann Arbor, MI"
    ],
@@ -3365,6 +3153,11 @@
    "seasons": [
     "2028"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "CO",
     "IL",
@@ -3372,10 +3165,14 @@
     "OH"
    ],
    "title": "2028 National Tax Office - Federal Tax Consulting Intern",
+   "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2028-National-Tax-Office---Federal-Tax-Consulting-Intern_JR-03334-1"
   },
   {
    "abroad": false,
+   "areas": [
+    "chicago"
+   ],
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
    "deadline": "",
@@ -3383,16 +3180,18 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T18:37:45Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02308-1",
    "kind": "firm",
    "more": "/job/Southfield/XMLNAME-2028-Tax-Operations-and-Innovation-Intern_JR-02308-1",
    "pay": "$33–36/hr",
    "places": [
+    "Chicago, IL",
     "Southfield, MI",
     "Grand Rapids, MI",
     "Cleveland, OH",
-    "Chicago, IL",
     "Schaumburg, IL",
     "Auburn Hills, MI",
     "Macomb, MI"
@@ -3403,16 +3202,100 @@
    "seasons": [
     "2028"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "IL",
     "MI",
     "OH"
    ],
    "title": "2028 Tax Operations and Innovation Intern",
+   "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2028-Tax-Operations-and-Innovation-Intern_JR-02308-1"
   },
   {
    "abroad": false,
+   "also": [],
+   "board": "paylocity/9081e476-2050-4074-82a6-a592149019aa",
+   "company": "Construction Management & Builders",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:20:56Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "paylocity/9081e476-2050-4074-82a6-a592149019aa:4581028",
+   "kind": "company",
+   "more": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028",
+   "pay": "",
+   "places": [
+    "Beverly, MA"
+   ],
+   "posted": "2026-10-13",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Beverly, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Summer 2027 Accounting Intern",
+   "topic": "accounting",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "asks": true,
+   "board": "greenhouse/arcesiumllc",
+   "company": "Arcesium",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T20:02:08Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "greenhouse/arcesiumllc:5262557007",
+   "kind": "company",
+   "more": "5262557007",
+   "pay": "",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-10-13",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Finance Intern",
+   "topic": "finance",
+   "url": "https://job-boards.greenhouse.io/arcesiumllc/jobs/5262557007"
+  },
+  {
+   "abroad": false,
+   "areas": [
+    "boston",
+    "nyc",
+    "chicago"
+   ],
    "board": "workday/withum.wd108/CR_Career_Site",
    "company": "Withum",
    "deadline": "",
@@ -3420,33 +3303,35 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T16:54:32Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/withum.wd108/CR_Career_Site:JR-100356",
    "kind": "firm",
    "more": "/job/Princeton/Tax-Summer-Internship-2027_JR-100356",
    "pay": "$25–38/hr",
    "places": [
+    "Burlington, MA",
+    "Braintree, MA",
+    "Boston, MA",
+    "New York City, NY",
+    "Chicago, IL",
     "Princeton, NJ",
     "Irvine, CA",
     "Carlsbad, CA",
     "San Francisco, CA",
     "San Ramon, CA",
-    "Burlington, MA",
     "Buffalo, NY",
-    "Chicago, IL",
     "East Brunswick, NJ",
     "Columbia, MD",
     "Houston, TX",
     "Batavia, NY",
     "Boca Raton, FL",
-    "Braintree, MA",
-    "Boston, MA",
     "Providence, RI",
     "Rochester, NY",
     "Holmdel, NJ",
     "Nashville, TN",
     "Los Angeles, CA",
-    "New York City, NY",
     "Philadelphia, PA",
     "Orlando, FL",
     "Portland, OR",
@@ -3460,6 +3345,19 @@
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "boston": [
+     "Burlington, MA",
+     "Braintree, MA",
+     "Boston, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "CA",
     "FL",
@@ -3477,10 +3375,16 @@
     "WA"
    ],
    "title": "Tax Summer Internship 2027",
+   "topic": "accounting",
    "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Tax-Summer-Internship-2027_JR-100356"
   },
   {
    "abroad": false,
+   "areas": [
+    "boston",
+    "nyc",
+    "chicago"
+   ],
    "board": "workday/withum.wd108/CR_Career_Site",
    "company": "Withum",
    "deadline": "",
@@ -3488,31 +3392,33 @@
     "Audit"
    ],
    "firstSeen": "2026-12-29T16:54:32Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/withum.wd108/CR_Career_Site:JR-100355",
    "kind": "firm",
    "more": "/job/Princeton/Audit-Summer-Internship-2027_JR-100355",
    "pay": "$25–38/hr",
    "places": [
+    "Burlington, MA",
+    "Braintree, MA",
+    "Boston, MA",
+    "New York City, NY",
+    "Chicago, IL",
     "Princeton, NJ",
     "Irvine, CA",
     "Carlsbad, CA",
     "San Francisco, CA",
     "San Ramon, CA",
-    "Burlington, MA",
     "Buffalo, NY",
-    "Chicago, IL",
     "East Brunswick, NJ",
     "Columbia, MD",
     "Houston, TX",
     "Boca Raton, FL",
-    "Braintree, MA",
-    "Boston, MA",
     "Providence, RI",
     "Rochester, NY",
     "Holmdel, NJ",
     "Los Angeles, CA",
-    "New York City, NY",
     "Philadelphia, PA",
     "Orlando, FL",
     "Portland, OR",
@@ -3526,6 +3432,19 @@
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "boston": [
+     "Burlington, MA",
+     "Braintree, MA",
+     "Boston, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "CA",
     "FL",
@@ -3542,10 +3461,16 @@
     "WA"
    ],
    "title": "Audit Summer Internship 2027",
+   "topic": "accounting",
    "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Audit-Summer-Internship-2027_JR-100355"
   },
   {
    "abroad": false,
+   "areas": [
+    "boston",
+    "nyc",
+    "chicago"
+   ],
    "board": "workday/withum.wd108/CR_Career_Site",
    "company": "Withum",
    "deadline": "",
@@ -3553,23 +3478,27 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T16:54:32Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/withum.wd108/CR_Career_Site:JR-100354",
    "kind": "firm",
    "more": "/job/Princeton/Tax-Spring-Internship-2027_JR-100354",
    "pay": "$25–38/hr",
    "places": [
+    "Braintree, MA",
+    "Boston, MA",
+    "Burlington, MA",
+    "New York City, NY",
+    "Chicago, IL",
     "Princeton, NJ",
     "Columbia, MD",
     "Boca Raton, FL",
-    "Braintree, MA",
-    "Boston, MA",
     "Providence, RI",
     "Holmdel, NJ",
     "Irvine, CA",
     "Nashville, TN",
     "Los Angeles, CA",
-    "New York City, NY",
     "Carlsbad, CA",
     "Philadelphia, PA",
     "San Francisco, CA",
@@ -3577,10 +3506,8 @@
     "San Ramon, CA",
     "Portland, OR",
     "Tysons Corner, VA",
-    "Burlington, MA",
     "Seattle, WA",
     "Whippany, NJ",
-    "Chicago, IL",
     "East Brunswick, NJ"
    ],
    "posted": "2026-10-12",
@@ -3589,6 +3516,19 @@
    "seasons": [
     "Spring 2027"
    ],
+   "spots": {
+    "boston": [
+     "Braintree, MA",
+     "Boston, MA",
+     "Burlington, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "CA",
     "FL",
@@ -3605,10 +3545,14 @@
     "WA"
    ],
    "title": "Tax Spring Internship 2027",
+   "topic": "accounting",
    "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Tax-Spring-Internship-2027_JR-100354"
   },
   {
    "abroad": false,
+   "areas": [
+    "chicago"
+   ],
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
    "deadline": "",
@@ -3616,6 +3560,8 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T18:37:45Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-00438",
    "kind": "firm",
@@ -3647,6 +3593,11 @@
    "seasons": [
     "2027"
    ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
     "CO",
     "IL",
@@ -3654,158 +3605,14 @@
     "OH"
    ],
    "title": "2027 Tax Solutions Group Intern",
+   "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Chicago-Riverside-Plaza/XMLNAME-2027-Tax-Solutions-Group-Intern_JR-00438"
   },
   {
    "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Audit"
+   "areas": [
+    "boston"
    ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:14028",
-   "kind": "firm",
-   "more": "14028",
-   "pay": "$32–45/hr",
-   "places": [
-    "Cleveland, OH"
-   ],
-   "posted": "2026-10-08",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "OH"
-   ],
-   "title": "Assurance Intern - Winter 2028 (Cleveland)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/14028"
-  },
-  {
-   "abroad": false,
-   "board": "workday/eisneramper.wd1/EisnerAmperEarlyCareers",
-   "company": "EisnerAmper",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T16:58:20Z",
-   "graduation": "Dec 2028 – Sep 2029",
-   "id": "workday/eisneramper.wd1/EisnerAmperEarlyCareers:Req-9327",
-   "kind": "firm",
-   "more": "/job/Birmingham/XMLNAME-2028-Assurance-Winter-Intern---Affordable-Housing-Group_Req-9327",
-   "pay": "",
-   "places": [
-    "Birmingham, AL"
-   ],
-   "posted": "2026-10-07",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "AL"
-   ],
-   "title": "2028 Assurance Winter Intern – Affordable Housing Group",
-   "url": "https://eisneramper.wd1.myworkdayjobs.com/EisnerAmperEarlyCareers/job/Birmingham/XMLNAME-2028-Assurance-Winter-Intern---Affordable-Housing-Group_Req-9327"
-  },
-  {
-   "abroad": false,
-   "board": "workday/cliftonlarsonallen.wd115/CLA",
-   "company": "CLA",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T16:58:50Z",
-   "graduation": "",
-   "id": "workday/cliftonlarsonallen.wd115/CLA:R18147",
-   "kind": "firm",
-   "more": "/job/Nashville-TN/Tax-Audit-Intern---Winter-2028---Nashville--TN_R18147",
-   "pay": "",
-   "places": [
-    "Nashville, TN"
-   ],
-   "posted": "2026-10-06",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "TN"
-   ],
-   "title": "Tax/Audit Intern - Winter 2028 - Nashville, TN",
-   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Nashville-TN/Tax-Audit-Intern---Winter-2028---Nashville--TN_R18147"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:14310",
-   "kind": "firm",
-   "more": "14310",
-   "pay": "$32–45/hr",
-   "places": [
-    "Milwaukee, WI"
-   ],
-   "posted": "2026-10-06",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "WI"
-   ],
-   "title": "Assurance Intern - Winter 2028 (Milwaukee)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/14310"
-  },
-  {
-   "abroad": false,
-   "board": "workday/synnex.wd5/tdsynnexcareers",
-   "company": "TD SYNNEX",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:11:51Z",
-   "graduation": "",
-   "id": "workday/synnex.wd5/tdsynnexcareers:R56569",
-   "kind": "company",
-   "more": "/job/Greenville-SC/Summer-2027-Internship-Program---Corporate--Enterprise-Core-Track----Accounting---Finance---Credit---Events_R56569",
-   "pay": "$22/hr",
-   "places": [
-    "Greenville, SC",
-    "Clearwater, FL"
-   ],
-   "posted": "2026-10-01",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "FL",
-    "SC"
-   ],
-   "title": "Summer 2027 Internship Program | Corporate, Enterprise Core Track: • Accounting • Finance • Credit • Supply Chain • Events",
-   "url": "https://synnex.wd5.myworkdayjobs.com/tdsynnexcareers/job/Greenville-SC/Summer-2027-Internship-Program---Corporate--Enterprise-Core-Track----Accounting---Finance---Credit---Events_R56569"
-  },
-  {
-   "abroad": false,
    "board": "workday/novoco.wd108/Novogradac",
    "company": "Novogradac",
    "deadline": "",
@@ -3813,6 +3620,8 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T17:03:28Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/novoco.wd108/Novogradac:JR100054",
    "kind": "firm",
@@ -3827,410 +3636,211 @@
    "seasons": [
     "2027"
    ],
+   "spots": {
+    "boston": [
+     "Andover, MA"
+    ]
+   },
    "states": [
     "MA"
    ],
    "title": "2027 Staff Accountant Intern",
+   "topic": "accounting",
    "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Andover-MA/XMLNAME-2027-Staff-Accountant-Intern_JR100054"
   },
   {
    "abroad": false,
-   "board": "workday/globalfoundries.wd1/External",
-   "company": "GlobalFoundries",
+   "asks": true,
+   "board": "workday/ankura.wd5/Ankura",
+   "company": "Ankura",
    "deadline": "",
    "fields": [
-    "Accounting"
+    "Finance"
    ],
-   "firstSeen": "2026-12-29T20:13:01Z",
-   "graduation": "",
-   "id": "workday/globalfoundries.wd1/External:JR-2604483",
-   "kind": "company",
-   "more": "/job/USA---Texas---Austin/SEC-Reporting---Accounting-Intern--Summer-2027-_JR-2604483",
-   "pay": "$20–40/hr",
-   "places": [
-    "Austin, TX"
+   "firstSeen": "2026-12-29T20:22:02Z",
+   "gpa": "3.3 or higher",
+   "graduates": [
+    "2027-12",
+    "2028-08"
    ],
-   "posted": "2026-10-01",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "SEC Reporting & Accounting Intern (Summer 2027)",
-   "url": "https://globalfoundries.wd1.myworkdayjobs.com/External/job/USA---Texas---Austin/SEC-Reporting---Accounting-Intern--Summer-2027-_JR-2604483"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100041",
+   "graduation": "Dec 2027 – Aug 2028",
+   "id": "workday/ankura.wd5/Ankura:R104995",
    "kind": "firm",
-   "more": "/job/Seattle-Bellevue-WA/XMLNAME-2027-Staff-Accountant-Intern_JR100041",
-   "pay": "$29/hr",
+   "more": "/job/New-York-NY/University-Intern--Disputes---Economics---Financial-Services-Disputes_R104995",
+   "pay": "$34/hr",
    "places": [
-    "Seattle (Bellevue), WA"
+    "New York City, NY"
    ],
-   "posted": "2026-09-29",
+   "posted": "2026-09-28",
    "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "WA"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Seattle-Bellevue-WA/XMLNAME-2027-Staff-Accountant-Intern_JR100041"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100039",
-   "kind": "firm",
-   "more": "/job/Long-Beach-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100039",
-   "pay": "$29/hr",
-   "places": [
-    "Long Beach, CA"
-   ],
-   "posted": "2026-09-29",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Long-Beach-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100039"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100035",
-   "kind": "firm",
-   "more": "/job/Portland-OR/XMLNAME-2027-Staff-Accountant-Intern_JR100035",
-   "pay": "$27/hr",
-   "places": [
-    "Portland, OR"
-   ],
-   "posted": "2026-09-29",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "OR"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Portland-OR/XMLNAME-2027-Staff-Accountant-Intern_JR100035"
-  },
-  {
-   "abroad": false,
-   "board": "ultipro/recruiting.ultipro.com/PKF1000PKFOD/JobBoard/10d2af85-af4a-4113-a44f-d3b75c23eccb",
-   "company": "PKF O'Connor Davies",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:17:18Z",
-   "graduation": "",
-   "id": "ultipro/recruiting.ultipro.com/PKF1000PKFOD/JobBoard/10d2af85-af4a-4113-a44f-d3b75c23eccb:cb7112ab-698a-4ae6-a9bb-11f322f13946",
-   "kind": "firm",
-   "pay": "",
-   "places": [
-    "Newburgh, NY"
-   ],
-   "posted": "2026-09-25",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "NY"
    ],
-   "title": "Summer Audit Intern (2027) - Newburgh, NY",
-   "url": "https://recruiting.ultipro.com/PKF1000PKFOD/JobBoard/10d2af85-af4a-4113-a44f-d3b75c23eccb/OpportunityDetail?opportunityId=cb7112ab-698a-4ae6-a9bb-11f322f13946"
+   "title": "University Intern, Disputes & Economics - Financial Services Disputes",
+   "topic": "finance",
+   "url": "https://ankura.wd5.myworkdayjobs.com/Ankura/job/New-York-NY/University-Intern--Disputes---Economics---Financial-Services-Disputes_R104995"
   },
   {
    "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
+   "also": [],
+   "board": "greenhouse/coinbase",
+   "company": "Coinbase",
    "deadline": "",
    "fields": [
-    "Accounting"
+    "Tax"
    ],
-   "firstSeen": "2026-12-29T17:03:28Z",
+   "firstSeen": "2026-12-29T21:20:02Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100068",
-   "kind": "firm",
-   "more": "/job/Cleveland-OH/XMLNAME-2027-Staff-Accountant-Intern_JR100068",
-   "pay": "$27/hr",
-   "places": [
-    "Cleveland, OH"
-   ],
-   "posted": "2026-09-23",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "OH"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Cleveland-OH/XMLNAME-2027-Staff-Accountant-Intern_JR100068"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100031",
-   "kind": "firm",
-   "more": "/job/St-Louis-MO/XMLNAME-2027-Staff-Accountant-Intern_JR100031",
-   "pay": "$27/hr",
-   "places": [
-    "St. Louis, MO"
-   ],
-   "posted": "2026-09-22",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "MO"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/St-Louis-MO/XMLNAME-2027-Staff-Accountant-Intern_JR100031"
-  },
-  {
-   "abroad": false,
-   "board": "workday/itw.wd5/External",
-   "company": "ITW",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T18:52:16Z",
-   "graduation": "",
-   "id": "workday/itw.wd5/External:JR10124-1",
+   "id": "greenhouse/coinbase:8221241",
    "kind": "company",
-   "more": "/job/Appleton-1635-W-Spencer/Accounting-Intern_JR10124-1",
-   "pay": "",
+   "more": "8221241",
+   "pay": "$40/hr",
    "places": [
-    "Appleton-1635 W Spencer"
+    "New York City, NY"
    ],
-   "posted": "2026-09-18",
+   "posted": "2026-09-21",
    "read": true,
-   "remote": false,
-   "seasons": [],
-   "states": [],
-   "title": "Accounting Intern",
-   "url": "https://itw.wd5.myworkdayjobs.com/External/job/Appleton-1635-W-Spencer/Accounting-Intern_JR10124-1"
-  },
-  {
-   "abroad": false,
-   "board": "ashby/base-power",
-   "company": "Base Power",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:17:23Z",
-   "graduation": "",
-   "id": "ashby/base-power:1b275bc7-7ea3-49f2-a41a-209431458d36",
-   "kind": "company",
-   "pay": "",
-   "places": [
-    "Austin, TX"
-   ],
-   "posted": "2026-09-16",
-   "remote": false,
-   "seasons": [],
-   "states": [
-    "TX"
-   ],
-   "title": "Accounting Intern",
-   "url": "https://jobs.ashbyhq.com/base-power/1b275bc7-7ea3-49f2-a41a-209431458d36"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:26:07Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100566",
-   "kind": "firm",
-   "more": "/job/Atlanta-Alpharetta-GA/XMLNAME-2027-Summer-Leadership-Program-_JR100566",
-   "pay": "",
-   "places": [
-    "Atlanta (Alpharetta), GA"
-   ],
-   "posted": "2026-09-15",
-   "read": true,
-   "remote": false,
    "seasons": [
     "Summer 2027"
    ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
-    "GA"
+    "NY"
    ],
-   "title": "2027 Summer Leadership Program",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Atlanta-Alpharetta-GA/XMLNAME-2027-Summer-Leadership-Program-_JR100566"
+   "title": "Tax Information Reporting Intern",
+   "topic": "accounting",
+   "url": "https://www.coinbase.com/careers/positions/8221241?gh_jid=8221241"
   },
   {
    "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
+   "also": [],
+   "board": "oracle/fa-eups-saasfaprod1.fa.ocs.oraclecloud.com/ULSolutionsCareers",
+   "company": "UL Solutions",
+   "deadline": "",
+   "fields": [
+    "Tax",
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:02:37Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "oracle/fa-eups-saasfaprod1.fa.ocs.oraclecloud.com/ULSolutionsCareers:10627",
+   "kind": "company",
+   "more": "10627",
+   "pay": "$25/hr",
+   "places": [
+    "Chicago, IL",
+    "Northbrook, IL"
+   ],
+   "posted": "2026-09-18",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "2027 Summer Intern: Finance/Accounting/Tax Intern",
+   "topic": "accounting",
+   "url": "https://fa-eups-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/ULSolutionsCareers/job/10627"
+  },
+  {
+   "abroad": false,
+   "board": "workday/ankura.wd5/Ankura",
+   "company": "Ankura",
+   "deadline": "",
+   "fields": [
+    "Advisory"
+   ],
+   "firstSeen": "2026-12-29T20:22:02Z",
+   "gpa": "3.2 or higher",
+   "graduates": [
+    "2027-12",
+    "2028-08"
+   ],
+   "graduation": "Dec 2027 – Aug 2028",
+   "id": "workday/ankura.wd5/Ankura:R104985",
+   "kind": "firm",
+   "more": "/job/Chicago-IL/University-Intern--Disputes---Economics---Valuation---Transaction-Advisory_R104985",
+   "pay": "$34/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-09-17",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "University Intern, Disputes & Economics - Valuation & Transaction Advisory",
+   "topic": "accounting",
+   "url": "https://ankura.wd5.myworkdayjobs.com/Ankura/job/Chicago-IL/University-Intern--Disputes---Economics---Valuation---Transaction-Advisory_R104985"
+  },
+  {
+   "abroad": false,
+   "board": "workday/fhlbc.wd1/search",
+   "company": "FHLBank Chicago",
    "deadline": "",
    "fields": [
     "Accounting"
    ],
-   "firstSeen": "2026-12-29T17:03:28Z",
+   "firstSeen": "2026-12-29T20:42:27Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100020",
-   "kind": "firm",
-   "more": "/job/Austin-TX/XMLNAME-2027-Staff-Accountant-Intern_JR100020",
-   "pay": "$27/hr",
+   "id": "workday/fhlbc.wd1/search:R2600440",
+   "kind": "company",
+   "more": "/job/Chicago/Summer-Internship---Financial-Reporting_R2600440",
+   "partial": true,
+   "pay": "$39–58k/yr",
    "places": [
-    "Austin, TX"
+    "Chicago, IL"
    ],
    "posted": "2026-09-15",
    "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
+   "seasons": [],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
    "states": [
-    "TX"
+    "IL"
    ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Austin-TX/XMLNAME-2027-Staff-Accountant-Intern_JR100020"
+   "title": "Summer Internship - Financial Reporting",
+   "topic": "accounting",
+   "url": "https://fhlbc.wd1.myworkdayjobs.com/search/job/Chicago/Summer-Internship---Financial-Reporting_R2600440"
   },
   {
    "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Tax"
+   "areas": [
+    "boston",
+    "nyc",
+    "chicago"
    ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:14033",
-   "kind": "firm",
-   "more": "14033",
-   "pay": "$32–45/hr",
-   "places": [
-    "Minneapolis, MN"
-   ],
-   "posted": "2026-09-15",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "MN"
-   ],
-   "title": "Tax Intern, Core Tax Services - Winter 2028 (Minneapolis)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/14033"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:14032",
-   "kind": "firm",
-   "more": "14032",
-   "pay": "$32–45/hr",
-   "places": [
-    "Milwaukee, WI"
-   ],
-   "posted": "2026-09-15",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "WI"
-   ],
-   "title": "Tax Intern, Core Tax Services - Winter 2028 (Milwaukee)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/14032"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:14031",
-   "kind": "firm",
-   "more": "14031",
-   "pay": "$32–45/hr",
-   "places": [
-    "Madison, WI"
-   ],
-   "posted": "2026-09-15",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "WI"
-   ],
-   "title": "Tax Intern, Core Tax Services - Winter 2028 (Madison)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/14031"
-  },
-  {
-   "abroad": false,
    "board": "workday/withum.wd108/CR_Career_Site",
    "company": "Withum",
    "deadline": "",
@@ -4238,33 +3848,35 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T16:54:32Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
    "id": "workday/withum.wd108/CR_Career_Site:JR-100577",
    "kind": "firm",
    "more": "/job/East-Brunswick/Tour-de-Withum-Leadership-Program-2027_JR-100577",
    "pay": "",
    "places": [
+    "Braintree, MA",
+    "Boston, MA",
+    "Burlington, MA",
+    "New York City, NY",
+    "Chicago, IL",
     "East Brunswick, NJ",
     "Columbia, MD",
     "Houston, TX",
-    "Braintree, MA",
-    "Boston, MA",
     "Providence, RI",
     "Princeton, NJ",
     "Holmdel, NJ",
     "Irvine, CA",
     "Los Angeles, CA",
-    "New York City, NY",
     "Carlsbad, CA",
     "Philadelphia, PA",
     "San Francisco, CA",
     "Orlando, FL",
     "San Ramon, CA",
     "Tysons Corner, VA",
-    "Burlington, MA",
     "Buffalo, NY",
-    "Whippany, NJ",
-    "Chicago, IL"
+    "Whippany, NJ"
    ],
    "posted": "2026-09-11",
    "read": true,
@@ -4272,6 +3884,19 @@
    "seasons": [
     "2027"
    ],
+   "spots": {
+    "boston": [
+     "Braintree, MA",
+     "Boston, MA",
+     "Burlington, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "CA",
     "FL",
@@ -4286,1032 +3911,288 @@
     "VA"
    ],
    "title": "Tour de Withum Leadership Program 2027",
+   "topic": "accounting",
    "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/East-Brunswick/Tour-de-Withum-Leadership-Program-2027_JR-100577"
   },
   {
    "abroad": false,
-   "board": "workday/cliftonlarsonallen.wd115/CLA",
-   "company": "CLA",
+   "also": [],
+   "board": "greenhouse/coinbase",
+   "company": "Coinbase",
    "deadline": "",
    "fields": [
-    "Tax",
     "Audit"
    ],
-   "firstSeen": "2026-12-29T16:58:50Z",
+   "firstSeen": "2026-12-29T21:20:02Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/cliftonlarsonallen.wd115/CLA:R14895",
-   "kind": "firm",
-   "more": "/job/Albuquerque-NM/Tax-Audit-Interns---Summer-2027---Albuquerque--NM_R14895",
-   "pay": "",
+   "id": "greenhouse/coinbase:8175432",
+   "kind": "company",
+   "more": "8175432",
+   "pay": "$40/hr",
    "places": [
-    "Albuquerque, NM"
-   ],
-   "posted": "2026-09-11",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "NM"
-   ],
-   "title": "Tax/Audit Interns - Summer 2027 - Albuquerque, NM",
-   "url": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA/job/Albuquerque-NM/Tax-Audit-Interns---Summer-2027---Albuquerque--NM_R14895"
-  },
-  {
-   "abroad": false,
-   "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
-   "company": "Rehmann",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:02:38Z",
-   "graduation": "",
-   "id": "workday/rehmann.wd108/Rehmann_External_Career_Site:R-100546",
-   "kind": "firm",
-   "more": "/job/Ohio---Cleveland-Rehmann-Office/Audit-Tax-Internship-Cleveland--2027-_R-100546",
-   "pay": "",
-   "places": [
-    "Cleveland, OH"
-   ],
-   "posted": "2026-09-09",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "OH"
-   ],
-   "title": "Audit/Tax Internship Cleveland (2027)",
-   "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Ohio---Cleveland-Rehmann-Office/Audit-Tax-Internship-Cleveland--2027-_R-100546"
-  },
-  {
-   "abroad": false,
-   "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
-   "company": "Rehmann",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:02:38Z",
-   "graduation": "",
-   "id": "workday/rehmann.wd108/Rehmann_External_Career_Site:R-100545",
-   "kind": "firm",
-   "more": "/job/Audit-Tax-Internship-Lansing--2027-_R-100545",
-   "pay": "",
-   "places": [
-    "Lansing, MI"
-   ],
-   "posted": "2026-09-09",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "MI"
-   ],
-   "title": "Audit/Tax Internship Lansing (2027)",
-   "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Audit-Tax-Internship-Lansing--2027-_R-100545"
-  },
-  {
-   "abroad": false,
-   "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
-   "company": "Rehmann",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:02:38Z",
-   "graduation": "",
-   "id": "workday/rehmann.wd108/Rehmann_External_Career_Site:R-100543",
-   "kind": "firm",
-   "more": "/job/Michigan---Traverse-City-Rehmann-Office/Audit-Tax-Internship-Traverse-City--2027-_R-100543",
-   "pay": "",
-   "places": [
-    "Traverse City, MI"
-   ],
-   "posted": "2026-09-09",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "MI"
-   ],
-   "title": "Audit/Tax Internship Traverse City (2027)",
-   "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Michigan---Traverse-City-Rehmann-Office/Audit-Tax-Internship-Traverse-City--2027-_R-100543"
-  },
-  {
-   "abroad": false,
-   "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
-   "company": "Rehmann",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:02:38Z",
-   "graduation": "",
-   "id": "workday/rehmann.wd108/Rehmann_External_Career_Site:R-100542",
-   "kind": "firm",
-   "more": "/job/Michigan---Troy-Rehmann-Office/Audit-Tax-Internship-Troy--2027-_R-100542",
-   "pay": "",
-   "places": [
-    "Troy, MI"
-   ],
-   "posted": "2026-09-09",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "MI"
-   ],
-   "title": "Audit/Tax Internship Troy (2027)",
-   "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Michigan---Troy-Rehmann-Office/Audit-Tax-Internship-Troy--2027-_R-100542"
-  },
-  {
-   "abroad": false,
-   "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
-   "company": "Rehmann",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:02:38Z",
-   "graduation": "",
-   "id": "workday/rehmann.wd108/Rehmann_External_Career_Site:R-100541",
-   "kind": "firm",
-   "more": "/job/Ohio---Toledo-Rehmann-Office/Audit-Tax-Internship-Toledo--2027-_R-100541",
-   "pay": "",
-   "places": [
-    "Toledo, OH"
-   ],
-   "posted": "2026-09-09",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "OH"
-   ],
-   "title": "Audit/Tax Internship Toledo (2027)",
-   "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Ohio---Toledo-Rehmann-Office/Audit-Tax-Internship-Toledo--2027-_R-100541"
-  },
-  {
-   "abroad": false,
-   "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
-   "company": "Rehmann",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:02:38Z",
-   "graduation": "",
-   "id": "workday/rehmann.wd108/Rehmann_External_Career_Site:R-100540",
-   "kind": "firm",
-   "more": "/job/Michigan---Saginaw-Rehmann-Office/Audit-Tax-Internship-Saginaw--2027-_R-100540",
-   "pay": "",
-   "places": [
-    "Saginaw, MI"
-   ],
-   "posted": "2026-09-09",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "MI"
-   ],
-   "title": "Audit/Tax Internship Saginaw (2027)",
-   "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Michigan---Saginaw-Rehmann-Office/Audit-Tax-Internship-Saginaw--2027-_R-100540"
-  },
-  {
-   "abroad": false,
-   "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
-   "company": "Rehmann",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:02:38Z",
-   "graduation": "",
-   "id": "workday/rehmann.wd108/Rehmann_External_Career_Site:R-100539",
-   "kind": "firm",
-   "more": "/job/Michigan---Jackson-Rehmann-Office/Audit-Tax-Internship-Jackson--2027-_R-100539",
-   "pay": "",
-   "places": [
-    "Jackson, MI"
-   ],
-   "posted": "2026-09-09",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "MI"
-   ],
-   "title": "Audit/Tax Internship Jackson (2027)",
-   "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Michigan---Jackson-Rehmann-Office/Audit-Tax-Internship-Jackson--2027-_R-100539"
-  },
-  {
-   "abroad": false,
-   "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
-   "company": "Rehmann",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:02:38Z",
-   "graduation": "",
-   "id": "workday/rehmann.wd108/Rehmann_External_Career_Site:R-100538",
-   "kind": "firm",
-   "more": "/job/Michigan---Grand-Rapids-Rehmann-Office/Audit-Tax-Internship-Grand-Rapids--2027-_R-100538",
-   "pay": "",
-   "places": [
-    "Grand Rapids, MI"
-   ],
-   "posted": "2026-09-09",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "MI"
-   ],
-   "title": "Audit/Tax Internship Grand Rapids (2027)",
-   "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Michigan---Grand-Rapids-Rehmann-Office/Audit-Tax-Internship-Grand-Rapids--2027-_R-100538"
-  },
-  {
-   "abroad": false,
-   "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
-   "company": "Rehmann",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:02:38Z",
-   "graduation": "",
-   "id": "workday/rehmann.wd108/Rehmann_External_Career_Site:R-100537",
-   "kind": "firm",
-   "more": "/job/Michigan---Detroit-Rehmann-Office/Audit-Tax-Internship-Detroit--2027-_R-100537",
-   "pay": "",
-   "places": [
-    "Detroit, MI"
-   ],
-   "posted": "2026-09-09",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "MI"
-   ],
-   "title": "Audit/Tax Internship Detroit (2027)",
-   "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Michigan---Detroit-Rehmann-Office/Audit-Tax-Internship-Detroit--2027-_R-100537"
-  },
-  {
-   "abroad": false,
-   "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
-   "company": "Rehmann",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:02:38Z",
-   "graduation": "",
-   "id": "workday/rehmann.wd108/Rehmann_External_Career_Site:R-100536",
-   "kind": "firm",
-   "more": "/job/Michigan---Ann-Arbor-Rehmann-Office/Audit-Tax-Internship-Ann-Arbor--2027-_R-100536",
-   "pay": "",
-   "places": [
-    "Ann Arbor, MI"
-   ],
-   "posted": "2026-09-09",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "MI"
-   ],
-   "title": "Audit/Tax Internship Ann Arbor (2027)",
-   "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Michigan---Ann-Arbor-Rehmann-Office/Audit-Tax-Internship-Ann-Arbor--2027-_R-100536"
-  },
-  {
-   "abroad": false,
-   "board": "workday/rehmann.wd108/Rehmann_External_Career_Site",
-   "company": "Rehmann",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:02:38Z",
-   "graduation": "",
-   "id": "workday/rehmann.wd108/Rehmann_External_Career_Site:R-100535",
-   "kind": "firm",
-   "more": "/job/Audit-Tax-Internship-Orlando--2027-_R-100535",
-   "pay": "",
-   "places": [
-    "Orlando, FL"
-   ],
-   "posted": "2026-09-09",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "FL"
-   ],
-   "title": "Audit/Tax Internship Orlando (2027)",
-   "url": "https://rehmann.wd108.myworkdayjobs.com/Rehmann_External_Career_Site/job/Audit-Tax-Internship-Orlando--2027-_R-100535"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:11817",
-   "kind": "firm",
-   "more": "11817",
-   "pay": "$32–45/hr",
-   "places": [
-    "Los Angeles, CA"
+    "New York City, NY"
    ],
    "posted": "2026-09-08",
    "read": true,
-   "remote": false,
    "seasons": [
     "Summer 2027"
    ],
-   "states": [
-    "CA"
-   ],
-   "title": "Tax Intern, International Tax Services - Summer 2027 (Los Angeles)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/11817"
-  },
-  {
-   "abroad": false,
-   "board": "workday/sorren.wd12/US",
-   "company": "Sorren",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:03:11Z",
-   "graduation": "",
-   "id": "workday/sorren.wd12/US:JR100650",
-   "kind": "firm",
-   "more": "/job/Twin-Falls-ID/Tax-Intern--Spring-2027_JR100650",
-   "pay": "",
-   "places": [
-    "Twin Falls, ID"
-   ],
-   "posted": "2026-09-01",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Spring 2027"
-   ],
-   "states": [
-    "ID"
-   ],
-   "title": "Tax Intern- Spring 2027",
-   "url": "https://sorren.wd12.myworkdayjobs.com/US/job/Twin-Falls-ID/Tax-Intern--Spring-2027_JR100650"
-  },
-  {
-   "abroad": false,
-   "board": "ultipro/recruiting.ultipro.com/PKF1000PKFOD/JobBoard/10d2af85-af4a-4113-a44f-d3b75c23eccb",
-   "company": "PKF O'Connor Davies",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:17:18Z",
-   "graduation": "",
-   "id": "ultipro/recruiting.ultipro.com/PKF1000PKFOD/JobBoard/10d2af85-af4a-4113-a44f-d3b75c23eccb:930a15ce-d1a5-41d6-afc2-cacb785be82c",
-   "kind": "firm",
-   "pay": "",
-   "places": [
-    "Harrison, NY"
-   ],
-   "posted": "2026-09-01",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
     "NY"
    ],
-   "title": "Summer Audit Intern (2027) - Harrison, NY",
-   "url": "https://recruiting.ultipro.com/PKF1000PKFOD/JobBoard/10d2af85-af4a-4113-a44f-d3b75c23eccb/OpportunityDetail?opportunityId=930a15ce-d1a5-41d6-afc2-cacb785be82c"
+   "title": "Internal Audit Intern",
+   "topic": "accounting",
+   "url": "https://www.coinbase.com/careers/positions/8175432?gh_jid=8175432"
   },
   {
    "abroad": false,
-   "board": "workday/armaninollp.wd1/Armanino",
-   "company": "Armanino",
+   "also": [],
+   "board": "greenhouse/coinbase",
+   "company": "Coinbase",
    "deadline": "",
    "fields": [
-    "Tax"
+    "Accounting"
    ],
-   "firstSeen": "2026-12-29T16:59:05Z",
+   "firstSeen": "2026-12-29T21:20:02Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "workday/armaninollp.wd1/Armanino:JR104256",
-   "kind": "firm",
-   "more": "/job/Duluth-Georgia/Winter-2027-Tax-Intern--Duluth-_JR104256",
-   "pay": "",
+   "id": "greenhouse/coinbase:8173991",
+   "kind": "company",
+   "more": "8173991",
+   "pay": "$40/hr",
    "places": [
-    "Duluth, GA"
+    "New York City, NY"
    ],
-   "posted": "2026-08-28",
+   "posted": "2026-09-08",
    "read": true,
-   "remote": false,
    "seasons": [
-    "Winter 2027"
+    "Summer 2027"
    ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
    "states": [
-    "GA"
+    "NY"
    ],
-   "title": "Winter 2027 Tax Intern (Duluth)",
-   "url": "https://armaninollp.wd1.myworkdayjobs.com/Armanino/job/Duluth-Georgia/Winter-2027-Tax-Intern--Duluth-_JR104256"
+   "title": "Accounting Intern",
+   "topic": "accounting",
+   "url": "https://www.coinbase.com/careers/positions/8173991?gh_jid=8173991"
   },
   {
    "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:13767",
-   "kind": "firm",
-   "more": "13767",
-   "pay": "$32–45/hr",
-   "places": [
-    "Ridgeland, MS"
-   ],
-   "posted": "2026-08-28",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "MS"
-   ],
-   "title": "Tax Intern, Core Tax Services - Winter 2028 (Ridgeland)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/13767"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:13765",
-   "kind": "firm",
-   "more": "13765",
-   "pay": "$32–45/hr",
-   "places": [
-    "Gulfport, MS"
-   ],
-   "posted": "2026-08-28",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "MS"
-   ],
-   "title": "Tax Intern, Core Tax Services - Winter 2028 (Gulfport)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/13765"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:13764",
-   "kind": "firm",
-   "more": "13764",
-   "pay": "$32–45/hr",
-   "places": [
-    "Columbus, OH"
-   ],
-   "posted": "2026-08-28",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "OH"
-   ],
-   "title": "Tax Intern, Core Tax Services - Winter 2028 (Columbus)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/13764"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:13763",
-   "kind": "firm",
-   "more": "13763",
-   "pay": "$32–45/hr",
-   "places": [
-    "Cincinnati, OH"
-   ],
-   "posted": "2026-08-28",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "OH"
-   ],
-   "title": "Tax Intern, Core Tax Services - Winter 2028 (Cincinnati)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/13763"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:13760",
-   "kind": "firm",
-   "more": "13760",
-   "pay": "$32–45/hr",
-   "places": [
-    "Columbus, OH"
-   ],
-   "posted": "2026-08-28",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "OH"
-   ],
-   "title": "Assurance Intern - Winter 2028 (Columbus)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/13760"
-  },
-  {
-   "abroad": false,
-   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
-   "company": "BDO",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:17:19Z",
-   "graduation": "",
-   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:13759",
-   "kind": "firm",
-   "more": "13759",
-   "pay": "$32–45/hr",
-   "places": [
-    "Cincinnati, OH"
-   ],
-   "posted": "2026-08-28",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "OH"
-   ],
-   "title": "Assurance Intern - Winter 2028 (Cincinnati)",
-   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/13759"
-  },
-  {
-   "abroad": false,
-   "board": "lever/hcvt",
-   "company": "HCVT",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:23Z",
-   "graduation": "",
-   "id": "lever/hcvt:e9e7bfc0-70a8-46dd-b5c1-b3507219f60c",
-   "kind": "firm",
-   "pay": "",
-   "places": [
-    "Fort Worth, TX"
-   ],
-   "posted": "2026-08-28",
-   "remote": false,
-   "seasons": [
-    "Summer 2028"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Tax Internship - Summer 2028",
-   "url": "https://jobs.lever.co/hcvt/e9e7bfc0-70a8-46dd-b5c1-b3507219f60c"
-  },
-  {
-   "abroad": false,
-   "board": "lever/hcvt",
-   "company": "HCVT",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:23Z",
-   "graduation": "",
-   "id": "lever/hcvt:b88ecec3-c4c4-4f1f-b5e1-fe24f72be973",
-   "kind": "firm",
-   "pay": "",
-   "places": [
-    "Fort Worth, TX"
-   ],
-   "posted": "2026-08-28",
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Tax Internship - Winter 2028",
-   "url": "https://jobs.lever.co/hcvt/b88ecec3-c4c4-4f1f-b5e1-fe24f72be973"
-  },
-  {
-   "abroad": false,
-   "board": "lever/hcvt",
-   "company": "HCVT",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:23Z",
-   "graduation": "",
-   "id": "lever/hcvt:b4607802-8c32-4f44-aaf8-beef3b8bb655",
-   "kind": "firm",
-   "pay": "",
-   "places": [
-    "Salt Lake City, UT"
-   ],
-   "posted": "2026-08-28",
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "UT"
-   ],
-   "title": "Tax Internship - Winter 2028",
-   "url": "https://jobs.lever.co/hcvt/b4607802-8c32-4f44-aaf8-beef3b8bb655"
-  },
-  {
-   "abroad": false,
-   "board": "lever/hcvt",
-   "company": "HCVT",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:23Z",
-   "graduation": "",
-   "id": "lever/hcvt:7c51ac85-72ad-4f7e-9409-de0c990b5f4c",
-   "kind": "firm",
-   "pay": "",
-   "places": [
-    "Salt Lake City, UT"
-   ],
-   "posted": "2026-08-28",
-   "remote": false,
-   "seasons": [
-    "Summer 2028"
-   ],
-   "states": [
-    "UT"
-   ],
-   "title": "Tax Internship - Summer 2028",
-   "url": "https://jobs.lever.co/hcvt/7c51ac85-72ad-4f7e-9409-de0c990b5f4c"
-  },
-  {
-   "abroad": false,
-   "board": "workday/withum.wd108/CR_Career_Site",
-   "company": "Withum",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T16:54:32Z",
-   "graduation": "",
-   "id": "workday/withum.wd108/CR_Career_Site:JR-100486",
-   "kind": "firm",
-   "more": "/job/Princeton/Tax-Verification-Internship-Spring-2027_JR-100486",
-   "pay": "$20–25/hr",
-   "places": [
-    "Princeton, NJ",
-    "Whippany, NJ",
-    "San Francisco, CA",
-    "East Brunswick, NJ"
-   ],
-   "posted": "2026-08-19",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Spring 2027"
-   ],
-   "states": [
-    "CA",
-    "NJ"
-   ],
-   "title": "Tax Verification Internship Spring 2027",
-   "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Tax-Verification-Internship-Spring-2027_JR-100486"
-  },
-  {
-   "abroad": false,
-   "board": "greenhouse/apercenpartnersllc",
-   "company": "Apercen Partners",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:18Z",
-   "graduation": "",
-   "id": "greenhouse/apercenpartnersllc:5393105008",
-   "kind": "firm",
-   "pay": "$36–38/hr",
-   "places": [
-    "Austin, TX",
-    "Folsom, CA",
-    "Palo Alto, CA",
-    "Pasadena, CA",
-    "Portland, OR",
-    "San Francisco, CA"
-   ],
-   "posted": "2026-08-19",
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "CA",
-    "OR",
-    "TX"
-   ],
-   "title": "Winter 2028 Tax Intern",
-   "url": "https://job-boards.greenhouse.io/apercenpartnersllc/jobs/5393105008"
-  },
-  {
-   "abroad": false,
-   "board": "greenhouse/apercenpartnersllc",
-   "company": "Apercen Partners",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:17:18Z",
-   "graduation": "",
-   "id": "greenhouse/apercenpartnersllc:5393098008",
-   "kind": "firm",
-   "pay": "$36–38/hr",
-   "places": [
-    "Austin, TX",
-    "Folsom, CA",
-    "Palo Alto, CA",
-    "Pasadena, CA",
-    "Portland, OR",
-    "San Francisco, CA"
-   ],
-   "posted": "2026-08-19",
-   "remote": false,
-   "seasons": [
-    "Summer 2028"
-   ],
-   "states": [
-    "CA",
-    "OR",
-    "TX"
-   ],
-   "title": "Summer 2028 Tax Intern",
-   "url": "https://job-boards.greenhouse.io/apercenpartnersllc/jobs/5393098008"
-  },
-  {
-   "abroad": false,
-   "board": "workday/armaninollp.wd1/Armanino",
-   "company": "Armanino",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T16:59:05Z",
-   "graduation": "",
-   "id": "workday/armaninollp.wd1/Armanino:JR104215",
-   "kind": "firm",
-   "more": "/job/Dallas-Texas/Summer-2028-Tax-Intern--Dallas-_JR104215",
-   "pay": "",
-   "places": [
-    "Dallas, TX"
-   ],
-   "posted": "2026-08-14",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Summer 2028"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Summer 2028 Tax Intern (Dallas)",
-   "url": "https://armaninollp.wd1.myworkdayjobs.com/Armanino/job/Dallas-Texas/Summer-2028-Tax-Intern--Dallas-_JR104215"
-  },
-  {
-   "abroad": false,
-   "board": "workday/armaninollp.wd1/Armanino",
-   "company": "Armanino",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T16:59:05Z",
-   "graduation": "",
-   "id": "workday/armaninollp.wd1/Armanino:JR104214",
-   "kind": "firm",
-   "more": "/job/Dallas-Texas/Winter-2028-Tax-Intern--Dallas-_JR104214",
-   "pay": "",
-   "places": [
-    "Dallas, TX"
-   ],
-   "posted": "2026-08-14",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Winter 2028 Tax Intern (Dallas)",
-   "url": "https://armaninollp.wd1.myworkdayjobs.com/Armanino/job/Dallas-Texas/Winter-2028-Tax-Intern--Dallas-_JR104214"
-  },
-  {
-   "abroad": false,
-   "board": "workday/armaninollp.wd1/Armanino",
-   "company": "Armanino",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T16:59:05Z",
-   "graduation": "",
-   "id": "workday/armaninollp.wd1/Armanino:JR104212",
-   "kind": "firm",
-   "more": "/job/Austin-Texas/Winter-2028-Audit-Intern--Austin-_JR104212",
-   "pay": "",
-   "places": [
-    "Austin, TX"
-   ],
-   "posted": "2026-08-14",
-   "read": true,
-   "remote": false,
-   "seasons": [
-    "Winter 2028"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Winter 2028 Audit Intern (Austin)",
-   "url": "https://armaninollp.wd1.myworkdayjobs.com/Armanino/job/Austin-Texas/Winter-2028-Audit-Intern--Austin-_JR104212"
-  },
-  {
-   "abroad": false,
-   "board": "lever/hcvt",
-   "company": "HCVT",
+   "also": [],
+   "board": "oracle/hcxs.fa.us2.oraclecloud.com/CX_1",
+   "company": "Kroll",
    "deadline": "",
    "fields": [
     "Advisory"
    ],
-   "firstSeen": "2026-12-29T17:17:23Z",
-   "graduation": "",
-   "id": "lever/hcvt:98d68656-0dfb-4fa6-9a95-8d668022c588",
+   "firstSeen": "2026-12-29T20:20:56Z",
+   "gpa": "3.0 or higher",
+   "graduates": [
+    "2027-12",
+    "2028-07"
+   ],
+   "graduation": "Dec 2027 – Jul 2028",
+   "id": "oracle/hcxs.fa.us2.oraclecloud.com/CX_1:21014749",
    "kind": "firm",
-   "pay": "$38/hr",
+   "more": "21014749",
+   "pay": "$20–35/hr",
    "places": [
-    "Pasadena, CA"
+    "Boston, MA"
    ],
-   "posted": "2026-04-10",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
+   "posted": "2026-09-04",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
    "states": [
-    "CA"
+    "MA"
    ],
-   "title": "M&A Advisory Internship - Summer 2027",
-   "url": "https://jobs.lever.co/hcvt/98d68656-0dfb-4fa6-9a95-8d668022c588"
+   "title": "Intern, Real Estate Advisory",
+   "topic": "accounting",
+   "url": "https://hcxs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/21014749"
   },
   {
    "abroad": false,
-   "board": "lever/hcvt",
-   "company": "HCVT",
+   "also": [],
+   "board": "greenhouse/charlesriverassociates",
+   "company": "CRA (Charles River Associates)",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:41:52Z",
+   "gpa": "",
+   "graduates": [
+    "2027-12",
+    "2028-09"
+   ],
+   "graduation": "Dec 2027 or Summer 2028",
+   "id": "greenhouse/charlesriverassociates:8160288",
+   "kind": "company",
+   "more": "8160288",
+   "pay": "$30–37.50/hr",
+   "places": [
+    "Boston, MA"
+   ],
+   "posted": "2026-08-28",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "(2028 Bachelor's/Master's graduates) Accounting/Business/Finance Consulting Analyst/Associate Intern (Summer 2027)",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/charlesriverassociates/jobs/8160288"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "greenhouse/frazierdeeter",
+   "company": "Frazier & Deeter",
    "deadline": "",
    "fields": [
     "Tax"
    ],
-   "firstSeen": "2026-12-29T17:17:23Z",
+   "firstSeen": "2026-12-29T20:42:17Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "lever/hcvt:3f638f46-0380-4a53-9328-882830646ba8",
+   "id": "greenhouse/frazierdeeter:7978864003",
    "kind": "firm",
-   "pay": "$38/hr",
+   "more": "7978864003",
+   "pay": "",
    "places": [
-    "West Los Angeles, CA"
+    "Canton, MA",
+    "Alpharetta, GA",
+    "Atlanta, GA",
+    "Charlotte, NC",
+    "Huntsville, AL",
+    "Pensacola, FL"
    ],
-   "posted": "2025-08-26",
-   "remote": false,
+   "posted": "2026-08-26",
+   "read": true,
    "seasons": [
-    "Summer 2027"
+    "Summer 2028"
    ],
+   "spots": {
+    "boston": [
+     "Canton, MA"
+    ]
+   },
    "states": [
-    "CA"
+    "AL",
+    "FL",
+    "GA",
+    "MA",
+    "NC"
    ],
-   "title": "Tax Internship - Summer 2027",
-   "url": "https://jobs.lever.co/hcvt/3f638f46-0380-4a53-9328-882830646ba8"
+   "title": "Campus 2028 Summer Tax Intern",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/frazierdeeter/jobs/7978864003"
   },
   {
    "abroad": false,
-   "board": "lever/hcvt",
-   "company": "HCVT",
+   "also": [],
+   "board": "greenhouse/frazierdeeter",
+   "company": "Frazier & Deeter",
    "deadline": "",
    "fields": [
     "Tax"
    ],
-   "firstSeen": "2026-12-29T17:17:23Z",
+   "firstSeen": "2026-12-29T20:42:17Z",
+   "gpa": "",
+   "graduates": [],
    "graduation": "",
-   "id": "lever/hcvt:2b3dec49-1e99-4b25-9464-96bc20cf51b1",
+   "id": "greenhouse/frazierdeeter:7978823003",
    "kind": "firm",
-   "pay": "$38/hr",
+   "more": "7978823003",
+   "pay": "",
    "places": [
-    "Pasadena, CA"
+    "Canton, MA",
+    "Charlotte, NC",
+    "Nashville, TN",
+    "Plymouth, MN",
+    "Tampa, FL",
+    "Tuscaloosa, AL"
    ],
-   "posted": "2025-08-22",
-   "remote": false,
+   "posted": "2026-08-26",
+   "read": true,
    "seasons": [
-    "Summer 2027"
+    "Spring 2028"
    ],
+   "spots": {
+    "boston": [
+     "Canton, MA"
+    ]
+   },
    "states": [
-    "CA"
+    "AL",
+    "FL",
+    "MA",
+    "MN",
+    "NC",
+    "TN"
    ],
-   "title": "Tax Internship - Summer 2027",
-   "url": "https://jobs.lever.co/hcvt/2b3dec49-1e99-4b25-9464-96bc20cf51b1"
+   "title": "Campus 2028 Spring Tax Intern",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/frazierdeeter/jobs/7978823003"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "greenhouse/omccorp",
+   "company": "Omnicom",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T21:19:37Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "greenhouse/omccorp:6015072004",
+   "kind": "company",
+   "more": "6015072004",
+   "pay": "$20/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-06-05",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Tax Intern",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/omccorp/jobs/6015072004"
   }
  ]
 }

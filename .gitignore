@@ -3,3 +3,5 @@ __pycache__/
 # Changes on every run. GitHub Actions keeps it in its cache.
 site/data/status.json
 *.tmp
+# What each run learns. GitHub Actions keeps it in its cache.
+scraper/state/

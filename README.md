@@ -1,36 +1,61 @@
 # Accounting internships
 
-A page of open tax, audit and accounting internships in the US. It reads employers' own job boards, and every posting links to the employer's page.
+Open tax, audit and accounting internships around Boston and in New York City and Chicago, on one page. It reads employers' own job boards, and every posting links to the employer's page.
+
+**Open it: https://antoniduong17-ship-it.github.io/accounting-internships/**
 
 GitHub Actions checks for new postings about every 10 minutes and republishes the page. There is no server, no database and no API key.
 
+## What it covers
+
+| Area | What counts |
+| --- | --- |
+| Boston area | Massachusetts towns within 30 miles of downtown Boston, in a straight line |
+| Rest of Massachusetts | Every other Massachusetts town |
+| New York City | The five boroughs |
+| Chicago | The city, not its suburbs |
+
+It lists internships and co-ops whose title says tax, audit or accounting, and at accounting firms also advisory work and leadership programs. Two other kinds are listed only when the posting asks for accounting students: finance internships, and an accounting firm's plain "Summer 2028 Internship".
+
+Postings that are only remote are left out.
+
 ## How it works
 
-1. `scraper/scrape.py` reads the boards listed in `scraper/boards.json`.
-2. It keeps US internships in tax, audit, accounting and, at accounting firms, advisory. It picks out the season, pay, closing date and graduation window where the posting gives them.
-3. The list goes to `site/data/jobs.json`. The workflow commits that file only when it changes.
-4. The workflow publishes the `site` folder to GitHub Pages.
+1. `scraper/scrape.py` reads the boards listed in `scraper/boards.json`, using the readers in `scraper/boards.py`.
+2. `scraper/parse.py` picks out the season, pay, closing date, GPA and graduation window where the posting gives them. When pay differs by region, it takes the figure for the office nearby.
+3. `scraper/near.py` works out which area each office is in. `site/towns.json` has the position and train lines of every Massachusetts town, from the US Census Bureau and the MBTA.
+4. The list goes to `site/data/jobs.json`. The workflow commits that file only when it changes, then publishes the `site` folder to GitHub Pages.
 
-If a board can't be read, its last known postings stay up and the page says when it was last read.
+If a board can't be read, its last known postings stay up, and the page says when it was last read.
 
-## How fresh it is
+## How often each employer is checked
 
-- GitHub starts scheduled runs when it has room and often skips them. So each run also waits ten minutes and, if nothing newer has started, starts the next one itself. The wait is a timer on the `next-check` environment, so no machine sits idle.
-- To stop the updates, open the Actions tab, choose **Update postings**, then **Disable workflow** in the menu.
-- Most boards are read on every run. Workday hosts many of the employers. For those, the script reads the sitemaps Workday publishes for crawlers and the job pages themselves, slowly, a few employers per run with the longest-waiting first. A full round takes an hour or two.
-- For its largest employers, a Workday sitemap lists only the newest 100 postings. New internships are caught, but one posted before this site started following that employer can be missing.
-- Workday sometimes turns automated readers away. The script then stops asking until the next run, and doesn't try to get around it.
-- GitHub pauses scheduled runs in a public repository after 60 days without activity. Updates to the list count as activity. If it ever pauses, turn it back on in the Actions tab.
+| Employers | How often |
+| --- | --- |
+| Accounting firms, and companies with something open nearby | Every run, about 10 minutes apart |
+| Other companies, and employers whose own website is read | About once an hour |
+| Small firms' own careers pages | Every 3 hours |
+| Employers on Workday | A few dozen each run, so a full round takes a few hours |
+
+Workday hosts about a quarter of the employers and has to be read slowly, so it has a job of its own in the workflow. The script reads the sitemaps Workday publishes for crawlers and the job pages themselves, a few seconds apart, and rests when Workday asks. For its largest employers a sitemap lists only 100 postings, so a few can be missed.
+
+What each run learns is kept in `scraper/state/`, which lives in the Actions cache and not in git. If the cache is lost, the next runs start again from the published list.
+
+GitHub starts scheduled runs when it has room and often skips them. So each run also waits ten minutes and, if nothing newer has started, starts the next one itself. The wait is a timer on the `next-check` environment, so no machine sits idle. To stop the updates, open the Actions tab, choose **Update postings**, then **Disable workflow** in the menu.
+
+## Sites that don't want to be read
+
+The readers keep to each site's `robots.txt`, including any pause it asks for, and never try to get past a login, a block or a rate limit. Employers that can't be read that way are listed on the page under "Worth checking yourself", with a link to their careers page.
 
 ## Add or remove an employer
 
-Edit `scraper/boards.json`. Each line is one board:
+`scraper/boards.json` is the only list of employers. Each line is one:
 
 ```json
 {"ats": "greenhouse", "kind": "company", "name": "Example Co", "board": "exampleco"}
 ```
 
-`kind` is `firm` for an accounting firm, which also lets in advisory and leadership programs, or `company` for anyone else. `board` depends on the job system, and you can read it from the address of the employer's job page:
+`kind` is `firm` for an accounting firm or `company` for anyone else. `ats` is the job system and `board` says where the employer's jobs are in it. Both can be read from the address of the employer's job page:
 
 | `ats` | Job page address | `board` |
 | --- | --- | --- |
@@ -38,13 +63,32 @@ Edit `scraper/boards.json`. Each line is one board:
 | `greenhouse` | `https://job-boards.greenhouse.io/NAME` | `NAME` |
 | `lever` | `https://jobs.lever.co/NAME` | `NAME` |
 | `ashby` | `https://jobs.ashbyhq.com/NAME` | `NAME` |
-| `smartrecruiters` | `https://jobs.smartrecruiters.com/NAME` | `NAME` |
+| `smartrecruiters` | `https://careers.smartrecruiters.com/NAME` | `NAME` |
+| `workable` | `https://apply.workable.com/NAME` | `NAME` |
+| `bamboohr` | `https://NAME.bamboohr.com/careers` | `NAME` |
+| `recruitee` | `https://NAME.recruitee.com` | `NAME` |
+| `pinpoint` | `https://NAME.pinpointhq.com` | `NAME` |
+| `breezy` | `https://NAME.breezy.hr` | `NAME` |
+| `jazzhr` | `https://NAME.applytojob.com/apply` | `NAME` |
+| `jobvite` | `https://jobs.jobvite.com/NAME` | `NAME` |
+| `teamtailor` | `https://HOST/jobs` | `HOST` |
 | `oracle` | `https://HOST/hcmUI/CandidateExperience/en/sites/SITE` | `HOST/SITE` |
-| `ultipro` | `https://HOST/COMPANY/JobBoard/ID` | `HOST/COMPANY/JobBoard/ID` |
+| `successfactors` | `https://HOST/job/Town-Title-ST-ZIP/ID/`, with a list at `https://HOST/sitemap.xml` | `HOST` |
+| `paylocity` | `https://recruiting.paylocity.com/recruiting/jobs/All/ID` | `ID` |
+| `adp` | `https://workforcenow.adp.com/…?cid=CID&ccId=CCID` | `CID/CCID`, or `CID` alone |
 
-If a board gives city names without states, add them so the state filter works: `"cities": {"Wakefield": "MA"}`.
+`clearcompany`, `avature`, `talnet`, `taleo`, `radancy` and `kpmg` each serve one to six employers here. Their readers in `scraper/boards.py` say what `board` means for them.
 
-Then check it:
+If a board gives town names without states, add them: `"cities": {"Wakefield": "MA"}`.
+
+Two values of `ats` stand for something other than a job system:
+
+- `page` is a small firm's own careers page. `board` is its address without `https://`, and `places` lists its offices. The reader looks for a short line that names an internship and a year or a kind of accounting work. `skip` lists lines to ignore because they are always there.
+- `none` is an employer that only a person can check. It needs `url` and `places`.
+
+Either can have a `note`, shown on the page. An employer with a note appears under "Worth checking yourself". For `none`, `"takes": true` puts it with the small firms that take interns, and `until` is the last day to show it.
+
+Then try it:
 
 ```sh
 python3 scraper/scrape.py --only "Example Co"
@@ -56,7 +100,8 @@ It needs Python 3.9 or later and nothing else.
 
 ```sh
 python3 -m unittest discover scraper      # tests
-python3 scraper/scrape.py                 # update the list
+python3 scraper/scrape.py                 # check everyone except Workday, then update the list
+python3 scraper/scrape.py --workday       # check some of the Workday employers
 python3 -m http.server -d site 8000       # then open http://localhost:8000
 ```
 
@@ -64,9 +109,11 @@ python3 -m http.server -d site 8000       # then open http://localhost:8000
 
 In Settings, set Pages to deploy from GitHub Actions. Under Environments, create `next-check` with a wait timer of 10 minutes. Without the timer, checks run back to back until they reach a limit of 20 an hour.
 
+To cover other cities, change the areas in `scraper/near.py` and at the top of `site/app.js`.
+
 ## Limits
 
-- Deloitte, EY and KPMG, and firms on iCIMS such as BerryDunn, don't offer a feed this can read.
 - Details are picked out by pattern matching and can be wrong. The employer's posting is the one to trust.
+- When an employer's site names only a posting's main office, the page can't tell whether it is also open here. Those are listed at the bottom of the page under "Might also be open here".
 
 The font is Atkinson Hyperlegible Next, under the SIL Open Font License in `site/fonts/OFL.txt`.

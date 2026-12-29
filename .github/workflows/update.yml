@@ -31,12 +31,18 @@ jobs:
         with:
           ref: main
 
-      # status.json changes every run, so it lives in the cache, not in git.
+      # What earlier runs learned changes every time, so it lives in the cache,
+      # not in git. If it is ever lost, the next runs start from the saved list.
       - uses: actions/cache/restore@v6
         with:
-          path: site/data/status.json
-          key: status-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: status-
+          path: scraper/state/quick.json
+          key: quick-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: quick-
+      - uses: actions/cache/restore@v6
+        with:
+          path: scraper/state/workday.json
+          key: workday-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: workday-
 
       - name: Test
         run: python3 -m unittest discover scraper
@@ -71,8 +77,8 @@ jobs:
 
       - uses: actions/cache/save@v6
         with:
-          path: site/data/status.json
-          key: status-${{ github.run_id }}-${{ github.run_attempt }}
+          path: scraper/state/quick.json
+          key: quick-${{ github.run_id }}-${{ github.run_attempt }}
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
@@ -80,6 +86,34 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  # Workday hosts many of the employers and has to be read slowly: a few dozen
+  # calls over several minutes, with rests when it asks. What this finds goes on
+  # the page with the next update.
+  workday:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    concurrency:
+      group: workday
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/cache/restore@v6
+        with:
+          path: scraper/state/workday.json
+          key: workday-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: workday-
+      - name: Check some of the Workday employers
+        run: python3 scraper/scrape.py --workday
+      - uses: actions/cache/save@v6
+        with:
+          path: scraper/state/workday.json
+          key: workday-${{ github.run_id }}-${{ github.run_attempt }}
 
   # GitHub often starts scheduled runs late or skips them. So after each update
   # this waits ten minutes and, if nothing newer has started, starts the next.

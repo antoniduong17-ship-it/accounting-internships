@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Accounting internships</title>
-<meta name="description" content="Open tax, audit and accounting internships in the US, read from employers' own job boards.">
+<meta name="description" content="Open tax, audit and accounting internships around Boston and in New York City and Chicago, read from employers' own job boards.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111416">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,60 +21,85 @@
   <symbol id="i-done" viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9"/></symbol>
   <symbol id="i-hide" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
   <symbol id="i-out" viewBox="0 0 20 20"><path d="M7 5h8v8M15 5 5 15"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="m5 7.5 5 5 5-5"/></symbol>
 </svg>
 
-<header class="top">
-  <h1>Accounting internships</h1>
-  <p id="summary" class="summary" role="status">Loading postings…</p>
+<header class="sign">
+  <div class="wide">
+    <h1>Accounting internships</h1>
+    <p class="summary"><span id="summary" role="status">Loading postings…</span> <span id="checked"></span></p>
+    <div class="bar">
+      <div id="flags" class="flags"></div>
+      <div id="views" class="views" role="group" aria-label="Show"></div>
+    </div>
+  </div>
 </header>
 
-<div class="layout">
-  <aside class="rail">
-    <label class="search">
-      <span class="sr">Search postings</span>
-      <svg class="icon"><use href="#i-search"/></svg>
-      <input id="q" type="search" placeholder="Job, employer or city" autocomplete="off" spellcheck="false">
+<div class="wide layout">
+  <section id="map" class="map" aria-label="Places">
+    <label class="pick from"><span>Miles from</span>
+      <span class="box"><select id="from"><option value="Boston">Downtown Boston</option></select><svg class="icon"><use href="#i-down"/></svg></span>
     </label>
-    <button id="toggle" class="toggle" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
-    <form id="filters" class="filters">
-      <fieldset><legend>Work</legend><div id="f-field" class="checks"></div></fieldset>
-      <fieldset><legend>Starts</legend><div id="f-season" class="checks"></div></fieldset>
-      <fieldset><legend>Employer</legend><div id="f-kind" class="checks"></div></fieldset>
-      <label class="pick"><span>Where</span><select id="f-place"></select></label>
-      <button id="clear" class="plain" type="button" hidden>Clear filters</button>
-    </form>
-  </aside>
+    <div id="lines" class="lines"></div>
+    <label class="check train"><input id="train" type="checkbox" data-key="train"><span>Only towns with a train station</span></label>
+    <button id="jump" class="link jump" type="button" hidden></button>
+  </section>
 
   <main>
-    <p id="notice" class="notice" hidden></p>
-    <div class="bar">
-      <div id="views" class="views" role="group" aria-label="Show"></div>
-      <label class="sort"><span>Sort by</span>
-        <select id="sort">
-          <option value="new">Newest</option>
+    <div class="tools">
+      <label class="search">
+        <span class="sr">Search postings</span>
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Job, employer or town" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="toggle" class="button toggle" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+      <div id="filters" class="filters">
+        <details id="m-field" class="menu"><summary class="button">Work</summary><div class="panel"></div></details>
+        <details id="m-season" class="menu"><summary class="button">Starts</summary><div class="panel"></div></details>
+        <details id="m-kind" class="menu"><summary class="button">Employer</summary><div class="panel"></div></details>
+        <label class="pick"><span class="sr">When you graduate</span>
+          <span class="box"><select id="grad"></select><svg class="icon"><use href="#i-down"/></svg></span>
+        </label>
+      </div>
+      <label class="pick sort"><span class="sr">Sort by</span>
+        <span class="box"><select id="sort">
+          <option value="place">Sort by place</option>
+          <option value="near">Nearest first</option>
+          <option value="new">Newest first</option>
           <option value="closing">Closing soonest</option>
           <option value="pay">Highest pay</option>
-          <option value="employer">Employer</option>
-        </select>
+          <option value="employer">By employer</option>
+        </select><svg class="icon"><use href="#i-down"/></svg></span>
       </label>
     </div>
-    <div class="sheet">
-      <div class="heads" aria-hidden="true"><span>Posted</span><span>Internship</span><span>Starts</span><span>Pay</span><span>Closes</span><span></span></div>
-      <div id="list"></div>
-    </div>
-
-    <section class="about">
-      <h2>Where these come from</h2>
-      <p>This page reads employers' own job boards about every 10 minutes, a batch at a time, so a new posting can take an hour or two to appear. Pay, dates and graduation windows are picked out of each posting automatically. Check them on the posting before you apply.</p>
-      <p>Some large firms don't offer a feed this page can read. Look at these yourself: <span id="direct"></span>.</p>
-      <details>
-        <summary id="sources-title">Employers checked</summary>
-        <ul id="sources" class="sources"></ul>
-      </details>
-      <p>Saved, applied and hidden postings are kept in this browser only.</p>
+    <p id="notice" class="notice" hidden></p>
+    <div id="extras" class="extras" hidden></div>
+    <div id="list"></div>
+    <section id="ask" class="group firms" aria-labelledby="ask-title" hidden>
+      <div class="head"><h2 id="ask-title">Worth checking yourself <span class="n"></span></h2></div>
+      <div></div>
     </section>
   </main>
 </div>
+
+<footer class="wide about">
+  <section>
+    <h2>What's covered</h2>
+    <p>Internships in tax, audit and accounting, and finance internships whose posting asks for accounting students. Boston area means a Massachusetts town within 30 miles of downtown Boston in a straight line. A posting that is only remote, or only in a suburb of New York City or Chicago, isn't listed.</p>
+    <p>Pay, dates, GPA and graduation windows are picked out of each posting automatically. Check them on the posting before you apply.</p>
+    <p>Saved, applied and hidden postings, your town and your filters are kept in this browser only.</p>
+  </section>
+  <section>
+    <h2>Where postings come from</h2>
+    <p>Employers' own job boards, most of them checked every 10 minutes to an hour, and small firms' own careers pages every three hours. Those on Workday are read slowly, a batch at a time, so a new posting there can take a few hours to appear.</p>
+    <details id="sources"><summary>Employers checked</summary><ul class="sources"></ul></details>
+    <details id="maybe" hidden><summary>Might also be open here</summary>
+      <p>These postings are listed under an office somewhere else. Either their text also mentions one near here, or the employer's site doesn't show whether there are more.</p>
+      <ul class="sources"></ul>
+    </details>
+    <p>Town positions come from the US Census Bureau and train stations from the MBTA. <a href="https://github.com/antoniduong17-ship-it/accounting-internships">How it works</a></p>
+  </section>
+</footer>
 
 <div id="toast" class="toast" role="status" hidden></div>
 <noscript><p class="notice">This page needs JavaScript to show the postings.</p></noscript>

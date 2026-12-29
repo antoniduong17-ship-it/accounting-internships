@@ -13,15 +13,15 @@ INTERN = re.compile(
     r"|summer leadership|leadership (?:program|academy))\b", re.I)
 ACCOUNTING = re.compile(
     r"\b(accounting|accountants?|tax|taxation|audit(?:ing|or|ors)?|assurance|bookkeep\w*|controllers?(?:hip)?"
-    r"|sox|financial reporting|accounts (?:payable|receivable)|cpa|salt|general ledger)\b", re.I)
+    r"|sox|internal controls?|financial reporting|accounts (?:payable|receivable)|a/?p[/ ]a/?r|cpa|salt|general ledger|transfer pricing)\b", re.I)
 # Words that count at an accounting firm but would be too broad anywhere else.
 FIRM_ONLY = re.compile(
     r"\b(advisory|risk|transactions?|valuations?|forensics?|deals?|outsourc\w*|client accounting|cas|caas"
-    r"|family office|summer leadership|leadership (?:program|academy))\b", re.I)
+    r"|due diligence|family office|summer leadership|leadership (?:program|academy))\b", re.I)
 TECH = re.compile(r"\b(technology|tech|cyber\w*|software|data|digital|it|ai|erp|crm)\b", re.I)
 NOT_ACCOUNTING = re.compile(
     r"\b((?:software|quality|product|security|information|mission|safety|supplier|software quality) assurance"
-    r"|(?:process|quality|safety|security|supplier|energy|clinical)(?: \w+)? audit\w*"
+    r"|(?:process|quality|safety|security|supplier|energy|clinical)(?: \w+)? audit\w*|audit(?:s|ing)? (?:&|and) inspections?"
     r"|assurance (?:engineer|technician)\w*|air traffic|flight controls?|(?:motion|process|quality|network|embedded) control(?:s|ler|lers)"
     r"|human resources|recruit\w*|talent acquisition|marketing|legal|law clerk|software engineer\w*)\b", re.I)
 NOT_INTERN = re.compile(
@@ -31,16 +31,24 @@ LAW_STUDENT = re.compile(r"\b(?:JD|J\.D\.?|LLM|LL\.M\.?|law)(?!\w)", re.I)      
 REALLY_INTERN = re.compile(r"\b(interns?|internships?|co-?ops?|externs?|externships?|summer leadership)\b", re.I)
 
 
-def is_match(title, kind):
-    """True when a title is an accounting internship. kind is 'firm' or 'company'."""
-    title = clean(title)
-    if not INTERN.search(title):
+FINANCE = re.compile(r"\b(financ(?:e|ial)|fp&a|treasury|payroll|fiscal|budget\w*|fund (?:administration|operations|services))\b", re.I)
+NOT_FINANCE = re.compile(
+    r"\b(engineer\w*|software|developer|data|quant\w*|sales|marketing|legal|wealth|advis\w+|planning|planner|representative"
+    r"|investment bank\w*|institutions|trading|trader|equity research|product|design\w*|mba|ph\.?d)\b", re.I)
+
+
+def is_internship(title):
+    if not INTERN.search(title) or LAW_STUDENT.search(title):
         return False
     if NOT_INTERN.search(title) and not REALLY_INTERN.search(title):
         return False
-    if re.search(r"\b(manager|director|recruiter|coordinator|supervisor|returnship)\b", title, re.I):
-        return False
-    if LAW_STUDENT.search(title):
+    return not re.search(r"\b(manager|director|recruiter|coordinator|supervisor|returnship)\b", title, re.I)
+
+
+def is_match(title, kind):
+    """True when a title is an accounting internship. kind is 'firm' or 'company'."""
+    title = clean(title)
+    if not is_internship(title):
         return False
     # Take the misleading phrases out first: "Software Assurance" goes,
     # but "Tax and Software Assurance" still matches on "Tax".
@@ -52,21 +60,44 @@ def is_match(title, kind):
     return kind == "firm" and bool(FIRM_ONLY.search(rest)) and not TECH.search(title)
 
 
+def topic(title, kind):
+    """'accounting'; 'finance' for a finance internship; 'plain' for an accounting
+    firm's "Summer 2028 Internship", which doesn't say what in; or ''. The last
+    two are only listed when the posting asks for accounting students."""
+    if is_match(title, kind):
+        return "accounting"
+    title = clean(title)
+    if not is_internship(title):
+        return ""
+    if kind == "firm" and not PLAIN.sub("", title):
+        return "plain"
+    return "finance" if FINANCE.search(title) and not NOT_FINANCE.search(title) else ""
+
+
+def wants_accounting(text):
+    """True when a description names accounting as something to be studying."""
+    study = (r"(?:major\w*|degrees?|bachelor\w*|b\.?s\.?|b\.?a\.?|undergrad\w*|stud(?:y|ying|ies|ents?)|pursuing|enrolled|concentrat\w*|coursework"
+             r"|disciplines?|fields?|programs?|background|knowledge|courses?|classes)")
+    return bool(re.search(r"\b%s\b[^.;!?]{0,160}\baccount(?:ing|ancy)\b|\baccount(?:ing|ancy)\b[^.;!?]{0,90}\b%s\b" % (study, study), clean(text), re.I))
+
+
 def fields(title):
     """Which kinds of accounting work a title names."""
     title = NOT_ACCOUNTING.sub(" ", clean(title))
     out = []
-    if re.search(r"\b(tax|taxation|salt)\b", title, re.I):
+    if re.search(r"\b(tax|taxation|salt|transfer pricing)\b", title, re.I):
         out.append("Tax")
-    if re.search(r"\b(audit\w*|assurance|sox)\b", title, re.I):
+    if re.search(r"\b(audit\w*|assurance|sox|internal controls?)\b", title, re.I):
         out.append("Audit")
     if re.search(r"\b(accounting|accountants?|bookkeep\w*|controllers?(?:hip)?|financial reporting"
                  r"|accounts (?:payable|receivable)|general ledger|cas|caas|outsourc\w*|family office)\b", title, re.I):
         # "Public accounting" in a tax or audit title says who is hiring, not what the work is.
         if not (out and re.search(r"public accounting", title, re.I)):
             out.append("Accounting")
-    if re.search(r"\b(advisory|risk|transactions?|valuations?|forensics?|deals?)\b", title, re.I):
+    if re.search(r"\b(advisory|risk|transactions?|valuations?|forensics?|deals?|due diligence)\b", title, re.I):
         out.append("Advisory")
+    if not out and FINANCE.search(title):
+        out.append("Finance")
     return out or ["Accounting"]
 
 
@@ -167,13 +198,25 @@ CITIES = {
     "schenectady": "NY", "scottsdale": "AZ", "seattle": "WA", "st. louis": "MO", "st louis": "MO", "stamford": "CT", "tampa": "FL",
     "tulsa": "OK", "washington dc": "DC", "washington d.c.": "DC", "walnut creek": "CA", "century city": "CA",
     "washington": "DC", "west palm beach": "FL", "providence": "RI", "manhattan": "NY", "long island": "NY", "melville": "NY",
+    "nyc": "NY", "brooklyn": "NY", "queens": "NY", "bronx": "NY", "staten island": "NY", "chicagoland": "IL",
+    "braintree": "MA", "waltham": "MA", "needham": "MA", "woburn": "MA", "framingham": "MA", "billerica": "MA", "natick": "MA",
+    "wellesley": "MA", "tewksbury": "MA", "chelmsford": "MA", "westborough": "MA", "marlborough": "MA", "worcester": "MA",
 }
+# What can be in a title that says nothing about the work: "Summer 2028 Internship - Boston, MA".
+PLAIN = re.compile(r"\b(?:intern\w*|co-?ops?|winter|spring|summer|fall|autumn|busy season|programs?|positions?|opportunit\w+|openings?|students?"
+                   r"|college|campus|paid|part[- ]time|full[- ]time|semester|term|session|and|or|for|the|our|in|%s)\b|,\s*[A-Z]{2}\b|[^a-z]+" % "|".join(re.escape(c) for c in sorted(CITIES, key=len, reverse=True)), re.I)
+STATE_AT_END = re.compile(r"^([^,]*?[^,\s–|/:-]) (%s)$" % "|".join(sorted(STATES.values(), key=len, reverse=True)))
+REMOTE = re.compile(r"(?:fully |us )?remote|virtual|work from home", re.I)
 US = re.compile(r"\b(united states(?: of america)?|usa|u\.s\.a?\.?|us)\b", re.I)
+COUNTRY = r"(?:USA?|United States(?: of America)?)"
+OFFICE = r"(?:(?:corporate|main|home|head|regional|branch) )?(?:office|hq|headquarters|campus)"
+ANYWHERE = re.compile(r"(?:\d+|multiple|various|several|all|many) (?:us )?(?:locations?|offices?|cities)|(?:hybrid|on-?site|in[- ](?:office|person))(?: work)?|" + OFFICE, re.I)
 ABROAD = re.compile(
     r"\b(canada|ontario|quebec|québec|alberta|british columbia|manitoba|saskatchewan|nova scotia|new brunswick|toronto|montreal|calgary|vancouver|winnipeg"
-    r"|united kingdom|england|scotland|london|ireland|dublin|india|bangalore|bengaluru|hyderabad|mumbai|pune|gurgaon|chennai|noida"
+    r"|united kingdom|(?<!new )england|scotland|london|ireland|dublin|india|bangalore|bengaluru|hyderabad|mumbai|pune|gurgaon|chennai|noida"
     r"|philippines|manila|mexico(?! city, mo)|brazil|germany|france|spain|italy|poland|netherlands|belgium|switzerland|luxembourg|austria|sweden|denmark|norway"
     r"|china|shanghai|beijing|hong kong|singapore|malaysia|japan|tokyo|korea|taiwan|thailand|vietnam|indonesia|australia|sydney|melbourne|new zealand"
+    r"|paris|amsterdam|berlin|munich|frankfurt|zurich|geneva|madrid|barcelona|milan|stockholm|copenhagen|warsaw|prague|budapest|abu dhabi|riyadh|tel aviv|s[aã]o paulo|bogot[aá]|montevideo"
     r"|israel|uae|dubai|saudi arabia|south africa|egypt|nigeria|kenya|cayman islands|bermuda|costa rica|colombia|argentina|chile|hungary|romania|czech\w*|portugal|turkey|pakistan)\b", re.I)
 
 
@@ -186,6 +229,42 @@ def city_in_title(title, cities=None):
     return "", ""
 
 
+def places_in(text):
+    """The places in a text that may list several: ['McLean, VA', 'New York, NY'] from
+    'McLean, VA, New York, NY' and ['Chicago', 'New York', 'Remote'] from 'Chicago, New York or Remote'."""
+    plain = re.sub(r"\s*\((?:hybrid|remote|on-?site|in[- ]office|flexible)[^)]*\)", "", clean(text), flags=re.I)
+    plain = re.sub(r"\s*\(([A-Z]{2})\)", r", \1", plain)                      # "San Francisco (CA)"
+    found = []                                         # [city, state] each
+    for bit in re.split(r"\s*[;•·|/,]\s*(?:or\s+|and\s+|&\s*)?|\s+(?:or|and|&)\s+", plain, flags=re.I):
+        state = bit if bit in STATES else STATE_BY_NAME.get(bit.lower(), "")
+        last, both = found[-1] if found else None, re.match(r"(.+) ([A-Z]{2})$", bit)
+        if not bit or US.fullmatch(bit) or bit[0].isdigit():                  # "United States", "168 Nagle Ave."
+            continue
+        # "New York" is the state after Brooklyn or Albany, but a city of its own after Chicago or London.
+        own = bit.lower() in CITIES and last and (CITIES.get(last[0].lower(), state) != state or ABROAD.fullmatch(last[0]) or REMOTE.fullmatch(last[0]))
+        if state and last and not last[1] and not own:
+            last[1] = state
+        elif both and both[2] in STATES:                                       # "Chicago IL"
+            found.append([both[1], both[2]])
+        elif state and bit.lower() not in CITIES:
+            found.append(["", state])
+        else:
+            found.append([bit, ""])
+    known = [f for f in found if f[1] or f[0].lower() in CITIES or ABROAD.fullmatch(f[0]) or REMOTE.fullmatch(f[0])]
+    return [", ".join(x for x in f if x) for f in known] if len(known) > 1 else [text]
+
+
+def offices(text):
+    """The offices a description lets an intern work from, when it lists several:
+    "Ability to commute to our North Bethesda, MD; Waltham, MA; or Lexington, KY office"."""
+    found = []
+    for m in re.finditer(r"\b(?:commut\w*|report\w*|based|located|work\w*|on-?site|in[- ]person|hybrid)\s+(?:to|in|at|from|out of)\s+(?:any |either |one )?(?:of )?our\s+([^.!?]{4,160}?)\s+offices?\b",
+                         clean(text), re.I):
+        several = places_in(m[1])
+        found += [p for p in several if len(several) > 1 and p not in found]
+    return found
+
+
 def place(text, cities=None):
     """('Boston, MA', 'MA') from any of the ways job boards write a location.
 
@@ -194,12 +273,26 @@ def place(text, cities=None):
     """
     if cities and clean(text) in cities:
         return "%s, %s" % (clean(text), cities[clean(text)]), cities[clean(text)]
-    raw = clean(text)
-    text = re.sub(r"\s*\([^)]*\)\s*$", "", raw)
+    text = re.sub(r"\b([A-Z]{2}) \d{5}(?:-\d{4})?\b", r"\1", clean(text))                  # "New York, NY 10001"
+    text = re.sub(r"^(?:remote/)?(?:hybrid|on-?site|in[- ]office)\s*[-–:/]\s*(?=\w)", "", text, flags=re.I)     # "Hybrid - New York, NY"
+    inside = re.search(r"^(.*?)\s*\(([^)]*)\)\s*$", text)
+    if inside and _state_in(inside[2]) and not _state_in(inside[1]) and inside[1].lower() not in CITIES:      # "Example HQ (New York, NY)"
+        text = inside[2]
+    elif inside:
+        text = inside[1]
+    text = re.sub(r"^new york\s*[-–]\s*(?=.*\b(?:ave(?:nue)?|st(?:reet)?|plaza|square|broadway|tower|floor|penn|midtown|downtown|hudson|wall|park)\b).*$", "New York, NY", text, flags=re.I)
+    text = re.sub(r"^(?:greater|metro(?:politan)?)\s+(?=[A-Z])|\s+(?:metro(?:politan)?(?: area)?|area|region)$", "", text, flags=re.I)   # "Greater Boston Area"
+    text = re.sub(r"^%s\s+[-–:]\s+|(?:\s+[-–])?\s+%s$" % (OFFICE, OFFICE), "", text, flags=re.I)       # "Office - New York", "Bronx NY Office"
+    if not re.match(r"US [A-Z]{2} ", text):
+        text = re.sub(r"^%s\s+(?=[A-Z])|(?<=\w)\s+%s$" % (COUNTRY, COUNTRY), "", text)    # "US New York, NY", "Waltham Massachusetts USA"
+    m = re.match(r"([A-Z]{2}) (NYC|[A-Z][a-z][A-Za-z.' -]*?)(?: - .*)?$", text)
+    if m and m[1] in STATES and not ANYWHERE.fullmatch(text):                                                             # "FL Lakeland - 117 N. Massachusetts"
+        text = "%s, %s" % (m[2], m[1])
+    text = STATE_AT_END.sub(r"\1, \2", text) if text not in STATES.values() else text      # "Braintree Massachusetts"
     text = re.sub(r"^([^,]+?)\s+([A-Z]{2})\s+(USA?)$", r"\1, \2, \3", text)      # "Chicago IL USA"
     text = re.sub(r"^USA?\s+([A-Z]{2})\s+(.+)$", r"\2, \1", text)                    # "US TX Austin"
     text = re.sub(r"^USA?-[A-Z]+\s+(.+?)\s+([A-Z]{2})-.*$", r"\1, \2", text)       # "USA-CORP Westmont IL-Westmont - 700 Oakmont"
-    if not text or re.fullmatch(r"\d+ locations?", text, re.I):
+    if not text or ANYWHERE.fullmatch(text):
         return "", ""
     if re.search(r"\bnew mexico\b", text, re.I) is None and ABROAD.search(text) and not _state_in(text):
         return text, "XX"
@@ -223,7 +316,9 @@ def state_in_title(title):
 
 
 def _parts(text):
-    return [p.strip() for p in re.split(r"\s*[,;|/>_]\s*|\s+[-–]\s+|(?<=\b[A-Z]{2})-|-(?=[A-Z]{2}\b)|(?<=USA)-|(?<=US)-", text) if p.strip()]
+    """The pieces of a place, without street addresses and suite numbers."""
+    pieces = re.split(r"\s*[,;|/>_•·]\s*|\s+[-–]\s+|(?<=\b[A-Z]{2})-|-(?=[A-Z]{2}\b)|(?<=USA)-|(?<=US)-", text)
+    return [p.strip() for p in pieces if p.strip() and not re.match(r"\s*\d", p)]
 
 
 def _state_in(text):
@@ -236,66 +331,90 @@ def _state_in(text):
     for p in reversed(parts):
         if p.lower() in STATE_BY_NAME and not (len(parts) == 1 and p.lower() in CITIES):
             return STATE_BY_NAME[p.lower()]
-    m = re.search(r"\b([A-Z]{2})(?:\s+\d{5}(?:-\d{4})?)?(?:,?\s+(?:USA?|United States.*))?$", text)
+    m = re.search(r"\b([A-Z]{2})(?:\s+\d{5}(?:-\d{4})?)?(?:,?\s+(?:USA?|United States.*))?$", text) \
+        or re.search(r"[a-z]\s+([A-Z]{2})\s+\d+\b", text)                                # "New York NY 1250 Broadway"
     if m and m[1] in STATES:
         return m[1]
     return ""
 
 
 def _city_in(text, state):
-    skip_state = True
-    for p in _parts(text):
+    """The city: one we know in that state if there is one, else the piece next to the state."""
+    parts, names = _parts(text), []
+    mark = next((i for i, p in enumerate(parts) if p == state or STATE_BY_NAME.get(p.lower()) == state and i), 0) if state else 0
+    for i, p in enumerate(parts):
         low = p.lower()
-        if p in STATES or US.fullmatch(p) or re.fullmatch(r"\d+", p):
+        if p in STATES or US.fullmatch(p) or ANYWHERE.fullmatch(p) or low.endswith(" county"):
             continue
-        if state and STATE_BY_NAME.get(low) == state and skip_state and _parts(text).count(p) == 1:
+        if state and STATE_BY_NAME.get(low) == state and parts.count(p) == 1:
             # "New York" on its own is the city; "Texas, Dallas" is state then city.
-            if not (low in CITIES and all(q == p or q in STATES or US.fullmatch(q) or STATE_BY_NAME.get(q.lower()) for q in _parts(text))):
+            if not (low in CITIES and all(q == p or q in STATES or US.fullmatch(q) or STATE_BY_NAME.get(q.lower()) or ANYWHERE.fullmatch(q) for q in parts)):
                 continue
-        p = re.sub(r"\s+(?:office|hq|headquarters|campus)$", "", p, flags=re.I)
-        p = re.sub(r"\s+[A-Z]{2}(?:\s+\d{5})?$", "", p)
-        p = re.sub(r"\s*-\s*\d+\s.*$", "", p)            # "New York City-66 Hudson Blvd"
+        p = re.sub(r"\s+%s$" % OFFICE, "", p, flags=re.I)
+        p = re.sub(r"\s+(?:[A-Z]{2}(?:\s+\d{5})?|%s\b.*)$" % (state or "$"), "", p)      # "Boston MA Parcel B Laboratory"
+        p = re.sub(r"[\s-]+\d+\s.*$", "", p)              # "New York City-66 Hudson Blvd", "Cambridge 320 Bent Street"
         if p.split("-")[0].strip().lower() in CITIES:      # "Chicago-Riverside Plaza"
             p = p.split("-")[0].strip()
-        elif not state:                                    # "Denver Tech Center"
-            p = next((c.title() for c in CITIES if low.startswith(c + " ")), p)
-        return p.title() if p.isupper() or p.islower() else p
-    return ""
+        elif not state:                                    # "Denver Tech Center", "IL03 Chicago Monroe St"
+            m = re.search(r"(?<!new )(?<!west )(?<!east )(?<!north )\b(boston|chicago|new york)\b", low)
+            p = next((c.title() for c in CITIES if low.startswith(c + " ")), m[1].title() if m else p)
+        after_country = i == mark + 1 and (mark == 0 or US.fullmatch(parts[mark - 1]))      # "Client Site - USA - MA - Waltham"
+        names.append((0 if CITIES.get(p.lower()) == state or not state and p.lower() in CITIES else 1 if i == mark - 1 or after_country else 2, abs(i - mark), p))
+    if not names:
+        return ""
+    p = min(names)[2]
+    return p.title() if p.isupper() or p.islower() else p
 
 
 # ---------- pay ----------
 
 MONEY = r"\$\s?(\d{1,3}(?:,\d{3})+|\d{1,6})(?:\.(\d{1,2}))?\s*(k\b)?"
+JOINER = r"\s*(?:usd|/\s?hr|/\s?hour|per hour|an hour|hourly)?\s*(?:-|–|—|to|and)\s*"
+REGION = re.compile(r"\b(%s)\b" % "|".join(re.escape(w) for w in sorted([*STATE_BY_NAME, *CITIES], key=len, reverse=True)), re.I)
 
 
-def pay(text):
-    """'$30–40/hr' or '$62–80k/yr' when the posting states pay, else ''."""
-    text = clean(text)
-    hourly, yearly = [], []
+def pay(text, states=()):
+    """'$30–40/hr' or '$62–80k/yr' when the posting states pay, else ''. Many postings
+    give a range for each region; states says which ones are this posting's."""
+    text = re.sub(r"\$[\d.,\s$–-]+(?:million|billion|mm\b|bn?\b)", " ", clean(text), flags=re.I)
+    ours, general, covered = ([], []), ([], []), set()             # hourly and yearly amounts
 
-    def add(whole, cents, k):
+    def add(into, whole, cents, k):
         v = float(whole.replace(",", "") + "." + (cents or "0")) * (1000 if k else 1)
         if 12 <= v <= 90:
-            hourly.append(v)
+            into[0].append(v)
         elif 30000 <= v <= 160000:
-            yearly.append(v)
+            into[1].append(v)
 
-    joiner = r"\s*(?:usd|/\s?hr|/\s?hour|per hour|an hour|hourly)?\s*(?:-|–|—|to|and)\s*"
-    text = re.sub(r"\$[\d.,\s$–-]+(?:million|billion|mm\b|bn?\b)", " ", text, flags=re.I)
-    for m in re.finditer(MONEY + joiner + r"(?:usd\s*)?" + MONEY.replace(r"\$\s?", r"\$?\s?"), text, re.I):
-        add(m[1], m[2], m[3] or (m[6] if int(m[1].replace(",", "")) > 90 else None))
-        add(m[4], m[5], m[6])
-    if not hourly and not yearly:
-        for m in re.finditer(MONEY + r"\s*(?:usd)?\s*(?:/|per|an|a)\s*(?:hr|hour)\b", text, re.I):
-            add(m[1], m[2], m[3])
-        for m in re.finditer(r"\bhourly\b[^$.]{0,40}" + MONEY, text, re.I):
-            add(m[1], m[2], m[3])
+    def look(pattern):
+        end = 0
+        for m in re.finditer(pattern, text, re.I):
+            # "Illinois Range: $36 - $40 Ohio Range: $33 - $37": the words since the last amount say where it applies.
+            before, end = re.split(r"[.;!?]\s", text[max(end, m.start() - 200):m.start()])[-1], m.end()
+            where = {STATE_BY_NAME.get(w.lower()) or CITIES[w.lower()] for w in REGION.findall(before)}
+            if where and states and not where & set(states):
+                continue
+            into = ours if where and states else general
+            covered.update(where)
+            if len(m.groups()) > 3:
+                add(into, m[1], m[2], m[3] or (m[6] if int(m[1].replace(",", "")) > 90 else None))
+                add(into, m[4], m[5], m[6])
+            else:
+                add(into, m[1], m[2], m[3])
+
+    look(MONEY + JOINER + r"(?:usd\s*)?" + MONEY.replace(r"\$\s?", r"\$?\s?"))
+    if not any(ours + general):
+        look(MONEY + r"\s*(?:usd)?\s*(?:(?:/|per|an|a)\s*(?:hr|hour)|hourly)\b")
+        look(r"\b(?:hourly|pay rate)\b[^$.]{0,40}" + MONEY)
+    hourly, yearly = ours if any(ours) and covered >= set(states) else (ours[0] + general[0], ours[1] + general[1])
 
     def show(v):
         return "%.2f" % v if v % 1 else "%d" % v
 
     if hourly:
         a, b = min(hourly), max(hourly)
+        if a == b and re.search(r"\bmaximum\b[^$.]{0,30}\$ ?%s\b" % show(a), text, re.I) and not re.search(r"\bminimum\b[^$.]{0,30}\$", text, re.I):
+            return "Up to $%s/hr" % show(a)
         return "$%s/hr" % show(a) if a == b else "$%s–%s/hr" % (show(a), show(b))
     if yearly:
         a, b = round(min(yearly) / 1000), round(max(yearly) / 1000)
@@ -310,23 +429,63 @@ WHEN = (r"((?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?|
 
 
 def graduation(text):
-    """'Dec 2027 – Sep 2028' when the posting states a graduation window, else ''."""
+    """'Dec 2027 – Sep 2028', 'Spring 2028' or '2027 – 2029' when the posting says when to graduate, else ''."""
     text = clean(text)
+    w = re.search(r"earliest graduation date:?\s*" + WHEN + r".{0,20}?latest graduation date:?\s*" + WHEN, text, re.I)      # KPMG
+    if w:
+        return "%s – %s" % (_when(w[1]), _when(w[2]))
     for m in re.finditer(r"graduat\w*|degree (?:completion|conferr\w*)", text, re.I):
         chunk = re.split(r"(?<=[a-z)])[.;!?]\s", text[m.start():m.start() + 170])[0]
-        w = re.search(WHEN + r"\s*(-|–|—|to|and|through|thru|or)\s*" + WHEN, chunk, re.I)
+        w = re.search(WHEN + r"\s*(-|–|—|/|to|and|through|thru|or)\s*" + WHEN, chunk, re.I)
         if w:
-            return "%s %s %s" % (_when(w[1]), "or" if w[2].lower() == "or" else "–", _when(w[3]))
+            return "%s %s %s" % (_when(w[1]), "or" if w[2].lower() in ("or", "/") else "–", _when(w[3]))
         w = re.search(WHEN + r"\s*(?:or|and)\s*(later|after|beyond)", chunk, re.I) or \
             re.search(r"(?:after|no earlier than|on or after)\s*" + WHEN, chunk, re.I)
         if w:
             return "%s or later" % _when(w[1])
+        w = re.match(r"graduat(?:e|ing|ion)(?: date)?:?(?: (?:is|in|of|expected))*\s*(?:" + WHEN + r"|(20[23]\d)(?:(?:,\s*20[23]\d)*,?\s*(?:-|–|—|/|to|and|or)\s*(20[23]\d))?(?![\d/]))", chunk, re.I)
+        if w:
+            return _when(w[1]) if w[1] else w[2] + (" – " + w[3] if w[3] else "")
     return ""
 
 
 def _when(text):
     word, year = re.sub(r"\bof\b|[.,]", " ", text, flags=re.I).split()
     return "%s %s" % (word.title() if word.lower() in ("winter", "spring", "summer", "fall") else word[:3].title(), year)
+
+
+FIRST = dict({m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}, Winter=1, Spring=3, Summer=6, Fall=9)
+LAST = dict(FIRST, Winter=12, Spring=6, Summer=9, Fall=12)
+
+
+def graduation_range(window):
+    """['2027-12', '2028-09'] from 'Dec 2027 – Sep 2028'. An open end is ''. Seasons are read
+    generously, because a "Winter 2027" graduation can be January or December."""
+    found, years = re.findall(r"([A-Z][a-z]+) (20\d\d)", window), re.findall(r"20\d\d", window)
+    if not found:
+        return ["%s-01" % years[0], "%s-12" % years[-1]] if years else []
+    (word, year), (word2, year2) = found[0], found[-1]
+    return ["%s-%02d" % (year, FIRST[word]), "" if "later" in window else "%s-%02d" % (year2, LAST[word2])]
+
+
+def gpa(text):
+    """'3.0 or higher' or '3.0 preferred' when the posting gives a GPA, else ''."""
+    text, needed, liked = clean(text), [], []
+    for m in re.finditer(r"\bG\.?P\.?A\b|\bgrade point average\b", text, re.I):
+        before = re.split(r"[;•]|\.\s", text[max(0, m.start() - 45):m.start()])[-1]
+        after = re.split(r"[;•]|\.\s", text[m.end():m.end() + 70])[0]
+        for part in (after, before):
+            n = re.search(r"(?<![\d.$])([23]\.\d{1,2})(?![\d.]*\d)", part)
+            if n:
+                # The words touching the number say whether it is a must: "3.0 (3.5 preferred)" asks for 3.0.
+                around = before.split(",")[-1] + " " + part[:n.start()] + " " + re.split(r"[,(\d]", part[n.end():] + (" " + after if part is before else ""))[0]
+                (liked if re.search(r"\b(?:prefer\w*|desired|ideally|recommended)\b", around, re.I) else needed).append(n[1])
+                break
+    for found, words in ((needed, "or higher"), (liked, "preferred")):
+        if found:
+            lowest = min(found, key=float)
+            return "%s %s" % (lowest[:3] if lowest.endswith("0") and len(lowest) == 4 else lowest, words)
+    return ""
 
 
 # ---------- deadline ----------
