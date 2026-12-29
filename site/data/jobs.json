@@ -116,55 +116,29 @@
   },
   {
    "abroad": false,
-   "board": "workday/godirect.wd5/voya_jobs",
-   "company": "Voya",
+   "board": "workday/hec.wd5/hilcorp_energy_company",
+   "company": "Hilcorp",
    "deadline": "",
    "fields": [
     "Accounting"
    ],
-   "firstSeen": "2026-12-29T20:49:40Z",
+   "firstSeen": "2026-12-29T21:15:49Z",
    "graduation": "",
-   "id": "workday/godirect.wd5/voya_jobs:JR0033476",
+   "id": "workday/hec.wd5/hilcorp_energy_company:R005834-1",
    "kind": "company",
-   "more": "/job/Atlanta-GA/Financial-Reporting-Intern_JR0033476",
+   "more": "/job/Houston-TX/I-26075---Accounting-Part-Time-Intern_R005834-1",
    "pay": "",
    "places": [
-    "Atlanta, GA"
+    "Houston, TX"
    ],
    "posted": "",
    "remote": false,
    "seasons": [],
    "states": [
-    "GA"
+    "TX"
    ],
-   "title": "Financial Reporting Intern",
-   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Atlanta-GA/Financial-Reporting-Intern_JR0033476"
-  },
-  {
-   "abroad": false,
-   "board": "workday/godirect.wd5/voya_jobs",
-   "company": "Voya",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T20:49:40Z",
-   "graduation": "",
-   "id": "workday/godirect.wd5/voya_jobs:JR0033470",
-   "kind": "company",
-   "more": "/job/Hartford-CT/Internal-Audit-Intern_JR0033470",
-   "pay": "",
-   "places": [
-    "Hartford, CT"
-   ],
-   "posted": "",
-   "remote": false,
-   "seasons": [],
-   "states": [
-    "CT"
-   ],
-   "title": "Internal Audit Intern",
-   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Hartford-CT/Internal-Audit-Intern_JR0033470"
+   "title": "I 26075 - Accounting Part Time Intern",
+   "url": "https://hec.wd5.myworkdayjobs.com/hilcorp_energy_company/job/Houston-TX/I-26075---Accounting-Part-Time-Intern_R005834-1"
   },
   {
    "abroad": false,
@@ -306,6 +280,60 @@
    ],
    "title": "Accounting Operations Intern",
    "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Atlanta-GA/Accounting-Operations-Intern_JR0033495"
+  },
+  {
+   "abroad": false,
+   "board": "workday/godirect.wd5/voya_jobs",
+   "company": "Voya",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:49:40Z",
+   "graduation": "",
+   "id": "workday/godirect.wd5/voya_jobs:JR0033476",
+   "kind": "company",
+   "more": "/job/Atlanta-GA/Financial-Reporting-Intern_JR0033476",
+   "pay": "$23–27/hr",
+   "places": [
+    "Atlanta, GA"
+   ],
+   "posted": "2026-12-28",
+   "read": true,
+   "remote": false,
+   "seasons": [],
+   "states": [
+    "GA"
+   ],
+   "title": "Financial Reporting Intern",
+   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Atlanta-GA/Financial-Reporting-Intern_JR0033476"
+  },
+  {
+   "abroad": false,
+   "board": "workday/godirect.wd5/voya_jobs",
+   "company": "Voya",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T20:49:40Z",
+   "graduation": "",
+   "id": "workday/godirect.wd5/voya_jobs:JR0033470",
+   "kind": "company",
+   "more": "/job/Hartford-CT/Internal-Audit-Intern_JR0033470",
+   "pay": "$23–27/hr",
+   "places": [
+    "Hartford, CT"
+   ],
+   "posted": "2026-12-28",
+   "read": true,
+   "remote": false,
+   "seasons": [],
+   "states": [
+    "CT"
+   ],
+   "title": "Internal Audit Intern",
+   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Hartford-CT/Internal-Audit-Intern_JR0033470"
   },
   {
    "abroad": false,
@@ -788,6 +816,33 @@
    ],
    "title": "Summer Intern, Internal Audit",
    "url": "https://kbi.wd5.myworkdayjobs.com/Kontoor/job/Greensboro-NC/Summer-Intern--Internal-Audit_R-20261216-0019"
+  },
+  {
+   "abroad": false,
+   "board": "workday/hec.wd5/hilcorp_energy_company",
+   "company": "Hilcorp",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T21:15:49Z",
+   "graduation": "",
+   "id": "workday/hec.wd5/hilcorp_energy_company:R006591-1",
+   "kind": "company",
+   "more": "/job/Houston-TX/I-27007---Accounting-Part-Time-Intern_R006591-1",
+   "pay": "",
+   "places": [
+    "Houston, TX"
+   ],
+   "posted": "2026-12-17",
+   "read": true,
+   "remote": false,
+   "seasons": [],
+   "states": [
+    "TX"
+   ],
+   "title": "I-27007 - Accounting Part-Time Intern",
+   "url": "https://hec.wd5.myworkdayjobs.com/hilcorp_energy_company/job/Houston-TX/I-27007---Accounting-Part-Time-Intern_R006591-1"
   },
   {
    "abroad": false,
@@ -2309,34 +2364,6 @@
   },
   {
    "abroad": false,
-   "board": "workday/ryan.wd1/RyanCareers",
-   "company": "Ryan",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T20:49:51Z",
-   "graduation": "",
-   "id": "workday/ryan.wd1/RyanCareers:R0020746-1",
-   "kind": "firm",
-   "more": "/job/Sacramento/Summer-2027-Intern--Real-Property-Tax_R0020746-1",
-   "pay": "",
-   "places": [
-    "Sacramento, CA"
-   ],
-   "posted": "2026-11-28",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "Summer 2027 Intern, Real Property Tax",
-   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Sacramento/Summer-2027-Intern--Real-Property-Tax_R0020746-1"
-  },
-  {
-   "abroad": false,
    "board": "greenhouse/opensesame",
    "company": "OpenSesame",
    "deadline": "2027-02-14",
@@ -2621,6 +2648,35 @@
   },
   {
    "abroad": false,
+   "board": "workday/ryan.wd1/RyanCareers",
+   "company": "Ryan",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T20:49:51Z",
+   "graduation": "",
+   "id": "workday/ryan.wd1/RyanCareers:R0020746-1",
+   "kind": "firm",
+   "more": "/job/Sacramento/Summer-2027-Intern--Real-Property-Tax_R0020746-1",
+   "pay": "$23.70–27.50/hr",
+   "places": [
+    "Sacramento, CA"
+   ],
+   "posted": "2026-11-16",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "CA"
+   ],
+   "title": "Summer 2027 Intern, Real Property Tax",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Sacramento/Summer-2027-Intern--Real-Property-Tax_R0020746-1"
+  },
+  {
+   "abroad": false,
    "board": "greenhouse/fanaticscollectibles",
    "company": "Fanatics Collectibles",
    "deadline": "",
@@ -2730,6 +2786,35 @@
    ],
    "title": "Internal Audit Intern (Hybrid)",
    "url": "https://signetjewelers.wd1.myworkdayjobs.com/signetcorporatecareers/job/Support-Center---Akron-OH/Internal-Audit-Intern--Hybrid-_REQ_84365"
+  },
+  {
+   "abroad": false,
+   "board": "workday/hec.wd5/hilcorp_energy_company",
+   "company": "Hilcorp",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T21:15:49Z",
+   "graduation": "",
+   "id": "workday/hec.wd5/hilcorp_energy_company:R006520-1",
+   "kind": "company",
+   "more": "/job/Houston-TX/I-26136---Tax-Intern---Summer-2027_R006520-1",
+   "pay": "",
+   "places": [
+    "Houston, TX"
+   ],
+   "posted": "2026-11-03",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "TX"
+   ],
+   "title": "I-26136 - Tax Intern - Summer 2027",
+   "url": "https://hec.wd5.myworkdayjobs.com/hilcorp_energy_company/job/Houston-TX/I-26136---Tax-Intern---Summer-2027_R006520-1"
   },
   {
    "abroad": false,
