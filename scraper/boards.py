@@ -147,6 +147,16 @@ def title_from_path(path):
     return slug.strip(" ,-")
 
 
+def place_from_path(part):
+    """'Rochester, NY' from 'NY-Rochester', 'Rochester-NY' or 'USA-NY-Rochester-1-Main-St'."""
+    part = unquote(part)
+    m = re.match(r"(?:USA?-+)?([A-Z]{2})-+([A-Za-z].*)$", part)
+    if m and m[1] != "US":
+        return "%s, %s" % (re.split(r"-\d", m[2])[0].replace("-", " "), m[1])
+    m = re.match(r"(.+?)-+([A-Z]{2})(?:-+USA?)?$", part)
+    return "%s, %s" % (m[1].replace("-", " "), m[2]) if m else part.replace("-", " ")
+
+
 def workday(board):
     api, public = _workday_base(board)
     firm = board["kind"] == "firm"
@@ -160,7 +170,7 @@ def workday(board):
         seen.add(path.rsplit("_", 1)[-1])
         bits = path.split("/")[2:]
         yield {"id": path.rsplit("_", 1)[-1], "title": title_from_path(path), "url": public + path, "guess": True,
-               "places": [unquote(bits[0]).replace("-", " ")] if len(bits) > 1 else [], "more": path}
+               "places": [place_from_path(bits[0])] if len(bits) > 1 else [], "more": path}
     board["cut_off"] = len(everything) == SITEMAP_FULL
     if not board["cut_off"]:
         return

@@ -92,7 +92,8 @@ class Places(unittest.TestCase):
                 ("Century City, California", ("Century City, CA", "CA")), ("Dallas", ("Dallas, TX", "TX")),
                 ("Chattanooga, Tennessee, USA", ("Chattanooga, TN", "TN")), ("Texas, Dallas", ("Dallas, TX", "TX")),
                 ("HOUSTON, TX", ("Houston, TX", "TX")), ("Remote", ("Remote", "")), ("Remote - United States", ("Remote", "")),
-                ("United States", ("United States", "")), ("3 Locations", ("", "")), ("Washington, DC", ("Washington, DC", "DC")),
+                ("United States", ("United States", "")), ("3 Locations", ("", "")), ("Washington, DC", ("Washington, DC", "DC")), ("Washington", ("Washington, DC", "DC")),
+                ("Century City California", ("Century City, CA", "CA")),
                 ("Seattle, Washington", ("Seattle, WA", "WA")), ("Albuquerque, New Mexico", ("Albuquerque, NM", "NM")),
                 ("Princeton - NJ - US", ("Princeton, NJ", "NJ")), ("Dublin, OH", ("Dublin, OH", "OH")),
                 ("New York", ("New York, NY", "NY")), ("Chicago IL USA", ("Chicago, IL", "IL")),
@@ -176,9 +177,14 @@ class Workday(unittest.TestCase):
         board = dict(self.BOARD)
         jobs = list(boards.workday(board))
         self.assertEqual([j["title"] for j in jobs], ["Tax Intern - Winter 2028", "2027 Audit Intern"])
-        self.assertEqual((jobs[0]["id"], jobs[0]["places"], jobs[1]["places"]), ("R1-1", ["Boston MA"], []))
+        self.assertEqual((jobs[0]["id"], jobs[0]["places"], jobs[1]["places"]), ("R1-1", ["Boston, MA"], []))
         self.assertEqual(jobs[0]["url"], "https://firm.wd1.myworkdayjobs.com/Site/job/Boston-MA/Tax-Intern---Winter-2028_R1-1")
         self.assertFalse(board["cut_off"])
+
+    def test_place_from_path(self):
+        for part, want in (("NY-Rochester", "Rochester, NY"), ("Chicago-IL-USA", "Chicago, IL"), ("USA-NY-New-York-City-66-Hudson-Blvd-E", "New York City, NY"),
+                           ("Century-City-California", "Century City California"), ("Austin", "Austin"), ("San-Salvador", "San Salvador")):
+            self.assertEqual(boards.place_from_path(part), want)
 
     def test_cut_off_sitemap_also_searches_with_the_boards_own_filter(self):
         asked = []
@@ -278,6 +284,12 @@ class Updating(unittest.TestCase):
         old[0]["firstSeen"] = "2026-01-01T00:00:00Z"
         new, _ = self.run_check(lambda b: [self.raw()], lambda *_: {"places": ["Boston"], "one_place": True}, old)
         self.assertEqual((new[0]["firstSeen"], new[0]["places"]), ("2026-01-01T00:00:00Z", ["Boston, MA", "Hartford, CT"]))
+
+    def test_whose_turn(self):
+        def ago(**minutes):
+            return {k: scrape.stamp(scrape.now() - scrape.timedelta(minutes=m)) for k, m in minutes.items()}
+        rows = {"never": {}, "old": ago(tried=90, ok=90), "newer": ago(tried=40, ok=40), "refused": ago(tried=5, ok=300)}
+        self.assertEqual(sorted(rows, key=lambda k: scrape.turn(rows[k])), ["never", "old", "newer", "refused"])
 
     def test_unwanted(self):
         job = {"kind": "firm", "url": "https://x.test", "seasons": ["Winter 2028"], "deadline": ""}

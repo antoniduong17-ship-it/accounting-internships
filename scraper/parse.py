@@ -160,7 +160,7 @@ CITIES = {
     "salt lake city": "UT", "san antonio": "TX", "san diego": "CA", "san francisco": "CA", "san jose": "CA",
     "scottsdale": "AZ", "seattle": "WA", "st. louis": "MO", "st louis": "MO", "stamford": "CT", "tampa": "FL",
     "tulsa": "OK", "washington dc": "DC", "washington d.c.": "DC", "walnut creek": "CA", "century city": "CA",
-    "west palm beach": "FL", "providence": "RI", "manhattan": "NY", "long island": "NY", "melville": "NY",
+    "washington": "DC", "west palm beach": "FL", "providence": "RI", "manhattan": "NY", "long island": "NY", "melville": "NY",
 }
 US = re.compile(r"\b(united states(?: of america)?|usa|u\.s\.a?\.?|us)\b", re.I)
 ABROAD = re.compile(

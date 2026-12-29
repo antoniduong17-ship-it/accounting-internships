@@ -216,6 +216,12 @@ def check(board, known, seen_detail):
 
 # ---------- everything ----------
 
+def turn(row):
+    """Sort key: the board read longest ago goes first, but one that has just
+    refused waits half an hour so it can't hold up the rest."""
+    return now() - when(row.get("tried")) < timedelta(minutes=30), when(row.get("ok"))
+
+
 def tidy(jobs):
     """Drop unwanted postings and repeats, newest first."""
     out, seen = [], set()
@@ -252,8 +258,7 @@ def run(args):
 
     due = [b for b in all_boards if not args.only or args.only.lower() in b["name"].lower()]
     fast = [b for b in due if b["ats"] != "workday"]
-    slow = sorted((b for b in due if b["ats"] == "workday"),
-                  key=lambda b: when(rows.get(b["key"], {}).get("tried")))
+    slow = sorted((b for b in due if b["ats"] == "workday"), key=lambda b: turn(rows.get(b["key"], {})))
     if args.all:
         boards.workday_queue.left = 10 ** 6
     results, gone = {}, set()
