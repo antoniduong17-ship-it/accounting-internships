@@ -17,7 +17,7 @@ def refuse(_=None):
 
 class Matching(unittest.TestCase):
     def test_keeps_accounting_internships(self):
-        for title in ("Tax Intern Winter 2028", "Winter 2027 Audit Internship - New England", "Assurance Co-op",
+        for title in ("Tax Intern Winter 2028", "Winter 2027 Audit Internship - New England", "Internal Audit & Assurance Intern",
                       "Finance/Accounting Intern - Summer 2027", "Los Angeles - Audit - Intern - Winter 2028",
                       "2028 Staff Accountant Intern", "Accounts Payable Intern", "Internal Audit Intern (Summer 2027)",
                       "Tax Intern- Spring 2027", "2027 | Americas | New York | Internal Audit | Summer Analyst",
@@ -28,10 +28,12 @@ class Matching(unittest.TestCase):
         for title in ("Software Quality Assurance Intern", "Product Security Assurance Internship", "Senior Tax Associate",
                       "Internal Audit Manager", "International Tax Associate", "Marketing Intern", "Account Executive Intern",
                       "Audit Associate (January 2027) - Cranford, NJ", "Process Controls Intern", "Tax Manager - Spring 2027",
-                      "Intern Recruiter, Tax", "Staff Accountant", "Quality Assurance Technician Co-op", "Tax Staff - Summer 2027"):
+                      "Intern Recruiter, Tax", "Staff Accountant", "Quality Assurance Technician Co-op", "Tax Staff - Summer 2027",
+                      "2027 Software Tools and Assurance Grad Intern", "Summer Intern - CI Process Adherence Audit"):
             self.assertFalse(parse.is_match(title, "company"), title)
 
     def test_firms_get_wider_net(self):
+        self.assertTrue(parse.is_match("Assurance Co-op", "firm"))
         for title in ("M&A Advisory Internship - Summer 2027", "2027 Summer Leadership Program"):
             self.assertTrue(parse.is_match(title, "firm"), title)
             self.assertFalse(parse.is_match(title, "company"), title)

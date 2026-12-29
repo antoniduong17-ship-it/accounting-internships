@@ -21,6 +21,7 @@ FIRM_ONLY = re.compile(
 TECH = re.compile(r"\b(technology|tech|cyber\w*|software|data|digital|it|ai|erp|crm)\b", re.I)
 NOT_ACCOUNTING = re.compile(
     r"\b((?:software|quality|product|security|information|mission|safety|supplier|software quality) assurance"
+    r"|(?:process|quality|safety|security|supplier|energy|clinical)(?: \w+)? audit\w*"
     r"|assurance (?:engineer|technician)\w*|air traffic|flight controls?|(?:motion|process|quality|network|embedded) control(?:s|ler|lers)"
     r"|human resources|recruit\w*|talent acquisition|marketing|legal|law clerk|software engineer\w*)\b", re.I)
 NOT_INTERN = re.compile(
@@ -44,6 +45,8 @@ def is_match(title, kind):
     # Take the misleading phrases out first: "Software Assurance" goes,
     # but "Tax and Software Assurance" still matches on "Tax".
     rest = NOT_ACCOUNTING.sub(" ", title)
+    if kind == "company":              # outside accounting firms, "assurance" means testing products or software
+        rest = re.sub(r"\bassurance\b", " ", rest, flags=re.I)
     if ACCOUNTING.search(rest):
         return True
     return kind == "firm" and bool(FIRM_ONLY.search(rest)) and not TECH.search(title)
