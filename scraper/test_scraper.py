@@ -11,6 +11,10 @@ import parse
 import scrape
 
 
+def refuse(_=None):
+    raise boards.RateLimited("no")
+
+
 class Matching(unittest.TestCase):
     def test_keeps_accounting_internships(self):
         for title in ("Tax Intern Winter 2028", "Winter 2027 Audit Internship - New England", "Assurance Co-op",
@@ -149,21 +153,71 @@ class Deadline(unittest.TestCase):
         self.assertEqual(job["deadline"], "2027-01-04")
 
 
+PAGE = """<script>postingAvailable: true</script><script type="application/ld+json">{"@type": "JobPosting", "title": "Tax Intern (Winter 2028)",
+"datePosted": "2026-12-14", "validThrough": "2026-12-31", "description": "Pay is $30 - $35 per hour",
+"jobLocation": {"address": {"addressCountry": "%s", "addressLocality": "Boston"}}}</script>"""
+
+
 class Workday(unittest.TestCase):
-    def test_uses_the_boards_own_intern_filter(self):
+    BOARD = {"kind": "firm", "board": "firm.wd1/Site"}
+
+    def use(self, answer, search=None):
+        """answer(url) stands in for sitemaps and pages, search(body) for the feed."""
+        def fake(url, body=None, raw=False):
+            result = answer(url) if raw else (search or refuse)(body)
+            return result
+        for p in (mock.patch.object(boards, "fetch", fake), mock.patch.object(boards, "workday_queue", boards.Queue(0, 50))):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_reads_the_sitemap(self):
+        self.use(lambda url: "<loc>https://firm.wd1.myworkdayjobs.com/Site/job/Boston-MA/Tax-Intern---Winter-2028_R1-1</loc>"
+                             "<loc>https://firm.wd1.myworkdayjobs.com/Site/job/XMLNAME-2027-Audit-Intern_R2</loc>")
+        board = dict(self.BOARD)
+        jobs = list(boards.workday(board))
+        self.assertEqual([j["title"] for j in jobs], ["Tax Intern - Winter 2028", "2027 Audit Intern"])
+        self.assertEqual((jobs[0]["id"], jobs[0]["places"], jobs[1]["places"]), ("R1-1", ["Boston MA"], []))
+        self.assertEqual(jobs[0]["url"], "https://firm.wd1.myworkdayjobs.com/Site/job/Boston-MA/Tax-Intern---Winter-2028_R1-1")
+        self.assertFalse(board["cut_off"])
+
+    def test_cut_off_sitemap_also_searches_with_the_boards_own_filter(self):
         asked = []
 
-        def fake(url, body=None):
+        def search(body):
             asked.append(body)
-            return {"jobPostings": [{"title": "Tax Intern", "externalPath": "/job/Boston/Tax-Intern_R1", "locationsText": "Boston, MA"}],
+            return {"jobPostings": [{"title": "Tax Intern", "externalPath": "/job/Boston/Tax-Intern_R777", "locationsText": "Boston, MA"}],
                     "facets": [{"facetParameter": "workerSubType", "values": [
                         {"descriptor": "Regular", "id": "r"}, {"descriptor": "Intern (Fixed Term)", "id": "i"}, {"descriptor": "Internal", "id": "x"},
                         {"descriptor": "Temporary (Seasonal)", "id": "t"}]}]}
-        board = {"kind": "firm", "board": "firm.wd1/Site"}
-        with mock.patch.object(boards, "fetch", fake), mock.patch.object(boards, "workday_queue", boards.Queue(0, 9)):
-            jobs = list(boards.workday(board))
+        self.use(lambda url: "".join("<loc>https://x/Site/job/A/Job_%d</loc>" % n for n in range(100)), search)
+        board = dict(self.BOARD)
+        self.assertEqual(list(boards.workday(board))[-1]["id"], "R777")
         self.assertEqual(asked[1]["appliedFacets"], {"workerSubType": ["i", "t"]})
-        self.assertEqual(jobs[0]["url"], "https://firm.wd1.myworkdayjobs.com/Site/job/Boston/Tax-Intern_R1")
+        self.assertTrue(board["cut_off"])
+
+    def test_job_page(self):
+        self.use(lambda url: PAGE % "United States of America")
+        d = boards.workday_detail(self.BOARD, "/job/Boston/Tax-Intern_R1")
+        self.assertEqual((d["posted"], d["deadline"], d["places"], d["abroad"], d["one_place"]), ("2026-12-14", "2026-12-31", ["Boston"], False, True))
+
+    def test_job_page_abroad_and_closed(self):
+        self.use(lambda url: PAGE % "India")
+        self.assertTrue(boards.workday_detail(self.BOARD, "/job/x_R1")["abroad"])
+        self.use(lambda url: "<script>postingAvailable: false</script>")
+        self.assertRaises(boards.Gone, boards.workday_detail, self.BOARD, "/job/x_R1")
+        self.use(lambda url: "<html>something new</html>")
+        self.assertRaises(RuntimeError, boards.workday_detail, self.BOARD, "/job/x_R1")
+
+    def test_search_feed_is_left_alone_after_two_refusals(self):
+        calls = []
+
+        def search(body):
+            calls.append(1)
+            raise boards.RateLimited("no")
+        self.use(lambda url: PAGE % "US", search)
+        for _ in range(5):
+            boards.workday_detail(self.BOARD, "/job/x_R1")
+        self.assertEqual(len(calls), 2)
 
     def test_days_ago(self):
         today = boards.days_ago("Posted Today")
@@ -222,7 +276,7 @@ class Updating(unittest.TestCase):
     def test_first_seen_and_places_survive_an_update(self):
         old, _ = self.run_check(lambda b: [self.raw()], self.detail)
         old[0]["firstSeen"] = "2026-01-01T00:00:00Z"
-        new, _ = self.run_check(lambda b: [self.raw()], lambda *_: {}, old)
+        new, _ = self.run_check(lambda b: [self.raw()], lambda *_: {"places": ["Boston"], "one_place": True}, old)
         self.assertEqual((new[0]["firstSeen"], new[0]["places"]), ("2026-01-01T00:00:00Z", ["Boston, MA", "Hartford, CT"]))
 
     def test_unwanted(self):
@@ -234,8 +288,9 @@ class Updating(unittest.TestCase):
         self.assertFalse(scrape.wanted(dict(job, abroad=True), day))
         self.assertFalse(scrape.wanted(dict(job, seasons=["Summer 2026"]), day))
         self.assertFalse(scrape.wanted(dict(job, url="javascript:alert(1)"), day))
-        self.assertFalse(scrape.wanted(dict(job, kind="company", more="/job/1", places=["Subang"]), day))
-        self.assertTrue(scrape.wanted(dict(job, kind="company", more="/job/1", places=["Subang"], read=True), day))
+        self.assertTrue(scrape.unsure(dict(job, more="/job/1", places=["Subang"])))
+        self.assertFalse(scrape.unsure(dict(job, more="/job/1", places=["Subang"], read=True)))
+        self.assertFalse(scrape.unsure(dict(job, more="/job/1", states=["MA"])))
 
 
 if __name__ == "__main__":

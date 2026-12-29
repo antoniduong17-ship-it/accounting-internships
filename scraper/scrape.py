@@ -25,9 +25,9 @@ DATA = os.path.join(HERE, "..", "site", "data")
 JOBS, STATUS = os.path.join(DATA, "jobs.json"), os.path.join(DATA, "status.json")
 
 DETAIL_AGAIN = timedelta(days=3)      # how often to re-read a posting for changes
-FILTER_AGAIN = timedelta(days=7)      # how often to look up a Workday board's intern filter again
+MISSING_AGAIN = timedelta(hours=6)    # the same, for one that a cut-off list no longer shows
 DETAILS_PER_BOARD = 60
-CATCH_UP = 10                         # unread postings to finish before checking more boards
+CATCH_UP = 12                         # unread postings to finish before checking more boards
 
 
 def now():
@@ -97,6 +97,8 @@ def read_text(job, text):
 def build(raw, board, old):
     """Our record for a posting, keeping what an earlier check learned."""
     title = parse.clean(raw["title"])
+    if raw.get("guess") and old and old.get("read"):
+        title = old["title"]           # the sitemap only has the title from the link
     job = dict(old or {})
     job.update(id="%s:%s" % (board["key"], raw["id"]), title=title, company=board["name"], kind=board["kind"],
                url=raw["url"], fields=parse.fields(title), board=board["key"])
@@ -127,7 +129,12 @@ def build(raw, board, old):
 def add_detail(job, board):
     """Fill in dates, places and pay from the posting's own page. Raises Gone."""
     d = boards.DETAILS[board["ats"]](board, job["more"])
-    if d.get("places"):
+    if d.get("title"):
+        job["title"] = parse.clean(d["title"])
+        job["fields"] = parse.fields(job["title"])
+        if not parse.is_match(job["title"], board["kind"]):
+            raise boards.Gone("Not an accounting internship after all")
+    if d.get("places") and not (d.get("one_place") and len(job["places"]) > 1):
         set_places(job, d["places"], board.get("cities"))
     job["posted"] = d.get("posted") or job["posted"]
     set_deadline(job, d.get("deadline"))
@@ -153,20 +160,21 @@ def read_postings(jobs, board, seen_detail):
         except boards.Paused:
             break
         except boards.RateLimited:
-            if board["ats"] == "workday":
-                boards.workday_queue.refusal()
             break
         except Exception as e:
             print("  %s: could not read %s (%s)" % (board["name"], job["id"], e))
     return gone
 
 
+def unsure(job):
+    """A list may say only "Subang", or nothing. Such a posting waits, unseen,
+    until its own page has been read and its country is known."""
+    return "more" in job and not (job.get("states") or job.get("remote") or job.get("read"))
+
+
 def wanted(job, today=None):
     today = (today or date.today()).isoformat()
-    # A global employer's list may say only "Subang". Wait until the posting has
-    # been read, and its country is known, before showing it.
-    unsure = job["kind"] == "company" and "more" in job and not (job.get("states") or job.get("remote") or job.get("read"))
-    return (not job.get("abroad") and not unsure and str(job.get("url", "")).startswith("https://")
+    return (not job.get("abroad") and str(job.get("url", "")).startswith("https://")
             and not (job.get("deadline") and job["deadline"] < today)
             and not parse.season_over(job.get("seasons"), date.fromisoformat(today)))
 
@@ -180,10 +188,6 @@ def check(board, known, seen_detail):
         raws = [r for r in boards.READERS[board["ats"]](board) if parse.is_match(r["title"], board["kind"])]
     except boards.Paused:
         raise
-    except boards.RateLimited as e:
-        if board["ats"] == "workday":
-            boards.workday_queue.refusal()
-        return list(mine.values()), str(e)
     except boards.Gone:
         return list(mine.values()), "The board's address has changed"
     except Exception as e:                                     # one broken board must not stop the rest
@@ -193,12 +197,13 @@ def check(board, known, seen_detail):
     for raw in raws:
         job = build(raw, board, mine.get("%s:%s" % (board["key"], raw["id"])))
         jobs[job["id"]] = job
-    # Workday answers a search with its best 20 matches, so a posting can drop
-    # out of the results while still being open. Ask about those directly.
+    # Workday lists can be cut off, so a posting missing from one may still be
+    # open. Only its own page can say it has closed.
     if board["ats"] == "workday":
         for job_id, job in mine.items():
             if job_id not in jobs:
-                seen_detail.pop(job_id, None)
+                if not board.get("cut_off") or now() - when(seen_detail.get(job_id)) > MISSING_AGAIN:
+                    seen_detail.pop(job_id, None)
                 jobs[job_id] = job
 
     if board["ats"] in boards.DETAILS:
@@ -232,8 +237,8 @@ def run(args):
         sys.exit("scraper/boards.json is missing or not valid JSON")
     for b in all_boards:
         b["key"] = b.get("key") or "%s/%s" % (b["ats"], b["board"])
-    old_jobs = load(JOBS, {}).get("jobs", [])
     status = load(STATUS, {})
+    old_jobs = load(JOBS, {}).get("jobs", []) + status.get("waiting", [])
     rows, seen_detail = status.get("boards", {}), status.get("details", {})
     keys = {b["key"] for b in all_boards}
     kinds = {b["key"]: b["kind"] for b in all_boards}
@@ -256,15 +261,10 @@ def run(args):
     def one(board):
         t = time.monotonic()
         row = dict(rows.get(board["key"], {}), name=board["name"], kind=board["kind"])
-        if board["ats"] == "workday" and now() - when(row.get("filterAt")) < FILTER_AGAIN:
-            board["filter"] = row.get("filter")
-        looked_up = board.get("filter") is None
         jobs, error = check(board, old_jobs, seen_detail)
         row.update(error=error, tried=stamp(now()))
         if not error:
             row["ok"] = row["tried"]
-            if board["ats"] == "workday" and looked_up:
-                row.update(filter=board["filter"], filterAt=row["tried"])
         results[board["key"]], rows[board["key"]] = jobs, row
         print("%-32s %3d %s %.1fs" % (board["name"][:32], len(jobs), error, time.monotonic() - t), flush=True)
 
@@ -290,6 +290,8 @@ def run(args):
 
     jobs = [j for b in all_boards for j in results.get(b["key"], [x for x in old_jobs if x["board"] == b["key"]])]
     jobs = tidy([j for j in jobs if j["id"] not in gone])
+    waiting = [j for j in jobs if unsure(j)]
+    jobs = [j for j in jobs if not unsure(j)]
     ids = {j["id"] for j in jobs}
     for b in all_boards:
         row = rows.setdefault(b["key"], {"name": b["name"], "kind": b["kind"], "error": "", "tried": "", "ok": ""})
@@ -299,10 +301,12 @@ def run(args):
     if changed:
         save(JOBS, fresh)
     save(STATUS, {"checked": stamp(now()), "boards": {k: v for k, v in rows.items() if k in keys},
-                  "details": {k: v for k, v in seen_detail.items() if k in ids}})
-    old_ids = {j["id"] for j in old_jobs}
-    print("\n%d open postings, %d new, %d gone. %s" % (
-        len(jobs), len(ids - old_ids), len(old_ids - ids), "List changed." if changed else "No change."))
+                  "details": {k: v for k, v in seen_detail.items() if k in ids}, "waiting": waiting})
+    old_ids = {j["id"] for j in old_jobs if not unsure(j)}
+    print("\n%d open postings, %d new, %d gone, %d waiting to be read. %s" % (
+        len(jobs), len(ids - old_ids), len(old_ids - ids), len(waiting), "List changed." if changed else "No change."))
+    if boards.workday_queue.search_refused:
+        print("Workday's search feed turned us away; used sitemaps and job pages.")
     if results and all(rows[k]["error"] for k in results):
         sys.exit("Every board failed; keeping the last good list.")
 

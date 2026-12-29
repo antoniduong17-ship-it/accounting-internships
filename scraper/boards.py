@@ -9,7 +9,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; internship-list/1.0)", "Accept": "application/json"}
 TIMEOUT = 20
@@ -23,12 +23,15 @@ class Gone(Exception):
     """The posting itself no longer exists."""
 
 
-def fetch(url, body=None):
+def fetch(url, body=None, raw=False):
     data = json.dumps(body).encode() if body is not None else None
     headers = dict(HEADERS, **({"Content-Type": "application/json"} if data else {}))
+    if raw:
+        headers["Accept"] = "*/*"
     try:
         with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=TIMEOUT) as r:
-            return json.loads(r.read().decode("utf-8", "replace"))
+            text = r.read().decode("utf-8", "replace")
+            return text if raw else json.loads(text)
     except urllib.error.HTTPError as e:
         if e.code == 429:
             raise RateLimited("Asked us to slow down (429)")
@@ -55,24 +58,21 @@ def days_ago(text):
 
 
 # ---------- Workday ----------
-# Workday limits requests per caller across every employer it hosts, and
-# starts refusing after about 30 in a row. So all Workday calls share one
-# queue, with a pause between them and a cap for each run.
+# Each Workday site's robots.txt publishes a sitemap of its openings and lets
+# crawlers read the job pages, which carry standard JobPosting data. Those are
+# what this reads. The search feed behind the page is more complete for very
+# large employers but often turns automated callers away; when it does, we
+# stop asking it for the rest of the run. All calls share one slow queue.
 
 class Paused(Exception):
-    """This run has used its share of Workday calls."""
+    """This run has made its share of Workday calls."""
 
 
 class Queue:
     def __init__(self, seconds, calls):
         self.seconds, self.left, self.next, self.lock = seconds, calls, 0.0, threading.Lock()
-        self.refused = 0
-
-    def refusal(self):
-        """One employer may always refuse; three in a row means it is us."""
-        self.refused += 1
-        if self.refused >= 3:
-            self.left = 0
+        self.refused = 0            # refusals in a row
+        self.search_refused = 0     # refusals by the search feed this run
 
     def wait(self):
         with self.lock:
@@ -82,8 +82,15 @@ class Queue:
             time.sleep(max(0.0, self.next - time.monotonic()))
             self.next = time.monotonic() + self.seconds
 
+    def refusal(self):
+        """One employer may always refuse; three in a row means it is us."""
+        self.refused += 1
+        if self.refused >= 3:
+            self.left = 0
 
-workday_queue = Queue(seconds=2.5, calls=24)
+
+workday_queue = Queue(seconds=2.0, calls=45)
+SITEMAP_FULL = 100          # a sitemap this long has probably been cut off
 STUDENT = re.compile(r"\bintern(?:s|ships?)?\b|\bco-?op\b|\bstudent|\bcampus|\bearly (?:career|talent)", re.I)
 SEASONAL = re.compile(r"\bseasonal|\btemporary", re.I)
 
@@ -93,6 +100,29 @@ def _workday_base(board):
     tenant = board.get("tenant") or host.split(".")[0]
     root = "https://%s.myworkdayjobs.com" % host
     return "%s/wday/cxs/%s/%s" % (root, tenant, site), "%s/%s" % (root, site)
+
+
+def _workday_read(url):
+    workday_queue.wait()
+    try:
+        text = fetch(url, raw=True)
+    except RateLimited:
+        workday_queue.refusal()
+        raise
+    workday_queue.refused = 0
+    return text
+
+
+def _workday_search(url, body=None):
+    """The search feed. None when it is turning us away."""
+    if workday_queue.search_refused >= 2:
+        return None
+    workday_queue.wait()
+    try:
+        return fetch(url, body)
+    except RateLimited:
+        workday_queue.search_refused += 1
+        return None
 
 
 def _workday_filter(facets, firm):
@@ -109,55 +139,71 @@ def _workday_filter(facets, firm):
     return {}
 
 
+def title_from_path(path):
+    """'Audit Intern - Winter 2028' from '/job/Chicago-IL-USA/Audit-Intern---Winter-2028_R-51518'."""
+    slug = unquote(path.rsplit("/", 1)[-1]).rsplit("_", 1)[0]
+    slug = re.sub(r"^XMLNAME-", "", slug)
+    slug = re.sub(r"-+", lambda m: {1: " ", 2: ", "}.get(len(m[0]), " - "), slug)
+    return slug.strip(" ,-")
+
+
 def workday(board):
-    """Reads board['filter'] if known; otherwise works it out and stores it there."""
     api, public = _workday_base(board)
     firm = board["kind"] == "firm"
+    seen = set()
 
-    def ask(filters, words, page=0):
-        workday_queue.wait()
-        answer = fetch(api + "/jobs", {"appliedFacets": filters, "limit": 20, "offset": page * 20, "searchText": words})
-        workday_queue.refused = 0
-        return answer
+    # "/job/Boston-MA/Tax-Intern_R1", or "/job/Tax-Intern_R1" when no place is given
+    everything = re.findall(r"<loc>\s*([^<\s]+)", _workday_read(public + "/siteMap.xml"))
+    links = [link for link in everything if "/job/" in link]
+    for link in links:
+        path = "/job/" + link.split("/job/", 1)[1]
+        seen.add(path.rsplit("_", 1)[-1])
+        bits = path.split("/")[2:]
+        yield {"id": path.rsplit("_", 1)[-1], "title": title_from_path(path), "url": public + path, "guess": True,
+               "places": [unquote(bits[0]).replace("-", " ")] if len(bits) > 1 else [], "more": path}
+    board["cut_off"] = len(everything) == SITEMAP_FULL
+    if not board["cut_off"]:
+        return
 
     words = "intern" if firm else "accounting intern"
-    answers, filters = [], board.get("filter")
-    if filters is None:
-        first = ask({}, words)
-        filters = _workday_filter(first.get("facets"), firm)
-        if not filters:
-            answers.append(first)
-    if filters:
-        words = "" if firm else "accounting"
-    board["filter"] = filters
-    if not answers:
-        answers.append(ask(filters, words))
-    # Accounting firms are the point of the site, so read further into theirs.
-    for page in range(1, 4 if firm and filters else 1):
-        if len(answers[-1].get("jobPostings") or []) < 20:
-            break
-        answers.append(ask(filters, words, page))
-
-    seen = set()
-    for answer in answers:
-        for j in answer.get("jobPostings") or []:
-            path = j.get("externalPath")
-            if path and path not in seen:
-                seen.add(path)
-                yield {"id": path.rsplit("_", 1)[-1], "title": j.get("title"), "url": public + path,
+    answer = _workday_search(api + "/jobs", {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": words})
+    filters = _workday_filter((answer or {}).get("facets"), firm)
+    for page in range(3 if firm else 2):
+        if filters:
+            answer = _workday_search(api + "/jobs", {"appliedFacets": filters, "limit": 20, "offset": page * 20,
+                                                     "searchText": "" if firm else "accounting"})
+        rows = (answer or {}).get("jobPostings") or []
+        for j in rows:
+            path = j.get("externalPath") or ""
+            job_id = path.rsplit("_", 1)[-1]
+            if path and job_id not in seen:
+                seen.add(job_id)
+                yield {"id": job_id, "title": j.get("title"), "url": public + path,
                        "places": [j.get("locationsText")], "posted": days_ago(j.get("postedOn")), "more": path}
+        if len(rows) < 20 or not filters:
+            break
 
 
 def workday_detail(board, path):
-    api, _ = _workday_base(board)
-    workday_queue.wait()
-    info = fetch(api + path).get("jobPostingInfo") or {}
-    if info.get("canApply") is False:
-        raise Gone("No longer accepting applications")
-    country = (info.get("country") or {}).get("descriptor") or ""
-    return {"title": info.get("title"), "places": [info.get("location")] + (info.get("additionalLocations") or []),
-            "posted": day(info.get("startDate")), "deadline": day(info.get("endDate")),
-            "text": info.get("jobDescription"), "abroad": bool(country) and "united states" not in country.lower()}
+    api, public = _workday_base(board)
+    page = _workday_read(public + path)
+    if re.search(r"postingAvailable:\s*false", page):
+        raise Gone("No longer posted")
+    found = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+    if not found:
+        raise RuntimeError("The job page has changed")
+    info = json.loads(found[1])
+    spot = info.get("jobLocation") or {}
+    address = (spot[0] if isinstance(spot, list) and spot else spot or {}).get("address") or {}
+    country = str(address.get("addressCountry") or "")
+    detail = {"title": info.get("title"), "posted": day(info.get("datePosted")), "deadline": day(info.get("validThrough")),
+              "text": info.get("description"), "abroad": bool(country) and "united states" not in country.lower() and country != "US",
+              "places": [address.get("addressLocality")], "one_place": True}
+    # The page names only the main office. The feed has the rest, if it lets us in.
+    more = (_workday_search(api + path) or {}).get("jobPostingInfo") if not detail["abroad"] else None
+    if more:
+        detail.update(places=[more.get("location")] + (more.get("additionalLocations") or []), one_place=False)
+    return detail
 
 
 # ---------- Oracle Recruiting ----------

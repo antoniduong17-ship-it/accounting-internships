@@ -1,6 +1,33 @@
 {
  "jobs": [
   {
+   "abroad": false,
+   "board": "workday/novoco.wd108/Novogradac",
+   "company": "Novogradac",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T17:26:07Z",
+   "graduation": "",
+   "id": "workday/novoco.wd108/Novogradac:JR100052",
+   "kind": "firm",
+   "more": "/job/Petaluma-CA/Staff-Accountant-Intern_JR100052",
+   "pay": "$29/hr",
+   "places": [
+    "Petaluma, CA"
+   ],
+   "posted": "2026-12-29",
+   "read": true,
+   "remote": false,
+   "seasons": [],
+   "states": [
+    "CA"
+   ],
+   "title": "Staff Accountant Intern",
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Petaluma-CA/Staff-Accountant-Intern_JR100052"
+  },
+  {
    "board": "workday/cliftonlarsonallen.wd115/CLA",
    "company": "CLA",
    "deadline": "",
@@ -209,11 +236,12 @@
    "id": "workday/novoco.wd108/Novogradac:JR100945",
    "kind": "firm",
    "more": "/job/Austin-TX/XMLNAME-2028-Staff-Accountant-Intern_JR100945",
-   "pay": "",
+   "pay": "$27/hr",
    "places": [
     "Austin, TX"
    ],
    "posted": "2026-12-23",
+   "read": true,
    "remote": false,
    "seasons": [
     "2028"
@@ -266,11 +294,12 @@
    "id": "workday/novoco.wd108/Novogradac:JR100934",
    "kind": "firm",
    "more": "/job/Ft-Lauderdale-Plantation-FL/XMLNAME-2028-Staff-Accountant-Intern_JR100934",
-   "pay": "",
+   "pay": "$27/hr",
    "places": [
     "Ft. Lauderdale (Plantation), FL"
    ],
    "posted": "2026-12-18",
+   "read": true,
    "remote": false,
    "seasons": [
     "2028"
@@ -294,11 +323,12 @@
    "id": "workday/novoco.wd108/Novogradac:JR100931",
    "kind": "firm",
    "more": "/job/Atlanta-Alpharetta-GA/XMLNAME-2028-Staff-Accountant-Intern_JR100931",
-   "pay": "",
+   "pay": "$27/hr",
    "places": [
     "Atlanta (Alpharetta), GA"
    ],
    "posted": "2026-12-18",
+   "read": true,
    "remote": false,
    "seasons": [
     "2028"
@@ -466,11 +496,12 @@
    "id": "workday/novoco.wd108/Novogradac:JR100909",
    "kind": "firm",
    "more": "/job/St-Louis-MO/XMLNAME-2028-Staff-Accountant-Intern_JR100909",
-   "pay": "",
+   "pay": "$27/hr",
    "places": [
     "St. Louis, MO"
    ],
    "posted": "2026-12-16",
+   "read": true,
    "remote": false,
    "seasons": [
     "2028"
@@ -743,31 +774,31 @@
    "more": "/job/Chicago-IL-USA/Audit-Intern-Winter-2028_R-51518",
    "pay": "$27–42/hr",
    "places": [
-    "Chicago IL USA, IL",
-    "Washington DC USA, DC",
-    "Hartford CT USA, CT",
-    "Nashville TN USA, TN",
-    "Atlanta GA USA, GA",
-    "Boston MA USA, MA",
-    "Burlington VT USA, VT",
-    "Cleveland OH USA, OH",
-    "Columbus OH USA, OH",
-    "Dallas TX USA, TX",
-    "Denver CO USA, CO",
-    "Fort Wayne IN USA, IN",
-    "Grand Rapids MI USA, MI",
-    "Indianapolis IN USA, IN",
-    "Lexington KY USA, KY",
-    "Livingston NJ USA, NJ",
-    "Louisville KY USA, KY",
-    "Los Angeles CA USA, CA",
-    "New York NY USA, NY",
-    "Sacramento CA USA, CA",
-    "San Francisco CA USA, CA",
-    "South Bend IN USA, IN",
-    "Tampa FL USA, FL",
-    "Houston TX USA, TX",
-    "Austin TX USA, TX"
+    "Chicago, IL",
+    "Washington, DC",
+    "Hartford, CT",
+    "Nashville, TN",
+    "Atlanta, GA",
+    "Boston, MA",
+    "Burlington, VT",
+    "Cleveland, OH",
+    "Columbus, OH",
+    "Dallas, TX",
+    "Denver, CO",
+    "Fort Wayne, IN",
+    "Grand Rapids, MI",
+    "Indianapolis, IN",
+    "Lexington, KY",
+    "Livingston, NJ",
+    "Louisville, KY",
+    "Los Angeles, CA",
+    "New York, NY",
+    "Sacramento, CA",
+    "San Francisco, CA",
+    "South Bend, IN",
+    "Tampa, FL",
+    "Houston, TX",
+    "Austin, TX"
    ],
    "posted": "2026-12-14",
    "read": true,
@@ -1411,11 +1442,12 @@
    "id": "workday/marmon.wd501/Marmon_Internships:JR0000047372-2",
    "kind": "company",
    "more": "/job/Saddle-Brook-NJ/Finance-Systems---Accounts-Payable-Automation-Intern_JR0000047372-2",
-   "pay": "",
+   "pay": "$20–24/hr",
    "places": [
     "Saddle Brook, NJ"
    ],
    "posted": "2026-12-04",
+   "read": true,
    "remote": false,
    "seasons": [],
    "states": [
@@ -1706,50 +1738,6 @@
    "url": "https://job-boards.greenhouse.io/tjtinterns/jobs/5163436007"
   },
   {
-   "board": "workday/plantemoran.wd1/pmexternalcareers",
-   "company": "Plante Moran",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T16:54:04Z",
-   "graduation": "",
-   "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02308-1",
-   "kind": "firm",
-   "more": "/job/Southfield/XMLNAME-2028-Tax-Operations-and-Innovation-Intern_JR-02308-1",
-   "pay": "",
-   "places": [],
-   "posted": "2026-11-28",
-   "seasons": [
-    "2028"
-   ],
-   "states": [],
-   "title": "2028 Tax Operations and Innovation Intern",
-   "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2028-Tax-Operations-and-Innovation-Intern_JR-02308-1"
-  },
-  {
-   "board": "workday/plantemoran.wd1/pmexternalcareers",
-   "company": "Plante Moran",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T16:54:04Z",
-   "graduation": "",
-   "id": "workday/plantemoran.wd1/pmexternalcareers:JR-00438",
-   "kind": "firm",
-   "more": "/job/Chicago-Riverside-Plaza/XMLNAME-2027-Tax-Solutions-Group-Intern_JR-00438",
-   "pay": "",
-   "places": [],
-   "posted": "2026-11-28",
-   "seasons": [
-    "2027"
-   ],
-   "states": [],
-   "title": "2027 Tax Solutions Group Intern",
-   "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Chicago-Riverside-Plaza/XMLNAME-2027-Tax-Solutions-Group-Intern_JR-00438"
-  },
-  {
    "abroad": false,
    "board": "workday/novoco.wd108/Novogradac",
    "company": "Novogradac",
@@ -1787,62 +1775,6 @@
    ],
    "firstSeen": "2026-12-29T17:03:28Z",
    "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100068",
-   "kind": "firm",
-   "more": "/job/Cleveland-OH/XMLNAME-2027-Staff-Accountant-Intern_JR100068",
-   "pay": "",
-   "places": [
-    "Cleveland, OH"
-   ],
-   "posted": "2026-11-28",
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "OH"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Cleveland-OH/XMLNAME-2027-Staff-Accountant-Intern_JR100068"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100054",
-   "kind": "firm",
-   "more": "/job/Andover-MA/XMLNAME-2027-Staff-Accountant-Intern_JR100054",
-   "pay": "",
-   "places": [
-    "Andover, MA"
-   ],
-   "posted": "2026-11-28",
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "MA"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Andover-MA/XMLNAME-2027-Staff-Accountant-Intern_JR100054"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
    "id": "workday/novoco.wd108/Novogradac:JR100051",
    "kind": "firm",
    "more": "/job/Petaluma-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100051",
@@ -1860,146 +1792,6 @@
    ],
    "title": "2027 Staff Accountant Intern",
    "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Petaluma-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100051"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100041",
-   "kind": "firm",
-   "more": "/job/Seattle-Bellevue-WA/XMLNAME-2027-Staff-Accountant-Intern_JR100041",
-   "pay": "",
-   "places": [
-    "Seattle (Bellevue), WA"
-   ],
-   "posted": "2026-11-28",
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "WA"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Seattle-Bellevue-WA/XMLNAME-2027-Staff-Accountant-Intern_JR100041"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100039",
-   "kind": "firm",
-   "more": "/job/Long-Beach-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100039",
-   "pay": "",
-   "places": [
-    "Long Beach, CA"
-   ],
-   "posted": "2026-11-28",
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "CA"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Long-Beach-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100039"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100035",
-   "kind": "firm",
-   "more": "/job/Portland-OR/XMLNAME-2027-Staff-Accountant-Intern_JR100035",
-   "pay": "",
-   "places": [
-    "Portland, OR"
-   ],
-   "posted": "2026-11-28",
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "OR"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Portland-OR/XMLNAME-2027-Staff-Accountant-Intern_JR100035"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100031",
-   "kind": "firm",
-   "more": "/job/St-Louis-MO/XMLNAME-2027-Staff-Accountant-Intern_JR100031",
-   "pay": "",
-   "places": [
-    "St. Louis, MO"
-   ],
-   "posted": "2026-11-28",
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "MO"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/St-Louis-MO/XMLNAME-2027-Staff-Accountant-Intern_JR100031"
-  },
-  {
-   "abroad": false,
-   "board": "workday/novoco.wd108/Novogradac",
-   "company": "Novogradac",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T17:03:28Z",
-   "graduation": "",
-   "id": "workday/novoco.wd108/Novogradac:JR100020",
-   "kind": "firm",
-   "more": "/job/Austin-TX/XMLNAME-2027-Staff-Accountant-Intern_JR100020",
-   "pay": "",
-   "places": [
-    "Austin, TX"
-   ],
-   "posted": "2026-11-28",
-   "remote": false,
-   "seasons": [
-    "2027"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "2027 Staff Accountant Intern",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Austin-TX/XMLNAME-2027-Staff-Accountant-Intern_JR100020"
   },
   {
    "abroad": false,
@@ -3215,6 +3007,122 @@
   },
   {
    "abroad": false,
+   "board": "workday/novoco.wd108/Novogradac",
+   "company": "Novogradac",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T17:03:28Z",
+   "graduation": "",
+   "id": "workday/novoco.wd108/Novogradac:JR100054",
+   "kind": "firm",
+   "more": "/job/Andover-MA/XMLNAME-2027-Staff-Accountant-Intern_JR100054",
+   "pay": "$31/hr",
+   "places": [
+    "Andover, MA"
+   ],
+   "posted": "2026-10-01",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "2027"
+   ],
+   "states": [
+    "MA"
+   ],
+   "title": "2027 Staff Accountant Intern",
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Andover-MA/XMLNAME-2027-Staff-Accountant-Intern_JR100054"
+  },
+  {
+   "abroad": false,
+   "board": "workday/novoco.wd108/Novogradac",
+   "company": "Novogradac",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T17:03:28Z",
+   "graduation": "",
+   "id": "workday/novoco.wd108/Novogradac:JR100041",
+   "kind": "firm",
+   "more": "/job/Seattle-Bellevue-WA/XMLNAME-2027-Staff-Accountant-Intern_JR100041",
+   "pay": "$29/hr",
+   "places": [
+    "Seattle (Bellevue), WA"
+   ],
+   "posted": "2026-09-29",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "2027"
+   ],
+   "states": [
+    "WA"
+   ],
+   "title": "2027 Staff Accountant Intern",
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Seattle-Bellevue-WA/XMLNAME-2027-Staff-Accountant-Intern_JR100041"
+  },
+  {
+   "abroad": false,
+   "board": "workday/novoco.wd108/Novogradac",
+   "company": "Novogradac",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T17:03:28Z",
+   "graduation": "",
+   "id": "workday/novoco.wd108/Novogradac:JR100039",
+   "kind": "firm",
+   "more": "/job/Long-Beach-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100039",
+   "pay": "$29/hr",
+   "places": [
+    "Long Beach, CA"
+   ],
+   "posted": "2026-09-29",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "2027"
+   ],
+   "states": [
+    "CA"
+   ],
+   "title": "2027 Staff Accountant Intern",
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Long-Beach-CA/XMLNAME-2027-Staff-Accountant-Intern_JR100039"
+  },
+  {
+   "abroad": false,
+   "board": "workday/novoco.wd108/Novogradac",
+   "company": "Novogradac",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T17:03:28Z",
+   "graduation": "",
+   "id": "workday/novoco.wd108/Novogradac:JR100035",
+   "kind": "firm",
+   "more": "/job/Portland-OR/XMLNAME-2027-Staff-Accountant-Intern_JR100035",
+   "pay": "$27/hr",
+   "places": [
+    "Portland, OR"
+   ],
+   "posted": "2026-09-29",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "2027"
+   ],
+   "states": [
+    "OR"
+   ],
+   "title": "2027 Staff Accountant Intern",
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Portland-OR/XMLNAME-2027-Staff-Accountant-Intern_JR100035"
+  },
+  {
+   "abroad": false,
    "board": "ultipro/recruiting.ultipro.com/PKF1000PKFOD/JobBoard/10d2af85-af4a-4113-a44f-d3b75c23eccb",
    "company": "PKF O'Connor Davies",
    "deadline": "",
@@ -3242,6 +3150,64 @@
   },
   {
    "abroad": false,
+   "board": "workday/novoco.wd108/Novogradac",
+   "company": "Novogradac",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T17:03:28Z",
+   "graduation": "",
+   "id": "workday/novoco.wd108/Novogradac:JR100068",
+   "kind": "firm",
+   "more": "/job/Cleveland-OH/XMLNAME-2027-Staff-Accountant-Intern_JR100068",
+   "pay": "$27/hr",
+   "places": [
+    "Cleveland, OH"
+   ],
+   "posted": "2026-09-23",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "2027"
+   ],
+   "states": [
+    "OH"
+   ],
+   "title": "2027 Staff Accountant Intern",
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Cleveland-OH/XMLNAME-2027-Staff-Accountant-Intern_JR100068"
+  },
+  {
+   "abroad": false,
+   "board": "workday/novoco.wd108/Novogradac",
+   "company": "Novogradac",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T17:03:28Z",
+   "graduation": "",
+   "id": "workday/novoco.wd108/Novogradac:JR100031",
+   "kind": "firm",
+   "more": "/job/St-Louis-MO/XMLNAME-2027-Staff-Accountant-Intern_JR100031",
+   "pay": "$27/hr",
+   "places": [
+    "St. Louis, MO"
+   ],
+   "posted": "2026-09-22",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "2027"
+   ],
+   "states": [
+    "MO"
+   ],
+   "title": "2027 Staff Accountant Intern",
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/St-Louis-MO/XMLNAME-2027-Staff-Accountant-Intern_JR100031"
+  },
+  {
+   "abroad": false,
    "board": "ashby/base-power",
    "company": "Base Power",
    "deadline": "",
@@ -3264,6 +3230,64 @@
    ],
    "title": "Accounting Intern",
    "url": "https://jobs.ashbyhq.com/base-power/1b275bc7-7ea3-49f2-a41a-209431458d36"
+  },
+  {
+   "abroad": false,
+   "board": "workday/novoco.wd108/Novogradac",
+   "company": "Novogradac",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T17:26:07Z",
+   "graduation": "",
+   "id": "workday/novoco.wd108/Novogradac:JR100566",
+   "kind": "firm",
+   "more": "/job/Atlanta-Alpharetta-GA/XMLNAME-2027-Summer-Leadership-Program-_JR100566",
+   "pay": "",
+   "places": [
+    "Atlanta (Alpharetta), GA"
+   ],
+   "posted": "2026-09-15",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "GA"
+   ],
+   "title": "2027 Summer Leadership Program",
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Atlanta-Alpharetta-GA/XMLNAME-2027-Summer-Leadership-Program-_JR100566"
+  },
+  {
+   "abroad": false,
+   "board": "workday/novoco.wd108/Novogradac",
+   "company": "Novogradac",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T17:03:28Z",
+   "graduation": "",
+   "id": "workday/novoco.wd108/Novogradac:JR100020",
+   "kind": "firm",
+   "more": "/job/Austin-TX/XMLNAME-2027-Staff-Accountant-Intern_JR100020",
+   "pay": "$27/hr",
+   "places": [
+    "Austin, TX"
+   ],
+   "posted": "2026-09-15",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "2027"
+   ],
+   "states": [
+    "TX"
+   ],
+   "title": "2027 Staff Accountant Intern",
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Austin-TX/XMLNAME-2027-Staff-Accountant-Intern_JR100020"
   },
   {
    "abroad": false,
