@@ -2288,6 +2288,35 @@
   },
   {
    "abroad": false,
+   "board": "workday/brookfield.wd5/brookfield",
+   "company": "Brookfield",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T18:49:24Z",
+   "graduation": "",
+   "id": "workday/brookfield.wd5/brookfield:R2053583",
+   "kind": "company",
+   "more": "/job/New-York-New-York/Intern--Accounting---Real-Estate--12-Months-_R2053583",
+   "pay": "$25/hr",
+   "places": [
+    "New York, NY"
+   ],
+   "posted": "2026-10-29",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "NY"
+   ],
+   "title": "Intern, Accounting ~ Real Estate (12 Months)",
+   "url": "https://brookfield.wd5.myworkdayjobs.com/brookfield/job/New-York-New-York/Intern--Accounting---Real-Estate--12-Months-_R2053583"
+  },
+  {
+   "abroad": false,
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
    "deadline": "2027-03-31",
