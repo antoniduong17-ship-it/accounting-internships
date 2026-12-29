@@ -1,0 +1,5 @@
+__pycache__/
+.DS_Store
+# Changes on every run. GitHub Actions keeps it in its cache.
+site/data/status.json
+*.tmp

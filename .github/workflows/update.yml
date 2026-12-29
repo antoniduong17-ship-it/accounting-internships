@@ -1,0 +1,67 @@
+name: Update postings
+
+on:
+  schedule:
+    # Every 10 minutes, off the hour because GitHub delays busy times most.
+    - cron: "3,13,23,33,43,53 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# One run at a time; a run that is already going is left to finish.
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # status.json changes every run, so it lives in the cache, not in git.
+      - uses: actions/cache/restore@v6
+        with:
+          path: site/data/status.json
+          key: status-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: status-
+
+      - name: Test
+        run: python3 -m unittest discover scraper
+
+      - name: Check the job boards
+        run: python3 scraper/scrape.py
+
+      - name: Save the list if it changed
+        run: |
+          git add site/data/jobs.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update postings"
+            git pull --rebase
+            git push
+          fi
+
+      - uses: actions/cache/save@v6
+        with:
+          path: site/data/status.json
+          key: status-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

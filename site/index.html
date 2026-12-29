@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Accounting internships</title>
+<meta name="description" content="Open tax, audit and accounting internships in the US, read from employers' own job boards.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.7 12.7 4.3 4.3"/></symbol>
+  <symbol id="i-save" viewBox="0 0 20 20"><path d="M5 3h10v14l-5-3.6L5 17z"/></symbol>
+  <symbol id="i-done" viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+  <symbol id="i-out" viewBox="0 0 20 20"><path d="M7 5h8v8M15 5 5 15"/></symbol>
+</svg>
+
+<header class="top">
+  <h1>Accounting internships</h1>
+  <p id="summary" class="summary" role="status">Loading postings…</p>
+</header>
+
+<div class="layout">
+  <aside class="rail">
+    <label class="search">
+      <span class="sr">Search postings</span>
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Job, employer or city" autocomplete="off" spellcheck="false">
+    </label>
+    <button id="toggle" class="toggle" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+    <form id="filters" class="filters">
+      <fieldset><legend>Work</legend><div id="f-field" class="checks"></div></fieldset>
+      <fieldset><legend>Starts</legend><div id="f-season" class="checks"></div></fieldset>
+      <fieldset><legend>Employer</legend><div id="f-kind" class="checks"></div></fieldset>
+      <label class="pick"><span>Where</span><select id="f-place"></select></label>
+      <button id="clear" class="plain" type="button" hidden>Clear filters</button>
+    </form>
+  </aside>
+
+  <main>
+    <p id="notice" class="notice" hidden></p>
+    <div class="bar">
+      <div id="views" class="views" role="group" aria-label="Show"></div>
+      <label class="sort"><span>Sort by</span>
+        <select id="sort">
+          <option value="new">Newest</option>
+          <option value="closing">Closing soonest</option>
+          <option value="pay">Highest pay</option>
+          <option value="employer">Employer</option>
+        </select>
+      </label>
+    </div>
+    <div class="sheet">
+      <div class="heads" aria-hidden="true"><span>Posted</span><span>Internship</span><span>Starts</span><span>Pay</span><span>Closes</span><span></span></div>
+      <div id="list"></div>
+    </div>
+
+    <section class="about">
+      <h2>Where these come from</h2>
+      <p>This page reads employers' own job boards about every 10 minutes, a batch at a time, so a new posting can take an hour or so to appear. Pay, dates and graduation windows are picked out of each posting automatically. Check them on the posting before you apply.</p>
+      <p>Some large firms don't offer a feed this page can read. Look at these yourself: <span id="direct"></span>.</p>
+      <details>
+        <summary id="sources-title">Employers checked</summary>
+        <ul id="sources" class="sources"></ul>
+      </details>
+      <p>Saved, applied and hidden postings are kept in this browser only.</p>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript><p class="notice">This page needs JavaScript to show the postings.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
