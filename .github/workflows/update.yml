@@ -26,7 +26,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # A run can wait in line while the one before it saves a new list,
+      # so start from the newest commit, not the one that queued this run.
       - uses: actions/checkout@v7
+        with:
+          ref: main
 
       # status.json changes every run, so it lives in the cache, not in git.
       - uses: actions/cache/restore@v6
@@ -43,16 +47,28 @@ jobs:
 
       - name: Save the list if it changed
         run: |
-          git add site/data/jobs.json
-          if git diff --cached --quiet; then
-            echo "No change"
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Update postings"
-            git pull --rebase
-            git push
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp site/data/jobs.json "$RUNNER_TEMP/jobs.json"
+          # Someone may have pushed while this ran, so put the whole new list
+          # on top of whatever is newest instead of merging the two.
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/jobs.json" site/data/jobs.json
+            git add site/data/jobs.json
+            if git diff --cached --quiet; then
+              echo "No change"
+              exit 0
+            fi
+            git commit -q -m "Update postings"
+            if git push -q origin HEAD:main; then
+              echo "Saved"
+              exit 0
+            fi
+          done
+          echo "Could not save the list after three tries"
+          exit 1
 
       - uses: actions/cache/save@v6
         with:
