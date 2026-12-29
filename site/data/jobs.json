@@ -2,32 +2,6 @@
  "jobs": [
   {
    "abroad": false,
-   "board": "workday/signetjewelers.wd1/signetcorporatecareers",
-   "company": "Signet Jewelers",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T20:24:10Z",
-   "graduation": "",
-   "id": "workday/signetjewelers.wd1/signetcorporatecareers:84366",
-   "kind": "company",
-   "more": "/job/Support-Center---Akron-OH/Internal-Audit-Intern--Hybrid-_REQ_84366",
-   "pay": "",
-   "places": [
-    "Support Center Akron, OH"
-   ],
-   "posted": "",
-   "remote": false,
-   "seasons": [],
-   "states": [
-    "OH"
-   ],
-   "title": "Internal Audit Intern, Hybrid _REQ",
-   "url": "https://signetjewelers.wd1.myworkdayjobs.com/signetcorporatecareers/job/Support-Center---Akron-OH/Internal-Audit-Intern--Hybrid-_REQ_84366"
-  },
-  {
-   "abroad": false,
    "board": "workday/novoco.wd108/Novogradac",
    "company": "Novogradac",
    "deadline": "",
@@ -52,32 +26,6 @@
    ],
    "title": "Staff Accountant Intern",
    "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Petaluma-CA/Staff-Accountant-Intern_JR100052"
-  },
-  {
-   "abroad": false,
-   "board": "workday/caresource.wd1/CareSource",
-   "company": "CareSource",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T20:24:02Z",
-   "graduation": "",
-   "id": "workday/caresource.wd1/CareSource:R14355",
-   "kind": "company",
-   "more": "/job/Remote/XMLNAME-2027-Summer-Internship-Program---Internal-Audit_R14355",
-   "pay": "",
-   "places": [
-    "Remote"
-   ],
-   "posted": "",
-   "remote": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [],
-   "title": "2027 Summer Internship Program - Internal Audit",
-   "url": "https://caresource.wd1.myworkdayjobs.com/CareSource/job/Remote/XMLNAME-2027-Summer-Internship-Program---Internal-Audit_R14355"
   },
   {
    "abroad": false,
@@ -225,6 +173,33 @@
   },
   {
    "abroad": false,
+   "board": "workday/caresource.wd1/CareSource",
+   "company": "CareSource",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T20:24:02Z",
+   "graduation": "",
+   "id": "workday/caresource.wd1/CareSource:R14355",
+   "kind": "company",
+   "more": "/job/Remote/XMLNAME-2027-Summer-Internship-Program---Internal-Audit_R14355",
+   "pay": "$42–67k/yr",
+   "places": [
+    "Remote"
+   ],
+   "posted": "2026-12-28",
+   "read": true,
+   "remote": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [],
+   "title": "2027 Summer Internship Program - Internal Audit",
+   "url": "https://caresource.wd1.myworkdayjobs.com/CareSource/job/Remote/XMLNAME-2027-Summer-Internship-Program---Internal-Audit_R14355"
+  },
+  {
+   "abroad": false,
    "board": "oracle/fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/CX_1",
    "company": "Cummins",
    "deadline": "",
@@ -365,6 +340,35 @@
    ],
    "title": "Global Sales Operations, Accounting (2027 Internship)",
    "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Chicago-IL/Global-Sales-Operations--Accounting--2027-Internship-_R71708"
+  },
+  {
+   "abroad": false,
+   "board": "workday/marvell.wd1/MarvellCareers2",
+   "company": "Marvell",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:38:18Z",
+   "graduation": "Winter 2027 or later",
+   "id": "workday/marvell.wd1/MarvellCareers2:2604214",
+   "kind": "company",
+   "more": "/job/Santa-Clara-CA/Accounting-Intern--BS---Summer-2027_2604214",
+   "pay": "",
+   "places": [
+    "Santa Clara, CA"
+   ],
+   "posted": "2026-12-23",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "CA"
+   ],
+   "title": "Accounting Intern, BS - Summer 2027",
+   "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers2/job/Santa-Clara-CA/Accounting-Intern--BS---Summer-2027_2604214"
   },
   {
    "abroad": false,
