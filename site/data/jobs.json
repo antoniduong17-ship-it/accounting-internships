@@ -2,118 +2,6 @@
  "jobs": [
   {
    "abroad": false,
-   "board": "workday/wattswater.wd5/Intern-External",
-   "company": "Watts Water",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T17:51:53Z",
-   "graduation": "",
-   "id": "workday/wattswater.wd5/Intern-External:10017949",
-   "kind": "company",
-   "more": "/job/North-Andover-MA/Internal-Audit-Intern--Summer-2027_10017949",
-   "pay": "",
-   "places": [
-    "North Andover, MA"
-   ],
-   "posted": "",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "MA"
-   ],
-   "title": "Internal Audit Intern, Summer 2027",
-   "url": "https://wattswater.wd5.myworkdayjobs.com/Intern-External/job/North-Andover-MA/Internal-Audit-Intern--Summer-2027_10017949"
-  },
-  {
-   "abroad": false,
-   "board": "workday/ryan.wd1/RyanCareers",
-   "company": "Ryan",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:28:33Z",
-   "graduation": "",
-   "id": "workday/ryan.wd1/RyanCareers:R0020764-1",
-   "kind": "firm",
-   "more": "/job/Austin/Summer-2027-Intern--Complex-Property-Tax_R0020764-1",
-   "pay": "",
-   "places": [
-    "Austin, TX"
-   ],
-   "posted": "",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Summer 2027 Intern, Complex Property Tax",
-   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Austin/Summer-2027-Intern--Complex-Property-Tax_R0020764-1"
-  },
-  {
-   "abroad": false,
-   "board": "workday/ryan.wd1/RyanCareers",
-   "company": "Ryan",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:28:33Z",
-   "graduation": "",
-   "id": "workday/ryan.wd1/RyanCareers:R0020756",
-   "kind": "firm",
-   "more": "/job/Washington/Summer-2027-Intern--Real-Property-Tax_R0020756",
-   "pay": "",
-   "places": [
-    "Washington"
-   ],
-   "posted": "",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "WA"
-   ],
-   "title": "Summer 2027 Intern, Real Property Tax",
-   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Washington/Summer-2027-Intern--Real-Property-Tax_R0020756"
-  },
-  {
-   "abroad": false,
-   "board": "workday/ryan.wd1/RyanCareers",
-   "company": "Ryan",
-   "deadline": "",
-   "fields": [
-    "Tax"
-   ],
-   "firstSeen": "2026-12-29T17:28:33Z",
-   "graduation": "",
-   "id": "workday/ryan.wd1/RyanCareers:R0020739-2",
-   "kind": "firm",
-   "more": "/job/Austin/Summer-2027-Intern--Real-Property-Tax_R0020739-2",
-   "pay": "",
-   "places": [
-    "Austin, TX"
-   ],
-   "posted": "",
-   "remote": false,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "states": [
-    "TX"
-   ],
-   "title": "Summer 2027 Intern, Real Property Tax",
-   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Austin/Summer-2027-Intern--Real-Property-Tax_R0020739-2"
-  },
-  {
-   "abroad": false,
    "board": "workday/novoco.wd108/Novogradac",
    "company": "Novogradac",
    "deadline": "",
@@ -138,6 +26,64 @@
    ],
    "title": "Staff Accountant Intern",
    "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Petaluma-CA/Staff-Accountant-Intern_JR100052"
+  },
+  {
+   "abroad": false,
+   "board": "workday/ryan.wd1/RyanCareers",
+   "company": "Ryan",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T17:28:33Z",
+   "graduation": "",
+   "id": "workday/ryan.wd1/RyanCareers:R0020764-1",
+   "kind": "firm",
+   "more": "/job/Austin/Summer-2027-Intern--Complex-Property-Tax_R0020764-1",
+   "pay": "",
+   "places": [
+    "Austin, TX"
+   ],
+   "posted": "2026-12-28",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "TX"
+   ],
+   "title": "Summer 2027 Intern, Complex Property Tax",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Austin/Summer-2027-Intern--Complex-Property-Tax_R0020764-1"
+  },
+  {
+   "abroad": false,
+   "board": "workday/ryan.wd1/RyanCareers",
+   "company": "Ryan",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T17:28:33Z",
+   "graduation": "",
+   "id": "workday/ryan.wd1/RyanCareers:R0020756",
+   "kind": "firm",
+   "more": "/job/Washington/Summer-2027-Intern--Real-Property-Tax_R0020756",
+   "pay": "$23.70–27.50/hr",
+   "places": [
+    "Washington, DC"
+   ],
+   "posted": "2026-12-28",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "DC"
+   ],
+   "title": "Summer 2027 Intern, Real Property Tax",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Washington/Summer-2027-Intern--Real-Property-Tax_R0020756"
   },
   {
    "abroad": false,
@@ -720,6 +666,36 @@
   },
   {
    "abroad": false,
+   "board": "workday/ryan.wd1/RyanCareers",
+   "company": "Ryan",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T17:28:33Z",
+   "graduation": "",
+   "id": "workday/ryan.wd1/RyanCareers:R0020739-2",
+   "kind": "firm",
+   "more": "/job/Austin/Summer-2027-Intern--Real-Property-Tax_R0020739-2",
+   "pay": "",
+   "places": [
+    "Austin, TX"
+   ],
+   "posted": "2026-12-14",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Spring 2027",
+    "Summer 2027"
+   ],
+   "states": [
+    "TX"
+   ],
+   "title": "Spring/Summer 2027 Intern, Real Property Tax",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Austin/Summer-2027-Intern--Real-Property-Tax_R0020739-2"
+  },
+  {
+   "abroad": false,
    "board": "workday/elevancehealth.wd1/ANT",
    "company": "Elevance Health",
    "deadline": "2027-01-15",
@@ -1163,7 +1139,7 @@
    "more": "/job/Denver-Tech-Center/XMLNAME-2027-Cybersecurity-Consultant-Intern_JR-03299",
    "pay": "$33–36/hr",
    "places": [
-    "Denver Tech Center"
+    "Denver, CO"
    ],
    "posted": "2026-12-11",
    "read": true,
@@ -1171,7 +1147,9 @@
    "seasons": [
     "2027"
    ],
-   "states": [],
+   "states": [
+    "CO"
+   ],
    "title": "2027 Audit IT Consultant Intern",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Denver-Tech-Center/XMLNAME-2027-Cybersecurity-Consultant-Intern_JR-03299"
   },
@@ -1191,7 +1169,7 @@
    "more": "/job/Southfield/XMLNAME-2027-Finance-and-Accounting-Advisory-Services-Consulting-Internship_JR-03095",
    "pay": "$36/hr",
    "places": [
-    "Southfield"
+    "Southfield, MI"
    ],
    "posted": "2026-12-11",
    "read": true,
@@ -1199,7 +1177,9 @@
    "seasons": [
     "2027"
    ],
-   "states": [],
+   "states": [
+    "MI"
+   ],
    "title": "2027 Finance and Accounting Advisory Services Consulting Internship",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2027-Finance-and-Accounting-Advisory-Services-Consulting-Internship_JR-03095"
   },
@@ -1885,6 +1865,35 @@
   },
   {
    "abroad": false,
+   "board": "workday/wattswater.wd5/Intern-External",
+   "company": "Watts Water",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-29T17:51:53Z",
+   "graduation": "",
+   "id": "workday/wattswater.wd5/Intern-External:10017949",
+   "kind": "company",
+   "more": "/job/North-Andover-MA/Internal-Audit-Intern--Summer-2027_10017949",
+   "pay": "$22–26/hr",
+   "places": [
+    "North Andover, MA"
+   ],
+   "posted": "2026-11-20",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "MA"
+   ],
+   "title": "Internal Audit Intern, Summer 2027",
+   "url": "https://wattswater.wd5.myworkdayjobs.com/Intern-External/job/North-Andover-MA/Internal-Audit-Intern--Summer-2027_10017949"
+  },
+  {
+   "abroad": false,
    "board": "workday/sorren.wd12/US",
    "company": "Sorren",
    "deadline": "",
@@ -1952,7 +1961,7 @@
    "more": "/job/Westmont-IL/Accounting-Summer-2027-Internship---Westmont--IL_REQ547122",
    "pay": "",
    "places": [
-    "USA-CORP Westmont IL-Westmont - 700 Oakmont"
+    "Westmont, IL"
    ],
    "posted": "2026-11-18",
    "read": true,
@@ -2010,25 +2019,25 @@
    "more": "/job/Princeton/Audit-Spring-Internship-2027_JR-100328",
    "pay": "$25–38/hr",
    "places": [
-    "Princeton",
-    "Boca Raton",
-    "Braintree",
+    "Princeton, NJ",
+    "Boca Raton, FL",
+    "Braintree, MA",
     "Boston, MA",
     "Providence, RI",
     "Irvine, CA",
-    "Holmdel",
+    "Holmdel, NJ",
     "Los Angeles, CA",
     "New York City, NY",
     "Philadelphia, PA",
     "Carlsbad, CA",
     "San Francisco, CA",
     "San Ramon, CA",
-    "Portland",
-    "Burlington",
+    "Portland, OR",
+    "Burlington, MA",
     "Seattle, WA",
-    "Whippany",
+    "Whippany, NJ",
     "Chicago, IL",
-    "East Brunswick"
+    "East Brunswick, NJ"
    ],
    "posted": "2026-11-17",
    "read": true,
@@ -2038,9 +2047,12 @@
    ],
    "states": [
     "CA",
+    "FL",
     "IL",
     "MA",
+    "NJ",
     "NY",
+    "OR",
     "PA",
     "RI",
     "WA"
@@ -2233,12 +2245,12 @@
    "more": "/job/Southfield/XMLNAME-2027-Expo---Summer-Student-Leadership-Program_JR-03362",
    "pay": "",
    "places": [
-    "Southfield",
+    "Southfield, MI",
     "Grand Rapids, MI",
-    "Wakefield",
-    "Chicago Riverside Plaza",
-    "Denver Tech Center",
-    "Columbus"
+    "Wakefield, MA",
+    "Chicago, IL",
+    "Denver, CO",
+    "Columbus, OH"
    ],
    "posted": "2026-10-26",
    "read": true,
@@ -2247,7 +2259,11 @@
     "Summer 2027"
    ],
    "states": [
-    "MI"
+    "CO",
+    "IL",
+    "MA",
+    "MI",
+    "OH"
    ],
    "title": "2027 Expo - Summer Student Leadership Program",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2027-Expo---Summer-Student-Leadership-Program_JR-03362"
@@ -2297,7 +2313,7 @@
    "more": "/job/Denver-Tech-Center/XMLNAME-2027-Winter-Outsourced-Finance-and-Accounting-Consultant-Intern_JR-02220",
    "pay": "$36/hr",
    "places": [
-    "Denver Tech Center"
+    "Denver, CO"
    ],
    "posted": "2026-10-19",
    "read": true,
@@ -2305,7 +2321,9 @@
    "seasons": [
     "Winter 2027"
    ],
-   "states": [],
+   "states": [
+    "CO"
+   ],
    "title": "2027 Winter Outsourced Finance and Accounting Consultant Intern",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Denver-Tech-Center/XMLNAME-2027-Winter-Outsourced-Finance-and-Accounting-Consultant-Intern_JR-02220"
   },
@@ -2373,24 +2391,24 @@
    "more": "/job/Chicago-Riverside-Plaza/XMLNAME-2028-National-Tax-Office---Transactional-Specialist-Intern_JR-02306-1",
    "pay": "$33–36/hr",
    "places": [
-    "Chicago Riverside Plaza",
-    "Traverse City",
-    "Toledo",
-    "Southfield",
-    "Schaumburg",
-    "Macomb",
-    "Kalamazoo",
+    "Chicago, IL",
+    "Traverse City, MI",
+    "Toledo, OH",
+    "Southfield, MI",
+    "Schaumburg, IL",
+    "Macomb, MI",
+    "Kalamazoo, MI",
     "Grand Rapids, MI",
-    "Fort Collins",
-    "Flint",
-    "East Lansing",
+    "Fort Collins, CO",
+    "Flint, MI",
+    "East Lansing, MI",
     "Detroit, MI",
-    "Denver Tech Center",
-    "Columbus",
+    "Denver, CO",
+    "Columbus, OH",
     "Cleveland, OH",
     "Cincinnati, OH",
-    "Auburn Hills",
-    "Ann Arbor"
+    "Auburn Hills, MI",
+    "Ann Arbor, MI"
    ],
    "posted": "2026-10-16",
    "read": true,
@@ -2399,6 +2417,8 @@
     "2028"
    ],
    "states": [
+    "CO",
+    "IL",
     "MI",
     "OH"
    ],
@@ -2519,26 +2539,26 @@
    "more": "/job/Southfield/XMLNAME-2028-Audit-or-Tax-Intern_JR-01033-1",
    "pay": "$36/hr",
    "places": [
-    "Southfield",
-    "Wakefield",
-    "Traverse City",
-    "Toledo",
-    "Broomfield",
-    "Schaumburg",
-    "Macomb",
-    "Kalamazoo",
+    "Southfield, MI",
+    "Wakefield, MA",
+    "Traverse City, MI",
+    "Toledo, OH",
+    "Broomfield, CO",
+    "Schaumburg, IL",
+    "Macomb, MI",
+    "Kalamazoo, MI",
     "Grand Rapids, MI",
-    "Fort Collins",
-    "Flint",
-    "East Lansing",
+    "Fort Collins, CO",
+    "Flint, MI",
+    "East Lansing, MI",
     "Detroit, MI",
-    "Denver Tech Center",
-    "Columbus",
+    "Denver, CO",
+    "Columbus, OH",
     "Cleveland, OH",
     "Cincinnati, OH",
-    "Chicago Riverside Plaza",
-    "Auburn Hills",
-    "Ann Arbor"
+    "Chicago, IL",
+    "Auburn Hills, MI",
+    "Ann Arbor, MI"
    ],
    "posted": "2026-10-16",
    "read": true,
@@ -2547,6 +2567,9 @@
     "2028"
    ],
    "states": [
+    "CO",
+    "IL",
+    "MA",
     "MI",
     "OH"
    ],
@@ -2569,10 +2592,10 @@
    "more": "/job/Chicago-Riverside-Plaza/XMLNAME-2027-Audit-or-Tax-Japanese-Business-Services-Intern_JR-01002",
    "pay": "$33–36/hr",
    "places": [
-    "Chicago Riverside Plaza",
-    "Schaumburg",
+    "Chicago, IL",
+    "Schaumburg, IL",
     "Detroit, MI",
-    "Columbus"
+    "Columbus, OH"
    ],
    "posted": "2026-10-16",
    "read": true,
@@ -2581,7 +2604,9 @@
     "2027"
    ],
    "states": [
-    "MI"
+    "IL",
+    "MI",
+    "OH"
    ],
    "title": "2027 Audit or Tax Japanese Business Services Intern",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Chicago-Riverside-Plaza/XMLNAME-2027-Audit-or-Tax-Japanese-Business-Services-Intern_JR-01002"
@@ -2720,33 +2745,33 @@
    "more": "/job/Princeton/Tax-Summer-Internship-2027_JR-100356",
    "pay": "$25–38/hr",
    "places": [
-    "Princeton",
+    "Princeton, NJ",
     "Irvine, CA",
     "Carlsbad, CA",
     "San Francisco, CA",
     "San Ramon, CA",
-    "Burlington",
-    "Buffalo",
+    "Burlington, MA",
+    "Buffalo, NY",
     "Chicago, IL",
-    "East Brunswick",
-    "Columbia",
+    "East Brunswick, NJ",
+    "Columbia, MD",
     "Houston, TX",
-    "Batavia",
-    "Boca Raton",
-    "Braintree",
+    "Batavia, NY",
+    "Boca Raton, FL",
+    "Braintree, MA",
     "Boston, MA",
     "Providence, RI",
-    "Rochester",
-    "Holmdel",
+    "Rochester, NY",
+    "Holmdel, NJ",
     "Nashville, TN",
     "Los Angeles, CA",
     "New York City, NY",
     "Philadelphia, PA",
     "Orlando, FL",
-    "Portland",
-    "Tysons Corner",
+    "Portland, OR",
+    "Tysons Corner, VA",
     "Seattle, WA",
-    "Whippany"
+    "Whippany, NJ"
    ],
    "posted": "2026-10-12",
    "read": true,
@@ -2759,11 +2784,15 @@
     "FL",
     "IL",
     "MA",
+    "MD",
+    "NJ",
     "NY",
+    "OR",
     "PA",
     "RI",
     "TN",
     "TX",
+    "VA",
     "WA"
    ],
    "title": "Tax Summer Internship 2027",
@@ -2784,31 +2813,31 @@
    "more": "/job/Princeton/Audit-Summer-Internship-2027_JR-100355",
    "pay": "$25–38/hr",
    "places": [
-    "Princeton",
+    "Princeton, NJ",
     "Irvine, CA",
     "Carlsbad, CA",
     "San Francisco, CA",
     "San Ramon, CA",
-    "Burlington",
-    "Buffalo",
+    "Burlington, MA",
+    "Buffalo, NY",
     "Chicago, IL",
-    "East Brunswick",
-    "Columbia",
+    "East Brunswick, NJ",
+    "Columbia, MD",
     "Houston, TX",
-    "Boca Raton",
-    "Braintree",
+    "Boca Raton, FL",
+    "Braintree, MA",
     "Boston, MA",
     "Providence, RI",
-    "Rochester",
-    "Holmdel",
+    "Rochester, NY",
+    "Holmdel, NJ",
     "Los Angeles, CA",
     "New York City, NY",
     "Philadelphia, PA",
     "Orlando, FL",
-    "Portland",
-    "Tysons Corner",
+    "Portland, OR",
+    "Tysons Corner, VA",
     "Seattle, WA",
-    "Whippany"
+    "Whippany, NJ"
    ],
    "posted": "2026-10-12",
    "read": true,
@@ -2821,10 +2850,14 @@
     "FL",
     "IL",
     "MA",
+    "MD",
+    "NJ",
     "NY",
+    "OR",
     "PA",
     "RI",
     "TX",
+    "VA",
     "WA"
    ],
    "title": "Audit Summer Internship 2027",
@@ -2845,13 +2878,13 @@
    "more": "/job/Princeton/Tax-Spring-Internship-2027_JR-100354",
    "pay": "$25–38/hr",
    "places": [
-    "Princeton",
-    "Columbia",
-    "Boca Raton",
-    "Braintree",
+    "Princeton, NJ",
+    "Columbia, MD",
+    "Boca Raton, FL",
+    "Braintree, MA",
     "Boston, MA",
     "Providence, RI",
-    "Holmdel",
+    "Holmdel, NJ",
     "Irvine, CA",
     "Nashville, TN",
     "Los Angeles, CA",
@@ -2861,13 +2894,13 @@
     "San Francisco, CA",
     "Orlando, FL",
     "San Ramon, CA",
-    "Portland",
-    "Tysons Corner",
-    "Burlington",
+    "Portland, OR",
+    "Tysons Corner, VA",
+    "Burlington, MA",
     "Seattle, WA",
-    "Whippany",
+    "Whippany, NJ",
     "Chicago, IL",
-    "East Brunswick"
+    "East Brunswick, NJ"
    ],
    "posted": "2026-10-12",
    "read": true,
@@ -2880,10 +2913,14 @@
     "FL",
     "IL",
     "MA",
+    "MD",
+    "NJ",
     "NY",
+    "OR",
     "PA",
     "RI",
     "TN",
+    "VA",
     "WA"
    ],
    "title": "Tax Spring Internship 2027",
@@ -3423,14 +3460,14 @@
    "more": "/job/East-Brunswick/Tour-de-Withum-Leadership-Program-2027_JR-100577",
    "pay": "",
    "places": [
-    "East Brunswick",
-    "Columbia",
+    "East Brunswick, NJ",
+    "Columbia, MD",
     "Houston, TX",
-    "Braintree",
+    "Braintree, MA",
     "Boston, MA",
     "Providence, RI",
-    "Princeton",
-    "Holmdel",
+    "Princeton, NJ",
+    "Holmdel, NJ",
     "Irvine, CA",
     "Los Angeles, CA",
     "New York City, NY",
@@ -3439,10 +3476,10 @@
     "San Francisco, CA",
     "Orlando, FL",
     "San Ramon, CA",
-    "Tysons Corner",
-    "Burlington",
-    "Buffalo",
-    "Whippany",
+    "Tysons Corner, VA",
+    "Burlington, MA",
+    "Buffalo, NY",
+    "Whippany, NJ",
     "Chicago, IL"
    ],
    "posted": "2026-09-11",
@@ -3456,10 +3493,13 @@
     "FL",
     "IL",
     "MA",
+    "MD",
+    "NJ",
     "NY",
     "PA",
     "RI",
-    "TX"
+    "TX",
+    "VA"
    ],
    "title": "Tour de Withum Leadership Program 2027",
    "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/East-Brunswick/Tour-de-Withum-Leadership-Program-2027_JR-100577"
@@ -4223,10 +4263,10 @@
    "more": "/job/Princeton/Tax-Verification-Internship-Spring-2027_JR-100486",
    "pay": "$20–25/hr",
    "places": [
-    "Princeton",
-    "Whippany",
+    "Princeton, NJ",
+    "Whippany, NJ",
     "San Francisco, CA",
-    "East Brunswick"
+    "East Brunswick, NJ"
    ],
    "posted": "2026-08-19",
    "read": true,
@@ -4235,7 +4275,8 @@
     "Spring 2027"
    ],
    "states": [
-    "CA"
+    "CA",
+    "NJ"
    ],
    "title": "Tax Verification Internship Spring 2027",
    "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Tax-Verification-Internship-Spring-2027_JR-100486"
