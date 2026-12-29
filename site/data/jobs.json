@@ -29,6 +29,35 @@
   },
   {
    "abroad": false,
+   "board": "oracle/ehzq.fa.us2.oraclecloud.com/CX_1",
+   "company": "Grant Thornton",
+   "deadline": "2027-01-03",
+   "fields": [
+    "Advisory"
+   ],
+   "firstSeen": "2026-12-29T18:37:42Z",
+   "graduation": "",
+   "id": "oracle/ehzq.fa.us2.oraclecloud.com/CX_1:115706",
+   "kind": "firm",
+   "more": "115706",
+   "pay": "",
+   "places": [
+    "Houston, TX"
+   ],
+   "posted": "2026-12-29",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "states": [
+    "TX"
+   ],
+   "title": "Valuation & Modeling Intern - Summer 2027",
+   "url": "https://ehzq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/115706"
+  },
+  {
+   "abroad": false,
    "board": "workday/ryan.wd1/RyanCareers",
    "company": "Ryan",
    "deadline": "",
@@ -2759,6 +2788,43 @@
   },
   {
    "abroad": false,
+   "board": "workday/plantemoran.wd1/pmexternalcareers",
+   "company": "Plante Moran",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T18:37:45Z",
+   "graduation": "",
+   "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02308-1",
+   "kind": "firm",
+   "more": "/job/Southfield/XMLNAME-2028-Tax-Operations-and-Innovation-Intern_JR-02308-1",
+   "pay": "$33–36/hr",
+   "places": [
+    "Southfield, MI",
+    "Grand Rapids, MI",
+    "Cleveland, OH",
+    "Chicago, IL",
+    "Schaumburg, IL",
+    "Auburn Hills, MI",
+    "Macomb, MI"
+   ],
+   "posted": "2026-10-13",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "2028"
+   ],
+   "states": [
+    "IL",
+    "MI",
+    "OH"
+   ],
+   "title": "2028 Tax Operations and Innovation Intern",
+   "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2028-Tax-Operations-and-Innovation-Intern_JR-02308-1"
+  },
+  {
+   "abroad": false,
    "board": "workday/withum.wd108/CR_Career_Site",
    "company": "Withum",
    "deadline": "",
@@ -2952,6 +3018,55 @@
    ],
    "title": "Tax Spring Internship 2027",
    "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Tax-Spring-Internship-2027_JR-100354"
+  },
+  {
+   "abroad": false,
+   "board": "workday/plantemoran.wd1/pmexternalcareers",
+   "company": "Plante Moran",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-29T18:37:45Z",
+   "graduation": "",
+   "id": "workday/plantemoran.wd1/pmexternalcareers:JR-00438",
+   "kind": "firm",
+   "more": "/job/Chicago-Riverside-Plaza/XMLNAME-2027-Tax-Solutions-Group-Intern_JR-00438",
+   "pay": "$33–36/hr",
+   "places": [
+    "Chicago, IL",
+    "Traverse City, MI",
+    "Toledo, OH",
+    "Southfield, MI",
+    "Schaumburg, IL",
+    "Macomb, MI",
+    "Kalamazoo, MI",
+    "Grand Rapids, MI",
+    "Fort Collins, CO",
+    "Flint, MI",
+    "East Lansing, MI",
+    "Detroit, MI",
+    "Denver, CO",
+    "Columbus, OH",
+    "Cleveland, OH",
+    "Cincinnati, OH",
+    "Auburn Hills, MI",
+    "Ann Arbor, MI"
+   ],
+   "posted": "2026-10-08",
+   "read": true,
+   "remote": false,
+   "seasons": [
+    "2027"
+   ],
+   "states": [
+    "CO",
+    "IL",
+    "MI",
+    "OH"
+   ],
+   "title": "2027 Tax Solutions Group Intern",
+   "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Chicago-Riverside-Plaza/XMLNAME-2027-Tax-Solutions-Group-Intern_JR-00438"
   },
   {
    "abroad": false,
