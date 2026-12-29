@@ -124,32 +124,6 @@
    ],
    "firstSeen": "2026-12-29T20:49:40Z",
    "graduation": "",
-   "id": "workday/godirect.wd5/voya_jobs:JR0033495",
-   "kind": "company",
-   "more": "/job/Atlanta-GA/Accounting-Operations-Intern_JR0033495",
-   "pay": "",
-   "places": [
-    "Atlanta, GA"
-   ],
-   "posted": "",
-   "remote": false,
-   "seasons": [],
-   "states": [
-    "GA"
-   ],
-   "title": "Accounting Operations Intern",
-   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Atlanta-GA/Accounting-Operations-Intern_JR0033495"
-  },
-  {
-   "abroad": false,
-   "board": "workday/godirect.wd5/voya_jobs",
-   "company": "Voya",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T20:49:40Z",
-   "graduation": "",
    "id": "workday/godirect.wd5/voya_jobs:JR0033476",
    "kind": "company",
    "more": "/job/Atlanta-GA/Financial-Reporting-Intern_JR0033476",
@@ -305,6 +279,33 @@
    ],
    "title": "Summer 2027 Intern, Real Property Tax",
    "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Washington/Summer-2027-Intern--Real-Property-Tax_R0020756"
+  },
+  {
+   "abroad": false,
+   "board": "workday/godirect.wd5/voya_jobs",
+   "company": "Voya",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:49:40Z",
+   "graduation": "",
+   "id": "workday/godirect.wd5/voya_jobs:JR0033495",
+   "kind": "company",
+   "more": "/job/Atlanta-GA/Accounting-Operations-Intern_JR0033495",
+   "pay": "$23–27/hr",
+   "places": [
+    "Atlanta, GA"
+   ],
+   "posted": "2026-12-28",
+   "read": true,
+   "remote": false,
+   "seasons": [],
+   "states": [
+    "GA"
+   ],
+   "title": "Accounting Operations Intern",
+   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/Atlanta-GA/Accounting-Operations-Intern_JR0033495"
   },
   {
    "abroad": false,
