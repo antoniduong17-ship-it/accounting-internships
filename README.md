@@ -15,7 +15,8 @@ If a board can't be read, its last known postings stay up and the page says when
 
 ## How fresh it is
 
-- GitHub starts scheduled runs when it has room, so a run can be late or skipped.
+- GitHub starts scheduled runs when it has room and often skips them. So each run also waits ten minutes and, if nothing newer has started, starts the next one itself. The wait is a timer on the `next-check` environment, so no machine sits idle.
+- To stop the updates, open the Actions tab, choose **Update postings**, then **Disable workflow** in the menu.
 - Most boards are read on every run. Workday hosts many of the employers. For those, the script reads the sitemaps Workday publishes for crawlers and the job pages themselves, slowly, a few employers per run with the longest-waiting first. A full round takes an hour or two.
 - For its largest employers, a Workday sitemap lists only the newest 100 postings. New internships are caught, but one posted before this site started following that employer can be missing.
 - Workday sometimes turns automated readers away. The script then stops asking until the next run, and doesn't try to get around it.
@@ -58,6 +59,10 @@ python3 -m unittest discover scraper      # tests
 python3 scraper/scrape.py                 # update the list
 python3 -m http.server -d site 8000       # then open http://localhost:8000
 ```
+
+## Copy it to another repository
+
+In Settings, set Pages to deploy from GitHub Actions. Under Environments, create `next-check` with a wait timer of 10 minutes. Without the timer, checks run back to back until they reach a limit of 20 an hour.
 
 ## Limits
 

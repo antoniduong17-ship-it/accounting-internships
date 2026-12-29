@@ -13,15 +13,14 @@ permissions:
   pages: write
   id-token: write
 
-# One run at a time; a run that is already going is left to finish.
-concurrency:
-  group: update
-  cancel-in-progress: false
-
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 9
+    # One update at a time; one that is already going is left to finish.
+    concurrency:
+      group: update
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -81,3 +80,38 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  # GitHub often starts scheduled runs late or skips them. So after each update
+  # this waits ten minutes and, if nothing newer has started, starts the next.
+  # The wait is a timer on the "next-check" environment (Settings, Environments),
+  # so no machine sits idle meanwhile.
+  next:
+    needs: update
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment:
+      name: next-check
+      deployment: false
+    permissions:
+      actions: write
+    steps:
+      - name: Start the next check if GitHub hasn't
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs="repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/runs"
+          newest=$(gh api "$runs?per_page=1" --jq '.workflow_runs[0].id')
+          if [ "$newest" != "$GITHUB_RUN_ID" ]; then
+            echo "A newer run has started and will line up the next one."
+            exit 0
+          fi
+          # A brake, in case the timer is ever missing and runs start back to back.
+          since=$(date -u -d '1 hour ago' +%Y-%m-%dT%H:%M:%SZ)
+          recent=$(gh api "$runs?per_page=1&created=%3E$since" --jq '.total_count')
+          if [ "$recent" -ge 20 ]; then
+            echo "::warning::$recent runs in the past hour, so the next one is left to the schedule."
+            exit 0
+          fi
+          gh workflow run update.yml --repo "$GITHUB_REPOSITORY" --ref main
+          echo "Started the next check."
