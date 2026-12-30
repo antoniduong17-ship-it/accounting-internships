@@ -81,6 +81,44 @@
    "company": "BMO",
    "deadline": "2027-01-14",
    "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T00:05:13Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "sitemap/jobs.bmo.com/global/en/sitemap_index.xml:R260032868",
+   "kind": "company",
+   "more": "https://jobs.bmo.com/global/en/job/R260032868/Finance-Analyst-Summer-2027-Co-op-Internship-10-Weeks",
+   "pay": "$45–95k/yr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-29",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "suits": true,
+   "title": "Finance Analyst, Summer 2027 (Co-op/Internship) - 10 Weeks",
+   "topic": "finance",
+   "url": "https://jobs.bmo.com/global/en/job/R260032868/Finance-Analyst-Summer-2027-Co-op-Internship-10-Weeks"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "sitemap/jobs.bmo.com/global/en/sitemap_index.xml",
+   "company": "BMO",
+   "deadline": "2027-01-14",
+   "fields": [
     "Audit"
    ],
    "firstSeen": "2026-12-29T21:28:50Z",
@@ -1765,6 +1803,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "board": "workday/iheartmedia.wd5/External_iHM",
    "company": "iHeartMedia",
    "deadline": "",
@@ -1778,7 +1817,6 @@
    "id": "workday/iheartmedia.wd5/External_iHM:Req39813-3",
    "kind": "company",
    "more": "/job/New-York-NY-55th-St/Finance-Intern_Req39813-3",
-   "partial": true,
    "pay": "",
    "places": [
     "New York City, NY"
