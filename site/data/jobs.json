@@ -667,6 +667,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "chicago"
    ],
@@ -932,6 +933,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "boston"
    ],
@@ -1047,6 +1049,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "chicago"
    ],
@@ -1239,6 +1242,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "nyc",
     "chicago"
@@ -1292,6 +1296,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "boston",
     "nyc",
@@ -1370,6 +1375,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "boston",
     "nyc",
@@ -2206,6 +2212,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "boston"
    ],
@@ -2363,6 +2370,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "boston",
     "nyc",
@@ -2375,7 +2383,7 @@
     "Audit"
    ],
    "firstSeen": "2026-12-29T16:54:32Z",
-   "gpa": "",
+   "gpa": "3.0 preferred",
    "graduates": [],
    "graduation": "",
    "id": "workday/withum.wd108/CR_Career_Site:JR-100328",
@@ -2478,6 +2486,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "chicago"
    ],
@@ -2489,8 +2498,11 @@
    ],
    "firstSeen": "2026-12-29T17:17:36Z",
    "gpa": "",
-   "graduates": [],
-   "graduation": "",
+   "graduates": [
+    "2029-06",
+    "2029-06"
+   ],
+   "graduation": "Jun 2029",
    "id": "workday/transunion.wd5/TransUnion:19043080",
    "kind": "company",
    "more": "/job/Chicago-Illinois/Accounting-Internship---Summer-2027_19043080",
@@ -4222,6 +4234,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "boston"
    ],
@@ -4232,7 +4245,7 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T17:03:28Z",
-   "gpa": "",
+   "gpa": "3.2 preferred",
    "graduates": [],
    "graduation": "",
    "id": "workday/novoco.wd108/Novogradac:JR100054",
