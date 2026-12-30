@@ -10221,9 +10221,8 @@
    "visa": "No visa sponsorship"
   },
   {
-   "abroad": false,
-   "also": [],
-   "board": "greenhouse/point72",
+   "board": "hand",
+   "by": "hand",
    "company": "Point72",
    "deadline": "",
    "fields": [
@@ -10231,47 +10230,31 @@
     "Audit",
     "Finance"
    ],
-   "firstSeen": "2026-12-30T22:29:31Z",
+   "firstSeen": "2026-12-30T12:00:00Z",
    "gpa": "",
    "graduates": [],
    "graduation": "",
-   "id": "greenhouse/point72:8811167002",
+   "id": "hand/point72-2027-summer-internship-investment-services-summer-2027-new-york-city-ny",
    "kind": "company",
-   "length": "10 weeks",
-   "more": "8811167002",
    "note": "One application for all office teams, among them corporate accounting, financial reporting, treasury and internal audit. The office is in New York or in Stamford, Connecticut.",
    "pay": "$90k/yr",
-   "picked": true,
    "places": [
-    "New York City, NY",
-    "Stamford, CT"
+    "New York City, NY"
    ],
    "posted": "2026-09-18",
-   "read": true,
    "seasons": [
     "Summer 2027"
    ],
+   "seen": "2026-12-30",
    "setting": "On-site",
    "spots": {
     "nyc": [
      "New York City, NY"
     ]
    },
-   "states": [
-    "CT",
-    "NY"
-   ],
    "title": "2027 Summer Internship - Investment Services",
    "topic": "accounting",
-   "topics": [
-    "Internal audit",
-    "Treasury",
-    "Financial reporting",
-    "Reconciliations",
-    "Risk assessment"
-   ],
-   "url": "https://boards.greenhouse.io/point72/jobs/8811167002?gh_jid=8811167002",
-   "wide": true
+   "url": "https://job-boards.greenhouse.io/point72/jobs/8811167002"
   },
   {
    "abroad": false,
