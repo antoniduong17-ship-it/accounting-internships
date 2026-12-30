@@ -24,6 +24,7 @@
   <symbol id="i-down" viewBox="0 0 20 20"><path d="m5 7.5 5 5 5-5"/></symbol>
 </svg>
 
+<button id="skip" class="skip" type="button">Skip to the postings</button>
 <header class="sign">
   <div class="wide">
     <h1>Accounting internships</h1>
@@ -41,7 +42,10 @@
       <span class="box"><select id="from"><option value="Boston">Downtown Boston</option></select><svg class="icon"><use href="#i-down"/></svg></span>
     </label>
     <div id="lines" class="lines"></div>
-    <label class="check train"><input id="train" type="checkbox" data-key="train"><span>Only towns with a train station</span></label>
+    <div class="checks">
+      <label class="check"><input id="train" type="checkbox" data-key="train"><span>Only towns with a train station</span></label>
+      <label class="check"><input id="visa" type="checkbox" data-key="visa"><span>I need visa sponsorship</span></label>
+    </div>
     <button id="jump" class="link jump" type="button" hidden></button>
   </section>
 
@@ -60,6 +64,7 @@
         <label class="pick"><span class="sr">When you graduate</span>
           <span class="box"><select id="grad"></select><svg class="icon"><use href="#i-down"/></svg></span>
         </label>
+        <button id="done" class="button done" type="button">Show postings</button>
       </div>
       <label class="pick sort"><span class="sr">Sort by</span>
         <span class="box"><select id="sort">
@@ -76,7 +81,7 @@
     <div id="extras" class="extras" hidden></div>
     <div id="list"></div>
     <section id="ask" class="group firms" aria-labelledby="ask-title" hidden>
-      <div class="head"><h2 id="ask-title">Worth checking yourself <span class="n"></span></h2></div>
+      <div class="head"><h2 id="ask-title">Worth checking yourself <span class="n"></span></h2><button id="up" class="link" type="button">Back to top</button></div>
       <div></div>
     </section>
   </main>
@@ -85,8 +90,8 @@
 <footer class="wide about">
   <section>
     <h2>What's covered</h2>
-    <p>Internships in tax, audit and accounting, and finance internships that ask for accounting students or are mostly accounting work. New York City's college aides and federal student trainees count too. Boston area means a Massachusetts town within 30 miles of downtown Boston in a straight line. A posting that is only remote, or only in a suburb of New York City or Chicago, isn't listed.</p>
-    <p>Pay, dates, GPA and graduation windows are picked out of each posting automatically. Check them on the posting before you apply.</p>
+    <p>Internships in tax, audit and accounting. Finance internships and general programs are listed when they ask for accounting students or are mostly accounting work. New York City's college aides and federal student trainees count too. Boston area means a Massachusetts town within 30 miles of downtown Boston in a straight line. A posting that is only remote, or only in a suburb of New York City or Chicago, isn't listed.</p>
+    <p>Pay, dates, GPA, class year, hours and visa rules are picked out of each posting automatically. Check them on the posting before you apply. A closing date is the last day to apply.</p>
     <p>Saved, applied and hidden postings, your town and your filters are kept in this browser only.</p>
   </section>
   <section>

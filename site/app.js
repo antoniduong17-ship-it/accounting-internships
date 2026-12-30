@@ -91,9 +91,12 @@ const ORDERS = ["place", "near", "new", "closing", "pay", "employer"];
 const NO_SEASON = "none", MAX_STOPS = 12, PER_EMPLOYER = 4, PER_ASK = 10;
 const SEASON_ORDER = { Winter: 0, Spring: 1, Summer: 2, Fall: 3 };
 const LISTS = ["area", "stop", "field", "season", "kind"];
-const NOTHING = () => ({ q: "", area: [], stop: [], field: [], season: [], kind: [], only: "", grad: "", train: false });
+const NOTHING = () => ({ q: "", area: [], stop: [], field: [], season: [], kind: [], only: "", grad: "", train: false, visa: false });
 const pick = { ...NOTHING(), sort: "place", view: "all", from: "Boston" };
 let jobs = [], status = {}, known = new Set(), expanded = new Set(), lastLoad = 0, lastText = "", carried = null, arrived = 0;
+
+// Someone who names their town wants what is near it, unless they had already picked an order.
+function nearestFirst() { if (pick.from !== "Boston" && pick.sort === "place") pick.sort = "near"; }
 
 function readAddress() {
   const p = new URLSearchParams(location.hash.slice(1));
@@ -106,10 +109,12 @@ function readAddress() {
   pick.view = p.get("view") in VIEWS ? p.get("view") : "all";
   const sort = p.get("sort") || old.sort, grad = p.get("grad") || kept.grad;
   pick.sort = ORDERS.includes(sort) ? sort : "place";
-  // These three are about you, so they are remembered but left out of the address.
+  // These are about you, so they are remembered but left out of the address.
   pick.grad = /^20\d\d-\d\d$/.test(grad) ? grad : "";
   pick.train = kept.train === true;
+  pick.visa = kept.visa === true;
   pick.from = p.get("from") || kept.from || "Boston";
+  if (p.has("from") && !p.has("sort")) nearestFirst();
   if (p.has("keep")) carried = p.get("keep");
 }
 function writeAddress() {
@@ -119,8 +124,8 @@ function writeAddress() {
     if (text && !(k === "sort" && text === "place") && !(k === "view" && text === "all")) p.set(k, text);
   }
   try { history.replaceState(null, "", String(p) ? "#" + p : location.pathname + location.search); } catch { /* too many in a row */ }
-  const { area, stop, field, season, kind, sort, grad, train, from } = pick;
-  store.set("pick", { area, stop, field, season, kind, sort, grad, train, from });
+  const { area, stop, field, season, kind, sort, grad, train, visa, from } = pick;
+  store.set("pick", { area, stop, field, season, kind, sort, grad, train, visa, from });
 }
 
 // ---------- filtering ----------
@@ -129,7 +134,7 @@ const stillOpen = j => !j.deadline || daysFrom(j.deadline) >= 0;
 const closesSoon = j => Boolean(j.deadline) && daysFrom(j.deadline) >= 0 && daysFrom(j.deadline) <= 7;
 const haystack = new WeakMap();
 function textOf(j) {
-  if (!haystack.has(j)) haystack.set(j, [j.title, j.company, ...j.places, ...Object.keys(j.spots).map(a => AREAS[a][1]), ...j.fields, ...j.seasons].join(" ").toLowerCase());
+  if (!haystack.has(j)) haystack.set(j, [j.title, j.company, ...j.places, ...Object.keys(j.spots).map(a => AREAS[a][1]), ...j.fields, ...j.seasons, j.setting, j.hours, j.standing, j.visa].join(" ").toLowerCase());
   return haystack.get(j);
 }
 // Where a posting is open in one area; with the train setting on, only the towns that have a station.
@@ -153,6 +158,7 @@ const tests = {
   kind: j => !pick.kind.length || pick.kind.includes(j.kind),
   grad: j => fits(j) !== false,
   train: j => Object.keys(AREAS).some(a => spotsIn(j, a).length),
+  visa: j => !pick.visa || !j.visa,
   only: j => !pick.only || (pick.only === "new" ? isNew(j) : closesSoon(j)),
 };
 // Postings on the list, plus saved and applied ones that have left it.
@@ -166,8 +172,8 @@ function everything() {
 const inView = (j, view) => view === "all" ? !j.gone && !marks.hidden[j.id] && stillOpen(j) : Boolean(marks[view][j.id]);
 // Your own lists show everything on them; filters only apply to open postings.
 // Skip one filter to count what choosing another of its options would show.
-const matching = skip => everything().filter(j => inView(j, pick.view) && tests.q(j) && (pick.view !== "all" || Object.keys(tests).every(k => k === skip || tests[k](j))));
-const filterCount = () => pick.area.length + pick.stop.length + pick.field.length + pick.season.length + pick.kind.length + (pick.only ? 1 : 0) + (pick.grad ? 1 : 0) + (pick.train ? 1 : 0);
+const matching = (skip, view = pick.view) => everything().filter(j => inView(j, view) && tests.q(j) && (view !== "all" || Object.keys(tests).every(k => k === skip || tests[k](j))));
+const filterCount = () => pick.area.length + pick.stop.length + pick.field.length + pick.season.length + pick.kind.length + (pick.only ? 1 : 0) + (pick.grad ? 1 : 0) + (pick.train ? 1 : 0) + (pick.visa ? 1 : 0);
 
 // ---------- order and groups ----------
 const topPay = j => {
@@ -228,20 +234,24 @@ function row(job, area) {
   const left = job.deadline ? daysFrom(job.deadline) : null;
   const link = away(job.url);
   const fit = fits(job);
-  const mark = (name, on, off, glyph) => el("button", {
+  const mark = (name, on, off, glyph, word) => el("button", {
     type: "button", class: "mark", "data-key": `${name} ${job.id}`, "data-mark": name, "aria-pressed": String(Boolean(marks[name][job.id])),
     title: marks[name][job.id] ? on : off, "aria-label": `${marks[name][job.id] ? on : off}: ${job.title}, ${job.company}`,
-    onclick: () => setMark(name, job),
-  }, icon(glyph));
-  const ask = [job.graduation && el("span", { class: fit ? "fits" : null }, fit && icon("done"), "Graduating " + job.graduation, fit && sr(", which fits your date")),
-    job.gpa && el("span", null, "GPA " + job.gpa)].filter(Boolean);
+    onclick: e => setMark(name, job, !e.detail),
+  }, icon(glyph), el("span", { class: "word" }, word));
+  // An en space, because unlike a margin it goes away when the tag starts a new line.
+  const tag = (text, quiet, title) => ["\u2002", el("span", { class: "tag" + (quiet ? " quiet" : ""), title }, text)];
+  // Who may apply, then hours and days. A class year says less than a graduation date, so it only stands in for one.
+  const terms = [job.graduation && el("span", { class: fit ? "fits" : null }, fit && icon("done"), "Graduating " + job.graduation, fit && sr(", which fits your date")),
+    ...[!job.graduation && job.standing, job.gpa && "GPA " + job.gpa, job.hours, job.setting, job.visa].filter(Boolean).map(text => el("span", null, text))].filter(Boolean);
   return el("li", { class: "job", "data-id": job.id },
     el("div", { class: "role" },
       el("h3", null, el("a", link, job.title),
-        job.gone ? el("span", { class: "tag quiet" }, "No longer listed") : isNew(job) && el("span", { class: "tag" }, "New"),
-        marks.applied[job.id] && pick.view !== "applied" && el("span", { class: "tag quiet" }, "Applied")),
-      el("p", { class: "who" }, el("b", null, job.company), " ", el("span", { class: "at" }, placesOf(job, area))),
-      ask.length > 0 && el("p", { class: "ask" }, ask)),
+        job.gone ? tag("No longer listed", true) : isNew(job) && tag("New"),
+        job.short && tag("Short program", true, "A few days at the firm, not an internship"),
+        !job.gone && -daysFrom(postedOn(job)) > 365 && tag("Old posting", true, "It has been up for more than a year, so ask whether it's still active"),
+        marks.applied[job.id] && pick.view !== "applied" && tag("Applied", true)),
+      el("p", { class: "who" }, el("b", null, job.company), " ", el("span", { class: "at" }, placesOf(job, area)))),
     job.seasons.length ? cell("start", job.seasons.join(", ")) : blank("start"),
     job.pay ? cell("pay", job.pay) : blank("pay"),
     job.deadline
@@ -250,12 +260,14 @@ function row(job, area) {
       : blank("closes"),
     job.posted ? cell("posted", el("span", { class: "day" }, postedText(job.posted)))
       : cell("seen", el("span", { class: "day" }, postedText(postedOn(job))), " ", el("small", { "aria-hidden": "true", title: "The posting gives no date" }, "first seen")),
+    terms.length > 0 && el("p", { class: "terms" }, terms),
     el("div", { class: "acts" },
-      el("a", { ...link, class: "open", "aria-label": `Open posting: ${job.title}, ${job.company}` }, "Open posting", icon("out")),
+      // The same link as the title, so the Tab key stops at only one of them.
+      el("a", { ...link, class: "open", tabindex: "-1", "aria-label": `Open posting: ${job.title}, ${job.company}` }, "Open posting", icon("out")),
       el("div", { class: "marks" },
-        mark("saved", "Remove from saved", "Save", "save"),
-        mark("applied", "Mark as not applied", "Mark as applied", "done"),
-        mark("hidden", "Stop hiding", "Hide", "hide"))));
+        mark("saved", "Remove from saved", "Save", "save", marks.saved[job.id] ? "Saved" : "Save"),
+        mark("applied", "Mark as not applied", "Mark as applied", "done", marks.applied[job.id] ? "Applied" : "Applied?"),
+        mark("hidden", "Unhide", "Hide", "hide", marks.hidden[job.id] ? "Unhide" : "Hide"))));
 }
 
 const HEADINGS = [["pay", "Pay", "Sort by highest pay"], ["closing", "Closes", "Sort by closing date"], ["new", "Posted", "Sort by newest"]];
@@ -267,7 +279,7 @@ function drawList() {
     if (!groups.has(name)) groups.set(name, { name, area, jobs: [] });
     groups.get(name).jobs.push(j);
   }
-  const rank = g => pick.sort === "place" ? Object.keys(AREAS).indexOf(g.area) : 0;
+  const rank = g => pick.sort === "place" || pick.sort === "near" ? Object.keys(AREAS).indexOf(g.area) : 0;
   const out = [...groups.values()].sort((a, b) => rank(a) - rank(b)).map(group);
   // In the place order a posting shows once, so say how many more an area has further up.
   function group(g) {
@@ -282,9 +294,11 @@ function drawList() {
       rowsOf(g));
   }
   if (!found.length) out.push(emptyMessage());
-  const gone = pick.view === "all" && pick.grad ? matching("grad").length - found.length : 0;
-  if (gone) out.push(el("p", { class: "left-out" }, `${plural(gone, "posting")} left out for wanting another graduation date. `,
-    el("button", { type: "button", class: "link", onclick: () => { pick.grad = ""; draw(); } }, "Show all")));
+  for (const [k, why] of [["grad", "for wanting another graduation date"], ["visa", "for not sponsoring a visa"]]) {
+    const n = pick.view === "all" && pick[k] ? matching(k).length - found.length : 0;
+    if (n) out.push(el("p", { class: "left-out" }, `${plural(n, "posting")} left out ${why}. `,
+      el("button", { type: "button", class: "link", onclick: () => { pick[k] = NOTHING()[k]; draw(); } }, "Show all")));
+  }
   $("list").replaceChildren(...out);
 }
 // One employer can post a job for every team. Show a few, then offer the rest.
@@ -295,7 +309,7 @@ function rowsOf(g) {
   let ul = el("ul"), finance = false;
   for (const j of g.jobs) {
     if (pick.sort === "place" && !finance && j.fields[0] === "Finance" && g.jobs[0].fields[0] !== "Finance") {
-      finance = true; parts.push(ul, el("p", { class: "sub" }, "Finance roles that suit accounting students")); ul = el("ul");
+      finance = true; parts.push(ul, el("p", { class: "sub" }, "Finance roles and general programs that suit accounting students")); ul = el("ul");
     }
     const key = g.name + "|" + j.company, all = counts.get(j.company), n = (shown.get(j.company) || 0) + 1;
     shown.set(j.company, n);
@@ -327,7 +341,7 @@ function emptyMessage() {
 // ---------- drawing the rest ----------
 function toggleIn(list, value) { const i = pick[list].indexOf(value); if (i < 0) pick[list].push(value); else pick[list].splice(i, 1); }
 function drawMap() {
-  const found = matching("place");
+  const found = matching("place"), at = document.querySelector(".stops")?.scrollLeft;
   $("lines").replaceChildren(...Object.entries(AREAS).map(([a, [, name, brief]]) => {
     const counts = new Map(), n = found.filter(j => spotsIn(j, a).length).length;
     for (const j of found) for (const p of spotsIn(j, a)) counts.set(p, (counts.get(p) || 0) + 1);
@@ -353,7 +367,13 @@ function drawMap() {
         }),
         !open && el("li", { class: "rest" }, el("button", { type: "button", class: "link", onclick: () => { expanded.add("map " + a); drawMap(); } }, `Show ${all - stops.length} more towns`))));
   }));
-  $("train").checked = pick.train;
+  $("train").checked = pick.train; $("visa").checked = pick.visa;
+  // On a phone the towns scroll sideways: stay where you were, and never leave the one you chose out of sight.
+  const strip = document.querySelector(".stops"), chosen = strip ? [...strip.querySelectorAll('.stop[aria-pressed="true"]')].map(b => b.getBoundingClientRect()) : [];
+  if (!strip) return;
+  strip.scrollLeft = at || 0;
+  const box = strip.getBoundingClientRect(), left = r => r.left - box.left - strip.scrollLeft;
+  if (chosen.length && !chosen.some(r => left(r) >= 0 && left(r) + r.width <= box.width)) strip.scrollLeft = chosen[0].left - box.left - (box.width - chosen[0].width) / 2;
 }
 
 function seasonsInUse() {
@@ -384,13 +404,14 @@ function drawTools() {
   $("grad").replaceChildren(el("option", { value: "" }, "Graduation date"), ...graduationDates().map(g =>
     el("option", { value: g, selected: g === pick.grad }, "Graduating " + localDay(g + "-01").toLocaleDateString("en-US", { month: "short", year: "numeric" }))));
   $("grad").closest(".box").classList.toggle("on", Boolean(pick.grad));
-  const n = pick.field.length + pick.season.length + pick.kind.length + (pick.grad ? 1 : 0) + (narrow.matches && pick.train ? 1 : 0);
+  const n = pick.field.length + pick.season.length + pick.kind.length + (pick.grad ? 1 : 0) + (narrow.matches ? pick.train + pick.visa : 0);
   $("toggle").textContent = n ? `Filters (${n})` : "Filters";
   $("toggle").classList.toggle("on", n > 0);
+  $("done").textContent = `Show ${plural(matching().length, "posting")}`;
 }
 
 function drawChecked() {
-  $("checked").textContent = status.checked ? `Checked ${ago(status.checked)}.` : "";
+  $("checked").textContent = status.checked ? `Checked ${narrow.matches ? ago(status.checked).replace(/ minutes?/, " min") : ago(status.checked)}.` : "";
   const late = status.checked && Date.now() - new Date(status.checked) > 3 * HOUR;
   $("notice").hidden = !late;
   if (late) $("notice").textContent = `The last check was ${ago(status.checked)}, so some postings may have closed since then.`;
@@ -400,15 +421,16 @@ function drawTop() {
   const all = everything(), open = all.filter(j => inView(j, "all"));
   $("summary").replaceChildren(el("strong", null, `${open.length} open`), el("span", { class: "roomy" }, " around Boston and in New York City and Chicago,"),
     ` at ${plural(new Set(open.map(j => j.company)).size, "employer")}.`);
-  const flag = (name, n, text) => (n > 0 || pick.only === name) && el("button", { type: "button", class: "flag flag-" + name, "data-key": "flag " + name, "aria-pressed": String(pick.only === name),
-    onclick: () => { pick.only = pick.only === name ? "" : name; pick.view = "all"; draw(); } }, `${n} ${text}`);
+  const could = matching("only", "all");      // what a flag would show with the other choices as they are
+  const flag = (name, n, text, more) => (n > 0 || pick.only === name) && el("button", { type: "button", class: "flag flag-" + name, "data-key": "flag " + name, "aria-pressed": String(pick.only === name), "aria-label": more && `${n} ${text}${more}`,
+    onclick: () => { pick.only = pick.only === name ? "" : name; pick.view = "all"; draw(); } }, `${n} ${text}`, more && el("span", { class: "roomy" }, more));
   $("flags").replaceChildren(...[
-    flag("new", open.filter(isNew).length, "new since your last visit"), flag("soon", open.filter(closesSoon).length, "close within a week"),
-    pick.view === "all" && filterCount() > 0 && el("button", { type: "button", class: "flag flag-clear", "data-key": "clear", onclick: clearFilters }, "Clear all filters"),
+    flag("new", could.filter(isNew).length, "new", " since your last visit"), flag("soon", could.filter(closesSoon).length, could.filter(closesSoon).length === 1 ? "closes within a week" : "close within a week"),
+    pick.view === "all" && filterCount() > 0 && el("button", { type: "button", class: "flag flag-clear", "data-key": "clear", onclick: clearFilters }, "Clear ", el("span", { class: "roomy" }, "all "), "filters"),
   ].filter(Boolean));
   $("views").replaceChildren(...Object.entries(VIEWS).filter(([k]) => k !== "hidden" || pick.view === "hidden" || jobs.some(j => marks.hidden[j.id])).map(([k, label]) =>
     el("button", { type: "button", class: "view", "data-key": "view " + k, "aria-pressed": String(pick.view === k), onclick: () => { pick.view = k; draw(); } },
-      label, el("span", { class: "n" }, String(all.filter(j => inView(j, k)).length)))));
+      label, " ", el("span", { class: "n" }, String(all.filter(j => inView(j, k)).length)))));
   drawChecked();
 }
 function drawExtras() {
@@ -466,7 +488,7 @@ function drawAsk() {
   if (!open) out.push(el("p", { class: "more" }, el("button", { type: "button", class: "link", onclick: () => { expanded.add("ask"); drawAsk(); } }, `Show ${found.length - few} more`)));
   $("ask").hidden = !found.length;
   $("ask").querySelector(".n").textContent = found.length;
-  $("ask").querySelector("h2 + *, .head + *").replaceChildren(...out);
+  $("ask").querySelector(".head + *").replaceChildren(...out);
   $("jump").hidden = !found.length;
   $("jump").textContent = found.length === 1 ? "1 employer to check yourself" : `${found.length} employers to check yourself`;
 }
@@ -483,20 +505,22 @@ function draw() {
 let toastTimer;
 function toast(text, label, action) {
   clearTimeout(toastTimer);
-  $("toast").replaceChildren(text, label ? el("button", { type: "button", onclick: () => { action(); $("toast").hidden = true; } }, label) : "");
+  $("toast").replaceChildren(text, label ? el("button", { type: "button", onclick: e => { action(!e.detail); $("toast").hidden = true; } }, label) : "");
   $("toast").hidden = false;
   toastTimer = setTimeout(() => { $("toast").hidden = true; }, 7000);
 }
-const copyOf = ({ id, title, company, url, places, spots, fields, kind, seasons, pay, graduation, graduates, gpa, deadline, posted, firstSeen }) =>
-  ({ id, title, company, url, places, spots, fields, kind, seasons, pay, graduation, graduates, gpa, deadline, posted, firstSeen });
-function setMark(name, job, quiet) {
-  const old = marks[name][job.id];
+const COPIED = "id title company url places spots fields kind seasons pay graduation graduates gpa standing visa hours setting short deadline posted firstSeen".split(" ");
+const copyOf = job => Object.fromEntries(COPIED.filter(k => k in job).map(k => [k, job[k]]));
+// A click made with a key or a screen reader, not a mouse or a finger, has no count: then the focus must not get lost.
+function setMark(name, job, byKey, undoing) {
+  const old = marks[name][job.id], here = () => document.querySelector(`[data-id="${CSS.escape(job.id)}"]`), row = [...document.querySelectorAll(".job")].indexOf(here());
   if (old) delete marks[name][job.id]; else marks[name][job.id] = { at: Date.now(), job: copyOf(job) };
   store.set(name, marks[name]);
   draw();
-  if (!quiet && !document.querySelector(`[data-id="${CSS.escape(job.id)}"]`)) {
-    toast(name === "hidden" ? (old ? "Posting is back in the list." : "Posting hidden.") : `Removed from ${VIEWS[name].toLowerCase()}.`, "Undo", () => setMark(name, job, true));
-  }
+  const button = r => r && r.querySelector(`[data-mark="${name}"]`);
+  if (here()) { if (undoing && byKey) button(here()).focus(); return; }
+  if (byKey) (button([...document.querySelectorAll(".job")].slice(0, row + 1).pop()) || document.querySelector(`[data-key="view ${pick.view}"]`)).focus({ preventScroll: true });
+  if (!undoing) toast(name === "hidden" ? (old ? "Posting is back in the list." : "Posting hidden.") : `Removed from ${VIEWS[name].toLowerCase()}.`, "Undo", byKey => setMark(name, job, byKey, true));
 }
 function clearFilters() { Object.assign(pick, NOTHING()); $("q").value = ""; draw(); $("q").focus({ preventScroll: true }); }
 
@@ -536,19 +560,28 @@ $("filters").addEventListener("change", e => {
 $("grad").addEventListener("change", e => { pick.grad = e.target.value; draw(); });
 $("q").addEventListener("input", e => { pick.q = e.target.value.trim(); draw(); });
 $("sort").addEventListener("change", e => { pick.sort = e.target.value; draw(); });
-$("from").addEventListener("change", e => { pick.from = e.target.value; draw(); });
-$("train").addEventListener("change", e => { pick.train = e.target.checked; draw(); });
+$("from").addEventListener("change", e => { pick.from = e.target.value; nearestFirst(); draw(); });
+for (const k of ["train", "visa"]) $(k).addEventListener("change", e => { pick[k] = e.target.checked; draw(); });
 $("sources").addEventListener("toggle", drawSources);
+$("skip").addEventListener("click", () => (document.querySelector(".job a") || document.querySelector("#list button, #ask a"))?.focus());
 $("jump").addEventListener("click", () => { $("ask").scrollIntoView({ block: "start" }); $("ask").querySelector("a").focus({ preventScroll: true }); });
-$("toggle").addEventListener("click", e => e.currentTarget.setAttribute("aria-expanded", String(e.currentTarget.getAttribute("aria-expanded") !== "true")));
-// On a phone, sorting and the two settings around the line map move in with the filters.
+$("up").addEventListener("click", () => { scrollTo(0, 0); $("jump").focus({ preventScroll: true }); });
+// On a phone the filters take the whole screen: start them at its top, and end with a button back to the postings.
+const listTop = () => document.querySelector("main").getBoundingClientRect().top + scrollY;
+$("toggle").addEventListener("click", () => {
+  const open = $("toggle").getAttribute("aria-expanded") !== "true";
+  $("toggle").setAttribute("aria-expanded", String(open));
+  if (open && narrow.matches && scrollY < listTop()) scrollTo(0, listTop());
+});
+$("done").addEventListener("click", () => { $("toggle").setAttribute("aria-expanded", "false"); $("toggle").focus({ preventScroll: true }); scrollTo(0, listTop()); });
+// On a phone, sorting and the settings around the line map move in with the filters.
 const narrow = matchMedia("(max-width: 52rem)");
 function settle() {
-  const [from, train, sort] = [".from", ".train", ".sort"].map(c => document.querySelector(c));
-  if (narrow.matches) { $("filters").prepend(sort); $("filters").append(from, train); }
-  else { $("map").prepend(from); $("map").append(train); $("filters").after(sort); }
+  const [from, checks, sort] = [".from", ".checks", ".sort"].map(c => document.querySelector(c));
+  if (narrow.matches) { $("filters").prepend(sort); $("filters").append(from, checks, $("done")); }
+  else { $("map").prepend(from); $("map").append(checks); $("filters").after(sort); }
 }
-narrow.addListener(settle); settle();
+narrow.addListener(() => { settle(); drawChecked(); }); settle();
 // Menus close when you click elsewhere, open another or press Escape.
 const menus = [...document.querySelectorAll(".menu")];
 document.addEventListener("click", e => { for (const m of menus) if (m.open && !m.contains(e.target)) m.open = false; });
