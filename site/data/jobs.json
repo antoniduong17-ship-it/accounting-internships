@@ -2631,6 +2631,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "boston"
    ],
@@ -3107,7 +3108,6 @@
    "id": "workday/som.wd5/External:R-4214",
    "kind": "company",
    "more": "/job/New-York/Finance-Intern_R-4214",
-   "partial": true,
    "pay": "",
    "places": [
     "New York City, NY"
