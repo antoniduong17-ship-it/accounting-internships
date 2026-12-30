@@ -3,6 +3,54 @@
   {
    "abroad": false,
    "also": [],
+   "board": "greenhouse/frazierdeeter",
+   "company": "Frazier & Deeter",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-30T15:29:37Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "greenhouse/frazierdeeter:8246712003",
+   "kind": "firm",
+   "more": "8246712003",
+   "pay": "",
+   "places": [
+    "Canton, MA",
+    "Alpharetta, GA",
+    "Atlanta, GA",
+    "Las Vegas, NV",
+    "Nashville, TN",
+    "Tampa, FL",
+    "Tuscaloosa, AL"
+   ],
+   "posted": "2026-12-30",
+   "read": true,
+   "seasons": [
+    "Spring 2029"
+   ],
+   "spots": {
+    "boston": [
+     "Canton, MA"
+    ]
+   },
+   "states": [
+    "AL",
+    "FL",
+    "GA",
+    "MA",
+    "NV",
+    "TN"
+   ],
+   "title": "Campus 2029 Spring Tax Intern",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/frazierdeeter/jobs/8246712003"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "smartrecruiters/TheNielsenCompany",
    "company": "Nielsen",
    "deadline": "",
