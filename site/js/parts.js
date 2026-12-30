@@ -1,0 +1,105 @@
+// Pieces that several views share: logos, tags, places and the buttons for your marks.
+import { el, fill, icon, cityOf, plural, daysFrom, shortDate, leftText, dayText, away, isLink, store, toast } from "./util.js?v=dev";
+import { db, marks, keepMarks, home, AREAS, miles, trip, hasTrain, byMiles, isNew, postedOn, employer, copyOf, areaOf } from "./data.js?v=dev";
+import { placeName } from "./filters.js?v=dev";
+
+const LITTLE = /^(the|of|and|for|a|an|de|llp|llc|inc|co|company|cpas?|pc|group|&)$/i;
+export function initials(name) {
+  const w = name.replace(/\(.*?\)/g, "").split(/[\s,./&-]+/).filter(x => /[a-z0-9]/i.test(x) && !LITTLE.test(x));
+  return w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : (w[0] || name).slice(0, w[0] && /^[A-Z0-9]{2,4}$/.test(w[0]) ? 4 : 2).replace(/^./, c => c.toUpperCase());
+}
+export function logo(name, size) {
+  const l = db.logos[name] || db.logos[name.split(", ")[0]], box = el("span", { class: "logo" + (size ? " " + size : "") + (l ? l.fill ? " fill" : "" : " letters"), "aria-hidden": "true" });
+  if (l) box.append(el("img", { src: "logos/" + l.file, alt: "", loading: "lazy", decoding: "async", onerror: e => { box.className = box.className.replace(" fill", "") + " letters"; fill(box, initials(name)); } }));
+  else { box.append(initials(name)); let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 997; box.dataset.tone = h % 5; }
+  return box;
+}
+export const bullet = a => el("span", { class: "bullet", "data-area": a, "aria-hidden": "true" }, AREAS[a].letter);
+export const tag = (text, kind, title) => el("span", { class: "tag" + (kind ? " " + kind : ""), title }, text);
+
+// "25 min by train", "7 mi, no train" or "10 mi from Boston".
+export function farText(place, brief) {
+  if (areaOf(place) !== "ma") return "";
+  const t = trip(place), m = miles(place);
+  if (m == null) return "";
+  const mi = m < .5 ? "" : `${Math.round(m)} mi`;
+  if (!home()) return mi && (brief ? mi : mi + " from Boston");
+  if (t && t.minutes) return `${t.minutes} min by train`;
+  return mi && !hasTrain(place) ? `${mi}, no train` : mi;
+}
+// The nearest town first, then how many more there are, then the other cities.
+export function placesText(job, first) {
+  const areas = Object.keys(job.near).sort((a, b) => (b === first) - (a === first)), out = [];
+  if (!areas.length) return job.where ? [el("span", { class: "place" }, job.where)] : [];
+  const ma = [...(job.near[areas[0]] || [])].sort(byMiles), far = farText(ma[0]);
+  out.push(el("span", { class: "place" }, placeName(ma[0]), far && el("span", { class: "far" }, " " + far)));
+  if (ma.length > 1) out.push(el("span", { title: ma.slice(1).map(cityOf).join(", ") }, areas[0] === "ma" ? [`${ma.length - 1} more `, el("span", { class: "wide" }, ma.length > 2 ? "offices " : "office "), "nearby"] : ma.slice(1).map(cityOf).join(", ")));
+  if (areas.length > 1) out.push(el("span", null, "also " + areas.slice(1).map(a => AREAS[a].brief || AREAS[a].name).join(", ")));
+  return out;
+}
+export function tagsOf(job) {
+  const out = [], left = job.deadline ? daysFrom(job.deadline) : null;
+  if (job.own) return [tag("Added by you")];
+  if (job.gone) out.push(tag("No longer listed"));
+  else if (isNew(job)) out.push(tag("New", "good"));
+  if (left === 0 || left === 1) out.push(tag(left ? "Closes tomorrow" : "Closes today", "hot"));
+  if (opensLater(job)) out.push(tag("Opens " + shortDate(job.opens), "warn", "You can't apply yet"));
+  if (job.short) out.push(tag("Short program", "", "A few days at the firm, not an internship"));
+  if (job.unsure) out.push(tag("Not confirmed", "warn", "Seen on job boards, but not on the employer's own page"));
+  else if (job.by === "hand") out.push(tag("Added by hand", "", "A program can't read its job list. A person last saw this posting on " + shortDate(job.seen)));
+  if (!job.gone && -daysFrom(postedOn(job)) > 365) out.push(tag("Old posting", "", "It has been up for more than a year, so ask whether it's still active"));
+  return out;
+}
+export const opensLater = job => Boolean(job.opens) && daysFrom(job.opens) > 0;
+export const closesText = job => { const n = daysFrom(job.deadline); return n < 0 ? "Closed " + shortDate(job.deadline) : n > 1 ? `Closes ${shortDate(job.deadline)}` : `Closes ${leftText(n)}`; };
+export const postedText = job => (job.posted ? "Posted " : "First seen ") + dayText(postedOn(job));
+
+// ---------- your marks ----------
+let changed = () => {};
+export const onMark = f => { changed = f; };
+export const stageOf = id => marks.applied[id] ? marks.applied[id].stage || "applied" : marks.saved[id] ? "saved" : "";
+const keep = keepMarks;
+export const markOf = job => marks.applied[job.id] || marks.saved[job.id];
+export function setMark(name, job) {
+  const was = marks[name][job.id], note = !was && name === "applied" && (marks.saved[job.id] || {}).note;
+  if (was) delete marks[name][job.id]; else marks[name][job.id] = { at: Date.now(), job: copyOf(job), ...(note ? { note } : {}) };
+  if (was && was.note && name === "applied" && marks.saved[job.id]) { marks.saved[job.id].note = was.note; keep("saved"); }
+  keep(name); changed();
+  const undo = () => { if (was) marks[name][job.id] = was; else delete marks[name][job.id]; keep(name); changed(); };
+  if (!store.set("test", 1)) toast("This browser doesn't let the page remember anything, so your list is gone once you close it.");
+  else toast(name === "hidden" ? (was ? "Back in the list." : "Hidden from the list.") : name === "saved" ? (was ? "Removed from your list." : "Saved to your list.") : was ? "Marked as not applied." : "Marked as applied.", "Undo", undo, `${name} ${job.id}`);
+}
+// Going back to "Saved" keeps what you noted while applying ("was"), in case it was a slip.
+export function setStage(job, stage) {
+  const saved = marks.saved[job.id] || {}, applied = marks.applied[job.id], at = Date.now(), both = { job: (applied || saved).job || copyOf(job), note: (applied || saved).note, changed: at };
+  if (stage === "saved") {
+    marks.saved[job.id] = { at, ...saved, ...(applied ? { was: { ...applied, job: null } } : {}), ...both };
+    delete marks.applied[job.id];
+  } else marks.applied[job.id] = { at, ...(applied || saved.was), ...both, stage };
+  keep("saved"); keep("applied"); changed();
+}
+// Changes what you noted about a posting: a note, or the day you applied, interview or have to answer. The list isn't drawn again.
+export function setFacts(job, facts) {
+  const m = markOf(job);
+  if (m) { Object.assign(m, facts, { changed: Date.now() }); keep(marks.applied[job.id] ? "applied" : "saved"); }
+}
+export function drop(job) {
+  const old = { saved: marks.saved[job.id], applied: marks.applied[job.id] };
+  delete marks.saved[job.id]; delete marks.applied[job.id]; keep("saved"); keep("applied"); changed();
+  toast("Removed from your list.", "Undo", () => { for (const k in old) if (old[k]) marks[k][job.id] = old[k]; keep("saved"); keep("applied"); changed(); }, "job " + job.id);
+}
+const WORDS = { saved: ["Save", "Saved", "save"], applied: ["Mark as applied", "Applied", "done"], hidden: ["Hide from the list", "Hidden", "eye"] };
+export function markButton(name, job, wide) {
+  const on = Boolean(marks[name][job.id]), [off, yes, glyph] = WORDS[name];
+  return el("button", { type: "button", class: (wide ? "button" : "round") + (on ? " on" : ""), "data-key": `${wide ? "d " : ""}${name} ${job.id}`, "data-mark": name, "aria-pressed": String(on),
+    title: wide ? null : on ? yes : off, "aria-label": wide ? null : `${on ? yes : off}: ${job.title}, ${job.company}`, onclick: e => { e.stopPropagation(); setMark(name, job); } }, icon(glyph), wide && (on ? yes : off));
+}
+// ---------- people at an employer ----------
+// The page of its own site that names people or has a form for them.
+export const ownPeople = name => { const p = employer(name).people; return p && isLink(p.url) ? p : null; };
+export function peopleSearch(name, words) {
+  const slug = employer(name).linkedin, q = encodeURIComponent;
+  return slug ? `https://www.linkedin.com/company/${encodeURIComponent(slug)}/people/?keywords=${q(words)}` : `https://www.linkedin.com/search/results/people/?keywords=${q(`${words} ${name.split(", ")[0]}`)}`;
+}
+
+export const openLink = (job, wide) => isLink(job.url) && el("a", { ...away(job.url), class: wide ? "button main" : "round", title: wide ? null : "Open the posting", "aria-label": wide ? null : `Open the posting: ${job.title}, ${job.company}`, onclick: e => e.stopPropagation() }, wide && "Open the posting", icon("out"));

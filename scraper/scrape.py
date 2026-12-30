@@ -8,10 +8,12 @@
 
 Workday hosts many of the employers and has to be read slowly, so it gets runs
 of its own. Each kind of run keeps what it learned in scraper/state/, and the
-site's two files are put together from both:
+site's files are put together from both:
 
-  site/data/jobs.json     postings in the site's areas; only touched when they change
-  site/data/status.json   when each employer was last checked; changes every run
+  site/data/jobs.json      postings in the site's areas; only touched when they change
+  site/data/status.json    when the lists were last checked, and employers to ask; changes every run
+  site/data/sources.json   when each employer was last checked
+  site/data/new-*.xml      a feed of new postings, and closing-*.ics a calendar of closing dates (see feeds.py)
 """
 import argparse
 import json
@@ -25,12 +27,14 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 
 import boards
+import details
+import feeds
 import near
 import parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "site", "data")
-JOBS, STATUS = os.path.join(DATA, "jobs.json"), os.path.join(DATA, "status.json")
+JOBS, STATUS, SOURCES = (os.path.join(DATA, name + ".json") for name in ("jobs", "status", "sources"))
 STATE = os.path.join(HERE, "state")
 
 BOARD_AGAIN = timedelta(minutes=50)   # employers with nothing nearby, or on Workday, are checked about once an hour
@@ -47,7 +51,7 @@ STALE = timedelta(days=14)            # when an employer's list has been failing
 BACK_WITHIN = timedelta(days=7)       # a posting that is gone for less than this isn't new when it returns
 QUICK_MINUTES = 6                     # GitHub stops the whole update after 9
 DETAILS_PER_BOARD = 60
-PARSER = 5                            # raise this when parse.py learns to read more: stored postings nearby are then read again
+PARSER = 6                            # raise this when parse.py or details.py learns to read more: stored postings nearby are then read again
 CATCH_UP = 16                         # unread postings to finish before checking more Workday employers
 
 
@@ -85,7 +89,7 @@ def load(path, default):
 
 def save(path, value):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path + ".tmp", "w", encoding="utf-8") as f:
+    with open(path + ".tmp", "w", encoding="utf-8", errors="ignore") as f:          # half an emoji must not stop the update
         json.dump(value, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
     os.replace(path + ".tmp", path)
@@ -150,11 +154,16 @@ def employer(board, job):
     return ", ".join(x for x in (board["name"], job.get("agency")) if x)
 
 
+def any_title(board, title):
+    """Whether the text decides, and not the title: for an employer that wants accounting students under other titles too, and for its general program."""
+    return bool(board.get("wide") or parse.only_names(title, board["name"]))
+
+
 def set_title(job, title, kind):
     fields = parse.fields(title, kind, job.get("work", ()), job.get("wide"))
     if fields == ["Audit"] and "Taxation" in job.get("agency", ""):
         fields = ["Tax", "Audit"]                          # New York State's tax auditors
-    job.update(title=title, fields=fields, topic=parse.topic(title, kind, job.get("wide")))
+    job.update(title=title, fields=fields, topic="accounting" if job.get("picked") else parse.topic(title, kind, job.get("wide")))
     keep(job, "short", parse.is_short(title))
 
 
@@ -176,8 +185,14 @@ def keep(job, name, value):
         job[name] = value
 
 
+def day_posted(day):
+    """The day a posting went up. ADP's clock is half a day ahead, so in the evening its new postings say tomorrow."""
+    return today().isoformat() if day == (today() + timedelta(days=1)).isoformat() else day
+
+
 def read_text(job, page, pay=""):
     """pay is what the job system itself says about it, if it has a place for that."""
+    page = parse.bounded(page)
     text = parse.clean(page)
     if not text:
         return
@@ -199,6 +214,9 @@ def read_text(job, page, pay=""):
         set_places(job, job["places"])
     job["also"] = [p for p in (near.settle(parse.place(o)[0]) for o in parse.offices(text)) if near.area(p)]
     keep(job, "says", parse.deadline(text))
+    said = details.details(page) if settled(job) != "elsewhere" else {}          # it takes a while, so only for postings that can show up
+    for name in details.KEYS:                      # what the job is like; a fact that the page no longer gives goes
+        keep(job, name, said.get(name))
 
 
 def build(raw, board, old):
@@ -210,7 +228,8 @@ def build(raw, board, old):
     if raw.get("agency"):
         job["agency"] = raw["agency"]
     job.update(id="%s:%s" % (board["key"], raw["id"]), company=employer(board, job), kind=board["kind"], url=re.sub(r"^http:", "https:", raw["url"] or ""), board=board["key"])
-    keep(job, "wide", board.get("wide"))
+    keep(job, "wide", any_title(board, title))
+    keep(job, "picked", raw.get("picked"))
     set_title(job, title, board["kind"])
     keep(job, "season", raw.get("season"))         # from the heading above it
     # "2027 Tax Intern" says less than its page, which may say summer. That stays until the title says something new.
@@ -232,8 +251,9 @@ def build(raw, board, old):
         job["partial"] = True
     keep(job, "label", label)
     # The posting's own page has the exact date. A list may round it (Workday) or be a day off (time zones).
-    if raw.get("posted") and not (job["posted"] and (board["ats"] == "workday" or job.get("read") and abs(days_between(raw["posted"], job["posted"])) < 2)):
-        job["posted"] = raw["posted"]
+    posted = day_posted(raw.get("posted"))
+    if posted and not (job["posted"] and (board["ats"] == "workday" or job.get("read") and abs(days_between(posted, job["posted"])) < 2)):
+        job["posted"] = posted
     keep(job, "listed", raw.get("deadline"))      # the posting's own page may not repeat it
     if raw.get("abroad") or (parse.ABROAD.search(title) and not job["states"]):     # "Aprio Colombia - Tax Intern"
         job["abroad"] = True
@@ -263,7 +283,7 @@ def add_detail(job, d, board):
         job["partial"] = True
         if names_a_place(job["title"], cities, job["places"]):
             del job["partial"]
-    job["posted"] = d.get("posted") or job["posted"]
+    job["posted"] = day_posted(d.get("posted")) or job["posted"]
     if d.get("abroad"):
         job["abroad"] = True
     place_from_title(job, cities)
@@ -319,13 +339,30 @@ def wanted(job, day=None):
 
 # ---------- one board ----------
 
+def is_at(link, number, url):
+    """Whether this link leads to the posting with this number on its employer's list. It may be written in another way."""
+    return re.sub(r"^http:", "https:", url or "") == link or bool(re.search(r"\d{3}", number) and re.search(r"(?<!\w)%s(?!\w)" % re.escape(number), link))
+
+
+def is_theirs(row, name):
+    """'City of New York, Office of Payroll Administration' is on the list of the City of New York."""
+    return row["employer"].split(", ")[0] == name.split(", ")[0]
+
+
+def is_same(row, job):
+    """Whether someone wrote up this very posting by hand."""
+    return is_theirs(row, job["company"]) and is_at(row["url"], job["id"][len(job["board"]) + 1:], job["url"])
+
+
 def check(board, known, reads):
     """(jobs, error) for one board. An error keeps the postings we already had."""
     mine = {j["id"]: j for j in known}
     try:
         raws = list(boards.READERS[board["ats"]](board))
         board["empty"] = not raws
-        raws = [r for r in raws if parse.topic(r["title"], board["kind"], board.get("wide"))]
+        # Someone chose these in byhand.json, so they count whatever their titles say.
+        picked = {r["id"] for r in raws for row in board.get("hand", ()) if is_at(row["url"], str(r["id"]), r["url"])}
+        raws = [dict(r, picked=r["id"] in picked) for r in raws if r["id"] in picked or parse.topic(r["title"], board["kind"], any_title(board, r["title"]))]
     except boards.Paused:
         raise
     except boards.Gone:
@@ -386,6 +423,9 @@ def update(board, row):
     if board["rules"]:
         row["rules"] = board["rules"]
     if not error:
+        # A posting by hand that was on the employer's list once, and isn't any more, is over.
+        there = {r["url"] for r in board.get("hand", ()) for j in jobs if is_same(r, j)}
+        row["met"] = {link: link in there for link in sorted({*row.get("met", {}), *there})}
         row["ok"] = row["tried"]
         if board.get("whole"):
             row["whole"] = row["ok"]
@@ -495,11 +535,46 @@ def worth_asking(employers, day=None):
     return rows
 
 
-def publish(all_boards, state, ask=()):
-    """Write the site's two files from what both kinds of run know."""
+def by_hand(rows, kinds, listed=(), day=None, before=()):
+    """Postings that someone wrote up in byhand.json, because the employer's job list can't be read here.
+    Each leaves on its "until" day at the latest, or once the employer's own list shows it.
+    before is the list as it was published last: a posting that someone looks at again isn't new."""
+    day, out, first = day or today(), [], {j["id"]: j["firstSeen"] for j in before}
+    for r in rows:
+        job = {k: v for k, v in r.items() if k not in ("employer", "until")}
+        name = " ".join([r["employer"], r["title"]] + r.get("seasons", []) + r["places"][:1])
+        job.update(id="hand/" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"), board="hand", by="hand", topic="accounting",
+                   company=r["employer"], kind=kinds.get(r["employer"], "company"), spots=near.spots(r["places"]))
+        job["firstSeen"] = first.get(job["id"], r["seen"] + "T12:00:00Z")
+        for key in ("pay", "graduation", "gpa", "posted", "deadline"):
+            job.setdefault(key, "")
+        for key in ("fields", "seasons"):
+            job.setdefault(key, [])
+        job["graduates"] = r.get("graduates") or parse.graduation_range(job["graduation"])
+        if r["until"] >= day.isoformat() and wanted(job, day) and job["spots"] and not any(
+                is_same(r, j) or (j["company"], j["title"].lower()) == (job["company"], job["title"].lower()) for j in listed):
+            out.append(job)
+    return out
+
+
+def fill_in(jobs, rows):
+    """What someone read in a posting that we can't, such as a PDF, goes to that posting on the employer's own list.
+    Only the gaps are filled, so whatever the employer's list says stays."""
+    def read(job):
+        return next((r for r in rows if is_same(r, job)), {})
+    # What kind of work it is, a person sees better than we do.
+    return [dict(job, **{k: v for k, v in read(job).items() if k not in ("employer", "title", "url", "places", "seen", "until", "unsure") and (k == "fields" or not job.get(k))}) for job in jobs]
+
+
+def publish(all_boards, state, ask=(), hand=()):
+    """Write the site's files from what both kinds of run know."""
+    over = {link for row in state.values() for link, there in row.get("met", {}).items() if not there}
+    hand = [r for r in hand if r["url"] not in over]
     read = [row for row in (state[b["key"]] for b in all_boards) if not row.get("failing") or now() - when(row["failing"]) < STALE]
-    found = tidy([j for row in read for j in row["jobs"]])
+    found = [j for j in fill_in(tidy([j for row in read for j in row["jobs"]]), hand) if wanted(j)]
     jobs = [dict(j, spots=near.spots(j["places"]), graduates=parse.graduation_range(j["graduation"])) for j in found if settled(j) == "near"]
+    before = load(JOBS, {}).get("jobs", [])
+    jobs = sorted(jobs + by_hand(hand, {b["name"]: b["kind"] for b in list(ask) + all_boards}, jobs, before=before), key=lambda j: (j.get("posted") or j["firstSeen"][:10], j["id"]), reverse=True)
     # Open somewhere else for certain, and maybe here too: the text also names an office nearby,
     # or the employer's site wouldn't list every office. In the second case, an employer that
     # posts the same job once per town has nothing more to say about it.
@@ -513,16 +588,19 @@ def publish(all_boards, state, ask=()):
         looked_at = j.get("read") or "more" not in j
         return looked_at and (j["topic"] == "accounting" or j.get("suits")) and len(towns[j["company"], j["title"].lower()]) < 2
     maybe = [{k: j[k] for k in ("title", "company", "url", "places")} for j in found if might(j)]
-    old = {j["id"] for j in load(JOBS, {}).get("jobs", [])}
+    old = {j["id"] for j in before}
     ids = {j["id"] for j in jobs}
-    changed = {"jobs": jobs} != load(JOBS, None)
+    listed = {"parser": PARSER, "jobs": jobs}
+    changed = listed != load(JOBS, None)
     if changed:
-        save(JOBS, {"jobs": jobs})
+        save(JOBS, listed)
     rows = {}
     for b in all_boards:
         row = state[b["key"]]
         rows[b["key"]] = {"name": b["name"], "kind": b["kind"], "ok": row["ok"], "error": row["error"], "open": sum(j["board"] == b["key"] for j in jobs)}
-    save(STATUS, {"checked": stamp(now()), "boards": rows, "maybe": maybe, "ask": list(ask)})
+    save(STATUS, {"checked": stamp(now()), "employers": len({r["name"] for r in rows.values()}), "maybe": maybe, "ask": list(ask)})
+    save(SOURCES, rows)
+    feeds.write(DATA, jobs, stamp(now()))
     print("\n%d postings nearby, %d new, %d gone. %d might be. %s" % (
         len(jobs), len(ids - old), len(old - ids), len(maybe), "List changed." if changed else "No change."))
 
@@ -530,15 +608,19 @@ def publish(all_boards, state, ask=()):
 def load_state(all_boards):
     """What earlier runs learned, by board. Postings in the published list that are newer than that count too."""
     kept = dict(load(os.path.join(STATE, "quick.json"), {}), **load(os.path.join(STATE, "workday.json"), {}))
-    published = load(JOBS, {}).get("jobs", [])
+    listed = load(JOBS, {})
+    published = listed.get("jobs", [])
     state = {}
     for b in all_boards:
         state[b["key"]] = row = dict({"jobs": [], "ok": "", "tried": "", "error": "", "fails": 0, "reads": {}}, **kept.get(b["key"], {}))
+        if row.get("parser") != PARSER and listed.get("parser") == PARSER:
+            fuller = {j["id"]: j for j in published if j["board"] == b["key"]}      # someone ran the new reader before pushing it, so the list knows more than the memory
+            row["jobs"] = [fuller.get(j["id"], j) for j in row["jobs"]]
         known = {j["id"] for j in row["jobs"]}
         row["jobs"] += [j for j in published if j["board"] == b["key"] and j["id"] not in known and when(j["firstSeen"]) > when(row["ok"])]
         for j in row["jobs"]:                                  # today's rules, for postings stored under older ones
             j.update(company=employer(b, j), kind=b["kind"])
-            keep(j, "wide", b.get("wide"))
+            keep(j, "wide", any_title(b, j["title"]))
             set_title(j, j["title"], b["kind"])
             away = j.get("abroad", False)                      # its own page said so; the town's name alone may not
             set_places(j, j["places"], b.get("cities"))
@@ -574,9 +656,9 @@ def run(args):
     employers = load(os.path.join(HERE, "boards.json"), None)
     if not employers:
         sys.exit("scraper/boards.json is missing or not valid JSON")
-    all_boards = [b for b in employers if b["ats"] != "none"]
+    all_boards, hand = [b for b in employers if b["ats"] != "none"], load(os.path.join(HERE, "byhand.json"), [])
     for b in all_boards:
-        b["key"] = "%s/%s" % (b["ats"], b["board"])
+        b.update(key="%s/%s" % (b["ats"], b["board"]), hand=[r for r in hand if is_theirs(r, b["name"])])
     state = load_state(all_boards)
     chosen = [b for b in all_boards if not args.only or args.only.lower() in b["name"].lower()]
     if args.only and not chosen:
@@ -600,7 +682,7 @@ def run(args):
             keep = {b["key"] for b in all_boards if (b["ats"] == "workday") == (name == "workday")}
             save(os.path.join(STATE, name + ".json"), {k: v for k, v in state.items() if k in keep})
     if not args.workday:
-        publish(all_boards, state, worth_asking(employers))
+        publish(all_boards, state, worth_asking(employers), hand)
         if quick and all(state[b["key"]]["error"] for b in quick):
             sys.exit("Every board failed; keeping the last good list.")
 

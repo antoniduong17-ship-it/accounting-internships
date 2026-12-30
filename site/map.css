@@ -1,0 +1,162 @@
+/* The map's colors and controls. map.js reads the colors from here too, so changing one changes the drawing.
+   The four area colors follow the page's own --boston, --mass, --nyc and --chicago when it has them. */
+.tm {
+  --map-sea: #bfe0ea;
+  --map-shallow: #c9e6ee;      /* the water next to land, in two soft steps */
+  --map-shore: #d5edf3;
+  --map-coast: #8fbccb;
+  --map-land: #fbfaf5;
+  --map-other: #eeece3;        /* land outside the area */
+  --map-border: #dcd8ca;       /* town limits */
+  --map-state: #c3beae;        /* state lines, borough and city limits */
+  --map-ink: #14181b;
+  --map-soft: #4f5a61;         /* names of towns without openings */
+  --map-faint: #6b757b;        /* names of stations */
+  --map-water: #2f6678;        /* names of waters */
+  --map-casing: #fbfaf5;       /* the pale edge around names and the route */
+  --map-boston: var(--boston, #cf202e);
+  --map-mass: var(--mass, #7a2a7b);
+  --map-nyc: var(--nyc, #0a56c2);
+  --map-chicago: var(--chicago, #00773c);
+  --map-number: var(--on-line, #ffffff);
+  --map-ring: #ffffff;
+  --map-sheet: #ffffff;        /* buttons, card and tooltip */
+  --map-edge: rgb(20 24 27 / .14);
+  --map-shadow: 0 1px 2px rgb(15 30 38 / .22), 0 3px 10px rgb(15 30 38 / .2);
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--map-sea);
+  color: var(--map-ink);
+  font-size: 1rem;
+  line-height: 1.35;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  .tm {
+    --map-sea: #0b1b23;
+    --map-shallow: #0e212a;
+    --map-shore: #122832;
+    --map-coast: #2d4d59;
+    --map-land: #1a272d;
+    --map-other: #131e23;
+    --map-border: #2a3940;
+    --map-state: #3c4e57;
+    --map-ink: #edf1f3;
+    --map-soft: #a9b6bd;
+    --map-faint: #8d9ba2;
+    --map-water: #5d8d9d;
+    --map-casing: #142026;
+    --map-boston: var(--boston, #ff7276);
+    --map-mass: var(--mass, #d596d6);
+    --map-nyc: var(--nyc, #7db1ff);
+    --map-chicago: var(--chicago, #4fcb8a);
+    --map-number: var(--on-line, #0f1214);
+    --map-ring: #0d181d;
+    --map-sheet: #202c32;
+    --map-edge: rgb(255 255 255 / .14);
+    --map-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 4px 14px rgb(0 0 0 / .45);
+  }
+}
+.tm-page { touch-action: pan-y; }
+.tm :where(button) { font: inherit; color: inherit; cursor: pointer; }
+.tm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.tm-over .tm-canvas { cursor: pointer; }
+.tm-drag, .tm-drag * { cursor: grabbing !important; }
+
+/* ---------- places ---------- */
+.tm-marks { position: absolute; left: 0; top: 0; z-index: 1; width: 0; height: 0; }      /* a layer of its own, under the card, the tooltip and the buttons */
+.tm-mark, .tm-pin { position: absolute; left: 0; top: 0; will-change: transform; }
+.tm-mark {
+  --c: var(--map-boston);
+  --fill: var(--c);
+  --number: var(--map-number);
+  --rings: 0 0 0 2px var(--map-ring);
+  display: grid; place-items: center; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); padding: 0; border: 0; border-radius: 50%; background: none; touch-action: inherit;
+  transition: width .2s, height .2s, margin .2s;
+}
+.tm-mark[data-area="mass"] { --c: var(--map-mass); }
+.tm-mark[data-area="nyc"] { --c: var(--map-nyc); }
+.tm-mark[data-area="chicago"] { --c: var(--map-chicago); }
+.tm-mark > span {
+  position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  background: var(--fill); color: var(--number); box-shadow: var(--rings), 0 2px 7px 2px rgb(10 24 32 / .3);
+  font-size: clamp(.69rem, calc(var(--d) * .48), 1.12rem); font-weight: 720; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+  transition: transform .18s cubic-bezier(.3, 1.4, .5, 1), background-color .18s, color .18s, box-shadow .18s, opacity .2s;
+}
+/* While a trip is shown, or a posting's places are pointed out, the discs of the others turn pale. They stay solid, so that
+   no line runs through a number, and the number darkens (at night: brightens) with them. Its contrast must stay above 4.5 to 1. */
+:is(.tm-pointing, .tm-routed) .tm-mark { --fill: var(--map-land); --number: var(--c); }
+@supports (color: color-mix(in srgb, red, red)) {
+  .tm-pointing .tm-mark { --fill: color-mix(in srgb, var(--c) 34%, var(--map-land)); --number: color-mix(in srgb, var(--c) 30%, var(--map-ink)); }
+  .tm-routed .tm-mark { --fill: color-mix(in srgb, var(--c) 20%, var(--map-land)); --number: color-mix(in srgb, var(--c) 60%, var(--map-ink)); }
+}
+.tm-routed .tm-mark.tm-end, .tm-mark.tm-point { --fill: var(--c); --number: var(--map-number); }
+.tm-mark[aria-pressed="true"], .tm-routed .tm-mark[aria-pressed="true"] { --fill: var(--map-ring); --number: var(--c); --rings: 0 0 0 3px var(--c); }
+.tm-routed .tm-mark.tm-end { --rings: 0 0 0 2px var(--map-ring), 0 0 0 5px var(--c); z-index: 420 !important; }
+.tm-mark.tm-point { --rings: 0 0 0 1.5px var(--map-ring), 0 0 0 4px var(--c); z-index: 500 !important; }
+.tm-mark.tm-point > span { transform: scale(1.08); }
+.tm-mark.tm-none > span { background: var(--map-land); box-shadow: 0 0 0 2px var(--c); opacity: .42; transform: scale(.62); }
+.tm-mark:focus { outline: none; }
+.tm-mark:focus-visible > span { outline: 2.5px solid var(--map-ink); outline-offset: 3.5px; }
+.tm-mark:is(.tm-end, .tm-point, [aria-pressed="true"]):focus-visible > span { outline-offset: 6px; }
+.tm-mark.tm-out > span { opacity: 0; transform: scale(.4); }
+@media (hover: hover) {
+  .tm-mark:hover > span { transform: scale(1.09); }
+  :is(.tm-pointing, .tm-routed) .tm-mark:not([aria-pressed="true"]):hover { --fill: var(--c); --number: var(--map-number); }
+  .tm-mark.tm-none:hover > span { opacity: .9; }
+}
+.tm-mark:active > span { transform: scale(.96); }
+@media (pointer: coarse) { .tm-mark::before { content: ""; position: absolute; inset: min(-3px, calc((var(--d) - 42px) / 2)); border-radius: 50%; } }      /* room for a finger */
+.tm-away { visibility: hidden; opacity: 0; transition: opacity .16s, visibility 0s .16s; }
+.tm-mark:not(.tm-away), .tm-pin:not(.tm-away) { opacity: 1; }
+
+/* The pin stands on the upper edge of its town's marker and moves with it when that grows. --lift comes from map.js. */
+.tm-pin { --lift: 0px; --grow: 1; width: 28px; height: 36px; margin: -35.5px 0 0 -14px; z-index: 430; pointer-events: none; filter: drop-shadow(0 2px 3px rgb(10 24 32 / .4)); }
+.tm-pin svg { display: block; width: 28px; height: 36px; overflow: visible; transform: translateY(calc(var(--lift) * var(--grow) * -1)); transition: transform .18s cubic-bezier(.3, 1.4, .5, 1); }
+.tm-home.tm-point ~ .tm-pin { --grow: 1.08; }
+@media (hover: hover) { .tm-home:hover ~ .tm-pin { --grow: 1.09; } }
+.tm-home:active ~ .tm-pin { --grow: .96; }
+.tm-pin path { fill: var(--map-ink); stroke: var(--map-casing); stroke-width: 1.8; paint-order: stroke; }
+.tm-pin path + path { fill: none; stroke: var(--map-casing); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- tooltip and card ---------- */
+.tm-tip, .tm-card { position: absolute; left: 0; top: 0; z-index: 3; box-sizing: border-box; max-width: min(17rem, calc(100% - 16px)); border-radius: 8px; background: var(--map-sheet); box-shadow: 0 0 0 1px var(--map-edge), var(--map-shadow); font-size: .94rem; }
+.tm-tip { padding: .5rem .7rem .55rem; pointer-events: none; }
+.tm-tip strong { margin-right: .5em; font-weight: 700; }
+.tm-tip span { color: var(--map-soft); }
+.tm-tip p, .tm-card p { margin: .1rem 0 0; color: var(--map-soft); }
+.tm-tip::after, .tm-card::after { content: ""; position: absolute; left: calc(var(--tail, 50%) - 5px); bottom: -5px; width: 10px; height: 10px; background: inherit; box-shadow: 1px 1px 0 var(--map-edge); transform: rotate(45deg); }
+.tm [data-way="below"]::after { bottom: auto; top: -5px; box-shadow: -1px -1px 0 var(--map-edge); }
+.tm [data-way="right"]::after { left: -5px; bottom: auto; top: calc(var(--tail) - 5px); box-shadow: -1px 1px 0 var(--map-edge); }
+.tm [data-way="left"]::after { left: auto; right: -5px; bottom: auto; top: calc(var(--tail) - 5px); box-shadow: 1px -1px 0 var(--map-edge); }
+.tm [data-way="none"]::after { display: none; }
+.tm-card { width: 14.5rem; padding: .75rem .9rem .9rem; cursor: default; }
+.tm-card strong { display: block; padding-right: 2rem; font-size: 1.1rem; font-weight: 720; }
+.tm-card .tm-n { color: var(--map-ink); font-weight: 600; }
+.tm-x { position: absolute; right: .25rem; top: .25rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; border: 0; border-radius: 6px; background: none; }
+.tm-card .tm-go { display: block; width: 100%; min-height: 2.5rem; margin-top: .7rem; padding: 0 .8rem; border: 0; border-radius: 6px; background: var(--map-ink); color: var(--map-sheet); font-weight: 650; }
+.tm-card .tm-go:hover { opacity: .88; }
+
+/* ---------- buttons, scale and hint ---------- */
+.tm-tools { position: absolute; right: calc(12px + var(--map-right, 0px)); top: calc(12px + var(--map-top, 0px)); z-index: 2; display: grid; border-radius: 9px; background: var(--map-sheet); box-shadow: 0 0 0 1px var(--map-edge), var(--map-shadow); }
+.tm-tools button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 9px; background: none; }
+.tm-tools button + button { box-shadow: inset 0 1px 0 var(--map-edge); border-radius: 0; }
+.tm-tools button:first-child { border-radius: 9px 9px 0 0; }
+.tm-tools button:last-child { border-radius: 0 0 9px 9px; }
+.tm-tools button:hover, .tm-x:hover { background: color-mix(in srgb, var(--map-ink) 8%, transparent); }
+.tm-tools svg, .tm-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.tm :is(.tm-tools, .tm-card) button:focus-visible { outline: 3px solid var(--map-nyc); outline-offset: 1px; z-index: 1; }
+.tm-scale { position: absolute; left: calc(14px + var(--map-left, 0px)); bottom: calc(12px + var(--map-bottom, 0px)); z-index: 1; display: grid; gap: 3px; color: var(--map-ink); font-size: .74rem; font-weight: 600; line-height: 1; opacity: .8; pointer-events: none; text-shadow: 0 0 3px var(--map-casing), 0 0 3px var(--map-casing); }
+.tm-scale i { display: block; height: 5px; border: 1.6px solid currentColor; border-top: 0; box-sizing: border-box; }
+.tm-hint { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: rgb(8 18 24 / .4); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility 0s .25s; }
+.tm-hint p { margin: 1rem; padding: .7rem 1.1rem; border-radius: 9px; background: rgb(8 18 24 / .92); color: #ffffff; font-weight: 600; text-align: center; }
+.tm-hinting .tm-hint { opacity: 1; visibility: visible; transition: opacity .15s; }
+
+@media (prefers-reduced-motion: reduce) { .tm, .tm * { transition: none !important; } }
+@media (forced-colors: active) { .tm-mark > span { border: 2px solid ButtonText; } }
+@media print { .tm-tools, .tm-hint { display: none; } }

@@ -27,7 +27,7 @@ import parse
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; internship-list/1.0)", "Accept": "application/json",
            "Accept-Encoding": "gzip"}
 TIMEOUT = 20
-PACE = {"api.lever.co": 1, "cohnreznick.tal.net": 10}      # seconds between calls, where a robots.txt asks for a pause
+PACE = {"api.lever.co": 1, "tal.net": 10}                  # seconds between calls to a host, or to each host of a job system, where a robots.txt asks for a pause
 free_at, turns = {}, threading.Lock()
 resting = {}                 # hosts that told us to slow down, and until when they are left alone
 until = float("inf")         # when this run has to stop calling; scrape.py sets it
@@ -55,8 +55,14 @@ def take_turn(host):
             raise RateLimited("Asked us to slow down (429)")
         if at > until:
             raise RateLimited("No time left for it in this run")
-        free_at[host] = at + PACE.get(host, 0)
+        free_at[host] = at + PACE.get(host, PACE.get(host.partition(".")[2], 0))
     time.sleep(max(0.0, at - time.monotonic()))
+
+
+def unpack(text, **how):
+    """What JSON holds. Where a job system cut a title in the middle of an emoji, the half goes: it can't be saved."""
+    found = json.loads(text, **how)
+    return json.loads(json.dumps(found, ensure_ascii=False).encode("utf-8", "ignore")) if re.search(r"\\u[dD][89a-fA-F]", text) else found
 
 
 def fetch(url, body=None, raw=False, headers=None, timeout=TIMEOUT):
@@ -76,7 +82,7 @@ def fetch(url, body=None, raw=False, headers=None, timeout=TIMEOUT):
                 if body[:2] == b"\x1f\x8b":
                     body = gzip.decompress(body)
                 text = body.decode("utf-8", "replace")
-                return text if raw else json.loads(text)
+                return text if raw else unpack(text)
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 error = RateLimited("Asked us to slow down (429)")
@@ -184,7 +190,7 @@ def job_posting(page):
     """The JobPosting facts many job pages carry for search engines, or {}."""
     for m in re.finditer(r"<script[^>]*application/ld(?:\+|&#x2B;)json[^>]*>(.*?)</script>", page, re.S | re.I):
         try:
-            found = json.loads(m[1], strict=False)
+            found = unpack(m[1], strict=False)
         except ValueError:
             continue
         for item in found if isinstance(found, list) else found.get("@graph") or [found]:
@@ -197,12 +203,20 @@ def page_text(page, start=None):
     """What a visitor would read, from the element with the given id or class onward."""
     if start and start in page:
         page = page[page.index(start) + len(start):].partition(">")[2]
-    return re.sub(r"<(script|style|noscript|svg|nav|footer|form)\b.*?</\1>", " ", page, flags=re.S | re.I)
+    page = re.sub(r"<(script|style|noscript|svg|nav|footer|form)\b.*?</\1>", " ", page, flags=re.S | re.I)
+    # Some pages keep all their data, other jobs included, in one attribute. A visitor doesn't see that.
+    shown = re.sub(r"""\sdata-[\w-]+=(?:"[^"]*"|'[^']*')""", "", page)
+    return shown if len(parse.clean(shown)) > 400 else page
 
 
 def page_detail(board, url, start=None):
     """Works for any system whose job pages are ordinary web pages."""
     return page_facts(fetch(url, raw=True), start)
+
+
+def foreign(countries):
+    """Whether every one of these is named, and none is the United States."""
+    return bool(countries) and all(c and not re.match(r"(US|USA|U\.S\..*|United States.*)$", str(c).strip(), re.I) for c in countries)
 
 
 def page_facts(page, start=None):
@@ -217,7 +231,7 @@ def page_facts(page, start=None):
         countries.append(country.get("name") if isinstance(country, dict) else country)
     return {"title": info.get("title"), "posted": day(info.get("datePosted")), "deadline": last_day(info.get("validThrough")),
             "places": [p for p in places if p], "text": (info.get("description") or page_text(page, start)) + salary(info),
-            "abroad": bool(countries) and all(c and not re.match(r"(US|USA|U\.S\..*|United States.*)$", str(c), re.I) for c in countries)}
+            "abroad": foreign(countries)}
 
 
 def salary(info):
@@ -462,7 +476,7 @@ def workday_detail(board, path):
         raise RuntimeError("The job page has changed")
     spot = info.get("jobLocation") or {}
     address = (spot[0] if isinstance(spot, list) and spot else spot or {}).get("address") or {}
-    country = str(address.get("addressCountry") or "")
+    country = str(address.get("addressCountry") or "").strip()
     return {"title": info.get("title"), "posted": day(info.get("datePosted")), "deadline": day_before(info.get("validThrough")),
             "text": info.get("description"), "abroad": bool(country) and "united states" not in country.lower() and country != "US",
             "places": [address.get("addressLocality")], "one_place": True}
@@ -501,7 +515,8 @@ def oracle_detail(board, job_id):
     if not items:
         raise Gone("No longer listed")
     j = items[0]
-    text = " ".join(str(j.get(k) or "") for k in ("ExternalDescriptionStr", "ExternalResponsibilitiesStr", "ExternalQualificationsStr", "CorporateDescriptionStr", "OrganizationDescriptionStr"))
+    text = " ".join(heading * bool(j.get(k)) + str(j.get(k) or "") for heading, k in (
+        ("", "ExternalDescriptionStr"), ("<h3>Responsibilities</h3>", "ExternalResponsibilitiesStr"), ("<h3>Qualifications</h3>", "ExternalQualificationsStr"), ("", "CorporateDescriptionStr"), ("", "OrganizationDescriptionStr")))
     extra = " ".join("%s: %s" % (f.get("Prompt"), f.get("Value")) for f in j.get("requisitionFlexFields") or [])
     # The list may say just "MA, United States". Then the office's address has the town.
     vague = not j.get("secondaryLocations") and "," not in parse.place(j.get("PrimaryLocation"))[0] and j.get("WorkplaceType") != "Remote"
@@ -530,7 +545,7 @@ def lever(board):
     for j in fetch("https://api.lever.co/v0/postings/%s?mode=json" % quote(board["board"])):
         c = j.get("categories") or {}
         text = " ".join([j.get("descriptionPlain") or "", j.get("additionalPlain") or ""]
-                        + [x.get("content") or "" for x in j.get("lists") or []])
+                        + ["<h3>%s</h3>%s" % (x.get("text") or "", x.get("content") or "") for x in j.get("lists") or []])
         r = j.get("salaryRange") or {}
         unit = re.search(r"hour|week|month|year", str(r.get("interval")))          # "per-week-salary"
         if r.get("min") and unit:
@@ -607,7 +622,7 @@ def pinpoint(board):
         spot = j.get("location") or {}
         yield {"id": str(j["id"]), "title": j.get("title"), "url": j.get("url"), "deadline": last_day(j.get("deadline_at")),
                "places": ["%s, %s" % (spot.get("city"), spot.get("province"))],
-               "pay": j.get("compensation"), "text": " ".join(str(j.get(k) or "") for k in ("description", "key_responsibilities", "skills_knowledge_expertise"))}
+               "pay": j.get("compensation"), "text": " ".join([j.get("description") or ""] + ["<h3>%s</h3>%s" % (j.get(k + "_header") or "", j[k]) for k in ("key_responsibilities", "skills_knowledge_expertise") if j.get(k)])}
 
 
 def breezy(board):
@@ -645,7 +660,7 @@ def paylocity(board):
     found = re.search(r"window\.pageData\s*=\s*(\{.*?\});?\s*</script>", page, re.S)
     if not found:
         raise RuntimeError("The board's page has changed")
-    for j in json.loads(found[1]).get("Jobs") or []:
+    for j in unpack(found[1]).get("Jobs") or []:
         spot = j.get("JobLocation") or {}
         town = ", ".join(x for x in (spot.get("City"), spot.get("State")) if x) or spot.get("Metro") or j.get("LocationName")
         url = "https://recruiting.paylocity.com/Recruiting/Jobs/Details/%s" % j["JobId"]
@@ -791,7 +806,7 @@ def facts_detail(board, url):
     pay = "$%s - $%s per %s. " % (fact["minValue"], fact.get("maxValue") or fact["minValue"], fact.get("unitText", "").lower()) if fact.get("minValue") else ""
     shown = re.search(r">\s*Posting (?:Start )?Date:(?:\s|&nbsp;|<[^>]*>)*(\d+/\d+/\d+)", page)
     return {"title": squash(title[2]) if title else "", "posted": day(fact.get("datePosted") or shown and shown[1]), "places": ["%s, %s" % p for p in zip(towns, states)],
-            "abroad": fact.get("addressCountry", "US") not in ("US", "United States"), "text": pay + page_text(page, 'itemprop="description"')}
+            "abroad": fact.get("addressCountry", "US").strip() not in ("US", "United States"), "text": pay + page_text(page, 'itemprop="description"')}
 
 
 def successfactors(board):
@@ -869,7 +884,7 @@ def zoho(board):
     found = re.search(r'<input type="hidden" value="([^"]*)" id="jobs">', fetch("https://" + board["board"], raw=True))
     if not found:
         raise RuntimeError("The board's page has changed")
-    for j in json.loads(html.unescape(found[1])):
+    for j in unpack(html.unescape(found[1])):
         yield {"id": j["id"], "title": j.get("Posting_Title") or j.get("Job_Opening_Name"), "url": "https://%s/%s" % (board["board"], j["id"]),
                "places": ["Remote"] if j.get("Remote_Job") else [", ".join(x for x in (j.get("City"), j.get("State")) if x)],
                "posted": day(j.get("Date_Opened")), "text": j.get("Job_Description"), "abroad": (j.get("Country") or "United States") != "United States"}
@@ -1105,15 +1120,16 @@ def avature_detail(board, url):
 
 
 def talnet(board):
-    """board is HOST/PATH of a list's feed. The feed has everything but the description."""
+    """board is HOST/PATH of a list's feed. The feed has everything but the description, under names that each employer chooses."""
     for entry in re.findall(r"<entry.*?</entry>", fetch("https://" + board["board"], raw=True), re.S):
         head, _, facts = entry.partition("<content")
         facts = {k.strip(): v for k, v in (line.split(":", 1) for line in squash(re.sub(r"<br/>", "|", facts.partition(">")[2])).split("|") if ":" in line)}
+        said = lambda *names: next((facts[n] for n in names if facts.get(n)), "")
         link = html.unescape(re.search(r"<id>(.*?)</id>", head, re.S)[1])
-        closes = facts.get("Opportunity Closing Date", "")                     # "1 Mar 2027 11:55 PM EST"
-        yield {"id": facts["ID"], "title": squash(re.search(r"<title>(.*?)</title>", head, re.S)[1]), "url": link, "more": link,
-               "places": facts.get("Location", "").split(","), "posted": day((re.search(r"<published>(.*?)<", head) or ("", ""))[1]),
-               "deadline": (day_before if " 12:00 AM" in closes else day)(" ".join(closes.split()[:3]))}
+        closes = said("Opportunity Closing Date", "Program closing date", "Application Deadline")                  # "1 Mar 2027 11:55 PM EST"
+        yield {"id": facts.get("ID") or re.search(r"/opp/(\d+)", link)[1], "title": squash(re.search(r"<title>(.*?)</title>", head, re.S)[1]), "url": link, "more": link,
+               "places": said("Location", "City").split(","), "posted": day((re.search(r"<published>(.*?)<", head) or ("", ""))[1]),
+               "deadline": (day_before if " 12:00 AM" in closes else day)(" ".join(closes.split()[:3])), "abroad": foreign([said("Program country")])}
 
 
 def talnet_detail(board, url):

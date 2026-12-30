@@ -1,0 +1,143 @@
+// Everything the page knows: postings, employers, towns and trains, and what this browser remembers about you.
+import { store, isLink, HOUR, daysFrom, isoDay, cityOf, shortId } from "./util.js?v=dev";
+import { makeTrains } from "./trains.js?v=dev";
+
+// The three places the page covers. The scraper splits Massachusetts in two; here it is one.
+export const AREAS = {
+  ma: { letter: "M", name: "Massachusetts", from: ["boston", "mass"] },
+  nyc: { letter: "N", name: "New York City", brief: "New York", from: ["nyc"] },
+  chicago: { letter: "C", name: "Chicago", from: ["chicago"] },
+};
+export const FIELDS = ["Tax", "Audit", "Accounting", "Finance", "Advisory"];
+export const KINDS = { firm: "Accounting firms", company: "Other employers" };
+
+export const db = { jobs: [], status: {}, towns: {}, trains: null, employers: {}, logos: {}, events: [], prep: {}, ready: false };
+
+// ---------- you ----------
+const BLANK = { name: "", school: "", major: "", grad: "", year: "", yearIn: 0, gpa: "", visa: false, cpa: false, from: "", resume: "" };
+const stored = () => { const kept = store.get("me", {}); return Object.fromEntries(Object.keys(BLANK).filter(k => typeof (kept || {})[k] === typeof BLANK[k]).map(k => [k, kept[k]])); };
+export const me = { ...BLANK, ...stored() };
+if (!store.get("me", null)) {                       // carry over what the page used to remember
+  const old = store.get("pick", {});
+  if (old.from && old.from !== "Boston") me.from = old.from;
+  if (/^20\d\d-\d\d$/.test(old.grad || "")) me.grad = old.grad;
+  if (old.visa === true) me.visa = true;
+}
+export const saveMe = () => store.set("me", me);
+// What another tab has changed since: called when it says so, and before this one writes.
+export function reread() {
+  for (const k in marks) marks[k] = readMarks(k);
+  for (const k in written) delete written[k];
+  Object.assign(written, store.get("written", {}));
+  Object.assign(me, BLANK, stored());
+}
+export const forgetMe = () => { const old = { ...me }; Object.assign(me, BLANK); saveMe(); return old; };
+export const home = () => db.towns[me.from] ? me.from : "";
+
+// ---------- your marks ----------
+// Each keeps when it was made and a copy of the posting, so your list outlives the posting.
+// They were once kept under "saved", "applied" and "hidden". A tab that still shows that older page would overwrite them there, so they have moved.
+export const marks = { saved: {}, applied: {}, hidden: {} };
+function readMarks(name) {
+  const kept = store.get("my." + name, null) || store.get(name, {}), out = {};
+  for (const [id, m] of Object.entries(kept)) { if (typeof m === "number") out[id] = { at: m }; else if (m && typeof m.at === "number") out[id] = m; }
+  return out;
+}
+export const keepMarks = name => store.set("my." + name, marks[name]);
+for (const k in marks) marks[k] = readMarks(k);
+export const written = store.get("written", {});     // employer: when you last wrote to it
+
+const COPIED = ("id title company url places spots fields kind seasons pay graduation graduates gpa standing visa hours setting short deadline posted firstSeen " +
+  "does send length dates tools topics majors cpa perks write zip note unsure by seen opens only needs own where").split(" ");
+export const copyOf = job => Object.fromEntries(COPIED.filter(k => job[k] && job[k].length !== 0).map(k => [k, job[k]]));
+
+// "New" means it arrived after your last visit. Reloads within half an hour are the same visit.
+const visit = { ...store.get("visit", {}) };
+if (!visit.now || Date.now() - visit.now > HOUR / 2) visit.before = visit.now || null;
+visit.now = Date.now();
+store.set("visit", visit);
+export const isNew = j => Boolean(visit.before && new Date(j.firstSeen) > visit.before);
+
+// ---------- places ----------
+const townOf = place => db.towns[/, MA$/.test(place) ? cityOf(place) : ""];
+export function miles(place, from = home() || "Boston") {
+  const a = townOf(place), b = db.towns[from], r = Math.PI / 180;
+  if (!a || !b) return null;
+  const h = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2;
+  return 7917.5 * Math.asin(Math.sqrt(h));
+}
+export const hasTrain = place => db.trains ? /, MA$/.test(place) && db.trains.towns.has(cityOf(place)) : Boolean((townOf(place) || [])[2]);
+export const trip = place => home() && db.trains && /, MA$/.test(place) ? db.trains.between(home(), cityOf(place)) : null;
+export const byMiles = (a, b) => (miles(a) ?? 999) - (miles(b) ?? 999) || a.localeCompare(b);
+export const near = j => Math.min(...(j.near.ma || []).map(p => miles(p) ?? 999), 9999);
+export const areaOf = place => /, NY$/.test(place) ? "nyc" : /, IL$/.test(place) ? "chicago" : "ma";
+
+// ---------- postings ----------
+export const stillOpen = j => !j.deadline || daysFrom(j.deadline) >= 0;
+export const closesSoon = j => Boolean(j.deadline) && daysFrom(j.deadline) >= 0 && daysFrom(j.deadline) <= 7;
+export const postedOn = j => j.posted || j.firstSeen.slice(0, 10);
+// [low, high] in dollars an hour, whatever the posting gives it in.
+export function hourly(j) {
+  const n = (String(j.pay || "").replace(/,/g, "").match(/[\d.]+/g) || []).map(Number);
+  if (!n.length || /stipend|total|day/i.test(j.pay)) return null;
+  const per = { yr: v => (v < 1000 ? v * 1000 : v) / 2080, mo: v => v * 12 / 2080, wk: v => v / 40 }[j.pay.slice(-2)] || (v => v);
+  return [per(Math.min(...n)), per(Math.max(...n))];
+}
+// A posting may lack anything but its id, title, employer, link and place.
+const LISTS = ["places", "fields", "seasons", "graduates", "does", "send", "tools", "topics", "majors", "perks", "needs"], TEXTS = ["pay", "deadline", "posted", "graduation", "gpa", "standing", "visa", "hours", "setting", "length", "dates", "write", "note", "opens", "only"];
+export function tidy(j) {
+  for (const k of LISTS) if (!Array.isArray(j[k])) j[k] = [];
+  if (!j.fields.length) j.fields = ["Accounting"];
+  for (const k of TEXTS) if (typeof j[k] !== "string") j[k] = "";
+  if (!j.firstSeen) j.firstSeen = db.status.checked || new Date().toISOString();
+  if (j.posted && daysFrom(j.posted) > 0) j.posted = isoDay(new Date());             // some boards are a day ahead of us
+  j.near = {};
+  for (const [a, { from }] of Object.entries(AREAS)) {
+    const places = from.flatMap(k => j.spots[k] || []);
+    if (places.length) j.near[a] = places;
+  }
+  return j;
+}
+// Postings on the list, plus saved and applied ones that have left it.
+export function everything() {
+  const all = [...db.jobs], here = new Set(all.map(j => j.id));
+  for (const name of ["saved", "applied"]) {
+    for (const [id, mark] of Object.entries(marks[name])) if (!here.has(id) && mark.job && mark.job.spots) { here.add(id); all.push(tidy({ ...mark.job, gone: db.ready && !mark.job.own })); }
+  }
+  return all;
+}
+export const jobBy = short => everything().find(j => shortId(j.id) === short);
+
+// ---------- employers ----------
+// "City of New York, Department of Finance" shares what is known about the City of New York.
+export const employer = name => db.employers[name] || db.employers[name.split(", ")[0]] || {};
+// Addresses for a posting: the one it names itself, then the employer's own, unless that is for another department ("only").
+export const inbox = j => [...(j.write ? [{ to: j.write, for: "Named in this posting", from: j.url }] : []), ...boxesOf(j.company).filter(e => e.to !== j.write)];
+// A department's own address comes first in its postings and last anywhere else.
+export function boxesOf(name) {
+  const all = employer(name).email || [], own = e => e.only && name.includes(e.only);
+  return name.includes(", ") ? [...all.filter(own), ...all.filter(e => !e.only)] : [...all.filter(e => !e.only), ...all.filter(e => e.only)];
+}
+// Some employers hide their address from robots. Then we link to the page that shows it instead of copying it.
+export const shownAt = name => (employer(name).ask || []).filter(a => isLink(a.url));
+export const pageFor = url => /student|intern(?!a)|campus|early|universit|college|graduat/i.test(url) ? "page for students" : "careers page";
+
+// ---------- loading ----------
+const get = async path => { const r = await fetch(path, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return r.json(); };
+const quiet = (path, fallback) => get(path).catch(() => fallback);
+let last = "";
+// The first call brings everything; later ones only what changes. Says whether the postings changed.
+export async function load() {
+  const first = !db.ready;
+  const [list, status, towns, trains] = await Promise.all([get("data/jobs.json"), quiet("data/status.json", db.status), first ? quiet("towns.json", {}) : db.towns, first ? quiet("trains.json", null) : null]);
+  db.status = status; db.towns = towns;
+  if (first && trains) db.trains = makeTrains(trains), db.rawTrains = trains;
+  const text = JSON.stringify(list.jobs), changed = text !== last;
+  last = text; db.ready = true;
+  if (changed) db.jobs = list.jobs.filter(j => j && j.id && typeof j.title === "string" && typeof j.company === "string" && isLink(j.url) && j.spots).map(tidy);
+  return changed;
+}
+// What can come a moment later, after the list is on the screen.
+export async function loadMore() {
+  [db.employers, db.logos, db.events, db.prep] = await Promise.all([quiet("employers.json", {}), quiet("logos/logos.json", {}), quiet("events.json", []), quiet("prep.json", {})]);
+}

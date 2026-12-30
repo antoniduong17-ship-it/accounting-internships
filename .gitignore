@@ -1,7 +1,9 @@
 __pycache__/
 .DS_Store
-# Changes on every run. GitHub Actions keeps it in its cache.
-site/data/status.json
+# Written again on every run.
+site/data/*
+!site/data/jobs.json
 *.tmp
 # What each run learns. GitHub Actions keeps it in its cache.
 scraper/state/
+tools/dl/
