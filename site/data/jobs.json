@@ -3,80 +3,6 @@
   {
    "abroad": false,
    "also": [],
-   "board": "successfactors/careers.turnerconstruction.com",
-   "company": "Turner Construction",
-   "deadline": "",
-   "fields": [
-    "Finance"
-   ],
-   "firstSeen": "2026-12-29T21:20:20Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "successfactors/careers.turnerconstruction.com:1461298300",
-   "kind": "company",
-   "more": "https://careers.turnerconstruction.com/job/Chicago-Summer-2027-Intern-Operational-Finance-Chicago-IL-60603/1461298300/",
-   "pay": "$24–29/hr",
-   "places": [
-    "Chicago, IL"
-   ],
-   "posted": "",
-   "read": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "spots": {
-    "chicago": [
-     "Chicago, IL"
-    ]
-   },
-   "states": [
-    "IL"
-   ],
-   "suits": true,
-   "title": "Summer 2027 Intern - Operational Finance - Chicago",
-   "topic": "finance",
-   "url": "https://careers.turnerconstruction.com/job/Chicago-Summer-2027-Intern-Operational-Finance-Chicago-IL-60603/1461298300/"
-  },
-  {
-   "abroad": false,
-   "also": [],
-   "board": "successfactors/careers.turnerconstruction.com",
-   "company": "Turner Construction",
-   "deadline": "",
-   "fields": [
-    "Finance"
-   ],
-   "firstSeen": "2026-12-29T21:20:20Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "successfactors/careers.turnerconstruction.com:1461159900",
-   "kind": "company",
-   "more": "https://careers.turnerconstruction.com/job/Boston-Intern-Operational-Finance-MA-02110/1461159900/",
-   "pay": "$22–26/hr",
-   "places": [
-    "Boston, MA"
-   ],
-   "posted": "",
-   "read": true,
-   "seasons": [],
-   "spots": {
-    "boston": [
-     "Boston, MA"
-    ]
-   },
-   "states": [
-    "MA"
-   ],
-   "suits": true,
-   "title": "Intern - Operational Finance",
-   "topic": "finance",
-   "url": "https://careers.turnerconstruction.com/job/Boston-Intern-Operational-Finance-MA-02110/1461159900/"
-  },
-  {
-   "abroad": false,
-   "also": [],
    "board": "smartrecruiters/TheNielsenCompany",
    "company": "Nielsen",
    "deadline": "",
@@ -603,6 +529,48 @@
   {
    "abroad": false,
    "also": [],
+   "board": "successfactors/careers.turnerconstruction.com",
+   "company": "Turner Construction",
+   "deadline": "",
+   "fields": [
+    "Accounting",
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T21:20:20Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "successfactors/careers.turnerconstruction.com:1461298300",
+   "kind": "company",
+   "more": "https://careers.turnerconstruction.com/job/Chicago-Summer-2027-Intern-Operational-Finance-Chicago-IL-60603/1461298300/",
+   "pay": "$24–29/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-28",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "suits": true,
+   "title": "Summer 2027 Intern - Operational Finance - Chicago",
+   "topic": "finance",
+   "url": "https://careers.turnerconstruction.com/job/Chicago-Summer-2027-Intern-Operational-Finance-Chicago-IL-60603/1461298300/",
+   "work": [
+    "Accounting"
+   ]
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "successfactors/jobs.rwe.com",
    "company": "RWE",
    "deadline": "",
@@ -635,7 +603,8 @@
    ],
    "title": "GL Accounting Intern, Summer 2027",
    "topic": "accounting",
-   "url": "https://jobs.rwe.com/RWE/job/Chicago-GL-Accounting-Intern%2C-Summer-2027-IL-60654-4704/1460791133/"
+   "url": "https://jobs.rwe.com/RWE/job/Chicago-GL-Accounting-Intern%2C-Summer-2027-IL-60654-4704/1460791133/",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -667,12 +636,14 @@
      "Chicago, IL"
     ]
    },
+   "standing": "Sophomore or above",
    "states": [
     "IL"
    ],
    "title": "Tax Intern, Summer 2027",
    "topic": "accounting",
-   "url": "https://jobs.rwe.com/RWE/job/Chicago-Tax-Intern%2C-Summer-2027-IL-60654-4704/1460711733/"
+   "url": "https://jobs.rwe.com/RWE/job/Chicago-Tax-Intern%2C-Summer-2027-IL-60654-4704/1460711733/",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -833,6 +804,46 @@
   {
    "abroad": false,
    "also": [],
+   "board": "successfactors/careers.turnerconstruction.com",
+   "company": "Turner Construction",
+   "deadline": "",
+   "fields": [
+    "Accounting",
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T21:20:20Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "successfactors/careers.turnerconstruction.com:1461159900",
+   "kind": "company",
+   "more": "https://careers.turnerconstruction.com/job/Boston-Intern-Operational-Finance-MA-02110/1461159900/",
+   "pay": "$22–26/hr",
+   "places": [
+    "Boston, MA"
+   ],
+   "posted": "2026-12-23",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "suits": true,
+   "title": "Intern - Operational Finance",
+   "topic": "finance",
+   "url": "https://careers.turnerconstruction.com/job/Boston-Intern-Operational-Finance-MA-02110/1461159900/",
+   "work": [
+    "Accounting"
+   ]
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "jobvite/panynj",
    "company": "Port Authority of New York and New Jersey",
    "deadline": "",
@@ -907,6 +918,45 @@
    "topic": "accounting",
    "url": "https://job-boards.greenhouse.io/dataiku/jobs/6304228004",
    "visa": "No visa sponsorship"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "successfactors/careers.amrize.com",
+   "company": "Amrize",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T03:54:27Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "successfactors/careers.amrize.com:1453209500",
+   "kind": "company",
+   "more": "https://careers.amrize.com/Amrize/job/Chicago-Corporate-Financial-Planning-&-Analysis-Intern-%28Summer-2027%29-IL-60606/1453209500/",
+   "pay": "",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-22",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "setting": "On-site",
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "suits": true,
+   "title": "Corporate Financial Planning & Analysis Intern (Summer 2027)",
+   "topic": "finance",
+   "url": "https://careers.amrize.com/Amrize/job/Chicago-Corporate-Financial-Planning-&-Analysis-Intern-%28Summer-2027%29-IL-60606/1453209500/"
   },
   {
    "abroad": false,
@@ -1003,6 +1053,7 @@
    "graduation": "",
    "id": "workday/vrtx.wd501/vertex_careers:REQ-31401-1",
    "kind": "company",
+   "label": "Boston, MA",
    "more": "/job/Boston-MA/Summer-2027-Intern--Revenue-Accounting_REQ-31401-1",
    "pay": "$23–27/hr",
    "places": [
@@ -2148,6 +2199,7 @@
    "seasons": [
     "Summer 2028"
    ],
+   "setting": "3 days in the office",
    "spots": {
     "nyc": [
      "New York City, NY"
@@ -2685,6 +2737,7 @@
    "seasons": [
     "Summer 2027"
    ],
+   "setting": "3 days in the office",
    "spots": {
     "nyc": [
      "New York City, NY"
@@ -2695,7 +2748,8 @@
    ],
    "title": "CFO Advisory Summer 2027 Internship – New York, NY",
    "topic": "accounting",
-   "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10277-CFO-Advisory-Summer-2027-Internship-New-York-NY/en-GB"
+   "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10277-CFO-Advisory-Summer-2027-Internship-New-York-NY/en-GB",
+   "visa": "US citizens and permanent residents only"
   },
   {
    "abroad": false,
@@ -2740,6 +2794,46 @@
    "title": "Accounting Internship - Summer 2027",
    "topic": "accounting",
    "url": "https://transunion.wd5.myworkdayjobs.com/TransUnion/job/Chicago-Illinois/Accounting-Internship---Summer-2027_19043080"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "oracle/eehb.fa.us2.oraclecloud.com/CX_2005",
+   "company": "Rockland Trust",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T03:54:30Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "oracle/eehb.fa.us2.oraclecloud.com/CX_2005:3029",
+   "kind": "company",
+   "more": "3029",
+   "pay": "$17/hr",
+   "places": [
+    "Brockton, MA"
+   ],
+   "posted": "2026-11-16",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Brockton, MA"
+    ]
+   },
+   "standing": "Rising junior or senior",
+   "states": [
+    "MA"
+   ],
+   "suits": true,
+   "title": "Commercial Credit Admin Intern",
+   "topic": "finance",
+   "url": "https://eehb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2005/job/3029",
+   "wide": true
   },
   {
    "abroad": false,
@@ -2827,6 +2921,8 @@
    "company": "Tapestry",
    "deadline": "2027-01-01",
    "fields": [
+    "Tax",
+    "Accounting",
     "Finance"
    ],
    "firstSeen": "2026-12-29T22:49:45Z",
@@ -2835,6 +2931,7 @@
    "graduation": "",
    "id": "workday/tapestry.wd108/Tapestry_Careers:JR20962",
    "kind": "company",
+   "label": "New York, New York, USA (Corporate Headquarters)",
    "more": "/job/New-York-New-York-USA-Corporate-Headquarters/Summer-Finance-Internship_JR20962",
    "pay": "$20/hr",
    "places": [
@@ -2842,9 +2939,11 @@
    ],
    "posted": "2026-11-13",
    "read": true,
+   "says": "2027-01-01",
    "seasons": [
     "Summer 2027"
    ],
+   "setting": "Hybrid",
    "spots": {
     "nyc": [
      "New York City, NY"
@@ -2856,7 +2955,12 @@
    "suits": true,
    "title": "Summer Finance Internship",
    "topic": "finance",
-   "url": "https://tapestry.wd108.myworkdayjobs.com/Tapestry_Careers/job/New-York-New-York-USA-Corporate-Headquarters/Summer-Finance-Internship_JR20962"
+   "url": "https://tapestry.wd108.myworkdayjobs.com/Tapestry_Careers/job/New-York-New-York-USA-Corporate-Headquarters/Summer-Finance-Internship_JR20962",
+   "visa": "No visa sponsorship",
+   "work": [
+    "Tax",
+    "Accounting"
+   ]
   },
   {
    "abroad": false,
@@ -3044,6 +3148,7 @@
    "seasons": [
     "Summer 2027"
    ],
+   "setting": "On-site",
    "spots": {
     "chicago": [
      "Chicago, IL"
@@ -3098,9 +3203,10 @@
   },
   {
    "abroad": false,
+   "agency": "Department of Transportation",
    "also": [],
    "board": "taleo/massanf.taleo.net/ex/101430233",
-   "company": "Commonwealth of Massachusetts",
+   "company": "Commonwealth of Massachusetts, Department of Transportation",
    "deadline": "",
    "fields": [
     "Accounting"
@@ -3204,6 +3310,7 @@
    "seasons": [
     "Summer 2027"
    ],
+   "setting": "3 days in the office",
    "spots": {
     "chicago": [
      "Chicago, IL"
@@ -3219,7 +3326,8 @@
    ],
    "title": "Valuation Advisory Services - VAS Summer 2027 Internship – Chicago, IL, New York, NY & Bethesda, MD",
    "topic": "accounting",
-   "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10214-Valuation-Advisory-Services-VAS-Summer-2027-Internship-Chicago-IL-New-York-NY-Bethesda-MD/en-GB"
+   "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10214-Valuation-Advisory-Services-VAS-Summer-2027-Internship-Chicago-IL-New-York-NY-Bethesda-MD/en-GB",
+   "visa": "US citizens and permanent residents only"
   },
   {
    "abroad": false,
@@ -3247,6 +3355,7 @@
    "seasons": [
     "Summer 2027"
    ],
+   "setting": "3 days in the office",
    "spots": {
     "nyc": [
      "New York City, NY"
@@ -3257,7 +3366,8 @@
    ],
    "title": "Restructuring and Dispute Resolution Advisory Services - RDR Summer 2027 Internship – New York, NY",
    "topic": "accounting",
-   "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10218-Restructuring-and-Dispute-Resolution-Advisory-Services-RDR-Summer-2027-Internship-New-York-NY/en-GB"
+   "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10218-Restructuring-and-Dispute-Resolution-Advisory-Services-RDR-Summer-2027-Internship-New-York-NY/en-GB",
+   "visa": "US citizens and permanent residents only"
   },
   {
    "abroad": false,
@@ -3285,6 +3395,7 @@
    "seasons": [
     "Summer 2027"
    ],
+   "setting": "3 days in the office",
    "spots": {
     "nyc": [
      "New York City, NY"
@@ -3295,7 +3406,8 @@
    ],
    "title": "Transaction Advisory Services - TAS Summer 2027 Internship – New York, NY",
    "topic": "accounting",
-   "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10215-Transaction-Advisory-Services-TAS-Summer-2027-Internship-New-York-NY/en-GB"
+   "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10215-Transaction-Advisory-Services-TAS-Summer-2027-Internship-New-York-NY/en-GB",
+   "visa": "US citizens and permanent residents only"
   },
   {
    "abroad": false,
@@ -3440,6 +3552,46 @@
    "title": "Vialto Private Tax - Winter Intern- Chicago",
    "topic": "accounting",
    "url": "https://careers.vialto.com/vialto-private-tax-winter-intern-chicago/job/REQ908942"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "oracle/eehb.fa.us2.oraclecloud.com/CX_2005",
+   "company": "Rockland Trust",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T03:54:30Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "oracle/eehb.fa.us2.oraclecloud.com/CX_2005:3034",
+   "kind": "company",
+   "more": "3034",
+   "pay": "$17/hr",
+   "places": [
+    "Rockland, MA"
+   ],
+   "posted": "2026-11-02",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Rockland, MA"
+    ]
+   },
+   "standing": "Rising junior or senior",
+   "states": [
+    "MA"
+   ],
+   "suits": true,
+   "title": "Fraud Prevention Intern",
+   "topic": "plain",
+   "url": "https://eehb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2005/job/3034",
+   "wide": true
   },
   {
    "abroad": false,
@@ -5216,7 +5368,8 @@
    "suits": true,
    "title": "Summer 2027 Finance Internship",
    "topic": "finance",
-   "url": "https://jobs.smartrecruiters.com/Wabtec/3743990014653567-summer-2027-finance-internship"
+   "url": "https://jobs.smartrecruiters.com/Wabtec/3743990014653567-summer-2027-finance-internship",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -5253,7 +5406,8 @@
    ],
    "title": "Intern Tax Summer 2028 | Chicago",
    "topic": "accounting",
-   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Summer-2028-Chicago/15248"
+   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Summer-2028-Chicago/15248",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -5290,7 +5444,8 @@
    ],
    "title": "Intern Audit Summer 2028 | Chicago",
    "topic": "accounting",
-   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Summer-2028-Chicago/15247"
+   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Summer-2028-Chicago/15247",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -5327,7 +5482,8 @@
    ],
    "title": "Intern Tax Winter 2028 | Chicago",
    "topic": "accounting",
-   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Winter-2028-Chicago/14824"
+   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Winter-2028-Chicago/14824",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -5364,7 +5520,8 @@
    ],
    "title": "Intern Audit Winter 2028 | Chicago",
    "topic": "accounting",
-   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Winter-2028-Chicago/14823"
+   "url": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Winter-2028-Chicago/14823",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
