@@ -516,120 +516,6 @@
   {
    "abroad": false,
    "also": [],
-   "board": "smartrecruiters/CityOfNewYork",
-   "company": "City of New York",
-   "deadline": "",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-29T21:20:05Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "smartrecruiters/CityOfNewYork:3743990017624191",
-   "kind": "company",
-   "more": "https://jobs.smartrecruiters.com/CityOfNewYork/3743990017624191-tax-audit-intern",
-   "pay": "$17–19.50/hr",
-   "places": [
-    "New York City, NY"
-   ],
-   "posted": "2026-12-25",
-   "read": true,
-   "seasons": [],
-   "spots": {
-    "nyc": [
-     "New York City, NY"
-    ]
-   },
-   "states": [
-    "NY"
-   ],
-   "title": "Tax Audit Intern",
-   "topic": "accounting",
-   "url": "https://jobs.smartrecruiters.com/CityOfNewYork/3743990017624191-tax-audit-intern"
-  },
-  {
-   "abroad": false,
-   "agency": "Department of Finance",
-   "also": [],
-   "board": "jobsnyc/cityjobs.nyc.gov",
-   "company": "City of New York, Department of Finance",
-   "deadline": "2027-01-23",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-30T00:57:02Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "jobsnyc/cityjobs.nyc.gov:50702",
-   "kind": "company",
-   "more": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50702",
-   "pay": "$17–19.50/hr",
-   "places": [
-    "New York City, NY"
-   ],
-   "posted": "2026-12-25",
-   "read": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "spots": {
-    "nyc": [
-     "New York City, NY"
-    ]
-   },
-   "states": [
-    "NY"
-   ],
-   "title": "Tax Audit Intern (job 816593)",
-   "topic": "accounting",
-   "url": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50702"
-  },
-  {
-   "abroad": false,
-   "agency": "Department of Finance",
-   "also": [],
-   "board": "jobsnyc/cityjobs.nyc.gov",
-   "company": "City of New York, Department of Finance",
-   "deadline": "2027-01-23",
-   "fields": [
-    "Tax",
-    "Audit"
-   ],
-   "firstSeen": "2026-12-30T00:57:02Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "jobsnyc/cityjobs.nyc.gov:50674",
-   "kind": "company",
-   "more": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50674",
-   "pay": "$17–19.50/hr",
-   "places": [
-    "New York City, NY"
-   ],
-   "posted": "2026-12-25",
-   "read": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "spots": {
-    "nyc": [
-     "New York City, NY"
-    ]
-   },
-   "states": [
-    "NY"
-   ],
-   "title": "Tax Audit Intern (job 816841)",
-   "topic": "accounting",
-   "url": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50674"
-  },
-  {
-   "abroad": false,
-   "also": [],
    "board": "successfactors/jobs.rwe.com",
    "company": "RWE",
    "deadline": "",
@@ -700,6 +586,84 @@
    "title": "Tax Intern, Summer 2027",
    "topic": "accounting",
    "url": "https://jobs.rwe.com/RWE/job/Chicago-Tax-Intern%2C-Summer-2027-IL-60654-4704/1460711733/"
+  },
+  {
+   "abroad": false,
+   "agency": "Department of Finance",
+   "also": [],
+   "board": "jobsnyc/cityjobs.nyc.gov",
+   "company": "City of New York, Department of Finance",
+   "deadline": "2027-01-23",
+   "fields": [
+    "Tax",
+    "Audit"
+   ],
+   "firstSeen": "2026-12-30T00:57:02Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "jobsnyc/cityjobs.nyc.gov:50702",
+   "kind": "company",
+   "more": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50702",
+   "pay": "$17–19.50/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-24",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Tax Audit Intern (job 816593)",
+   "topic": "accounting",
+   "url": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50702"
+  },
+  {
+   "abroad": false,
+   "agency": "Department of Finance",
+   "also": [],
+   "board": "jobsnyc/cityjobs.nyc.gov",
+   "company": "City of New York, Department of Finance",
+   "deadline": "2027-01-23",
+   "fields": [
+    "Tax",
+    "Audit"
+   ],
+   "firstSeen": "2026-12-30T00:57:02Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "jobsnyc/cityjobs.nyc.gov:50674",
+   "kind": "company",
+   "more": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50674",
+   "pay": "$17–19.50/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-24",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Tax Audit Intern (job 816841)",
+   "topic": "accounting",
+   "url": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50674"
   },
   {
    "abroad": false,
@@ -1558,7 +1522,7 @@
    "posted": "2026-12-13",
    "read": true,
    "seasons": [
-    "2027"
+    "Summer 2027"
    ],
    "spots": {
     "chicago": [
@@ -1919,9 +1883,10 @@
   },
   {
    "abroad": false,
+   "agency": "Taxation & Finance, State",
    "also": [],
    "board": "nystate/statejobs.ny.gov",
-   "company": "New York State",
+   "company": "New York State, Taxation & Finance, State",
    "deadline": "2027-01-06",
    "fields": [
     "Audit"
@@ -2169,43 +2134,6 @@
   },
   {
    "abroad": false,
-   "agency": "Office of Payroll Administration",
-   "also": [],
-   "board": "jobsnyc/cityjobs.nyc.gov",
-   "company": "City of New York, Office of Payroll Administration",
-   "deadline": "2027-01-22",
-   "fields": [
-    "Finance"
-   ],
-   "firstSeen": "2026-12-30T00:57:02Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "jobsnyc/cityjobs.nyc.gov:49525",
-   "kind": "company",
-   "more": "https://cityjobs.nyc.gov/job/payroll-funding-college-aide-in-manhattan-jid-49525",
-   "pay": "$17.50–21.90/hr",
-   "places": [
-    "New York City, NY"
-   ],
-   "posted": "2026-11-24",
-   "read": true,
-   "seasons": [],
-   "spots": {
-    "nyc": [
-     "New York City, NY"
-    ]
-   },
-   "states": [
-    "NY"
-   ],
-   "suits": true,
-   "title": "Payroll Funding College Aide",
-   "topic": "finance",
-   "url": "https://cityjobs.nyc.gov/job/payroll-funding-college-aide-in-manhattan-jid-49525"
-  },
-  {
-   "abroad": false,
    "also": [],
    "board": "lever/harrisonst",
    "company": "Harrison Street",
@@ -2238,6 +2166,43 @@
    "title": "Summer 2027 Accounting Intern",
    "topic": "accounting",
    "url": "https://jobs.lever.co/harrisonst/270f8c23-2116-4be7-87d2-1c5d16be42e7"
+  },
+  {
+   "abroad": false,
+   "agency": "Office of Payroll Administration",
+   "also": [],
+   "board": "jobsnyc/cityjobs.nyc.gov",
+   "company": "City of New York, Office of Payroll Administration",
+   "deadline": "2027-01-22",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T00:57:02Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "jobsnyc/cityjobs.nyc.gov:49525",
+   "kind": "company",
+   "more": "https://cityjobs.nyc.gov/job/payroll-funding-college-aide-in-manhattan-jid-49525",
+   "pay": "$17.50–21.90/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-11-23",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "suits": true,
+   "title": "Payroll Funding College Aide",
+   "topic": "finance",
+   "url": "https://cityjobs.nyc.gov/job/payroll-funding-college-aide-in-manhattan-jid-49525"
   },
   {
    "abroad": false,
@@ -3759,43 +3724,6 @@
   {
    "abroad": false,
    "also": [],
-   "board": "paylocity/9081e476-2050-4074-82a6-a592149019aa",
-   "company": "Construction Management & Builders",
-   "deadline": "",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-29T20:20:56Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "paylocity/9081e476-2050-4074-82a6-a592149019aa:4581028",
-   "kind": "company",
-   "more": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028",
-   "pay": "",
-   "places": [
-    "Beverly, MA"
-   ],
-   "posted": "2026-10-14",
-   "read": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "spots": {
-    "boston": [
-     "Beverly, MA"
-    ]
-   },
-   "states": [
-    "MA"
-   ],
-   "title": "Summer 2027 Accounting Intern",
-   "topic": "accounting",
-   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028"
-  },
-  {
-   "abroad": false,
-   "also": [],
    "areas": [
     "chicago"
    ],
@@ -3898,6 +3826,43 @@
    "title": "2028 Tax Operations and Innovation Intern",
    "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2028-Tax-Operations-and-Innovation-Intern_JR-02308-1"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "paylocity/9081e476-2050-4074-82a6-a592149019aa",
+   "company": "Construction Management & Builders",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-29T20:20:56Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "paylocity/9081e476-2050-4074-82a6-a592149019aa:4581028",
+   "kind": "company",
+   "more": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028",
+   "pay": "",
+   "places": [
+    "Beverly, MA"
+   ],
+   "posted": "2026-10-13",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Beverly, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Summer 2027 Accounting Intern",
+   "topic": "accounting",
+   "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4581028"
   },
   {
    "abroad": false,
