@@ -41,6 +41,47 @@
   {
    "abroad": false,
    "also": [],
+   "board": "adp/21b5e71b-5e64-4d33-b8de-26ea145e664a",
+   "company": "BetaNXT",
+   "deadline": "",
+   "fields": [
+    "Accounting",
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T19:17:07Z",
+   "gpa": "2.5 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "adp/21b5e71b-5e64-4d33-b8de-26ea145e664a:9200864338394_76",
+   "kind": "company",
+   "more": "9200864338394_76",
+   "office": "New York City, NY",
+   "pay": "$25/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-31",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "setting": "3 days in the office",
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "standing": "Rising senior",
+   "states": [
+    "NY"
+   ],
+   "title": "Intern, Finance & Accounting",
+   "topic": "accounting",
+   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=21b5e71b-5e64-4d33-b8de-26ea145e664a&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=627729"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "smartrecruiters/TheNielsenCompany",
    "company": "Nielsen",
    "deadline": "",
