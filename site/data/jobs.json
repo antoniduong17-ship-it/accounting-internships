@@ -1104,9 +1104,11 @@
    "posted": "2026-12-17",
    "read": true,
    "remote": false,
+   "says": "2027-01-15",
    "seasons": [
     "Summer 2027"
    ],
+   "setting": "3 days in the office",
    "spots": {
     "boston": [
      "Boston, MA"
@@ -1117,7 +1119,8 @@
    ],
    "title": "Summer 2027 Intern, Revenue Accounting",
    "topic": "accounting",
-   "url": "https://vrtx.wd501.myworkdayjobs.com/vertex_careers/job/Boston-MA/Summer-2027-Intern--Revenue-Accounting_REQ-31401-1"
+   "url": "https://vrtx.wd501.myworkdayjobs.com/vertex_careers/job/Boston-MA/Summer-2027-Intern--Revenue-Accounting_REQ-31401-1",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -2086,6 +2089,7 @@
    "graduation": "",
    "id": "workday/vrtx.wd501/vertex_careers:REQ-31400-1",
    "kind": "company",
+   "label": "Boston, MA",
    "more": "/job/Boston-MA/Summer-2027-Intern--Tax-Department_REQ-31400-1",
    "pay": "$23–27/hr",
    "places": [
