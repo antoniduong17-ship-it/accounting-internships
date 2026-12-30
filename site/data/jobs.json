@@ -3,6 +3,44 @@
   {
    "abroad": false,
    "also": [],
+   "board": "adp/dccb0898-be57-45d0-9579-90956fca94e4/19000101_000003",
+   "company": "Meaden & Moore",
+   "deadline": "",
+   "fields": [
+    "Accounting",
+    "Advisory"
+   ],
+   "firstSeen": "2026-12-30T19:05:51Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "adp/dccb0898-be57-45d0-9579-90956fca94e4/19000101_000003:9202990170337_57",
+   "kind": "firm",
+   "more": "9202990170337_57",
+   "pay": "$30–32/hr",
+   "places": [
+    "Boston, MA"
+   ],
+   "posted": "2026-12-31",
+   "read": true,
+   "seasons": [
+    "Fall 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Forensic Accounting Intern - Fall 2027",
+   "topic": "accounting",
+   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=dccb0898-be57-45d0-9579-90956fca94e4&ccId=19000101_000003&lang=en_US&locale=en_US&jobId=601456"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "smartrecruiters/TheNielsenCompany",
    "company": "Nielsen",
    "deadline": "",
