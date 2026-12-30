@@ -403,7 +403,7 @@ def dates(told):
     either = WHEN + r"(?:\s*(?:/|\bor\b)\s*" + WHEN + ")?"
     for head, said in told:
         said = re.sub(r"\b(1[0-2]|0?[1-9])/([0-3]?\d)/(?:20)?(\d\d)\b", lambda m: "%s %s, 20%s" % (MONTHS[int(m[1]) - 1], m[2], m[3]), said)
-        said = re.sub(r"^(?:please )?(?:note|read)\b[^:]{0,40}: ", "", said, 1, re.I)
+        said = re.sub(r"^(?:please )?(?:note|read)\b[^:]{0,40}: ", "", said, count=1, flags=re.I)
         asked += [m.lower() for m in re.findall(r"\b(winter|spring|summer|fall) 20\d\d\b", said, re.I)]
         whole = head[-90:] + " | " + said
         if NOT_RUNS.search(said) or NOT_RUNS.search(head[-90:]) and not re.search(r"\bprogram|\bintern", said, re.I) or not RUNS.search(whole):

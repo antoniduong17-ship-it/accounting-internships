@@ -95,7 +95,7 @@ def only_names(title, name):
     own = "(?:corporation|corp|company|inc|llc|group|management)"
     for word in reversed(clean(name).split()):                   # "Graham Capital" is enough of "Graham Capital Management"
         own = "%s(?: %s)?" % (re.escape(word), own)
-    rest = re.sub(r"(?:\b(?:at|with) )?(?<!\w)%s(?!\w)" % own, "", clean(title), 1, re.I)
+    rest = re.sub(r"(?:\b(?:at|with) )?(?<!\w)%s(?!\w)" % own, "", clean(title), count=1, flags=re.I)
     return is_internship(title) and not PLAIN.sub("", GENERAL.sub("", re.sub(r"\b(?:%s)\b" % "|".join(STATES), "", rest)))
 
 
