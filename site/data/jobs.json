@@ -5815,6 +5815,79 @@
    "title": "Tax Intern",
    "topic": "accounting",
    "url": "https://job-boards.greenhouse.io/omccorp/jobs/6015072004"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "applicantpro/oceantomo.isolvedhire.com/1405",
+   "company": "Ocean Tomo",
+   "deadline": "",
+   "fields": [
+    "Advisory"
+   ],
+   "firstSeen": "2026-12-30T10:51:32Z",
+   "gpa": "3.5 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "applicantpro/oceantomo.isolvedhire.com/1405:832360",
+   "kind": "firm",
+   "more": "https://oceantomo.isolvedhire.com/jobs/832360",
+   "pay": "$20–30/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2023-03-09",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "Ocean Tomo Advisory Summer Internship",
+   "topic": "accounting",
+   "url": "https://oceantomo.isolvedhire.com/jobs/832360"
+  },
+  {
+   "abroad": false,
+   "also": [
+    "Chicago, IL"
+   ],
+   "board": "applicantpro/oceantomo.isolvedhire.com/1405",
+   "company": "Ocean Tomo",
+   "deadline": "",
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-30T10:51:32Z",
+   "gpa": "3.5 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "applicantpro/oceantomo.isolvedhire.com/1405:832308",
+   "kind": "firm",
+   "more": "https://oceantomo.isolvedhire.com/jobs/832308",
+   "pay": "$20–30/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2023-03-09",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "suits": true,
+   "title": "Summer Internship",
+   "topic": "plain",
+   "url": "https://oceantomo.isolvedhire.com/jobs/832308"
   }
  ]
 }
