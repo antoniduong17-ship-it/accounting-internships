@@ -94,7 +94,7 @@ const rank = s => { const p = s.split(" "); return Number(p[p.length - 1]) * 10 
 export const seasonsInUse = () => [...new Set([...db.jobs.flatMap(j => j.seasons), ...pick.season.filter(s => s !== NO_SEASON)])].sort((a, b) => rank(a) - rank(b));
 
 // ---------- in what order ----------
-const byNew = (a, b) => postedOn(b).localeCompare(postedOn(a)) || a.company.localeCompare(b.company) || a.title.localeCompare(b.title);
+const byNew = (a, b) => postedOn(b).localeCompare(postedOn(a)) || Boolean(b.posted) - Boolean(a.posted) || a.company.localeCompare(b.company) || a.title.localeCompare(b.title);
 const top = j => (hourly(j) || [0, 0])[1];
 // The order of the areas, with the Boston area before the rest of Massachusetts.
 const firstArea = j => { const a = shownIn(j)[0] || Object.keys(j.near)[0]; return Object.keys(AREAS).indexOf(a) * 2 + (a === "ma" && !(j.spots.boston || []).length ? 1 : 0); };
