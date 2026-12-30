@@ -272,6 +272,48 @@
   {
    "abroad": false,
    "also": [],
+   "board": "workday/haemonetics.wd5/HAE",
+   "company": "Haemonetics",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T20:09:12Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/haemonetics.wd5/HAE:R11356",
+   "kind": "company",
+   "label": "Boston, MA",
+   "more": "/job/Boston-MA/Internship---Treasury---Investor-Relations--Hybrid--Boston-_R11356",
+   "pay": "$21.15–35.95/hr",
+   "places": [
+    "Boston, MA"
+   ],
+   "posted": "2026-12-30",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "setting": "3 days in the office",
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
+   "standing": "Rising senior",
+   "states": [
+    "MA"
+   ],
+   "suits": true,
+   "title": "Internship - Treasury & Investor Relations (Hybrid, Boston)",
+   "topic": "finance",
+   "url": "https://haemonetics.wd5.myworkdayjobs.com/HAE/job/Boston-MA/Internship---Treasury---Investor-Relations--Hybrid--Boston-_R11356",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "smartrecruiters/TheNielsenCompany",
    "company": "Nielsen",
    "deadline": "",
