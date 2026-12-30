@@ -1670,6 +1670,7 @@
    "graduation": "",
    "id": "workday/biibhr.wd3/external:REQ24678",
    "kind": "company",
+   "label": "Cambridge, MA",
    "more": "/job/Cambridge-MA/Intern--Internal-Audit_REQ24678",
    "pay": "$23–29/hr",
    "places": [
@@ -1680,6 +1681,7 @@
    "seasons": [
     "Summer 2027"
    ],
+   "setting": "2–3 days in the office",
    "spots": {
     "boston": [
      "Cambridge, MA"
