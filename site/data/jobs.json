@@ -757,8 +757,11 @@
    ],
    "firstSeen": "2026-12-29T17:11:33Z",
    "gpa": "",
-   "graduates": [],
-   "graduation": "",
+   "graduates": [
+    "2027-01",
+    ""
+   ],
+   "graduation": "2027 or later",
    "id": "workday/motorolasolutions.wd5/Careers:R71708",
    "kind": "company",
    "label": "Chicago, IL",
@@ -783,7 +786,8 @@
    ],
    "title": "Global Sales Operations, Accounting (2027 Internship)",
    "topic": "accounting",
-   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Chicago-IL/Global-Sales-Operations--Accounting--2027-Internship-_R71708"
+   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Chicago-IL/Global-Sales-Operations--Accounting--2027-Internship-_R71708",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -4508,7 +4512,8 @@
    ],
    "title": "2028 Tax Operations and Innovation Intern",
    "topic": "accounting",
-   "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2028-Tax-Operations-and-Innovation-Intern_JR-02308-1"
+   "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2028-Tax-Operations-and-Innovation-Intern_JR-02308-1",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
