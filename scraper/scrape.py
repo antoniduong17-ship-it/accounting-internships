@@ -46,7 +46,7 @@ EMPTY_FOR = timedelta(hours=2)        # an employer's list that suddenly has not
 STALE = timedelta(days=14)            # when an employer's list has been failing for this long, its postings go
 QUICK_MINUTES = 6                     # GitHub stops the whole update after 9
 DETAILS_PER_BOARD = 60
-PARSER = 3                            # raise this when parse.py learns to read more: stored postings nearby are then read again
+PARSER = 4                            # raise this when parse.py learns to read more: stored postings nearby are then read again
 CATCH_UP = 16                         # unread postings to finish before checking more Workday employers
 
 
@@ -179,7 +179,8 @@ def build(raw, board, old):
         job["agency"] = raw["agency"]
     job.update(id="%s:%s" % (board["key"], raw["id"]), company=employer(board, job), kind=board["kind"], url=re.sub(r"^http:", "https:", raw["url"] or ""), board=board["key"])
     set_title(job, title, board["kind"])
-    if not job.get("seasons") or parse.seasons(title):
+    # "2027 Tax Intern" says less than its page, which may say summer. That stays until the title says something new.
+    if not job.get("read") or parse.seasons(title) and parse.seasons(title) != parse.seasons(old["title"]):
         job["seasons"] = parse.seasons(title)
     job.setdefault("firstSeen", stamp(now()))
     for key in ("places", "states"):

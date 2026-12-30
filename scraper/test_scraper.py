@@ -976,6 +976,16 @@ class Updating(unittest.TestCase):
         self.assertEqual(scrape.build(dict(raw, text="Join us."), board, job)["deadline"], "")
         self.assertEqual(scrape.build(dict(raw, deadline="2099-02-01"), board, job)["deadline"], "2099-02-01")
 
+    def test_the_season_a_page_gives_stays_when_the_title_only_has_a_year(self):
+        board, raw = dict(self.BOARD, ats="oracle"), dict(self.raw(title="2027 Corporate Tax Internship", place="Boston, MA"), guess=False)
+        job = scrape.build(raw, board, None)
+        self.assertEqual(job["seasons"], ["2027"])
+        scrape.add_detail(job, {"text": "The internship runs from June to August 2027."}, board)
+        self.assertEqual(job["seasons"], ["Summer 2027"])
+        self.assertEqual(scrape.build(raw, board, job)["seasons"], ["Summer 2027"])
+        for title, want in (("2027 Corporate  Tax Intern", "Summer 2027"), ("2028 Corporate Tax Internship", "2028"), ("Corporate Tax Internship, Fall 2027", "Fall 2027"), ("Corporate Tax Internship", "Summer 2027")):
+            self.assertEqual(scrape.build(dict(raw, title=title), board, job)["seasons"], [want], title)
+
     def test_a_list_that_is_a_day_off_does_not_change_the_date(self):
         board, raw = dict(self.BOARD, ats="paylocity"), dict(self.raw(place="Boston, MA"), posted="2026-10-14")
         job = scrape.build(raw, board, None)
