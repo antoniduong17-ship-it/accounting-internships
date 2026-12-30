@@ -16,8 +16,10 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import quote, unquote, urljoin
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import near
 import parse
@@ -117,12 +119,33 @@ class Robots:
         return max(((size, yes) for size, yes, rule in self.rules if rule.match(path)), default=(0, True))[1]
 
 
+try:
+    NEW_YORK = ZoneInfo("America/New_York")
+except ZoneInfoNotFoundError:         # Windows doesn't come with a list of time zones
+    NEW_YORK = timezone(timedelta(hours=-5))
+
+
+def new_york(value):
+    """New York's time for a stamp such as 2027-01-01T03:00:00-05:00. None for a date on its own,
+    which many systems write as midnight in UTC."""
+    m = re.fullmatch(r"(20\d\d-\d\d-\d\d)[T ](\d\d:\d\d)(?::\d\d(?:\.\d+)?)? ?(Z|UTC|[+-]\d\d:?\d\d)", str(value or "").strip())
+    if not m or m[2] == "00:00" and not re.search(r"[1-9]", m[3]):
+        return None
+    zone = m[3][:3] + ":" + m[3][-2:] if m[3][0] in "+-" else "+00:00"
+    try:
+        return datetime.fromisoformat(m[1] + "T" + m[2] + zone).astimezone(NEW_YORK)
+    except ValueError:                # there is no February 30
+        return None
+
+
 def day(value):
     """YYYY-MM-DD from an ISO string, a timestamp, 'Dec 1, 2026', '1 Dec 2026', '12/1/2026' or '12/01/26'.
     '' when there is no date, or only a stand-in for one, such as 0000-00-00 or 1/1/0001."""
     if isinstance(value, (int, float)):
-        value = time.strftime("%Y-%m-%d", time.gmtime(value / 1000 if value > 10 ** 11 else value))
+        value = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(value / 1000 if value > 10 ** 11 else value))
     value = str(value or "").strip()
+    if re.search(r"(?:Z|UTC|[+-]00:?00)$", value) and new_york(value):
+        value = new_york(value).strftime("%Y-%m-%d")
     value = re.sub(r"^\w{3} (\w{3} \d\d) [\d:]+ \w+ (\d{4})$", r"\1, \2", value)       # "Thu Dec 24 02:00:00 UTC 2026"
     value = re.sub(r"^(\d{4}-\d\d-\d\d).*", r"\1", value, flags=re.S)
     for form in ("%Y-%m-%d", "%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%m/%d/%Y", "%m/%d/%y"):
@@ -134,13 +157,25 @@ def day(value):
     return ""
 
 
+def last_day(closes):
+    """The last day to apply, from the moment a posting closes. One that closes at 3 in the morning closed the evening before."""
+    at = new_york(closes)
+    return (at - timedelta(hours=6)).strftime("%Y-%m-%d") if at else day(closes)
+
+
+def day_before(value):
+    """The last day to apply on Workday, which takes a posting down as its end date begins."""
+    value = day(value)
+    return (date.fromisoformat(value) - timedelta(days=1)).isoformat() if value else ""
+
+
 def days_ago(text):
     """Workday lists say 'Posted 3 Days Ago'; '30+ days' becomes 31 until the posting itself is read."""
     m = re.search(r"(today|yesterday|(\d+)(\+?) days? ago)", str(text or ""), re.I)
     if not m:
         return ""
     days = int(m[2]) + bool(m[3]) if m[2] else int(m[1].lower() == "yesterday")
-    return time.strftime("%Y-%m-%d", time.gmtime(time.time() - days * 86400))
+    return day(time.time() - days * 86400)
 
 
 # ---------- job pages ----------
@@ -180,7 +215,7 @@ def page_facts(page, start=None):
                       else ", ".join(address[k] for k in ("addressLocality", "addressRegion") if isinstance(address.get(k), str)))
         country = address.get("addressCountry") if isinstance(address, dict) else ""
         countries.append(country.get("name") if isinstance(country, dict) else country)
-    return {"title": info.get("title"), "posted": day(info.get("datePosted")), "deadline": day(info.get("validThrough")),
+    return {"title": info.get("title"), "posted": day(info.get("datePosted")), "deadline": last_day(info.get("validThrough")),
             "places": [p for p in places if p], "text": (info.get("description") or page_text(page, start)) + salary(info),
             "abroad": bool(countries) and all(c and not re.match(r"(US|USA|U\.S\..*|United States.*)$", str(c), re.I) for c in countries)}
 
@@ -200,12 +235,12 @@ def squash(text):
 
 
 SHORT = {"Dept": "Department", "Dept.": "Department", "Off": "Office", "Svcs": "Services", "Sys": "System", "Info": "Information", "Admin": "Administration",
-         "Of": "of", "And": "and", "The": "the", "For": "for", "In": "in", "Nyc": "NYC", "Hra": "HRA"}
+         "Of": "of", "And": "and", "The": "the", "For": "for", "In": "in", "On": "on", "Nyc": "NYC", "Hra": "HRA"}
 
 
 def proper(name):
     """'Department of Finance' from 'DEPT OF FINANCE' or 'Finance, Department of'."""
-    name = re.sub(r"^(.+), (.+ (?:of|for)(?: the)?)$", r"\2 \1", name.strip())
+    name = re.sub(r"^(.+), (.+ (?:of|for|on)(?: the)?)( - .+)?$", r"\2 \1\3", name.strip())
     if name.isupper():
         name = re.sub(r"[A-Z]+(?:'[A-Z]+)?\.?", lambda m: SHORT.get(m[0].capitalize(), m[0].capitalize()), name)
     return name[:1].upper() + name[1:]
@@ -374,12 +409,14 @@ def workday(board):
         bits = path.split("/")[2:]
         yield {"id": path.rsplit("_", 1)[-1], "title": title_from_path(path), "url": public + path, "guess": True, "partial": True,
                "places": [place_from_path(bits[0])] if len(bits) > 1 else [], "more": path}
-    board["cut_off"] = len(everything) == SITEMAP_FULL
-    if not board["cut_off"]:
+    board["cut_off"] = len(everything) == SITEMAP_FULL           # and then it has the newest ones
+    board["whole"] = not board["cut_off"]
+    if board["whole"]:
         return
 
     words = "intern" if firm else "accounting intern"
     answer = _workday_search(api + "/jobs", {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": words})
+    board["whole"] = answer is not None
     filters = _workday_filter((answer or {}).get("facets"), firm)
     for page in range(3 if firm else 2):
         if filters:
@@ -405,7 +442,7 @@ def workday_feed(board, path):
     if not more:
         return None
     country = (more.get("country") or {}).get("descriptor") or ""
-    return {"title": more.get("title"), "posted": day(more.get("startDate")), "deadline": day(more.get("endDate")),
+    return {"title": more.get("title"), "posted": day(more.get("startDate")), "deadline": day_before(more.get("endDate")),
             "text": more.get("jobDescription"), "abroad": bool(country) and "United States" not in country,
             "places": [more.get("location")] + (more.get("additionalLocations") or [])}
 
@@ -426,7 +463,7 @@ def workday_detail(board, path):
     spot = info.get("jobLocation") or {}
     address = (spot[0] if isinstance(spot, list) and spot else spot or {}).get("address") or {}
     country = str(address.get("addressCountry") or "")
-    return {"title": info.get("title"), "posted": day(info.get("datePosted")), "deadline": day(info.get("validThrough")),
+    return {"title": info.get("title"), "posted": day(info.get("datePosted")), "deadline": day_before(info.get("validThrough")),
             "text": info.get("description"), "abroad": bool(country) and "united states" not in country.lower() and country != "US",
             "places": [address.get("addressLocality")], "one_place": True}
 
@@ -464,9 +501,9 @@ def oracle_detail(board, job_id):
     if not items:
         raise Gone("No longer listed")
     j = items[0]
-    text = " ".join(str(j.get(k) or "") for k in ("ExternalDescriptionStr", "ExternalResponsibilitiesStr", "ExternalQualificationsStr", "CorporateDescriptionStr"))
+    text = " ".join(str(j.get(k) or "") for k in ("ExternalDescriptionStr", "ExternalResponsibilitiesStr", "ExternalQualificationsStr", "CorporateDescriptionStr", "OrganizationDescriptionStr"))
     extra = " ".join("%s: %s" % (f.get("Prompt"), f.get("Value")) for f in j.get("requisitionFlexFields") or [])
-    return {"deadline": day(j.get("ExternalPostedEndDate")), "text": text + " " + extra}
+    return {"deadline": last_day(j.get("ExternalPostedEndDate")), "text": text + " " + extra}
 
 
 # ---------- systems with a public list ----------
@@ -475,14 +512,14 @@ def greenhouse(board):
     for j in fetch("https://boards-api.greenhouse.io/v1/boards/%s/jobs" % quote(board["board"])).get("jobs", []):
         yield {"id": str(j["id"]), "title": j.get("title"), "url": j.get("absolute_url"), "more": str(j["id"]),
                "places": re.split(r"\s*;\s*|\s+\|\s+|\s+or\s+", (j.get("location") or {}).get("name") or ""),
-               "posted": day(j.get("first_published") or j.get("updated_at")), "deadline": day(j.get("application_deadline"))}
+               "posted": day(j.get("first_published") or j.get("updated_at")), "deadline": last_day(j.get("application_deadline"))}
 
 
 def greenhouse_detail(board, job_id):
     j = fetch("https://boards-api.greenhouse.io/v1/boards/%s/jobs/%s?pay_transparency=true" % (quote(board["board"]), job_id))
     pay = " ".join("$%.2f - $%.2f." % (r["min_cents"] / 100, r["max_cents"] / 100) for r in j.get("pay_input_ranges") or []
                    if r.get("currency_type") == "USD" and r.get("min_cents") and r.get("max_cents"))
-    return {"deadline": day(j.get("application_deadline")), "text": "%s %s" % (pay, html.unescape(j.get("content") or ""))}
+    return {"deadline": last_day(j.get("application_deadline")), "text": "%s %s" % (pay, html.unescape(j.get("content") or ""))}
 
 
 def lever(board):
@@ -491,8 +528,9 @@ def lever(board):
         text = " ".join([j.get("descriptionPlain") or "", j.get("additionalPlain") or ""]
                         + [x.get("content") or "" for x in j.get("lists") or []])
         r = j.get("salaryRange") or {}
-        if r.get("min") and "hour" in str(r.get("interval")):
-            text = "$%s - $%s per hour. " % (r["min"], r.get("max") or r["min"]) + text
+        unit = re.search(r"hour|week|month|year", str(r.get("interval")))          # "per-week-salary"
+        if r.get("min") and unit:
+            text = "$%s - $%s per %s. " % (r["min"], r.get("max") or r["min"], unit[0]) + text
         yield {"id": j["id"], "title": j.get("text"), "url": j.get("hostedUrl"),
                "places": c.get("allLocations") or [c.get("location")], "posted": day(j.get("createdAt")), "text": text,
                "abroad": (j.get("country") or "US") != "US"}
@@ -504,6 +542,19 @@ def ashby(board):
                "places": [j.get("location")] + [s.get("location") for s in j.get("secondaryLocations") or []],
                "posted": day(j.get("publishedAt")),
                "text": "%s %s" % ((j.get("compensation") or {}).get("compensationTierSummary") or "", j.get("descriptionPlain") or "")}
+
+
+def gem(board):
+    """The API that Gem offers for showing an employer's jobs elsewhere. It gives a town without its
+    state, as in "Quincy, United States", but the office's own name often says which one it is."""
+    for j in fetch("https://api.gem.com/job_board/v0/%s/job_posts/" % quote(board["board"])):
+        spots = []
+        for office in j.get("offices") or [j]:
+            town, _, country = ((office.get("location") or {}).get("name") or "").rpartition(", ")
+            state = parse.place(office.get("name") or "")[1] if country == "United States" else ""
+            spots.append(", ".join(x for x in (town, country if state in ("", "XX") else state) if x))
+        yield {"id": j["id"], "title": j.get("title"), "url": j.get("absolute_url"), "places": spots,
+               "posted": day(j.get("first_published_at")), "text": j.get("content")}
 
 
 def workable(board):
@@ -541,7 +592,7 @@ def recruitee(board):
     for j in fetch("https://%s.recruitee.com/api/offers/" % board["board"]).get("offers") or []:
         spots = j.get("locations") or []
         yield {"id": str(j["id"]), "title": j.get("title"), "url": j.get("careers_url"),
-               "posted": day(j.get("published_at")), "deadline": day(j.get("close_at")),
+               "posted": day(j.get("published_at")), "deadline": last_day(j.get("close_at")),
                "places": ["Remote"] if j.get("remote") else ["%s, %s" % (p.get("city"), p.get("state_code")) for p in spots],
                "text": "%s %s" % (j.get("description") or "", j.get("requirements") or ""),
                "abroad": bool(spots) and all(p.get("country_code") != "US" for p in spots)}
@@ -550,9 +601,9 @@ def recruitee(board):
 def pinpoint(board):
     for j in fetch("https://%s.pinpointhq.com/postings.json" % board["board"]).get("data") or []:
         spot = j.get("location") or {}
-        yield {"id": str(j["id"]), "title": j.get("title"), "url": j.get("url"), "deadline": day(j.get("deadline_at")),
+        yield {"id": str(j["id"]), "title": j.get("title"), "url": j.get("url"), "deadline": last_day(j.get("deadline_at")),
                "places": ["%s, %s" % (spot.get("city"), spot.get("province"))],
-               "text": " ".join(str(j.get(k) or "") for k in ("compensation", "description", "key_responsibilities", "skills_knowledge_expertise"))}
+               "pay": j.get("compensation"), "text": " ".join(str(j.get(k) or "") for k in ("description", "key_responsibilities", "skills_knowledge_expertise"))}
 
 
 def breezy(board):
@@ -564,7 +615,8 @@ def breezy(board):
 
 
 def clearcompany(board):
-    """board is the id in the address of the firm's feed."""
+    """board is the id in the address of the firm's feed. https://apply.clearcompany.com/NAME and
+    https://NAME.hrmdirect.com/employment/job-openings.php have it in their source, as data-site-id."""
     for j in fetch("https://careers-api.clearcompany.com/v1/" + board["board"]).get("results") or []:
         spots = j.get("locations") or []
         yield {"id": j["id"], "title": j.get("positionTitle"), "url": re.sub(r"/apply$", "", j.get("applyLink") or ""), "text": j.get("description"),
@@ -573,11 +625,15 @@ def clearcompany(board):
 
 
 def teamtailor(board):
+    """An office may be called "Pittsburgh, PA", "Remote USA" or just "The Aviary". Then its town says more."""
+    def spot(office):
+        name, town = (html.unescape((re.search(r"<tt:%s>(.*?)</tt:%s>" % (tag, tag), office, re.S) or ["", ""])[1]) for tag in ("name", "city"))
+        return name if parse.place(name)[1] or parse.REMOTE.search(name) else town or name
     for item in re.findall(r"<item>.*?</item>", fetch("https://%s/jobs.rss" % board["board"], raw=True), re.S):
         fact = {k: html.unescape(v) for k, v in re.findall(r"<(title|link|guid|pubDate|description)>(.*?)</\1>", item, re.S)}
         yield {"id": fact["guid"], "title": fact["title"], "url": fact["link"], "text": fact.get("description"),
                "posted": parsedate_to_datetime(fact["pubDate"]).date().isoformat(),
-               "places": re.findall(r"<tt:name>(.*?)</tt:name>", item), "abroad": "<tt:country>" in item and "United States</tt:country>" not in item}
+               "places": [spot(office) for office in re.findall(r"<tt:location>.*?</tt:location>", item, re.S)], "abroad": "<tt:country>" in item and "United States</tt:country>" not in item}
 
 
 def paylocity(board):
@@ -591,6 +647,13 @@ def paylocity(board):
         url = "https://recruiting.paylocity.com/Recruiting/Jobs/Details/%s" % j["JobId"]
         yield {"id": str(j["JobId"]), "title": j.get("JobTitle"), "url": url, "more": url, "posted": day(j.get("PublishedDate")),
                "places": ["Remote"] if j.get("IsRemote") else [town], "abroad": (spot.get("Country") or "USA") != "USA"}
+
+
+def paylocity_detail(board, url):
+    """The page shows the pay in a block of its own, which the standard facts leave out."""
+    page = fetch(url, raw=True)
+    pay = re.search(r">\s*Salary Description\s*</div>\s*<div[^>]*>(.*?)</div>", page, re.S)
+    return dict(page_facts(page), pay=squash(pay[1]) if pay else "")
 
 
 def adp(board):
@@ -621,6 +684,61 @@ def adp_detail(board, item):
 
 
 ADP = "https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions"
+
+
+def myjobs(board):
+    """ADP's other kind of careers site. board is the employer's name in its address, https://myjobs.adp.com/NAME."""
+    for skip in range(0, 1000, 100):
+        got = _myjobs(board, "apply-custom-filters?$select=reqId,publishedJobTitle,jobTitle,postingDate,requisitionLocations&$top=100&$skip=%d" % skip)
+        for j in got.get("jobRequisitions") or []:
+            spots = [spot.get("address") or {} for spot in j.get("requisitionLocations") or []]
+            yield {"id": str(j["reqId"]), "title": j.get("publishedJobTitle") or j.get("jobTitle"), "posted": day(j.get("postingDate")), "more": str(j["reqId"]),
+                   "url": "https://myjobs.adp.com/%s/cx/job-details?reqId=%s" % (board["board"], j["reqId"]),
+                   "places": [", ".join(x for x in (a.get("cityName"), (a.get("countrySubdivisionLevel1") or {}).get("codeValue")) if x) for a in spots],
+                   "abroad": bool(spots) and all((a.get("country") or {}).get("codeValue", "USA") != "USA" for a in spots)}
+        if skip + 100 >= (got.get("count") or 0):
+            break
+
+
+def myjobs_detail(board, job_id):
+    j = (_myjobs(board, job_id).get("jobRequisitions") or [{}])[0]
+    if not j:
+        raise NothingShown("No longer listed")
+    return {"posted": day(j.get("postingDate")), "text": "%s %s" % (j.get("jobDescription") or "", j.get("jobQualifications") or "")}
+
+
+def _myjobs(board, path):
+    """The site gives every visitor a token, and its list of openings asks for it."""
+    if "token" not in board:
+        board["token"] = fetch("https://myjobs.adp.com/public/staffing/v1/career-site/" + board["board"])["myJobsToken"]
+    return fetch("https://my.adp.com/myadp_prefix/mycareer/public/staffing/v1/job-requisitions/" + path, headers={"myJobsToken": board["token"]})
+
+
+def cornerstone(board):
+    """board is NAME/SITE, from https://NAME.csod.com/ux/ats/careersite/SITE/home. That page gives every visitor a
+    token for its list. The search is loose, so this also asks for co-ops."""
+    name, site = board["board"].split("/")
+    root, seen = "https://%s.csod.com/ux/ats/careersite/%s/home" % (name, site), set()
+    page = fetch("%s?c=%s" % (root, name), raw=True)
+    found = re.search(r"csod\.context=(?=\{)", page)
+    if not found:
+        raise RuntimeError("The board's page has changed")
+    context = json.JSONDecoder().raw_decode(page, found.end())[0]
+    for words in ("intern", "co-op"):
+        for number in range(1, 6):
+            got = fetch(context["endpoints"]["cloud"] + "rec-job-search/external/jobs", headers={"Authorization": "Bearer " + context["token"]}, body={
+                "careerSiteId": int(site), "careerSitePageId": int(site), "cultureId": context["cultureID"], "cultureName": context["cultureName"],
+                "searchText": words, "pageNumber": number, "pageSize": 100})["data"]
+            for j in got.get("requisitions") or []:
+                if j["requisitionId"] not in seen:
+                    seen.add(j["requisitionId"])
+                    spots = j.get("locations") or []
+                    yield {"id": str(j["requisitionId"]), "title": j.get("displayJobTitle"), "url": "%s/requisition/%s?c=%s" % (root, j["requisitionId"], name),
+                           "posted": day(j.get("postingEffectiveDate")), "deadline": day(j.get("postingExpirationDate")), "text": j.get("externalDescription"),
+                           "places": [", ".join(x for x in (p.get("city"), p.get("state")) if x) for p in spots],
+                           "abroad": bool(spots) and all((p.get("country") or "US") != "US" for p in spots)}
+            if number * 100 >= (got.get("totalCount") or 0):
+                break
 
 
 # ---------- systems whose lists are ordinary web pages ----------
@@ -667,7 +785,8 @@ def facts_detail(board, url):
     fact, title = dict(found), re.search(r'<(h1|span)\b[^>]*itemprop="title"[^>]*>(.*?)</\1>', page, re.S)
     towns, states = ([html.unescape(v) for k, v in found if k == name] for name in ("addressLocality", "addressRegion"))
     pay = "$%s - $%s per %s. " % (fact["minValue"], fact.get("maxValue") or fact["minValue"], fact.get("unitText", "").lower()) if fact.get("minValue") else ""
-    return {"title": squash(title[2]) if title else "", "posted": day(fact.get("datePosted")), "places": ["%s, %s" % p for p in zip(towns, states)],
+    shown = re.search(r">\s*Posting (?:Start )?Date:(?:\s|&nbsp;|<[^>]*>)*(\d+/\d+/\d+)", page)
+    return {"title": squash(title[2]) if title else "", "posted": day(fact.get("datePosted") or shown and shown[1]), "places": ["%s, %s" % p for p in zip(towns, states)],
             "abroad": fact.get("addressCountry", "US") not in ("US", "United States"), "text": pay + page_text(page, 'itemprop="description"')}
 
 
@@ -724,6 +843,34 @@ def jobvite_detail(board, url):
     return page_detail(board, url, 'class="jv-job-detail-description"')
 
 
+def trinet(board):
+    """board is the number and name in the address, such as 27328-retrofete-inc. The list may call an
+    office "NYC Corporate"; the posting's own page has the town."""
+    page = fetch("https://app.trinethire.com/companies/%s/jobs" % board["board"], raw=True)
+    if "job-list" not in page:                # it says "no openings available" in there when there are none
+        raise RuntimeError("The board's page has changed")
+    for link, title, spot in re.findall(r'<tr class="job".*?<a[^>]* href="([^"]+)"[^>]*>(.*?)</a>.*?<td class="location">(.*?)</td>', page, re.S):
+        url = "https://app.trinethire.com" + link
+        yield {"id": link.rsplit("/", 1)[-1].split("-")[0], "title": squash(title), "url": url, "more": url, "places": [squash(spot)]}
+
+
+def trinet_detail(board, url):
+    page = fetch(url, raw=True)
+    spot = re.search(r'class="map-pin-icon"></span>(.*?)</li>', page, re.S)
+    return {"places": [squash(spot[1])] if spot else [], "text": page_text(page, 'class="job-descr')}
+
+
+def zoho(board):
+    """board is the address of the list, such as NAME.zohorecruit.com/jobs/Careers. The page carries all of it as data."""
+    found = re.search(r'<input type="hidden" value="([^"]*)" id="jobs">', fetch("https://" + board["board"], raw=True))
+    if not found:
+        raise RuntimeError("The board's page has changed")
+    for j in json.loads(html.unescape(found[1])):
+        yield {"id": j["id"], "title": j.get("Posting_Title") or j.get("Job_Opening_Name"), "url": "https://%s/%s" % (board["board"], j["id"]),
+               "places": ["Remote"] if j.get("Remote_Job") else [", ".join(x for x in (j.get("City"), j.get("State")) if x)],
+               "posted": day(j.get("Date_Opened")), "text": j.get("Job_Description"), "abroad": (j.get("Country") or "United States") != "United States"}
+
+
 def eightfold(board):
     """board: HOST/DOMAIN/KIND. A site has one of two kinds of search, "apply" or "pcsx"; the other answers 403."""
     host, domain, kind = board["board"].split("/")
@@ -769,9 +916,24 @@ def neogov_detail(board, url):
 
 
 def applicantpro(board):
-    """board: NAME/ID, where ID is the "domain_id" in the source of https://NAME.applicantpro.com/jobs/."""
-    for job in fetch("https://%s.applicantpro.com/core/jobs/%s?getParams=%%7B%%7D" % tuple(board["board"].split("/")))["data"]["jobs"]:
+    """board: NAME/ID, where ID is the "domain_id" in the source of https://NAME.applicantpro.com/jobs/.
+    isolved Hire is the same system, so there it is NAME.isolvedhire.com/ID."""
+    name, number = board["board"].split("/")
+    for job in fetch("https://%s/core/jobs/%s?getParams=%%7B%%7D" % (name if "." in name else name + ".applicantpro.com", number))["data"]["jobs"]:
         yield {"id": str(job["id"]), "title": job["title"], "url": job["jobUrl"], "more": job["jobUrl"], "places": [job.get("jobLocation") or ""]}
+
+
+def applicantpro_detail(board, url):
+    """The page of a job that the employer keeps off Indeed has no text in it, so this asks for what its script asks for."""
+    page = fetch(url, raw=True)
+    if job_posting(page):
+        return page_facts(page)
+    job = fetch(url.replace("/jobs/", "/core/jobs/%s/" % board["board"].split("/")[1]) + "/job-details")["data"]
+    pay = re.search(r'"mdiDollar":"(\d[^"]* per hour)"', page)
+    pay = "$" + pay[1] if pay else job.get("payDetails")
+    starts, ends = (day((job.get(k) or "").replace("-", " ")) for k in ("startDateRef", "endDateRef"))
+    return {"posted": starts, "deadline": "" if job.get("untilFilled") else ends, "places": [],
+            "text": (job.get("description") or "") + (" Pay: " + pay if pay else "")}
 
 
 BOROUGHS = {"New York": "New York City", "Kings": "Brooklyn", "Queens": "Queens", "Bronx": "Bronx", "Richmond": "Staten Island"}
@@ -786,6 +948,7 @@ def nystate(board):
         cells = [squash(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
         if len(cells) == 7:
             number, title, _, posted, closes, agency, county = cells
+            agency = re.sub(r", (?:State|NYS)$", "", agency).replace("Taxation & Finance", "Taxation and Finance, Department of")
             url = "https://%s/public/vacancyDetailsView.cfm?id=%s" % (board["board"], number)
             yield {"id": number, "title": title, "url": url, "more": url, "posted": day(posted), "deadline": day(closes),
                    "agency": proper(agency), "places": ["%s, NY" % BOROUGHS.get(county, county + " County")]}
@@ -816,7 +979,9 @@ def jobsnyc_detail(board, url):
     # Two vacancies can have the same title. The job number, which the city asks for, tells them apart.
     number = fact(r"Job ID (\d+)") if url in board.get("twins", ()) else ""
     return {"title": info["title"] + (" (job %s)" % number if number else ""), "agency": proper(fact(r"Agency: (.+?) Posted on ")),
-            "posted": day(fact(r"Posted on (\d+/\d+/\d{4})")), "deadline": fact(r"Posted until (\d{4}-\d\d-\d\d)"), "text": text[max(0, text.find("Salary range:")):]}
+            "posted": day(fact(r"Posted on (\d+/\d+/\d{4})")), "deadline": fact(r"Posted until (\d{4}-\d\d-\d\d)"),
+            # What follows the description is the city's filing: "Category: Finance, Accounting, & Procurement".
+            "text": text[max(0, text.find("Salary range:")):].split(" Apply Save Job ID ")[0]}
 
 
 def usajobs(board):
@@ -900,7 +1065,7 @@ def kpmg_detail(board, url):
     """The page's own data names one office and leaves out the graduation dates; the list and the page's text have both."""
     page = fetch(url, raw=True)
     info = job_posting(page)
-    return {"title": info.get("title"), "posted": day(info.get("datePosted")), "deadline": day(info.get("validThrough")), "text": page_text(page)}
+    return {"title": info.get("title"), "posted": day(info.get("datePosted")), "deadline": last_day(info.get("validThrough")), "text": page_text(page)}
 
 
 def avature(board):
@@ -930,7 +1095,7 @@ def avature_detail(board, url):
     offices = re.search(r"Same job available in \d+ locations(.{0,6000})", text)
     posted = re.search(r"Date Published (?:\w+day, )?(\w+ \d+, 20\d\d)", text)
     pay = re.search(r"Minimum Salary \(USD\) \$ ?([\d.]+) .{0,30}Maximum Salary \(USD\) \$ ?([\d.]+)", text)
-    return {"posted": day(info.get("datePosted") or posted and posted[1]), "deadline": day(info.get("validThrough")),
+    return {"posted": day(info.get("datePosted") or posted and posted[1]), "deadline": last_day(info.get("validThrough")),
             "text": ("$%s - $%s per hour. " % pay.groups() if pay else "") + text,
             "places": re.findall(r"([A-Z][\w.' -]*?, [A-Z][A-Za-z ]+?), United States", offices[1]) if offices else []}
 
@@ -941,9 +1106,10 @@ def talnet(board):
         head, _, facts = entry.partition("<content")
         facts = {k.strip(): v for k, v in (line.split(":", 1) for line in squash(re.sub(r"<br/>", "|", facts.partition(">")[2])).split("|") if ":" in line)}
         link = html.unescape(re.search(r"<id>(.*?)</id>", head, re.S)[1])
+        closes = facts.get("Opportunity Closing Date", "")                     # "1 Mar 2027 11:55 PM EST"
         yield {"id": facts["ID"], "title": squash(re.search(r"<title>(.*?)</title>", head, re.S)[1]), "url": link, "more": link,
                "places": facts.get("Location", "").split(","), "posted": day((re.search(r"<published>(.*?)<", head) or ("", ""))[1]),
-               "deadline": day(" ".join(facts.get("Opportunity Closing Date", "").split()[:3]))}
+               "deadline": (day_before if " 12:00 AM" in closes else day)(" ".join(closes.split()[:3]))}
 
 
 def talnet_detail(board, url):
@@ -980,12 +1146,18 @@ def taleo(board):
 
 def taleo_detail(board, url):
     """The page keeps the posting in a script, as a list of encoded pieces."""
-    facts = re.search(r"'descRequisition', \[(.*?)\]\);", fetch(url, raw=True), re.S)
+    page = fetch(url, raw=True)
+    facts = re.search(r"'descRequisition', \[(.*?)\]\);", page, re.S)
     if not facts:
         raise NothingShown("No longer posted")
     pieces = re.findall(r"'((?:[^'\\]|\\.)*)'", facts[1])
     pay = re.search(r"'([\d.]+)','([\d.]+)','Hourly'", facts[1])
-    return {"text": ("$%s - $%s per hour. " % pay.groups() if pay else "")
+    names = re.findall(r"'reqlistitem\.(\w+)'", (re.search(r"\b_hlid: ?\[(.*?)\]", page) or ("", ""))[1])      # what each piece is
+    known = {name: unquote(piece) for name, piece in zip(names, pieces)}
+    agency = known.get("organization", "") if ">Agency</span>" in page else ""
+    return {"agency": re.sub("^%s " % re.escape(board["name"].split()[-1]), "", agency),        # not "Massachusetts, Massachusetts"
+            "posted": day(", ".join(known.get("postingdate", "").split(", ")[:2])),             # "Nov 10, 2026, 12:30:52 PM"
+            "text": ("$%s - $%s per hour. " % pay.groups() if pay else "")
                     + " ".join(dict.fromkeys(unquote(p[3:].replace("\\'", "'")) for p in pieces if p.startswith("!*!")))}
 
 
@@ -1066,7 +1238,8 @@ def sitemap_detail(board, url):
         detail = shown_facts(page, url)
     if len(offices) > 1:
         detail.update(places=offices, abroad=False)           # the standard facts may name only the first
-    ends = day(job.get("postingEndDate") or job.get("endDate"))
+    detail["posted"] = day(job.get("postedDate")) or detail["posted"]                 # the standard facts may have a later one
+    ends = (day_before if ".myworkday" in str(job.get("applyUrl")) else last_day)(job.get("postingEndDate") or job.get("endDate"))
     if ends and not detail.get("deadline") and not parse.deadline(parse.clean(detail["text"])):
         detail["deadline"] = ends
     if not board.get("dates", True):        # this site fills in the same dates on every page
@@ -1133,8 +1306,10 @@ def page(board):
     home = "https://" + board["board"]
     if not allowed(home):
         raise RuntimeError("The site's robots.txt no longer allows reading this page")
-    seen = set()
+    seen, season = set(), []
     for text, link in lines_of(fetch(home, raw=True)):
+        if not link and len(text) < 60 and re.search(parse.SEASON, text, re.I):
+            season = parse.seasons(text)                      # "Summer 2027 Internships", above the links to them
         if len(text) > 90 or re.search(r"[.!?:](?:\s|$)", text) or text in seen or text in board.get("skip", ()):
             continue
         dated = re.search(r"\b20\d\d\b(?!-\d)", text)
@@ -1142,7 +1317,8 @@ def page(board):
             seen.add(text)
             url = urljoin(home, link)
             own = link and url.startswith("https://") and not url.startswith(home + "#")
-            yield {"id": re.sub(r"\W+", "-", text.lower()).strip("-"), "title": text, "url": url if own else home, "more": url if own else home, "places": board["places"]}
+            yield {"id": re.sub(r"\W+", "-", text.lower()).strip("-"), "title": text, "url": url if own else home, "more": url if own else home, "places": board["places"],
+                   "season": season[0] if len(season) == 1 and parse.seasons(text) == season[0].split()[1:] else ""}
 
 
 def own_page_detail(board, url):
@@ -1151,12 +1327,12 @@ def own_page_detail(board, url):
     return page_detail(board, url) if allowed(url) else None
 
 
-READERS = {f.__name__: f for f in (workday, oracle, greenhouse, lever, ashby, smartrecruiters, successfactors, workable, bamboohr, recruitee, pinpoint, breezy,
-                                   clearcompany, teamtailor, paylocity, adp, jazzhr, jobvite, eightfold, neogov, applicantpro, nystate, jobsnyc, usajobs,
-                                   jobquery, kpmg, avature, talnet, taleo, radancy, sitemap, page)}
+READERS = {f.__name__: f for f in (workday, oracle, greenhouse, lever, ashby, gem, smartrecruiters, successfactors, workable, bamboohr, recruitee, pinpoint, breezy,
+                                   clearcompany, teamtailor, paylocity, adp, myjobs, cornerstone, jazzhr, jobvite, trinet, zoho, eightfold, neogov, applicantpro,
+                                   nystate, jobsnyc, usajobs, jobquery, kpmg, avature, talnet, taleo, radancy, sitemap, page)}
 DETAILS = {"workday": workday_detail, "oracle": oracle_detail, "greenhouse": greenhouse_detail, "smartrecruiters": facts_detail, "successfactors": facts_detail,
-           "workable": workable_detail, "bamboohr": bamboohr_detail, "adp": adp_detail, "breezy": page_detail,
-           "paylocity": page_detail, "jazzhr": jazzhr_detail, "jobvite": jobvite_detail, "eightfold": eightfold_detail, "neogov": neogov_detail,
-           "applicantpro": page_detail, "nystate": page_detail, "jobsnyc": jobsnyc_detail, "usajobs": usajobs_detail,
+           "workable": workable_detail, "bamboohr": bamboohr_detail, "adp": adp_detail, "myjobs": myjobs_detail, "breezy": page_detail, "trinet": trinet_detail,
+           "paylocity": paylocity_detail, "jazzhr": jazzhr_detail, "jobvite": jobvite_detail, "eightfold": eightfold_detail, "neogov": neogov_detail,
+           "applicantpro": applicantpro_detail, "nystate": page_detail, "jobsnyc": jobsnyc_detail, "usajobs": usajobs_detail,
            "jobquery": jobquery_detail, "kpmg": kpmg_detail, "avature": avature_detail, "sitemap": sitemap_detail,
            "talnet": talnet_detail, "taleo": taleo_detail, "radancy": page_detail, "page": own_page_detail}

@@ -35,7 +35,7 @@ STATE = os.path.join(HERE, "state")
 
 BOARD_AGAIN = timedelta(minutes=50)   # employers with nothing nearby, or on Workday, are checked about once an hour
 OWN_SITES = ("kpmg", "avature", "talnet", "taleo", "radancy", "smartrecruiters", "successfactors", "eightfold", "nystate", "jobsnyc",
-             "usajobs", "jobquery", "sitemap")      # and so are employers' own websites
+             "usajobs", "jobquery", "sitemap", "cornerstone", "myjobs", "zoho")      # and so are employers' own websites
 SMALL_AGAIN = timedelta(hours=3)      # small firms' own pages are left alone for longer
 DETAIL_AGAIN = timedelta(days=3)      # how often to re-read a posting for changes
 ELSEWHERE_AGAIN = timedelta(days=14)  # the same, for one outside the site's areas
@@ -44,9 +44,10 @@ MISSING_AGAIN = timedelta(hours=6)    # the same, for one that a cut-off list no
 FAILED_AGAIN = timedelta(hours=6)     # the same, for one whose page couldn't be read
 EMPTY_FOR = timedelta(hours=2)        # an employer's list that suddenly has nothing at all is only believed after this long
 STALE = timedelta(days=14)            # when an employer's list has been failing for this long, its postings go
+BACK_WITHIN = timedelta(days=7)       # a posting that is gone for less than this isn't new when it returns
 QUICK_MINUTES = 6                     # GitHub stops the whole update after 9
 DETAILS_PER_BOARD = 60
-PARSER = 4                            # raise this when parse.py learns to read more: stored postings nearby are then read again
+PARSER = 5                            # raise this when parse.py learns to read more: stored postings nearby are then read again
 CATCH_UP = 16                         # unread postings to finish before checking more Workday employers
 
 
@@ -97,6 +98,10 @@ def set_places(job, places, cities=None):
     found = [f for f in found if f[0]]
     if not found:
         return
+    # "This position is based out of our New Jersey office" is truer than the head office that the job system gives.
+    stated = parse.place(job.get("office"))
+    if stated[1] and stated[1] not in {f[1] for f in found} and len({f[0] for f in found}) == 1 and found[0][1]:
+        found = [stated]
     home = [f for f in found if f[1] != "XX"]
     names = dict.fromkeys(near.settle(f[0]) for f in home)
     job["abroad"] = not home
@@ -125,9 +130,7 @@ def settled(job):
     remembered. 'unsure' waits for a better look, because a list may say just
     "Subang" or "3 Locations", and a job page may name only the main office."""
     nearby, vague = near.spots(job["places"]), job["places"] == ["United States"]
-    if job["topic"] in ("finance", "plain"):
-        if job.get("suits") and (nearby or vague):
-            return "near" if nearby else "unsure"
+    if job["topic"] in ("finance", "plain") and not job.get("suits"):
         return "elsewhere" if "suits" in job or (job["places"] and not nearby and not vague) else "unsure"
     if not job["topic"]:
         return "elsewhere"
@@ -142,31 +145,54 @@ def employer(board, job):
 
 
 def set_title(job, title, kind):
-    job.update(title=title, fields=parse.fields(title), topic=parse.topic(title, kind))
+    fields = parse.fields(title, kind, job.get("work", ()), job.get("wide"))
+    if fields == ["Audit"] and "Taxation" in job.get("agency", ""):
+        fields = ["Tax", "Audit"]                          # New York State's tax auditors
+    job.update(title=title, fields=fields, topic=parse.topic(title, kind, job.get("wide")))
+    keep(job, "short", parse.is_short(title))
 
 
 def set_deadline(job, value):
-    """Keep real closing dates only. Many boards fill in 'one year from now', or the year 1."""
+    """Keep real closing dates only. Many boards fill in 'one year from now', or the year 1.
+    "says" is the date in the posting's own text, which may be sooner than the day its page goes away."""
     posted = job.get("posted")
-    if value and (value < (posted or "2020") or posted and days_between(posted, value) > 300):
-        value = ""
-    job["deadline"] = value or ""
+
+    def real(day):
+        return day if day and day >= (posted or "2020") and not (posted and days_between(posted, day) > 300) else ""
+    value, says = real(value), real(job.get("says"))
+    job["deadline"] = says if says and (not value or today().isoformat() <= says < value) else value
 
 
-def read_text(job, page):
+def keep(job, name, value):
+    """Some facts are only there when there is something to say."""
+    job.pop(name, None)
+    if value:
+        job[name] = value
+
+
+def read_text(job, page, pay=""):
+    """pay is what the job system itself says about it, if it has a place for that."""
     text = parse.clean(page)
     if not text:
         return
     here = {near.STATE[a] for a in near.spots(job["places"])}
-    job["pay"] = parse.pay(text, here or job["states"])            # what it pays here, when it says so
+    job["pay"] = pay and parse.pay("Pay: %s." % pay) or parse.pay(text, here or job["states"])        # what it pays here, when it says so
     job["graduation"] = parse.graduation(text)
-    job["gpa"] = parse.gpa(text)
+    job["gpa"] = parse.gpa(page)
     job["seasons"] = parse.seasons(job["title"], text, job.get("posted"))
+    if job.get("season") and job["season"].split()[1:] == job["seasons"]:
+        job["seasons"] = [job["season"]]
+    described, title, wide = parse.work(page, job["topic"]), (job["title"], job["kind"]), job.get("wide")
+    keep(job, "work", parse.fields(*title, described, wide) != parse.fields(*title, (), wide) and described)      # when it says more than the title
+    set_title(job, *title)
     if job["topic"] in ("finance", "plain"):
         job["suits"] = parse.wants_accounting(page)
+    for name in ("setting", "hours", "visa", "standing", "office"):
+        keep(job, name, getattr(parse, name)(page))
+    if job.get("office") and not job.get("abroad"):
+        set_places(job, job["places"])
     job["also"] = [p for p in (near.settle(parse.place(o)[0]) for o in parse.offices(text)) if near.area(p)]
-    if not job.get("deadline"):
-        set_deadline(job, parse.deadline(text))
+    keep(job, "says", parse.deadline(text))
 
 
 def build(raw, board, old):
@@ -178,36 +204,36 @@ def build(raw, board, old):
     if raw.get("agency"):
         job["agency"] = raw["agency"]
     job.update(id="%s:%s" % (board["key"], raw["id"]), company=employer(board, job), kind=board["kind"], url=re.sub(r"^http:", "https:", raw["url"] or ""), board=board["key"])
+    keep(job, "wide", board.get("wide"))
     set_title(job, title, board["kind"])
+    keep(job, "season", raw.get("season"))         # from the heading above it
     # "2027 Tax Intern" says less than its page, which may say summer. That stays until the title says something new.
     if not job.get("read") or parse.seasons(title) and parse.seasons(title) != parse.seasons(old["title"]):
-        job["seasons"] = parse.seasons(title)
+        job["seasons"] = [raw["season"]] if raw.get("season") else parse.seasons(title)
     job.setdefault("firstSeen", stamp(now()))
     for key in ("places", "states"):
         job.setdefault(key, [])
     for key in ("pay", "graduation", "gpa", "posted", "deadline"):
         job.setdefault(key, "")
-    # A list may only say "3 Locations"; never let that wipe out the real names.
+    # A list may only say "3 Locations"; never let that wipe out the real names, but look again when it turns into "4 Locations".
     partial = raw.get("partial") and not names_a_place(title, board.get("cities"))
+    label = " ".join(raw.get("places") or []) if board["ats"] == "workday" else ""
     if not (old and old.get("states") and raw.get("partial")):
         set_places(job, raw.get("places") or [], board.get("cities"))
     if not partial:
         job.pop("partial", None)
-    elif not (old and old.get("read")):
+    elif not (old and old.get("read")) or job.get("label", label) != label:
         job["partial"] = True
+    keep(job, "label", label)
     # The posting's own page has the exact date. A list may round it (Workday) or be a day off (time zones).
     if raw.get("posted") and not (job["posted"] and (board["ats"] == "workday" or job.get("read") and abs(days_between(raw["posted"], job["posted"])) < 2)):
         job["posted"] = raw["posted"]
-    job.pop("listed", None)
-    if raw.get("deadline"):
-        set_deadline(job, raw["deadline"])
-        job["listed"] = job["deadline"]       # the posting's own page may not repeat it
+    keep(job, "listed", raw.get("deadline"))      # the posting's own page may not repeat it
     if raw.get("abroad") or (parse.ABROAD.search(title) and not job["states"]):     # "Aprio Colombia - Tax Intern"
         job["abroad"] = True
-    if raw.get("text"):
-        if not raw.get("deadline"):
-            job["deadline"] = ""              # the text says it, and may say something new
-        read_text(job, raw["text"])
+    read_text(job, raw.get("text"), raw.get("pay"))
+    if raw.get("text") or raw.get("deadline"):
+        set_deadline(job, raw.get("deadline"))
     if raw.get("more"):
         job["more"] = raw["more"]
     return job
@@ -232,11 +258,13 @@ def add_detail(job, d, board):
         if names_a_place(job["title"], cities, job["places"]):
             del job["partial"]
     job["posted"] = d.get("posted") or job["posted"]
-    set_deadline(job, d.get("deadline") or job.get("listed"))
     if d.get("abroad"):
         job["abroad"] = True
     place_from_title(job, cities)
-    read_text(job, d.get("text"))
+    if not job["places"]:
+        set_places(job, [parse.location(d.get("text"))])
+    read_text(job, d.get("text"), d.get("pay"))
+    set_deadline(job, d.get("deadline") or job.get("listed"))
     job["read"] = True
     job.pop("missed", None)
 
@@ -291,7 +319,7 @@ def check(board, known, reads):
     try:
         raws = list(boards.READERS[board["ats"]](board))
         board["empty"] = not raws
-        raws = [r for r in raws if parse.topic(r["title"], board["kind"])]
+        raws = [r for r in raws if parse.topic(r["title"], board["kind"], board.get("wide"))]
     except boards.Paused:
         raise
     except boards.Gone:
@@ -340,6 +368,12 @@ def update(board, row):
     else:
         row.pop("empty", None)
     ids = {j["id"] for j in jobs}
+    # A posting that is back within a week, for instance because the employer's site was down, isn't new.
+    was = {k: v for k, v in row.get("was", {}).items() if now() - when(v[1]) < BACK_WITHIN}
+    was.update({j["id"]: (j["firstSeen"], stamp(now())) for j in row["jobs"] if j["id"] not in ids})
+    for j in jobs:
+        j["firstSeen"] = min(j["firstSeen"], was.pop(j["id"], [j["firstSeen"]])[0])
+    row["was"] = was
     row.update(jobs=jobs, error=error, tried=stamp(now()), fails=row["fails"] + 1 if error else 0,
                reads={k: v for k, v in row["reads"].items() if k in ids})
     row["failing"] = error and (row.get("failing") or row["tried"])          # since when
@@ -347,6 +381,10 @@ def update(board, row):
         row["rules"] = board["rules"]
     if not error:
         row["ok"] = row["tried"]
+        if board.get("whole"):
+            row["whole"] = row["ok"]
+        elif board.get("cut_off"):
+            error = "newest only"
     print("%-32s %3d nearby of %-3d %s %.1fs" % (board["name"][:32], nearby(row), len(jobs), error, time.monotonic() - start), flush=True)
 
 
@@ -380,9 +418,12 @@ def quick_pass(todo, state, everything=False):
 
 
 def turn(board, row):
-    """Sort key for Workday: the most overdue employer goes first, but one that was refused waits half an hour."""
+    """Sort key for Workday: the most overdue employer goes first, but one that was refused waits half an hour.
+    One whose older postings we haven't seen for a day goes sooner, because the search answers mostly early in a run."""
     resting = row["fails"] and now() - when(row["tried"]) < timedelta(minutes=30)
     waited = (now() - when(row["ok"])).total_seconds() * (3 if matters(board, row) else 1)
+    if now() - when(row.get("whole")) > timedelta(days=1):
+        waited *= 2
     return bool(resting), -waited
 
 
@@ -421,7 +462,8 @@ def tidy(jobs):
     """Drop unwanted postings and repeats, newest first."""
     out, seen = [], set()
     for job in sorted(jobs, key=lambda j: (j["firstSeen"], j["id"])):
-        same = (job["company"], job["title"].lower(), tuple(job["places"]))
+        # One of two "Finance Intern" postings may be the only one that asks for accounting students.
+        same = (job["company"], job["title"].lower(), tuple(job["places"]), settled(job))
         if same not in seen and wanted(job):
             seen.add(same)
             out.append(job)
@@ -431,10 +473,20 @@ def tidy(jobs):
 def worth_asking(employers, day=None):
     """Openings someone found by hand, which have an "until" in boards.json, employers known to
     take interns, which include the careers pages with a note, and others whose lists can't be read."""
-    day = (day or today()).isoformat()
-    return [{"name": b["name"], "kind": b["kind"], "places": b["places"], "spots": near.spots(b["places"]), "note": b.get("note", ""),
-             "open": "until" in b, "takes": b["ats"] == "page" or b.get("takes", False), "url": b.get("url") or "https://" + b["board"]}
-            for b in employers if (b["ats"] == "none" or b.get("note")) and b.get("until", day) >= day]
+    day, rows = (day or today()).isoformat(), []
+    for b in employers:
+        if b.get("until", day) < day:                          # that opening is over: "later" is what to say from now on
+            if "later" not in b:
+                continue
+            b = {k: v for k, v in dict(b, **b["later"]).items() if k != "until"}
+        note = b.get("note", "")
+        if b.get("down", "") >= day:
+            back = date.fromisoformat(b["down"])
+            note = ("%s Its job list is down until about %s %d." % (note, back.strftime("%B"), back.day)).strip()
+        if b["ats"] == "none" or note:
+            rows.append({"name": b["name"], "kind": b["kind"], "places": b["places"], "spots": near.spots(b["places"]), "note": note,
+                         "open": "until" in b, "takes": b["ats"] == "page" or b.get("takes", False), "url": b.get("url") or "https://" + b["board"]})
+    return rows
 
 
 def publish(all_boards, state, ask=()):
@@ -480,6 +532,7 @@ def load_state(all_boards):
         row["jobs"] += [j for j in published if j["board"] == b["key"] and j["id"] not in known and when(j["firstSeen"]) > when(row["ok"])]
         for j in row["jobs"]:                                  # today's rules, for postings stored under older ones
             j.update(company=employer(b, j), kind=b["kind"])
+            keep(j, "wide", b.get("wide"))
             set_title(j, j["title"], b["kind"])
             away = j.get("abroad", False)                      # its own page said so; the town's name alone may not
             set_places(j, j["places"], b.get("cities"))
@@ -494,8 +547,8 @@ def load_state(all_boards):
                 j["suits"] = True
         if row.get("parser") != PARSER:
             for j in row["jobs"]:
-                if settled(j) != "elsewhere":
-                    row["reads"].pop(j["id"], None)
+                if settled(j) != "elsewhere" and j["id"] in row["reads"]:
+                    row["reads"][j["id"]] = ""                 # long ago, so due at its employer's next check
             row["parser"] = PARSER
     return state
 

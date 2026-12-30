@@ -15,14 +15,14 @@ GitHub Actions checks for new postings about every 10 minutes and republishes th
 | New York City | The five boroughs |
 | Chicago | The city, not its suburbs |
 
-It lists internships and co-ops whose title says tax, audit or accounting, and at accounting firms also advisory work and leadership programs. Two other kinds are listed only when the posting asks for accounting students, or describes work such as journal entries, reconciliations and month-end close: finance internships, and an accounting firm's plain "Summer 2028 Internship". New York City's "college aides" and the federal government's "student trainees" count as interns.
+It lists internships and co-ops whose title says tax, audit or accounting, and at accounting firms also advisory work and leadership programs. Two other kinds are listed only when the posting asks for accounting students, or describes work such as journal entries, reconciliations and month-end close: finance internships, and general ones such as "Summer 2028 Internship" or "Corporate Internship". New York City's "college aides" and the federal government's "student trainees" count as interns.
 
 Postings that are only remote are left out.
 
 ## How it works
 
 1. `scraper/scrape.py` reads the boards listed in `scraper/boards.json`, using the readers in `scraper/boards.py`.
-2. `scraper/parse.py` picks out the season, pay, closing date, GPA and graduation window where the posting gives them. When pay differs by region, it takes the figure for the office nearby.
+2. `scraper/parse.py` picks out the season, pay, closing date, GPA, graduation window, class year, hours, days in the office and visa rules where the posting gives them. When pay differs by region, it takes the figure for the office nearby. The closing date is the last day to apply. Workday takes a posting down as its end date begins, so for Workday that is the day before.
 3. `scraper/near.py` works out which area each office is in. `site/towns.json` has the position and train lines of every Massachusetts town, from the US Census Bureau and the MBTA.
 4. The list goes to `site/data/jobs.json`. The workflow commits that file only when it changes, then publishes the `site` folder to GitHub Pages.
 
@@ -43,7 +43,7 @@ Workday hosts about a quarter of the employers and has to be read slowly, so it 
 
 Workday spreads employers over several data centers, and the busiest ones often refuse GitHub's machines. A data center that refuses is left alone for a while, longer each time, and employers in the others are read in the meantime. The log of each `workday` job says how that went.
 
-A Workday sitemap lists at most 100 postings, so a few can be missed at the largest employers. Many of those also list every opening on a careers site of their own, and then that site is read instead.
+A Workday sitemap lists at most 100 postings, which seem to be the newest. For larger employers the script also asks the search behind the job page, but that often refuses. Then the log says "newest only", and an older posting can be missed until the search answers. Many of these employers also list every opening on a careers site of their own, and then that site is read instead.
 
 What each run learns is kept in `scraper/state/`, which lives in the Actions cache and not in git. If the cache is lost, the next runs start again from the published list.
 
@@ -87,9 +87,12 @@ Job exchanges such as the National Labor Exchange have many of these postings to
 | `successfactors` | `https://HOST/job/Town-Title-ST-ZIP/ID/`, with a list at `https://HOST/sitemap.xml` | `HOST` |
 | `paylocity` | `https://recruiting.paylocity.com/recruiting/jobs/All/ID` | `ID` |
 | `adp` | `https://workforcenow.adp.com/…?cid=CID&ccId=CCID` | `CID/CCID`, or `CID` alone |
+| `myjobs` | `https://myjobs.adp.com/NAME` | `NAME` |
+| `cornerstone` | `https://NAME.csod.com/ux/ats/careersite/SITE/home` | `NAME/SITE` |
+| `gem` | `https://jobs.gem.com/NAME` | `NAME` |
 | `sitemap` | A careers site of the employer's own, with a sitemap that lists its job pages and has their titles in the addresses | The sitemap's address without `https://` |
 
-`eightfold`, `neogov`, `applicantpro`, `clearcompany`, `avature`, `talnet`, `taleo`, `radancy`, `jobquery`, `nystate`, `jobsnyc`, `usajobs` and `kpmg` each serve one or a few employers here. Their readers in `scraper/boards.py` say what `board` means for them.
+`eightfold`, `neogov`, `applicantpro` (also isolved Hire), `clearcompany` (also HRM Direct), `trinet`, `zoho`, `avature`, `talnet`, `taleo`, `radancy`, `jobquery`, `nystate`, `jobsnyc`, `usajobs` and `kpmg` each serve one or a few employers here. Their readers in `scraper/boards.py` say what `board` means for them.
 
 If a board gives town names without states, add them: `"cities": {"Wakefield": "MA"}`. Three more settings are for single systems. `"dates": false` ignores the dates on a `sitemap` site that puts the same ones on every page, `"places": ["Boston, MA"]` gives the office for a `taleo` list that doesn't name one, and `"series": ["0599"]` says which kinds of federal job to take from `usajobs`.
 
@@ -98,7 +101,15 @@ Two values of `ats` stand for something other than a job system:
 - `page` is a small firm's own careers page. `board` is its address without `https://`, and `places` lists its offices. The reader looks for a short line that names an internship and a year or a kind of accounting work. `skip` lists lines to ignore because they are always there.
 - `none` is an employer that only a person can check. It needs `url` and `places`.
 
-Any employer can have a `note`, together with `places`. It then appears under "Worth checking yourself", even if its list is read. `"takes": true` puts it with the employers known to take interns. `until` is for an opening that someone found by hand: it comes first in the list and is shown through that day.
+Set `"wide": true` for an employer whose internships may want accounting students although their titles don't say so, such as a "Portfolio Analyst Intern". Every internship of that employer is then read, and listed if it asks for them.
+
+Any employer can have a `note`, together with `places`. It then appears under "Worth checking yourself", even if its list is read. These settings go with it:
+
+- `"takes": true` puts it with the employers known to take interns.
+- `until` is for an opening that someone found by hand. It comes first in the list and is shown through that day.
+- `later` says what changes after that day, such as `{"note": "Has taken tax interns."}`. Without it, the employer leaves the list.
+- `down` is the day a broken job list should be back. The page mentions the outage until then.
+- `url` is the link to show, when the address of the job list isn't the best one.
 
 Then try it:
 
@@ -125,7 +136,7 @@ To cover other cities, change the areas in `scraper/near.py` and at the top of `
 
 ## Limits
 
-- Details are picked out by pattern matching and can be wrong. The employer's posting is the one to trust. A summer internship that names no year is taken to be for the next summer after it was posted.
+- Details are picked out by pattern matching and can be wrong. The employer's posting is the one to trust. An internship that names a season but no year is taken to be for the next one after it was posted.
 - When an employer's site names only a posting's main office, the page can't tell whether it is also open here. Those are listed at the bottom of the page under "Might also be open here".
 
 The font is Atkinson Hyperlegible Next, under the SIL Open Font License in `site/fonts/OFL.txt`.
