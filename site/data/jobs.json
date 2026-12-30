@@ -1764,6 +1764,7 @@
    "company": "Ardian",
    "deadline": "",
    "fields": [
+    "Accounting",
     "Finance"
    ],
    "firstSeen": "2026-12-29T22:47:53Z",
@@ -1772,6 +1773,7 @@
    "graduation": "",
    "id": "workday/ardian.wd103/ArdianCareers:JR1002367",
    "kind": "company",
+   "label": "New York",
    "more": "/job/New-York/Corporate-Finance-Intern_JR1002367",
    "pay": "",
    "places": [
@@ -1780,7 +1782,7 @@
    "posted": "2026-12-09",
    "read": true,
    "seasons": [
-    "2027"
+    "Spring 2027"
    ],
    "spots": {
     "nyc": [
@@ -1793,7 +1795,10 @@
    "suits": true,
    "title": "Corporate Finance Intern - January 2027 | NYC",
    "topic": "finance",
-   "url": "https://ardian.wd103.myworkdayjobs.com/ArdianCareers/job/New-York/Corporate-Finance-Intern_JR1002367"
+   "url": "https://ardian.wd103.myworkdayjobs.com/ArdianCareers/job/New-York/Corporate-Finance-Intern_JR1002367",
+   "work": [
+    "Accounting"
+   ]
   },
   {
    "abroad": false,
@@ -2168,6 +2173,7 @@
    "graduation": "",
    "id": "workday/iheartmedia.wd5/External_iHM:Req39813-3",
    "kind": "company",
+   "label": "New York NY 55th St",
    "more": "/job/New-York-NY-55th-St/Finance-Intern_Req39813-3",
    "pay": "",
    "places": [
@@ -3611,8 +3617,9 @@
    "also": [],
    "board": "workday/som.wd5/External",
    "company": "SOM",
-   "deadline": "2027-01-19",
+   "deadline": "2027-01-18",
    "fields": [
+    "Accounting",
     "Finance"
    ],
    "firstSeen": "2026-12-29T23:27:29Z",
@@ -3621,13 +3628,15 @@
    "graduation": "",
    "id": "workday/som.wd5/External:R-4214",
    "kind": "company",
+   "label": "New York",
    "more": "/job/New-York/Finance-Intern_R-4214",
-   "pay": "",
+   "pay": "$25–27/hr",
    "places": [
     "New York City, NY"
    ],
    "posted": "2026-11-04",
    "read": true,
+   "says": "2027-01-18",
    "seasons": [
     "Summer 2027"
    ],
@@ -3642,7 +3651,10 @@
    "suits": true,
    "title": "Finance Intern",
    "topic": "finance",
-   "url": "https://som.wd5.myworkdayjobs.com/External/job/New-York/Finance-Intern_R-4214"
+   "url": "https://som.wd5.myworkdayjobs.com/External/job/New-York/Finance-Intern_R-4214",
+   "work": [
+    "Accounting"
+   ]
   },
   {
    "abroad": false,
@@ -3772,8 +3784,10 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "Year-round",
    "id": "workday/brookfield.wd5/brookfield:R2053583",
    "kind": "company",
+   "label": "New York New York",
    "more": "/job/New-York-New-York/Intern--Accounting---Real-Estate--12-Months-_R2053583",
    "pay": "$25/hr",
    "places": [
