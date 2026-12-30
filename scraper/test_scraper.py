@@ -351,6 +351,12 @@ class Deadline(unittest.TestCase):
                 ("The deadline was extended from January 5, 2027 to January 31, 2027.", "2027-01-31")):
             self.assertEqual(parse.deadline(text), want, text)
 
+    def test_dates_in_every_form(self):
+        for value, want in (("2026-12-01T09:30:00-05:00", "2026-12-01"), ("2026-12-01", "2026-12-01"), (1796083200, "2026-12-01"), (1796083200000, "2026-12-01"), ("Dec 1, 2026", "2026-12-01"),
+                            ("December 1, 2026", "2026-12-01"), ("1 Dec 2026", "2026-12-01"), ("12/1/2026", "2026-12-01"), ("12/01/26", "2026-12-01"), ("Tue Dec 01 02:00:00 UTC 2026", "2026-12-01"),
+                            ("0000-00-00", ""), ("0001-01-01T00:00:00", ""), ("1/1/0001", ""), ("1970-01-01", ""), (0, ""), ("2126-12-25T11:32:48+00:00", ""), ("2026-02-30", ""), ("Open until filled", ""), (None, "")):
+            self.assertEqual(boards.day(value), want, value)
+
     def test_one_year_default_is_not_a_deadline(self):
         job = {"posted": "2026-12-17"}
         scrape.set_deadline(job, "2027-12-17")
@@ -386,7 +392,9 @@ class Calls(unittest.TestCase):
         self.calls.append((request.full_url, self.clock[0] - 1000))
         code, body, headers = self.answer
         if code != 200:
-            raise urllib.error.HTTPError(request.full_url, code, "no", headers, io.BytesIO())
+            error = urllib.error.HTTPError(request.full_url, code, "no", headers, io.BytesIO())
+            self.addCleanup(error.close)
+            raise error
         response = mock.MagicMock(status=200, headers=headers)
         response.__enter__.return_value = response
         response.read.return_value = body
@@ -967,6 +975,14 @@ class Updating(unittest.TestCase):
         self.assertEqual(scrape.build(dict(raw, text=text % "January 31, 2099"), board, job)["deadline"], "2099-01-31")
         self.assertEqual(scrape.build(dict(raw, text="Join us."), board, job)["deadline"], "")
         self.assertEqual(scrape.build(dict(raw, deadline="2099-02-01"), board, job)["deadline"], "2099-02-01")
+
+    def test_a_list_that_is_a_day_off_does_not_change_the_date(self):
+        board, raw = dict(self.BOARD, ats="paylocity"), dict(self.raw(place="Boston, MA"), posted="2026-10-14")
+        job = scrape.build(raw, board, None)
+        self.assertEqual(job["posted"], "2026-10-14")
+        scrape.add_detail(job, {"posted": "2026-10-13", "text": "Join us."}, board)
+        self.assertEqual(scrape.build(raw, board, job)["posted"], "2026-10-13")
+        self.assertEqual(scrape.build(dict(raw, posted="2026-12-01"), board, job)["posted"], "2026-12-01")         # posted again
 
     def test_the_agency_is_part_of_the_employers_name(self):
         board = dict(self.BOARD, ats="lever", name="City")

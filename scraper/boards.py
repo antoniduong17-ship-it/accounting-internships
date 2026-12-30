@@ -118,19 +118,19 @@ class Robots:
 
 
 def day(value):
-    """YYYY-MM-DD from an ISO string, a timestamp, 'Dec 1, 2026', '1 Dec 2026', '12/1/2026' or '12/01/26'."""
+    """YYYY-MM-DD from an ISO string, a timestamp, 'Dec 1, 2026', '1 Dec 2026', '12/1/2026' or '12/01/26'.
+    '' when there is no date, or only a stand-in for one, such as 0000-00-00 or 1/1/0001."""
     if isinstance(value, (int, float)):
-        return time.strftime("%Y-%m-%d", time.gmtime(value / 1000 if value > 10 ** 11 else value))
+        value = time.strftime("%Y-%m-%d", time.gmtime(value / 1000 if value > 10 ** 11 else value))
     value = str(value or "").strip()
-    m = re.match(r"\d{4}-\d\d-\d\d", value)
-    if m:
-        return m[0]
     value = re.sub(r"^\w{3} (\w{3} \d\d) [\d:]+ \w+ (\d{4})$", r"\1, \2", value)       # "Thu Dec 24 02:00:00 UTC 2026"
-    for form in ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%m/%d/%Y", "%m/%d/%y"):
+    value = re.sub(r"^(\d{4}-\d\d-\d\d).*", r"\1", value, flags=re.S)
+    for form in ("%Y-%m-%d", "%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%m/%d/%Y", "%m/%d/%y"):
         try:
-            return time.strftime("%Y-%m-%d", time.strptime(value, form))
+            found = time.strptime(value, form)
         except ValueError:
-            pass
+            continue
+        return time.strftime("%Y-%m-%d", found) if 2000 <= found.tm_year < 2100 else ""
     return ""
 
 

@@ -70,6 +70,10 @@ def when(text):
         return datetime(2000, 1, 1, tzinfo=timezone.utc)
 
 
+def days_between(first, second):
+    return (date.fromisoformat(second) - date.fromisoformat(first)).days
+
+
 def load(path, default):
     try:
         with open(path, encoding="utf-8") as f:
@@ -144,7 +148,7 @@ def set_title(job, title, kind):
 def set_deadline(job, value):
     """Keep real closing dates only. Many boards fill in 'one year from now', or the year 1."""
     posted = job.get("posted")
-    if value and (value < (posted or "2020") or posted and date.fromisoformat(value) - date.fromisoformat(posted) > timedelta(days=300)):
+    if value and (value < (posted or "2020") or posted and days_between(posted, value) > 300):
         value = ""
     job["deadline"] = value or ""
 
@@ -190,8 +194,8 @@ def build(raw, board, old):
         job.pop("partial", None)
     elif not (old and old.get("read")):
         job["partial"] = True
-    # Once we have the exact date from the posting itself, a rounded one can't replace it.
-    if raw.get("posted") and not (job["posted"] and board["ats"] == "workday"):
+    # The posting's own page has the exact date. A list may round it (Workday) or be a day off (time zones).
+    if raw.get("posted") and not (job["posted"] and (board["ats"] == "workday" or job.get("read") and abs(days_between(raw["posted"], job["posted"])) < 2)):
         job["posted"] = raw["posted"]
     job.pop("listed", None)
     if raw.get("deadline"):
