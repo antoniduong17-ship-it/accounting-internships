@@ -125,6 +125,12 @@ def names_a_place(title, cities=None, places=()):
                 or any(re.search(r"\b%s\b" % re.escape(w), title) for w in own))
 
 
+def says_less(job, places, cities=None):
+    """Whether "Massachusetts" or "United States" in a list leaves out the town that the posting's own page gave."""
+    found = [parse.place(p, cities) for text in places if text for p in parse.places_in(text)]
+    return bool(job["places"]) and all("," not in name and (state in job["states"] or name == "United States") for name, state in found)
+
+
 def settled(job):
     """Where a posting belongs: 'near' goes on the page and 'elsewhere' is only
     remembered. 'unsure' waits for a better look, because a list may say just
@@ -218,7 +224,7 @@ def build(raw, board, old):
     # A list may only say "3 Locations"; never let that wipe out the real names, but look again when it turns into "4 Locations".
     partial = raw.get("partial") and not names_a_place(title, board.get("cities"))
     label = " ".join(raw.get("places") or []) if board["ats"] == "workday" else ""
-    if not (old and old.get("states") and raw.get("partial")):
+    if not (old and old.get("states") and raw.get("partial")) and not says_less(job, raw.get("places") or [], board.get("cities")):
         set_places(job, raw.get("places") or [], board.get("cities"))
     if not partial:
         job.pop("partial", None)

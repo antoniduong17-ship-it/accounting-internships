@@ -503,7 +503,11 @@ def oracle_detail(board, job_id):
     j = items[0]
     text = " ".join(str(j.get(k) or "") for k in ("ExternalDescriptionStr", "ExternalResponsibilitiesStr", "ExternalQualificationsStr", "CorporateDescriptionStr", "OrganizationDescriptionStr"))
     extra = " ".join("%s: %s" % (f.get("Prompt"), f.get("Value")) for f in j.get("requisitionFlexFields") or [])
-    return {"deadline": last_day(j.get("ExternalPostedEndDate")), "text": text + " " + extra}
+    # The list may say just "MA, United States". Then the office's address has the town.
+    vague = not j.get("secondaryLocations") and "," not in parse.place(j.get("PrimaryLocation"))[0] and j.get("WorkplaceType") != "Remote"
+    offices = [w for w in j.get("workLocation") or [] if vague and w.get("Country") == "US" and w.get("TownOrCity") and w.get("Region2")]
+    return {"deadline": last_day(j.get("ExternalPostedEndDate")), "text": text + " " + extra,
+            "places": ["%s, %s" % (w["TownOrCity"], w["Region2"]) for w in offices]}
 
 
 # ---------- systems with a public list ----------

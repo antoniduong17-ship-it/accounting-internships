@@ -343,7 +343,7 @@ PLAIN = re.compile(r"\b(?:intern\w*|co-?ops?|winter|spring|summer|fall|autumn|bu
 # And what a company may call an internship that can be in any department.
 GENERAL = re.compile(r"\b(?:business|corporate|functions?|general|graduate|headquarters|hq|nyc|operations|summer analyst|undergraduate|us)\b", re.I)
 STATE_AT_END = re.compile(r"^([^,]*?[^,\s–|/:-]) (%s)$" % "|".join(sorted(STATES.values(), key=len, reverse=True)))
-REMOTE = re.compile(r"(?:fully |us )?remote|virtual|work from home", re.I)
+REMOTE = re.compile(r"\b(?:(?:fully |us )?remote|virtual|work[ -]?(?:from|at|@)[ -]?home)\b", re.I)
 US = re.compile(r"\b(united states(?: of america)?|usa|u\.s\.a?\.?|us)\b", re.I)
 COUNTRY = r"(?:USA?|United States(?: of America)?)"
 OFFICE = r"(?:(?:corporate|main|home|head|regional|branch) )?(?:office|hq|headquarters|campus)"
@@ -450,7 +450,7 @@ def place(text, cities=None):
     if re.search(r"\bnew mexico\b", text, re.I) is None and ABROAD.search(text) and not _state_in(text):
         return text, "XX"
     state = _state_in(text)
-    if re.search(r"\b(remote|virtual|work from home)\b", text, re.I):
+    if REMOTE.search(text):
         return ("Remote, " + state if state else "Remote"), state
     city = _city_in(text, state)
     if not state and city.lower() in CITIES:

@@ -229,7 +229,7 @@ class Places(unittest.TestCase):
                 ("USA - MA - Tewksbury", ("Tewksbury, MA", "MA")), ("New York, New York", ("New York, NY", "NY")),
                 ("Century City, California", ("Century City, CA", "CA")), ("Dallas", ("Dallas, TX", "TX")),
                 ("Chattanooga, Tennessee, USA", ("Chattanooga, TN", "TN")), ("Texas, Dallas", ("Dallas, TX", "TX")),
-                ("HOUSTON, TX", ("Houston, TX", "TX")), ("Remote", ("Remote", "")), ("Remote - United States", ("Remote", "")),
+                ("HOUSTON, TX", ("Houston, TX", "TX")), ("Remote", ("Remote", "")), ("Remote - United States", ("Remote", "")), ("Work@Home, GA", ("Remote, GA", "GA")),
                 ("United States", ("United States", "")), ("3 Locations", ("", "")), ("Washington, DC", ("Washington, DC", "DC")), ("Washington", ("Washington, DC", "DC")),
                 ("Century City California", ("Century City, CA", "CA")),
                 ("Seattle, Washington", ("Seattle, WA", "WA")), ("Albuquerque, New Mexico", ("Albuquerque, NM", "NM")),
@@ -584,6 +584,15 @@ class Readers(unittest.TestCase):
         rows = lambda *ids: {"items": [{"TotalJobsCount": 120, "requisitionList": [dict(row, Id=n) for n in ids]}]}       # a "full" page can come up short
         found = self.read("oracle", {"offset=0": rows(*range(99)), "offset=100": rows(*range(100, 120))}, board="host.test/CX")
         self.assertEqual((len(self.asked), len(found)), (6, 119))
+
+    def test_oracle_takes_the_town_from_the_address_when_the_list_only_names_a_state(self):
+        office = {"TownOrCity": "Boston", "Region2": "MA", "Country": "US"}
+        for item, want in (({"PrimaryLocation": "MA, United States"}, ["Boston, MA"]), ({"PrimaryLocation": "United States"}, ["Boston, MA"]),
+                           ({"PrimaryLocation": "Salem, MA, United States"}, []), ({"PrimaryLocation": "United States", "WorkplaceType": "Remote"}, []),
+                           ({"PrimaryLocation": "MA, United States", "secondaryLocations": [{"Name": "Lowell, MA, United States"}]}, []),
+                           ({"PrimaryLocation": "United Arab Emirates", "workLocation": [dict(office, Country="AE")]}, [])):
+            with self.subTest(item), mock.patch.object(boards, "fetch", lambda *_: {"items": [dict({"workLocation": [office, {}]}, **item)]}):
+                self.assertEqual(boards.oracle_detail({"board": "host.test/CX"}, "7")["places"], want)
 
     def test_neogov(self):
         self.assertEqual(self.read("neogov", {"agency=co": '<h2 class="listing-title"></h2>No jobs found.'}, state="MA"), [])
@@ -1209,6 +1218,14 @@ class Updating(unittest.TestCase):
         self.assertEqual(scrape.build(raw, board, job)["places"], ["New Jersey"])                    # also when only the list is read
         for places, text in ((["New York, NY", "Newark, NJ"], "This role is based in our New Jersey office."), (["New York, NY"], "This role is based in our New York office.")):
             self.assertEqual(scrape.build(dict(raw, places=places, text=text), board, None)["places"][0], "New York City, NY", text)
+
+    def test_a_list_that_only_names_the_state_keeps_the_town(self):
+        board, raw = dict(self.BOARD, ats="oracle"), dict(self.raw(place="MA, United States"), partial=False)
+        job = scrape.build(raw, board, None)
+        self.assertEqual(job["places"], ["Massachusetts"])
+        scrape.add_detail(job, {"places": ["Boston, MA"], "text": "Join us."}, board)
+        for place, want in (("MA, United States", "Boston, MA"), ("United States", "Boston, MA"), ("NY, United States", "New York"), ("Remote", "Remote"), ("Lowell, MA, United States", "Lowell, MA")):
+            self.assertEqual(scrape.build(dict(raw, places=[place]), board, job)["places"], [want], place)
 
     def test_a_posting_that_gets_another_office_is_read_again(self):
         reads = {}
