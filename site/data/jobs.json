@@ -1371,7 +1371,7 @@
     "Accounting"
    ],
    "firstSeen": "2026-12-29T20:45:27Z",
-   "gpa": "3.0 preferred",
+   "gpa": "3.0 or higher",
    "graduates": [
     "2026-09",
     "2027-09"
@@ -1379,8 +1379,8 @@
    "graduation": "Fall 2026 – Summer 2027",
    "id": "workday/invenergyllc.wd1/invenergycareers:R11826",
    "kind": "company",
+   "label": "Chicago, IL",
    "more": "/job/Chicago-IL/Intern--Accounting_R11826",
-   "partial": true,
    "pay": "$22–25/hr",
    "places": [
     "Chicago, IL"
@@ -1400,7 +1400,8 @@
    ],
    "title": "Intern, Accounting",
    "topic": "accounting",
-   "url": "https://invenergyllc.wd1.myworkdayjobs.com/invenergycareers/job/Chicago-IL/Intern--Accounting_R11826"
+   "url": "https://invenergyllc.wd1.myworkdayjobs.com/invenergycareers/job/Chicago-IL/Intern--Accounting_R11826",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -2174,11 +2175,12 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "20 hours a week",
    "id": "workday/iheartmedia.wd5/External_iHM:Req39813-3",
    "kind": "company",
    "label": "New York NY 55th St",
    "more": "/job/New-York-NY-55th-St/Finance-Intern_Req39813-3",
-   "pay": "",
+   "pay": "$17/hr",
    "places": [
     "New York City, NY"
    ],
@@ -5192,8 +5194,8 @@
    "graduation": "",
    "id": "workday/fhlbc.wd1/search:R2600440",
    "kind": "company",
+   "label": "Chicago",
    "more": "/job/Chicago/Summer-Internship---Financial-Reporting_R2600440",
-   "partial": true,
    "pay": "$39–58k/yr",
    "places": [
     "Chicago, IL"
@@ -5208,6 +5210,7 @@
      "Chicago, IL"
     ]
    },
+   "standing": "Sophomore or above",
    "states": [
     "IL"
    ],
