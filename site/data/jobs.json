@@ -5670,50 +5670,6 @@
   },
   {
    "abroad": false,
-   "board": "workday/vizient.wd1/Vizient_Careers",
-   "company": "Vizient",
-   "dates": "Jun 1 – Aug 6",
-   "deadline": "",
-   "does": [
-    "Work on forecasts",
-    "Help with the monthly variance analysis",
-    "Allocate costs with the finance and accounting teams"
-   ],
-   "fields": [
-    "Finance"
-   ],
-   "firstSeen": "2026-12-30T12:00:00Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "workday/vizient.wd1/Vizient_Careers:36051R-1",
-   "kind": "company",
-   "label": "Chicago, IL 60607",
-   "length": "10 weeks",
-   "more": "/job/Chicago-IL-60607/XMLNAME-2027-Summer-Internship---Data---Digital-Finance-Business-Partner_36051R-1",
-   "pay": "$25/hr",
-   "picked": true,
-   "places": [
-    "Chicago, IL"
-   ],
-   "posted": "2026-11-29",
-   "seasons": [
-    "Summer 2027"
-   ],
-   "spots": {
-    "chicago": [
-     "Chicago, IL"
-    ]
-   },
-   "states": [
-    "IL"
-   ],
-   "title": "2027 Summer Internship - Data & Digital Finance Business Partner",
-   "topic": "accounting",
-   "url": "https://vizient.wd1.myworkdayjobs.com/Vizient_Careers/job/Chicago-IL-60607/XMLNAME-2027-Summer-Internship---Data---Digital-Finance-Business-Partner_36051R-1"
-  },
-  {
-   "abroad": false,
    "also": [],
    "board": "adp/21b5e71b-5e64-4d33-b8de-26ea145e664a",
    "company": "BetaNXT",
@@ -6869,6 +6825,77 @@
     "Journal entries"
    ],
    "url": "https://job-boards.greenhouse.io/fanaticscollectibles/jobs/4507797009"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "workday/vizient.wd1/Vizient_Careers",
+   "company": "Vizient",
+   "dates": "Jun 1 – Aug 6",
+   "deadline": "",
+   "does": [
+    "Assist with monthly financial analysis",
+    "Develop or refine revenue forecasts, financial models, and product-level gross margin analyses",
+    "Prepare clear analyses, visualizations, and concise presentations that communicate findings and risks",
+    "Research and test statistical or machine learning approaches to forecasting and documenting assumptions"
+   ],
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/vizient.wd1/Vizient_Careers:36051R-1",
+   "kind": "company",
+   "label": "Chicago, IL 60607",
+   "length": "10 weeks",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Economics",
+    "Data analytics",
+    "Business analytics"
+   ],
+   "more": "/job/Chicago-IL-60607/XMLNAME-2027-Summer-Internship---Data---Digital-Finance-Business-Partner_36051R-1",
+   "pay": "$25/hr",
+   "perks": [
+    "Can lead to a full-time offer"
+   ],
+   "picked": true,
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-11-13",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "2027 Summer Internship - Data & Digital Finance Business Partner",
+   "tools": [
+    "Excel",
+    "Python",
+    "R"
+   ],
+   "topic": "accounting",
+   "topics": [
+    "Forecasting",
+    "Variance analysis",
+    "Financial modeling",
+    "Financial analysis",
+    "Budgeting",
+    "Cost accounting",
+    "Financial statements"
+   ],
+   "url": "https://vizient.wd1.myworkdayjobs.com/Vizient_Careers/job/Chicago-IL-60607/XMLNAME-2027-Summer-Internship---Data---Digital-Finance-Business-Partner_36051R-1"
   },
   {
    "abroad": false,
