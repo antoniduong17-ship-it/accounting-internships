@@ -505,6 +505,7 @@
    "graduation": "",
    "id": "workday/godirect.wd5/voya_jobs:JR0033513",
    "kind": "company",
+   "label": "New York, NY",
    "more": "/job/New-York-NY/Treasury-and-Capital-Management-Intern_JR0033513",
    "pay": "$23–27/hr",
    "places": [
@@ -1238,6 +1239,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "chicago"
    ],
@@ -1253,15 +1255,19 @@
    "graduation": "",
    "id": "workday/marmon.wd501/Marmon_Internships:JR0000047582",
    "kind": "company",
+   "label": "Chicago, IL",
    "more": "/job/Chicago-IL/Accounting-Intern_JR0000047582",
-   "pay": "",
+   "pay": "$20.70–25.30/hr",
    "places": [
     "Chicago, IL"
    ],
    "posted": "2026-12-16",
    "read": true,
    "remote": false,
-   "seasons": [],
+   "seasons": [
+    "Summer 2027"
+   ],
+   "setting": "4 days in the office",
    "spots": {
     "chicago": [
      "Chicago, IL"
@@ -2541,6 +2547,7 @@
    "graduation": "",
    "id": "workday/wattswater.wd5/Intern-External:10017949",
    "kind": "company",
+   "label": "North Andover, MA",
    "more": "/job/North-Andover-MA/Internal-Audit-Intern--Summer-2027_10017949",
    "pay": "$22–26/hr",
    "places": [
@@ -2552,17 +2559,20 @@
    "seasons": [
     "Summer 2027"
    ],
+   "setting": "3 days in the office",
    "spots": {
     "boston": [
      "North Andover, MA"
     ]
    },
+   "standing": "Sophomore or junior",
    "states": [
     "MA"
    ],
    "title": "Internal Audit Intern, Summer 2027",
    "topic": "accounting",
-   "url": "https://wattswater.wd5.myworkdayjobs.com/Intern-External/job/North-Andover-MA/Internal-Audit-Intern--Summer-2027_10017949"
+   "url": "https://wattswater.wd5.myworkdayjobs.com/Intern-External/job/North-Andover-MA/Internal-Audit-Intern--Summer-2027_10017949",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
