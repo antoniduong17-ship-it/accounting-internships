@@ -1000,6 +1000,47 @@
   {
    "abroad": false,
    "also": [],
+   "board": "workday/galderma.wd3/External",
+   "company": "Galderma",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T04:18:57Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/galderma.wd3/External:JR022296-1",
+   "kind": "company",
+   "label": "Boston",
+   "more": "/job/Boston/Galderma-Summer-2027-Intern--Finance_JR022296-1",
+   "partial": true,
+   "pay": "$35/hr",
+   "places": [
+    "Boston, MA"
+   ],
+   "posted": "2026-12-18",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "suits": true,
+   "title": "Galderma Summer 2027 Intern: Finance",
+   "topic": "finance",
+   "url": "https://galderma.wd3.myworkdayjobs.com/External/job/Boston/Galderma-Summer-2027-Intern--Finance_JR022296-1",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "greenhouse/t2earlycareers",
    "company": "Take-Two Interactive",
    "deadline": "",
@@ -2133,6 +2174,53 @@
    "title": "Finance Intern",
    "topic": "finance",
    "url": "https://iheartmedia.wd5.myworkdayjobs.com/External_iHM/job/New-York-NY-55th-St/Finance-Intern_Req39813-3"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "workday/golubcapital.wd501/Golub_Capital_Careers",
+   "company": "Golub Capital",
+   "deadline": "",
+   "fields": [
+    "Accounting",
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T04:18:57Z",
+   "gpa": "",
+   "graduates": [
+    "2028-05",
+    "2028-05"
+   ],
+   "graduation": "May 2028",
+   "id": "workday/golubcapital.wd501/Golub_Capital_Careers:R-12173",
+   "kind": "company",
+   "label": "Chicago",
+   "more": "/job/Chicago/Shared-Services-Summer-Internship-Program_R-12173",
+   "pay": "$25/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-01",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "setting": "4 days in the office",
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "suits": true,
+   "title": "Shared Services Summer Internship Program",
+   "topic": "finance",
+   "url": "https://golubcapital.wd501.myworkdayjobs.com/Golub_Capital_Careers/job/Chicago/Shared-Services-Summer-Internship-Program_R-12173",
+   "work": [
+    "Accounting"
+   ]
   },
   {
    "abroad": false,
