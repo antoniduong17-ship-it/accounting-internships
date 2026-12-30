@@ -206,8 +206,9 @@
     "New York City, NY"
    ],
    "posted": "",
+   "season": "Summer 2027",
    "seasons": [
-    "2027"
+    "Summer 2027"
    ],
    "spots": {
     "nyc": [
@@ -228,7 +229,8 @@
    "company": "E.J. Callahan & Associates",
    "deadline": "",
    "fields": [
-    "Accounting"
+    "Tax",
+    "Audit"
    ],
    "firstSeen": "2026-12-29T20:42:29Z",
    "gpa": "3.5 preferred",
@@ -251,13 +253,18 @@
      "Wakefield, MA"
     ]
    },
+   "standing": "90 credits or more",
    "states": [
     "MA"
    ],
    "suits": true,
    "title": "Summer 2028 Internship",
    "topic": "plain",
-   "url": "https://www.ejccpa.com/summerinternship"
+   "url": "https://www.ejccpa.com/summerinternship",
+   "work": [
+    "Tax",
+    "Audit"
+   ]
   },
   {
    "abroad": false,
@@ -266,7 +273,8 @@
    "company": "E.J. Callahan & Associates",
    "deadline": "",
    "fields": [
-    "Accounting"
+    "Tax",
+    "Audit"
    ],
    "firstSeen": "2026-12-29T20:42:29Z",
    "gpa": "3.5 preferred",
@@ -289,13 +297,18 @@
      "Wakefield, MA"
     ]
    },
+   "standing": "90 credits or more",
    "states": [
     "MA"
    ],
    "suits": true,
    "title": "Spring 2028 Co-op",
    "topic": "plain",
-   "url": "https://www.ejccpa.com/spring2027coop"
+   "url": "https://www.ejccpa.com/spring2027coop",
+   "work": [
+    "Tax",
+    "Audit"
+   ]
   },
   {
    "abroad": false,
@@ -304,7 +317,8 @@
    "company": "E.J. Callahan & Associates",
    "deadline": "",
    "fields": [
-    "Accounting"
+    "Tax",
+    "Audit"
    ],
    "firstSeen": "2026-12-29T20:42:29Z",
    "gpa": "3.5 preferred",
@@ -327,13 +341,18 @@
      "Wakefield, MA"
     ]
    },
+   "standing": "90 credits or more",
    "states": [
     "MA"
    ],
    "suits": true,
    "title": "Fall 2027 Co-op",
    "topic": "plain",
-   "url": "https://www.ejccpa.com/fall2027coop"
+   "url": "https://www.ejccpa.com/fall2027coop",
+   "work": [
+    "Tax",
+    "Audit"
+   ]
   },
   {
    "abroad": false,
@@ -4954,6 +4973,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "board": "workday/ankura.wd5/Ankura",
    "company": "Ankura",
    "deadline": "",
@@ -4969,6 +4989,7 @@
    "graduation": "Dec 2027 – Aug 2028",
    "id": "workday/ankura.wd5/Ankura:R104995",
    "kind": "firm",
+   "label": "New York, NY",
    "more": "/job/New-York-NY/University-Intern--Disputes---Economics---Financial-Services-Disputes_R104995",
    "pay": "$34/hr",
    "places": [
@@ -4976,7 +4997,9 @@
    ],
    "posted": "2026-09-28",
    "read": true,
-   "seasons": [],
+   "seasons": [
+    "Summer 2027"
+   ],
    "spots": {
     "nyc": [
      "New York City, NY"
@@ -4988,7 +5011,8 @@
    "suits": true,
    "title": "University Intern, Disputes & Economics - Financial Services Disputes",
    "topic": "finance",
-   "url": "https://ankura.wd5.myworkdayjobs.com/Ankura/job/New-York-NY/University-Intern--Disputes---Economics---Financial-Services-Disputes_R104995"
+   "url": "https://ankura.wd5.myworkdayjobs.com/Ankura/job/New-York-NY/University-Intern--Disputes---Economics---Financial-Services-Disputes_R104995",
+   "visa": "US citizens and permanent residents only"
   },
   {
    "abroad": false,
@@ -5072,6 +5096,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "board": "workday/ankura.wd5/Ankura",
    "company": "Ankura",
    "deadline": "",
@@ -5087,6 +5112,7 @@
    "graduation": "Dec 2027 – Aug 2028",
    "id": "workday/ankura.wd5/Ankura:R104985",
    "kind": "firm",
+   "label": "Chicago, IL",
    "more": "/job/Chicago-IL/University-Intern--Disputes---Economics---Valuation---Transaction-Advisory_R104985",
    "pay": "$34/hr",
    "places": [
@@ -5094,7 +5120,9 @@
    ],
    "posted": "2026-09-17",
    "read": true,
-   "seasons": [],
+   "seasons": [
+    "Summer 2027"
+   ],
    "spots": {
     "chicago": [
      "Chicago, IL"
@@ -5105,7 +5133,8 @@
    ],
    "title": "University Intern, Disputes & Economics - Valuation & Transaction Advisory",
    "topic": "accounting",
-   "url": "https://ankura.wd5.myworkdayjobs.com/Ankura/job/Chicago-IL/University-Intern--Disputes---Economics---Valuation---Transaction-Advisory_R104985"
+   "url": "https://ankura.wd5.myworkdayjobs.com/Ankura/job/Chicago-IL/University-Intern--Disputes---Economics---Valuation---Transaction-Advisory_R104985",
+   "visa": "US citizens and permanent residents only"
   },
   {
    "abroad": false,
