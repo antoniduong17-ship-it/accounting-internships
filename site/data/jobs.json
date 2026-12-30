@@ -3309,6 +3309,7 @@
    "graduation": "Dec 2027 or later",
    "id": "workday/entegris.wd1/EntegrisCareers:REQ-15845",
    "kind": "company",
+   "label": "Billerica, MA",
    "more": "/job/Billerica-MA/Internal-Audit-Intern_REQ-15845",
    "pay": "$20–30/hr",
    "places": [
@@ -3915,6 +3916,7 @@
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-03362",
    "kind": "firm",
+   "label": "6 Locations",
    "more": "/job/Southfield/XMLNAME-2027-Expo---Summer-Student-Leadership-Program_JR-03362",
    "pay": "",
    "places": [
@@ -3969,6 +3971,7 @@
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02307-1",
    "kind": "firm",
+   "label": "18 Locations",
    "more": "/job/Chicago-Riverside-Plaza/XMLNAME-2028-Tax-Solutions-Group-Intern_JR-02307-1",
    "pay": "$33–36/hr",
    "places": [
@@ -4030,6 +4033,7 @@
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02306-1",
    "kind": "firm",
+   "label": "18 Locations",
    "more": "/job/Chicago-Riverside-Plaza/XMLNAME-2028-National-Tax-Office---Transactional-Specialist-Intern_JR-02306-1",
    "pay": "$33–36/hr",
    "places": [
@@ -4091,6 +4095,7 @@
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02305-1",
    "kind": "firm",
+   "label": "18 Locations",
    "more": "/job/Chicago-Riverside-Plaza/XMLNAME-2028-International-Tax-Services-Intern_JR-02305-1",
    "pay": "$33–36/hr",
    "places": [
@@ -4152,6 +4157,7 @@
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02303-1",
    "kind": "firm",
+   "label": "18 Locations",
    "more": "/job/Chicago-Riverside-Plaza/XMLNAME-2028-State-and-Local-Tax--SALT--Intern_JR-02303-1",
    "pay": "$33–36/hr",
    "places": [
@@ -4215,6 +4221,7 @@
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-01033-1",
    "kind": "firm",
+   "label": "20 Locations",
    "more": "/job/Southfield/XMLNAME-2028-Audit-or-Tax-Intern_JR-01033-1",
    "pay": "$36/hr",
    "places": [
@@ -4283,6 +4290,7 @@
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-01002",
    "kind": "firm",
+   "label": "4 Locations",
    "more": "/job/Chicago-Riverside-Plaza/XMLNAME-2027-Audit-or-Tax-Japanese-Business-Services-Intern_JR-01002",
    "pay": "$33–36/hr",
    "places": [
@@ -4329,6 +4337,7 @@
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-03336-1",
    "kind": "firm",
+   "label": "13 Locations",
    "more": "/job/Southfield/XMLNAME-2028-National-Tax-Office---M-A-Tax-Consulting-Intern_JR-03336-1",
    "pay": "$33–36/hr",
    "places": [
@@ -4385,6 +4394,7 @@
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-03334-1",
    "kind": "firm",
+   "label": "14 Locations",
    "more": "/job/Southfield/XMLNAME-2028-National-Tax-Office---Federal-Tax-Consulting-Intern_JR-03334-1",
    "pay": "$33–36/hr",
    "places": [
@@ -4442,6 +4452,7 @@
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-02308-1",
    "kind": "firm",
+   "label": "7 Locations",
    "more": "/job/Southfield/XMLNAME-2028-Tax-Operations-and-Innovation-Intern_JR-02308-1",
    "pay": "$33–36/hr",
    "places": [
@@ -4842,6 +4853,7 @@
    "graduation": "",
    "id": "workday/plantemoran.wd1/pmexternalcareers:JR-00438",
    "kind": "firm",
+   "label": "18 Locations",
    "more": "/job/Chicago-Riverside-Plaza/XMLNAME-2027-Tax-Solutions-Group-Intern_JR-00438",
    "pay": "$33–36/hr",
    "places": [
