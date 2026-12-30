@@ -1210,10 +1210,14 @@
    ],
    "firstSeen": "2026-12-29T17:17:36Z",
    "gpa": "",
-   "graduates": [],
-   "graduation": "",
+   "graduates": [
+    "",
+    "2028-06"
+   ],
+   "graduation": "Jun 2028 or earlier",
    "id": "workday/transunion.wd5/TransUnion:19043639",
    "kind": "company",
+   "label": "Chicago Illinois",
    "more": "/job/Chicago-Illinois/Global-Audit-and-Advisory--GAA--Internship---Summer-2027_19043639",
    "pay": "",
    "places": [
@@ -1225,6 +1229,7 @@
    "seasons": [
     "Summer 2027"
    ],
+   "setting": "2 days in the office",
    "spots": {
     "chicago": [
      "Chicago, IL"
@@ -1235,7 +1240,8 @@
    ],
    "title": "Global Audit and Advisory (GAA) Internship - Summer 2027",
    "topic": "accounting",
-   "url": "https://transunion.wd5.myworkdayjobs.com/TransUnion/job/Chicago-Illinois/Global-Audit-and-Advisory--GAA--Internship---Summer-2027_19043639"
+   "url": "https://transunion.wd5.myworkdayjobs.com/TransUnion/job/Chicago-Illinois/Global-Audit-and-Advisory--GAA--Internship---Summer-2027_19043639",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -2877,12 +2883,13 @@
    "firstSeen": "2026-12-29T17:17:36Z",
    "gpa": "",
    "graduates": [
-    "2029-06",
+    "",
     "2029-06"
    ],
-   "graduation": "Jun 2029",
+   "graduation": "Jun 2029 or earlier",
    "id": "workday/transunion.wd5/TransUnion:19043080",
    "kind": "company",
+   "label": "Chicago Illinois",
    "more": "/job/Chicago-Illinois/Accounting-Internship---Summer-2027_19043080",
    "pay": "",
    "places": [
@@ -2894,6 +2901,7 @@
    "seasons": [
     "Summer 2027"
    ],
+   "setting": "2 days in the office",
    "spots": {
     "chicago": [
      "Chicago, IL"
@@ -2904,7 +2912,8 @@
    ],
    "title": "Accounting Internship - Summer 2027",
    "topic": "accounting",
-   "url": "https://transunion.wd5.myworkdayjobs.com/TransUnion/job/Chicago-Illinois/Accounting-Internship---Summer-2027_19043080"
+   "url": "https://transunion.wd5.myworkdayjobs.com/TransUnion/job/Chicago-Illinois/Accounting-Internship---Summer-2027_19043080",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -3310,7 +3319,8 @@
    ],
    "title": "Internal Audit Intern",
    "topic": "accounting",
-   "url": "https://entegris.wd1.myworkdayjobs.com/EntegrisCareers/job/Billerica-MA/Internal-Audit-Intern_REQ-15845"
+   "url": "https://entegris.wd1.myworkdayjobs.com/EntegrisCareers/job/Billerica-MA/Internal-Audit-Intern_REQ-15845",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -3439,6 +3449,44 @@
    "topic": "accounting",
    "url": "https://cohnreznick.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/10214-Valuation-Advisory-Services-VAS-Summer-2027-Internship-Chicago-IL-New-York-NY-Bethesda-MD/en-GB",
    "visa": "US citizens and permanent residents only"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "workday/ryan.wd1/RyanCareers",
+   "company": "Ryan",
+   "deadline": "",
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-30T04:33:23Z",
+   "gpa": "2.8 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/ryan.wd1/RyanCareers:R0020718-1",
+   "kind": "firm",
+   "label": "Boston MA",
+   "more": "/job/Boston/Summer-2027-Intern--Abandoned-and-Unclaimed-Property-Consulting_R0020718-1",
+   "pay": "$23.70–27.50/hr",
+   "places": [
+    "Boston, MA"
+   ],
+   "posted": "2026-11-05",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Summer 2027 Intern, Abandoned and Unclaimed Property Consulting",
+   "topic": "accounting",
+   "url": "https://ryan.wd1.myworkdayjobs.com/RyanCareers/job/Boston/Summer-2027-Intern--Abandoned-and-Unclaimed-Property-Consulting_R0020718-1"
   },
   {
    "abroad": false,
