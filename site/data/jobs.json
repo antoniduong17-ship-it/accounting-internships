@@ -160,45 +160,6 @@
   {
    "board": "hand",
    "by": "hand",
-   "company": "Vizient",
-   "dates": "Jun 1 – Aug 6",
-   "deadline": "",
-   "does": [
-    "Work on forecasts",
-    "Help with the monthly variance analysis",
-    "Allocate costs with the finance and accounting teams"
-   ],
-   "fields": [
-    "Finance"
-   ],
-   "firstSeen": "2026-12-30T12:00:00Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "hand/vizient-2027-summer-internship-data-digital-finance-business-partner-summer-2027-chicago-il",
-   "kind": "company",
-   "length": "10 weeks",
-   "pay": "$25/hr",
-   "places": [
-    "Chicago, IL"
-   ],
-   "posted": "",
-   "seasons": [
-    "Summer 2027"
-   ],
-   "seen": "2026-12-30",
-   "spots": {
-    "chicago": [
-     "Chicago, IL"
-    ]
-   },
-   "title": "2027 Summer Internship - Data & Digital Finance Business Partner",
-   "topic": "accounting",
-   "url": "https://vizient.wd1.myworkdayjobs.com/Vizient_Careers/job/Chicago-IL-60607/XMLNAME-2027-Summer-Internship---Data---Digital-Finance-Business-Partner_36051R-1"
-  },
-  {
-   "board": "hand",
-   "by": "hand",
    "company": "RMR Group",
    "deadline": "",
    "fields": [
@@ -5172,44 +5133,6 @@
   {
    "board": "hand",
    "by": "hand",
-   "company": "NeuroSync",
-   "dates": "January – May",
-   "deadline": "2027-01-03",
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-30T12:00:00Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "hours": "Full-time",
-   "id": "hand/neurosync-accounting-intern-spring-2027-holliston-ma",
-   "kind": "company",
-   "length": "12–14 weeks",
-   "note": "This is Babson College's public copy, and its Apply button is for Babson students. Others can ask NeuroSync directly. It prefers juniors and seniors who have worked or interned before.",
-   "only": "Only for people who live or study in Massachusetts",
-   "pay": "$2,000–4,000 stipend",
-   "places": [
-    "Holliston, MA"
-   ],
-   "posted": "2026-12-03",
-   "seasons": [
-    "Spring 2027"
-   ],
-   "seen": "2026-12-30",
-   "setting": "On-site",
-   "spots": {
-    "boston": [
-     "Holliston, MA"
-    ]
-   },
-   "title": "Accounting Intern",
-   "topic": "accounting",
-   "url": "https://career.babson.edu/jobs/neurosync-accounting-intern/"
-  },
-  {
-   "board": "hand",
-   "by": "hand",
    "company": "Louis Vuitton",
    "dates": "Jan 11 – Jun 25",
    "deadline": "",
@@ -5744,6 +5667,50 @@
     "Workpapers"
    ],
    "url": "https://boards.greenhouse.io/robinhood/jobs/8412547?t=gh_src=&gh_jid=8412547"
+  },
+  {
+   "abroad": false,
+   "board": "workday/vizient.wd1/Vizient_Careers",
+   "company": "Vizient",
+   "dates": "Jun 1 – Aug 6",
+   "deadline": "",
+   "does": [
+    "Work on forecasts",
+    "Help with the monthly variance analysis",
+    "Allocate costs with the finance and accounting teams"
+   ],
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/vizient.wd1/Vizient_Careers:36051R-1",
+   "kind": "company",
+   "label": "Chicago, IL 60607",
+   "length": "10 weeks",
+   "more": "/job/Chicago-IL-60607/XMLNAME-2027-Summer-Internship---Data---Digital-Finance-Business-Partner_36051R-1",
+   "pay": "$25/hr",
+   "picked": true,
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-11-29",
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL"
+   ],
+   "title": "2027 Summer Internship - Data & Digital Finance Business Partner",
+   "topic": "accounting",
+   "url": "https://vizient.wd1.myworkdayjobs.com/Vizient_Careers/job/Chicago-IL-60607/XMLNAME-2027-Summer-Internship---Data---Digital-Finance-Business-Partner_36051R-1"
   },
   {
    "abroad": false,
@@ -8450,7 +8417,7 @@
    ],
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
-   "deadline": "",
+   "deadline": "2027-03-30",
    "fields": [
     "Accounting"
    ],
