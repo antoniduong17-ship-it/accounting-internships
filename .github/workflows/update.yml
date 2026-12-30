@@ -23,7 +23,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       # A run can wait in line while the one before it saves a new list,
       # so start from the newest commit, not the one that queued this run.
@@ -84,7 +84,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+      # GitHub sometimes can't find the upload yet a second later, so a deploy
+      # that fails gets one more try.
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+      - id: again
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
   # Workday hosts many of the employers and has to be read slowly: a few dozen
