@@ -1355,7 +1355,7 @@
    ],
    "board": "workday/crowe.wd12/External_Careers",
    "company": "Crowe",
-   "deadline": "2026-12-31",
+   "deadline": "2026-12-30",
    "fields": [
     "Advisory"
    ],
@@ -1365,6 +1365,7 @@
    "graduation": "",
    "id": "workday/crowe.wd12/External_Careers:R-71052",
    "kind": "firm",
+   "label": "Chicago, IL",
    "more": "/job/Chicago-IL-USA/Risk-Intern_R-71052",
    "pay": "$27–42/hr",
    "places": [
@@ -1398,7 +1399,8 @@
    ],
    "title": "Risk Intern",
    "topic": "accounting",
-   "url": "https://crowe.wd12.myworkdayjobs.com/External_Careers/job/Chicago-IL-USA/Risk-Intern_R-71052"
+   "url": "https://crowe.wd12.myworkdayjobs.com/External_Careers/job/Chicago-IL-USA/Risk-Intern_R-71052",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -1410,7 +1412,7 @@
    ],
    "board": "workday/crowe.wd12/External_Careers",
    "company": "Crowe",
-   "deadline": "2026-12-31",
+   "deadline": "2026-12-30",
    "fields": [
     "Tax"
    ],
@@ -1420,6 +1422,7 @@
    "graduation": "",
    "id": "workday/crowe.wd12/External_Careers:R-51530",
    "kind": "firm",
+   "label": "Chicago, IL",
    "more": "/job/Chicago-IL-USA/Tax-Intern-Winter-2028_R-51530",
    "pay": "$27–42/hr",
    "places": [
@@ -1450,6 +1453,7 @@
    "seasons": [
     "Winter 2028"
    ],
+   "setting": "Hybrid",
    "spots": {
     "boston": [
      "Boston, MA"
@@ -1477,7 +1481,8 @@
    ],
    "title": "Tax Intern Winter 2028",
    "topic": "accounting",
-   "url": "https://crowe.wd12.myworkdayjobs.com/External_Careers/job/Chicago-IL-USA/Tax-Intern-Winter-2028_R-51530"
+   "url": "https://crowe.wd12.myworkdayjobs.com/External_Careers/job/Chicago-IL-USA/Tax-Intern-Winter-2028_R-51530",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -1489,7 +1494,7 @@
    ],
    "board": "workday/crowe.wd12/External_Careers",
    "company": "Crowe",
-   "deadline": "2026-12-31",
+   "deadline": "2026-12-30",
    "fields": [
     "Audit"
    ],
@@ -1499,6 +1504,7 @@
    "graduation": "",
    "id": "workday/crowe.wd12/External_Careers:R-51518",
    "kind": "firm",
+   "label": "Chicago, IL",
    "more": "/job/Chicago-IL-USA/Audit-Intern-Winter-2028_R-51518",
    "pay": "$27–42/hr",
    "places": [
@@ -1566,7 +1572,8 @@
    ],
    "title": "Audit Intern Winter 2028",
    "topic": "accounting",
-   "url": "https://crowe.wd12.myworkdayjobs.com/External_Careers/job/Chicago-IL-USA/Audit-Intern-Winter-2028_R-51518"
+   "url": "https://crowe.wd12.myworkdayjobs.com/External_Careers/job/Chicago-IL-USA/Audit-Intern-Winter-2028_R-51518",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -2653,8 +2660,10 @@
    "gpa": "3.0 preferred",
    "graduates": [],
    "graduation": "",
+   "hours": "20–40 hours a week",
    "id": "workday/withum.wd108/CR_Career_Site:JR-100328",
    "kind": "firm",
+   "label": "Princeton",
    "more": "/job/Princeton/Audit-Spring-Internship-2027_JR-100328",
    "pay": "$25–38/hr",
    "places": [
@@ -2697,6 +2706,7 @@
      "New York City, NY"
     ]
    },
+   "standing": "Junior or senior",
    "states": [
     "CA",
     "FL",
@@ -2711,7 +2721,8 @@
    ],
    "title": "Audit Spring Internship 2027",
    "topic": "accounting",
-   "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Audit-Spring-Internship-2027_JR-100328"
+   "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Audit-Spring-Internship-2027_JR-100328",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -4377,6 +4388,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "boston",
     "nyc",
@@ -4389,11 +4401,13 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T16:54:32Z",
-   "gpa": "",
+   "gpa": "3.0 preferred",
    "graduates": [],
    "graduation": "",
+   "hours": "20–40 hours a week",
    "id": "workday/withum.wd108/CR_Career_Site:JR-100356",
    "kind": "firm",
+   "label": "Princeton",
    "more": "/job/Princeton/Tax-Summer-Internship-2027_JR-100356",
    "pay": "$25–38/hr",
    "places": [
@@ -4444,6 +4458,7 @@
      "New York City, NY"
     ]
    },
+   "standing": "Junior or senior",
    "states": [
     "CA",
     "FL",
@@ -4462,10 +4477,12 @@
    ],
    "title": "Tax Summer Internship 2027",
    "topic": "accounting",
-   "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Tax-Summer-Internship-2027_JR-100356"
+   "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Tax-Summer-Internship-2027_JR-100356",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "boston",
     "nyc",
@@ -4478,11 +4495,13 @@
     "Audit"
    ],
    "firstSeen": "2026-12-29T16:54:32Z",
-   "gpa": "",
+   "gpa": "3.0 preferred",
    "graduates": [],
    "graduation": "",
+   "hours": "20–40 hours a week",
    "id": "workday/withum.wd108/CR_Career_Site:JR-100355",
    "kind": "firm",
+   "label": "Princeton",
    "more": "/job/Princeton/Audit-Summer-Internship-2027_JR-100355",
    "pay": "$25–38/hr",
    "places": [
@@ -4531,6 +4550,7 @@
      "New York City, NY"
     ]
    },
+   "standing": "Junior or senior",
    "states": [
     "CA",
     "FL",
@@ -4548,10 +4568,12 @@
    ],
    "title": "Audit Summer Internship 2027",
    "topic": "accounting",
-   "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Audit-Summer-Internship-2027_JR-100355"
+   "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Audit-Summer-Internship-2027_JR-100355",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "boston",
     "nyc",
@@ -4564,11 +4586,13 @@
     "Tax"
    ],
    "firstSeen": "2026-12-29T16:54:32Z",
-   "gpa": "",
+   "gpa": "3.0 preferred",
    "graduates": [],
    "graduation": "",
+   "hours": "20–40 hours a week",
    "id": "workday/withum.wd108/CR_Career_Site:JR-100354",
    "kind": "firm",
+   "label": "Princeton",
    "more": "/job/Princeton/Tax-Spring-Internship-2027_JR-100354",
    "pay": "$25–38/hr",
    "places": [
@@ -4615,6 +4639,7 @@
      "New York City, NY"
     ]
    },
+   "standing": "Junior or senior",
    "states": [
     "CA",
     "FL",
@@ -4632,7 +4657,8 @@
    ],
    "title": "Tax Spring Internship 2027",
    "topic": "accounting",
-   "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Tax-Spring-Internship-2027_JR-100354"
+   "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Tax-Spring-Internship-2027_JR-100354",
+   "visa": "No visa sponsorship"
   },
   {
    "abroad": false,
@@ -4705,14 +4731,17 @@
    "company": "Novogradac",
    "deadline": "",
    "fields": [
+    "Tax",
+    "Audit",
     "Accounting"
    ],
    "firstSeen": "2026-12-29T17:03:28Z",
-   "gpa": "3.2 preferred",
+   "gpa": "3.2 or higher",
    "graduates": [],
    "graduation": "",
    "id": "workday/novoco.wd108/Novogradac:JR100054",
    "kind": "firm",
+   "label": "Andover, MA",
    "more": "/job/Andover-MA/XMLNAME-2027-Staff-Accountant-Intern_JR100054",
    "pay": "$31/hr",
    "places": [
@@ -4722,7 +4751,7 @@
    "read": true,
    "remote": false,
    "seasons": [
-    "2027"
+    "Winter 2027"
    ],
    "spots": {
     "boston": [
@@ -4734,7 +4763,11 @@
    ],
    "title": "2027 Staff Accountant Intern",
    "topic": "accounting",
-   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Andover-MA/XMLNAME-2027-Staff-Accountant-Intern_JR100054"
+   "url": "https://novoco.wd108.myworkdayjobs.com/Novogradac/job/Andover-MA/XMLNAME-2027-Staff-Accountant-Intern_JR100054",
+   "work": [
+    "Tax",
+    "Audit"
+   ]
   },
   {
    "abroad": false,
@@ -5005,6 +5038,7 @@
   },
   {
    "abroad": false,
+   "also": [],
    "areas": [
     "boston",
     "nyc",
@@ -5022,6 +5056,7 @@
    "graduation": "",
    "id": "workday/withum.wd108/CR_Career_Site:JR-100577",
    "kind": "firm",
+   "label": "East Brunswick",
    "more": "/job/East-Brunswick/Tour-de-Withum-Leadership-Program-2027_JR-100577",
    "pay": "",
    "places": [
