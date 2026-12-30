@@ -10,10 +10,11 @@ from datetime import date, timedelta
 
 INTERN = re.compile(
     r"\b(interns?|internships?|co-?ops?|externs?|externships?|summer analyst"
-    r"|summer leadership|leadership (?:program|academy))\b", re.I)
+    r"|summer leadership|leadership (?:program|academy)|college aides?|student (?:trainee|cooperative)s?)\b", re.I)      # the last three are New York City's and federal
 ACCOUNTING = re.compile(
     r"\b(accounting|accountants?|tax|taxation|audit(?:ing|or|ors)?|assurance|bookkeep\w*|controllers?(?:hip)?"
-    r"|sox|internal controls?|financial reporting|accounts (?:payable|receivable)|a/?p[/ ]a/?r|cpa|salt|general ledger|transfer pricing)\b", re.I)
+    r"|sox|internal controls?|financial reporting|accounts (?:payable|receivable)|a/?p[/ ]a/?r|cpa|salt|general ledger|transfer pricing"
+    r"|internal revenue agent)\b", re.I)
 # Words that count at an accounting firm but would be too broad anywhere else.
 FIRM_ONLY = re.compile(
     r"\b(advisory|risk|transactions?|valuations?|forensics?|deals?|outsourc\w*|client accounting|cas|caas"
@@ -28,7 +29,7 @@ NOT_INTERN = re.compile(
     r"\b(senior|sr\.?|manager|director|supervisor|partner|principal|lead|experienced|vice president|vp|recruiter"
     r"|coordinator|internal audit (?:associate|analyst)|new grad(?:uate)?|full[- ]time (?:associate|analyst|staff)|associate)\b", re.I)
 LAW_STUDENT = re.compile(r"\b(?:JD|J\.D\.?|LLM|LL\.M\.?|law)(?!\w)", re.I)      # "Boston - Tax JD - Intern"
-REALLY_INTERN = re.compile(r"\b(interns?|internships?|co-?ops?|externs?|externships?|summer leadership)\b", re.I)
+REALLY_INTERN = re.compile(r"\b(interns?|internships?|co-?ops?|externs?|externships?|summer leadership|college aides?|student (?:trainee|cooperative)s?)\b", re.I)
 
 
 FINANCE = re.compile(r"\b(financ(?:e|ial)|fp&a|treasury|payroll|fiscal|budget\w*|fund (?:administration|operations|services))\b", re.I)
@@ -80,9 +81,17 @@ ACCOUNTING_WORK = (r"journal entr(?:y|ies)", r"(?:month|quarter|year)[- ]?end cl
                    r"cost accounting|standard cost\w*|inventory valuations?|purchase price variances?")
 
 
+def _sentences(text):
+    """Plain text in which a line or bullet without a full stop still ends there, unless it is only a few words long."""
+    text = html.unescape(html.unescape(str(text or "")))
+    ends = r"</?(?:p|li|div|h\d|tr|td|ul|ol)\b[^>]*>|<br[^>]*>"
+    lines = [clean(line) for line in (re.split(ends, text, flags=re.I) if re.search(ends, text, re.I) else text.split("\n"))]
+    return " ".join(line if re.search(r"[.;:,!?]$", line) else line + (", " if len(line.split()) < 6 else ". ") for line in lines if line)
+
+
 def wants_accounting(text):
     """True when a description names accounting as something to be studying, or the work is plainly accounting."""
-    text = re.sub(r"\b(?:e\.g|i\.e)\.", "such as", clean(text), flags=re.I)        # those dots don't end the sentence
+    text = re.sub(r"\b(?:e\.g|i\.e)\.", "such as", _sentences(text), flags=re.I)        # those dots don't end the sentence
     if sum(bool(re.search(r"\b(?:%s)\b" % work, text, re.I)) for work in ACCOUNTING_WORK) >= 3:
         return True
     study = (r"(?:major\w*|degrees?|bachelor\w*|b\.?s\.?|b\.?a\.?|undergrad\w*|stud(?:y|ying|ies|ents?)|pursuing|enrolled|concentrat\w*|coursework"
@@ -94,7 +103,7 @@ def fields(title):
     """Which kinds of accounting work a title names."""
     title = NOT_ACCOUNTING.sub(" ", clean(title))
     out = []
-    if re.search(r"\b(tax|taxation|salt|transfer pricing)\b", title, re.I):
+    if re.search(r"\b(tax|taxation|salt|transfer pricing|internal revenue agent)\b", title, re.I):
         out.append("Tax")
     if re.search(r"\b(audit\w*|assurance|sox|internal controls?)\b", title, re.I):
         out.append("Audit")
@@ -144,13 +153,22 @@ def _seasons(text):
     return found
 
 
-def seasons(title, description="", posted=""):
+def _early(text):
+    """"Winter 2026-2027" and "2026/27 Spring" are both in 2027."""
+    def later(m):
+        first, second = m["first"], m["second"]
+        return m[0].replace(m["both"], "20" + second) if int(second) == int(first) + 1 else m[0]
+    both, word = r"(?P<both>\b20(?P<first>\d\d)\s*[-–/]\s*(?:20)?(?P<second>\d\d)\b)", r"\b(?:winter|spring)\b"
+    return re.sub(both + r"[^\d.;]{0,20}" + word, later, re.sub(word + r"[^\d.;]{0,20}" + both, later, text, flags=re.I), flags=re.I)
+
+
+def seasons(title, description="", posted="", today=None):
     """['Summer 2027', 'Winter 2028'], or ['2027'] when only a year is given."""
-    title, description = clean(title), clean(description)
+    title, description = _early(clean(title)), _early(clean(description))
     years = sorted(set(re.findall(r"\b20(?:2[5-9]|3\d)\b", title)))
     found = _seasons(title)
     if not found and description:
-        found = _described_seasons(description) or _start_date(description, posted) or (set() if years else _next_summer(title, description, posted))
+        found = _described_seasons(description) or _start_date(description, posted) or (set() if years else _next_summer(title, description, posted, today))
     words = {w.title().replace("Autumn", "Fall") for w in re.findall(r"\b" + SEASON + r"\b", title, re.I)}
     if not _seasons(title) and len(years) == 1 and words:      # "2027 NextGen Summer Internship"
         found = {(w, int(years[0])) for w in words}
@@ -169,12 +187,15 @@ def _described_seasons(text):
             found |= _seasons(re.sub(r"\s+of\s+", " ", m[0]))
     if not found:
         months = r"\b(%s)\b[^.;]{0,24}?(?:-|–|—|\bto\b|\bthrough\b|\buntil\b|\band\b)\s*(?:early|mid|late)?[- ]?(?:%s)\b[^.;]{0,8}?(20\d\d)"
-        for name, first, last in (("Summer", "may|june", "july|august"), ("Winter", "january", "march|april")):
+        for name, first, last in (("Summer", MAY + "|june", "july|august"), ("Winter", "january", "march|april")):
             for m in re.finditer(months % (first, last), text, re.I):
-                found.add((name, int(m[2])))
+                if not APPLYING.search(re.split(r"[.;!?]\s", text[max(0, m.start() - 50):m.start()])[-1]):
+                    found.add((name, int(m[2])))
     return found if len(found) <= 2 else set()
 
 
+MAY = "(?-i:May|MAY)"            # the month, not the verb
+APPLYING = re.compile(r"\bappl(?:y|ication)|review|interview|recruit|graduat|\bpost|hiring|enrol|deadline", re.I)
 STARTS = {"january": "Spring", "february": "Spring", "may": "Summer", "june": "Summer", "july": "Summer", "august": "Fall", "september": "Fall"}
 
 
@@ -183,18 +204,23 @@ def _start_date(text, posted=""):
     soon = (date.fromisoformat(posted) + timedelta(days=21)).isoformat() if posted else ""
     for m in re.finditer(r"\b(?:start|begin|commenc|duration|runs?\b)[^.;!?]{0,90}?\b(%s)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)" % "|".join(STARTS), text, re.I):
         sentence = re.split(r"[.;!?:]\s", text[max(0, m.start() - 80):m.start()])[-1] + m[0]
-        if "%s-%02d-%02d" % (m[3], MONTHS[m[1][:3].lower()], int(m[2])) > soon and not re.search(
-                r"\bappl(?:y|ication)|review|interview|recruit|graduat|\bpost|hiring|enrol|deadline", sentence, re.I):
+        if "%s-%02d-%02d" % (m[3], MONTHS[m[1][:3].lower()], int(m[2])) > soon and not APPLYING.search(sentence) and not re.search(
+                r"\bfiscal|full[- ]time (?:role|position|job|offer|employment|associate|staff|hire)", sentence, re.I):
             return {(STARTS[m[1].lower()], int(m[3]))}
     return set()
 
 
-def _next_summer(title, text, posted):
+def _next_summer(title, text, posted, today):
     """A "summer internship" without a year, posted from August to April, is for the summer that comes next."""
-    other = re.search(r"\b(?:fall|autumn|spring|winter|semester|january|february|co-?op)\b", text, re.I)
-    if posted and posted[5:7] not in ("05", "06", "07") and (re.search(r"\bsummer\b", title, re.I) or (
-            re.search(r"\bsummer\b[^.;!?]{0,20}\bintern", text, re.I) and not other)):
-        return {("Summer", int(posted[:4]) + (posted[5:7] > "07"))}
+    if not posted or posted[5:7] in ("05", "06", "07"):
+        return set()
+    other = r"\b(?:fall|autumn|spring|winter|semester|january|february|co-?op)\b"
+    months = re.search(r"\b(?:%s|june)\s*(?:-|–|to|through)\s*(?:july|august)\b" % MAY, text, re.I)
+    named = re.search(r"\bsummer\b[^.;!?]{0,20}\bintern", text, re.I) and not re.search(other, text, re.I)
+    if re.search(r"\bsummer\b", title, re.I) or (months or named) and not re.search(other, title, re.I):
+        year = int(posted[:4]) + (posted[5:7] > "07")
+        if not season_over(["Summer %d" % year], today):          # an old posting that is still up is for a later one
+            return {("Summer", year)}
     return set()
 
 
@@ -436,7 +462,8 @@ def pay(text, states=()):
             else:
                 add(into, m[1], m[2], m[3])
 
-    look(MONEY + JOINER + r"(?:usd\s*)?" + MONEY.replace(r"\$\s?", r"\$?\s?"))
+    # In "$25/hour and 40 hours a week" the second number isn't money.
+    look(MONEY + JOINER + r"(?:usd\s*)?" + MONEY.replace(r"\$\s?", r"\$?\s?") + r"(?!\.?\d|\s*(?:(?:-|–|to)\s*\d+\s*)?(?:hours|hrs)\b|[- ]?hour (?:work ?)?weeks?\b)")
     if not any(ours + general):
         look(MONEY + r"\s*(?:usd)?\s*(?:(?:/|per|an|a)\s*(?:hr|hour)|hourly)\b")
         look(r"\b(?:hourly|pay rate)\b[^$.]{0,40}" + MONEY)
@@ -455,11 +482,13 @@ def pay(text, states=()):
         a, b = round(min(yearly) / 1000), round(max(yearly) / 1000)
         return "$%dk/yr" % a if a == b else "$%d–%dk/yr" % (a, b)
     for unit, short, low, high in (("week", "wk", 400, 4000), ("month", "mo", 1600, 16000)):
-        m = (re.search(MONEY + r"\s*(?:usd)?\s*(?:/|per|an?)\s*%s\b" % unit, text, re.I)
-             or re.search(r"\b%sly\b(?: [a-z-]+){0,8}:? ?" % unit + MONEY, text, re.I))
+        amount = MONEY + r"(?:\s*(?:-|–|—|to|and)\s*" + MONEY + ")?"
+        m = (re.search(amount + r"\s*(?:usd)?\s*(?:/|per|an?)\s*%s\b" % unit, text, re.I)
+             or re.search(r"(?<!bi[- ])(?<!semi[- ])\b%sly\b(?: [a-z-]+){0,8}:? ?" % unit + amount, text, re.I))
         extra = m and re.search(r"housing|relocat|commut|transit|parking|benefit|allowance|bonus|reimburs|credit", text[max(0, m.start() - 40):m.end() + 40], re.I)
-        if m and not extra and low <= int(m[1].replace(",", "")) <= high:
-            return "$%s/%s" % ("{:,}".format(int(m[1].replace(",", ""))), short)
+        both = sorted({int(v.replace(",", "")) for v in (m[1], m[4]) if v}) if m else []
+        if both and not extra and low <= both[0] and both[-1] <= high:
+            return "$%s/%s" % ("–".join("{:,}".format(v) for v in both), short)
     return ""
 
 
@@ -537,14 +566,22 @@ DUE = (r"(?:applications?\b[^.;]{0,70}?\b(?:due|by|deadline|clos\w+|until|before
        r"|deadline(?: to apply| for applications?)?|(?:posting|requisition|window)\b[^.;]{0,40}?\bclos\w+)\b[^.;]{0,30}?")
 
 
+def _days(text):
+    """Every full date in a text, as YYYY-MM-DD."""
+    for m in re.finditer(DAY, text, re.I):
+        try:
+            yield (date(int(m[3]), MONTHS[m[1][:3].lower()], int(m[2])) if m[1] else date(int(m[6]) % 100 + 2000, int(m[4]), int(m[5]))).isoformat()
+        except ValueError:
+            pass
+
+
 def deadline(text):
-    """YYYY-MM-DD when a description says when applications close, else ''."""
-    m = re.search(DUE + "(?:" + DAY + ")", clean(text), re.I)
-    if not m:
-        return ""
-    try:
-        if m[1]:
-            return date(int(m[3]), MONTHS[m[1][:3].lower()], int(m[2])).isoformat()
-        return date(int(m[6]) % 100 + 2000, int(m[4]), int(m[5])).isoformat()
-    except ValueError:
-        return ""
+    """YYYY-MM-DD when a description says when applications close, else ''. The last date counts when there
+    are several, and one that is only for priority doesn't close anything."""
+    text, found = clean(text), []
+    for m in re.finditer(DUE + "(?:" + DAY + ")", text, re.I):
+        after = re.split(r"[.;!?](?:\s|$)", text[m.end():m.end() + 80])[0]
+        sentence = re.split(r"[.;!?]\s", text[max(0, m.start() - 60):m.start()])[-1] + m[0] + after
+        if not re.search(r"\bpriority\b|\b(?:first|full|early|best) consideration|\breview\w*\b[^.;]{0,30}\bbeg[iau]n", sentence, re.I):
+            found += _days(m[0] + (after if re.search(r"\bexten(?:ded|sion)\b", sentence, re.I) else ""))
+    return max(found, default="")

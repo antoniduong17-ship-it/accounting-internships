@@ -551,6 +551,84 @@
   },
   {
    "abroad": false,
+   "agency": "Department of Finance",
+   "also": [],
+   "board": "jobsnyc/cityjobs.nyc.gov",
+   "company": "City of New York, Department of Finance",
+   "deadline": "2027-01-23",
+   "fields": [
+    "Tax",
+    "Audit"
+   ],
+   "firstSeen": "2026-12-30T00:57:02Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "jobsnyc/cityjobs.nyc.gov:50702",
+   "kind": "company",
+   "more": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50702",
+   "pay": "$17–19.50/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-25",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Tax Audit Intern (job 816593)",
+   "topic": "accounting",
+   "url": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50702"
+  },
+  {
+   "abroad": false,
+   "agency": "Department of Finance",
+   "also": [],
+   "board": "jobsnyc/cityjobs.nyc.gov",
+   "company": "City of New York, Department of Finance",
+   "deadline": "2027-01-23",
+   "fields": [
+    "Tax",
+    "Audit"
+   ],
+   "firstSeen": "2026-12-30T00:57:02Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "jobsnyc/cityjobs.nyc.gov:50674",
+   "kind": "company",
+   "more": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50674",
+   "pay": "$17–19.50/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-25",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Tax Audit Intern (job 816841)",
+   "topic": "accounting",
+   "url": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50674"
+  },
+  {
+   "abroad": false,
    "also": [],
    "board": "successfactors/jobs.rwe.com",
    "company": "RWE",
@@ -2091,6 +2169,43 @@
   },
   {
    "abroad": false,
+   "agency": "Office of Payroll Administration",
+   "also": [],
+   "board": "jobsnyc/cityjobs.nyc.gov",
+   "company": "City of New York, Office of Payroll Administration",
+   "deadline": "2027-01-22",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T00:57:02Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "jobsnyc/cityjobs.nyc.gov:49525",
+   "kind": "company",
+   "more": "https://cityjobs.nyc.gov/job/payroll-funding-college-aide-in-manhattan-jid-49525",
+   "pay": "$17.50–21.90/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-11-24",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "suits": true,
+   "title": "Payroll Funding College Aide",
+   "topic": "finance",
+   "url": "https://cityjobs.nyc.gov/job/payroll-funding-college-aide-in-manhattan-jid-49525"
+  },
+  {
+   "abroad": false,
    "also": [],
    "board": "lever/harrisonst",
    "company": "Harrison Street",
@@ -3010,6 +3125,45 @@
    "title": "Accounting Intern",
    "topic": "accounting",
    "url": "https://jobs.ashbyhq.com/blockhouse/ffd954f2-ab2d-4a88-a15b-d77dfa05839a"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "workday/som.wd5/External",
+   "company": "SOM",
+   "deadline": "2027-01-19",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-29T23:27:29Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/som.wd5/External:R-4214",
+   "kind": "company",
+   "more": "/job/New-York/Finance-Intern_R-4214",
+   "partial": true,
+   "pay": "",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-11-04",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "suits": true,
+   "title": "Finance Intern",
+   "topic": "finance",
+   "url": "https://som.wd5.myworkdayjobs.com/External/job/New-York/Finance-Intern_R-4214"
   },
   {
    "abroad": false,

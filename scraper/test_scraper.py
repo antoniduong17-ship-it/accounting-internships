@@ -1,14 +1,18 @@
 """python3 -m unittest discover scraper"""
+import gzip
+import io
 import json
 import os
 import sys
 import tempfile
 import time
 import unittest
-from datetime import date
+import urllib.error
+from datetime import date, datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest import mock
 
+from concurrent.futures import ThreadPoolExecutor as real
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import boards
 import near
@@ -51,6 +55,12 @@ class Matching(unittest.TestCase):
             self.assertFalse(parse.is_match(title, "firm"), title)
         self.assertTrue(parse.is_match("Boston - Tax - Intern - Summer 2027", "firm"))
 
+    def test_what_public_employers_call_an_intern(self):
+        for title in ("Student Trainee (Financial Auditor)", "Student Cooperative - Office of Audit", "Tax Audit Intern", "Accounting College Aide", "Student Trainee (Internal Revenue Agent)"):
+            self.assertEqual(parse.topic(title, "company"), "accounting", title)
+        self.assertEqual(parse.fields("Student Trainee (Internal Revenue Agent)"), ["Tax"])
+        self.assertEqual((parse.topic("Payroll College Aide", "company"), parse.topic("Internal Revenue Agent", "company")), ("finance", ""))
+
     def test_returnships_are_not_internships(self):
         self.assertFalse(parse.is_match("2027 | Americas | Returnship Program | Dallas | Internal Audit | Seasonal Intern", "company"))
 
@@ -74,6 +84,14 @@ class Matching(unittest.TestCase):
             self.assertFalse(parse.wants_accounting(text), text)
         for text in ("Prepare journal entries, account reconciliations and accruals.",                                     # accounting in all but name
                      "Reconcile purchase price variances and take part in month-end closing."):
+            self.assertTrue(parse.wants_accounting(text), text)
+
+    def test_asks_for_accounting_students_bullet_by_bullet(self):
+        apart = "<li>Work with the accounting team on its monthly reports</li><li>Pursuing a bachelor's degree in Finance, Economics or Mathematics</li>"
+        self.assertFalse(parse.wants_accounting(apart))
+        self.assertFalse(parse.wants_accounting("Work with the accounting team on its monthly reports\nPursuing a bachelor's degree in Finance or Economics"))
+        for text in ("<p>Pursuing a bachelor's degree in one of these:</p><ul><li>Finance</li><li>Accounting</li></ul>", "&lt;li&gt;Pursuing a degree in Finance or Accounting&lt;/li&gt;",
+                     "<p>You are working toward a degree in finance or\naccounting</p>"):
             self.assertTrue(parse.wants_accounting(text), text)
 
     def test_a_firms_plain_titles_need_a_closer_look(self):
@@ -105,6 +123,9 @@ class Seasons(unittest.TestCase):
         self.check("Audit Spring Internship 2027", "Spring 2027")
         self.check("2027 NextGen Summer Internship - Tax", "Summer 2027")
         self.check("Accounting Intern")
+        self.check("Winter 2026-2027 Tax Internship", "Winter 2027")
+        self.check("Tax Intern, 2026/27 Winter", "Winter 2027")
+        self.check("Fall 2026-2027 Audit Co-op", "Fall 2026")
 
     def test_description_ignores_graduation_dates(self):
         text = "Must graduate between Spring 2028 and Fall 2028. This is a Summer 2027 internship in our tax group."
@@ -118,18 +139,26 @@ class Seasons(unittest.TestCase):
         for text, want in (("The start date will be Thursday, June 3, 2027", ["Summer 2027"]), ("The anticipated duration of this co-op is July 5, 2027 - December 17, 2027.", ["Summer 2027"]),
                            ("Our program is 10 weeks, beginning on Tuesday, June 1, 2027.", ["Summer 2027"]), ("You will start on January 19, 2027.", ["Spring 2027"]),
                            ("We review applications starting September 1, 2026.", []), ("Applications open. Interviews begin September 8, 2026.", []),
-                           ("You must have started a degree and graduate by June 1, 2028.", [])):
+                           ("You must have started a degree and graduate by June 1, 2028.", []), ("Our fiscal year begins January 1, 2027.", []),
+                           ("Candidates may apply through August 31, 2026.", []), ("We take applications from June through August 2026.", []),
+                           ("The program runs May through August 2027.", ["Summer 2027"]), ("Able to work full-time (40 hours a week) during the internship (June 7 - August 13, 2027)", ["Summer 2027"]),
+                           ("Full-time offers begin September 1, 2027.", []), ("This full-time internship starts on June 7, 2027.", ["Summer 2027"]), ("Graduating between May 2027 and August 2028", []), ("Winter 2026-2027 internship, 20 hours a week.", ["Winter 2027"])):
             self.assertEqual(parse.seasons("Accounting Intern", text), want, text)
         text = "Read before applying: all interns are required to begin in person on June 7, 2027."
         self.assertEqual(parse.seasons("Accounting Intern", text, "2026-12-18"), ["Summer 2027"])
         self.assertEqual(parse.seasons("Accounting Intern", "How to apply: begin on September 1, 2026.", "2026-08-26"), [])
 
     def test_a_summer_without_a_year_is_the_next_one(self):
-        self.assertEqual(parse.seasons("Summer Intern, Finance", "Join us.", "2026-12-07"), ["Summer 2027"])
-        self.assertEqual(parse.seasons("Tax Intern", "This onsite summer internship is paid.", "2027-02-01"), ["Summer 2027"])
-        for title, text, posted in (("Summer Intern", "Join us.", ""), ("Summer Intern", "Join us.", "2026-06-05"), ("Tax Intern", "We take summer interns and a fall co-op.", "2026-12-07")):
-            self.assertEqual(parse.seasons(title, text, posted), [], text)
-        self.assertEqual(parse.seasons("2028 Tax Intern", "Our summer internship", "2026-12-07"), ["2028"])
+        now = date(2026, 12, 29)
+        for title, text, posted in (("Summer Intern, Finance", "Join us.", "2026-12-07"), ("Tax Intern", "This onsite summer internship is paid.", "2027-02-01"),
+                                    ("Tax Audit Intern", "Full-time from June - August.", "2026-12-16")):
+            self.assertEqual(parse.seasons(title, text, posted, now), ["Summer 2027"], text)
+        for title, text, posted in (("Summer Intern", "Join us.", ""), ("Summer Intern", "Join us.", "2026-06-05"), ("Tax Intern", "We take summer interns and a fall co-op.", "2026-12-07"),
+                                    ("Winter Tax Intern", "Good interns are asked back for our summer internship.", "2026-12-07"),
+                                    ("Winter Tax Intern", "We also have a June - August program.", "2026-12-07"),
+                                    ("Accounting Intern", "We offer a paid summer internship.", "2025-09-15")):               # still up long after that summer
+            self.assertEqual(parse.seasons(title, text, posted, now), [], text)
+        self.assertEqual(parse.seasons("2028 Tax Intern", "Our summer internship", "2026-12-07", now), ["2028"])
 
     def test_over(self):
         d = date(2026, 12, 29)
@@ -251,7 +280,10 @@ class Pay(unittest.TestCase):
                 ("$23.00 – 27.00 USD/hour", "$23–27/hr"), ("Pay: $33.00-$36.00 in CO; $30.00-$33.00 elsewhere", "$30–36/hr"),
                 ("$29.25 to $48.00", "$29.25–48/hr"), ("$35,000 to $65,000 annually", "$35–65k/yr"),
                 ("hourly compensation of $25.50", "$25.50/hr"), ("We manage $40 billion in assets", ""),
-                ("a $500 referral bonus and $20 - $30 million deals", ""), ("no numbers", "")):
+                ("a $500 referral bonus and $20 - $30 million deals", ""), ("no numbers", ""),
+                ("Pay is $25/hour and 40 hours per week.", "$25/hr"), ("$20 - $24 per hour, 35 to 40 hours", "$20–24/hr"),
+                ("Pay range: $800 - $1,000 per week", "$800–1,000/wk"), ("Monthly salary: $4,500 - $5,500", "$4,500–5,500/mo"),
+                ("Interns get a bi-weekly stipend of $1,600.", ""), ("Interns get a weekly stipend of $800.", "$800/wk")):
             self.assertEqual(parse.pay(text), want, text)
 
     def test_the_range_for_the_postings_own_region(self):
@@ -312,7 +344,11 @@ class Deadline(unittest.TestCase):
         for text, want in (
                 ("Applications are due January 8, 2027.", "2027-01-08"), ("The application deadline is January 15th, 2027", "2027-01-15"),
                 ("Please apply by 1/31/2027", "2027-01-31"), ("Applications will be accepted through Jan 4, 2027", "2027-01-04"),
-                ("The internship runs from June 7, 2027 to August 13, 2027", ""), ("Apply now", ""), ("deadline: 2/30/2027", "")):
+                ("The internship runs from June 7, 2027 to August 13, 2027", ""), ("Apply now", ""), ("deadline: 2/30/2027", ""),
+                ("Priority deadline: October 1, 2026. We read applications as they come in.", ""),
+                ("Apply by January 5, 2027 for full consideration. Applications close January 31, 2027.", "2027-01-31"),
+                ("Round one applications are due October 1, 2026. Round two applications are due January 15, 2027.", "2027-01-15"),
+                ("The deadline was extended from January 5, 2027 to January 31, 2027.", "2027-01-31")):
             self.assertEqual(parse.deadline(text), want, text)
 
     def test_one_year_default_is_not_a_deadline(self):
@@ -321,11 +357,67 @@ class Deadline(unittest.TestCase):
         self.assertEqual(job["deadline"], "")
         scrape.set_deadline(job, "2027-01-04")
         self.assertEqual(job["deadline"], "2027-01-04")
+        for job, value in ((job, "2026-12-01"), ({}, "0001-01-01")):
+            scrape.set_deadline(job, value)
+            self.assertEqual(job["deadline"], "")
+
+    def test_the_last_day_lasts_all_day(self):
+        with mock.patch.object(scrape, "now", lambda: datetime(2027, 1, 1, 6, tzinfo=timezone.utc)):         # 1 am in Boston, midnight in Chicago
+            self.assertEqual(scrape.today(), date(2026, 12, 31))
 
 
 PAGE = """<script>postingAvailable: true</script><script type="application/ld+json">{"@type": "JobPosting", "title": "Tax Intern (Winter 2028)",
 "datePosted": "2026-12-14", "validThrough": "2026-12-31", "description": "Pay is $30 - $35 per hour",
 "jobLocation": {"address": {"addressCountry": "%s", "addressLocality": "Boston"}}}</script>"""
+
+
+class Calls(unittest.TestCase):
+    """What fetch does with the answers it gets, on a clock of its own."""
+
+    def setUp(self):
+        self.clock, self.calls = [1000.0], []
+        for target, name, value in ((boards.time, "monotonic", lambda: self.clock[0]), (boards.time, "sleep", lambda s: self.clock.__setitem__(0, self.clock[0] + s)),
+                                    (boards.urllib.request, "urlopen", self.open), (boards, "free_at", {}), (boards, "resting", {}), (boards, "until", float("inf"))):
+            p = mock.patch.object(target, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def open(self, request, timeout):
+        self.calls.append((request.full_url, self.clock[0] - 1000))
+        code, body, headers = self.answer
+        if code != 200:
+            raise urllib.error.HTTPError(request.full_url, code, "no", headers, io.BytesIO())
+        response = mock.MagicMock(status=200, headers=headers)
+        response.__enter__.return_value = response
+        response.read.return_value = body
+        return response
+
+    def test_packed_files_are_unpacked_even_when_the_site_does_not_say_so(self):
+        self.answer = (200, gzip.compress(b"<urlset></urlset>"), {})
+        self.assertEqual(boards.site_list("https://a.test/jobs.xml.gz"), "<urlset></urlset>")
+
+    def test_a_host_that_says_slow_down_is_left_alone(self):
+        self.answer = (429, b"", {"Retry-After": "900"})
+        for url in ("https://a.test/1", "https://a.test/2", "https://b.test/1"):
+            self.assertRaises(boards.RateLimited, boards.fetch, url)
+        self.assertEqual([url for url, _ in self.calls], ["https://a.test/1", "https://b.test/1"])
+        self.clock[0] += 901
+        self.assertRaises(boards.RateLimited, boards.fetch, "https://a.test/3")
+        self.assertEqual(len(self.calls), 3)
+
+    def test_nothing_is_asked_when_the_run_is_out_of_time(self):
+        self.answer = (200, b"{}", {})
+        with mock.patch.object(boards, "until", 1025.0), mock.patch.dict(boards.PACE, {"slow.test": 10}):
+            for _ in range(3):
+                boards.fetch("https://slow.test/1")
+            self.assertRaises(boards.RateLimited, boards.fetch, "https://slow.test/1")
+        self.assertEqual([at for _, at in self.calls], [0, 10, 20])
+
+    def test_a_server_error_is_worth_one_more_try_but_not_on_workday(self):
+        self.answer = (503, b"", {})
+        for url in ("https://a.test/1", "https://x.wd1.myworkdayjobs.com/1"):
+            self.assertRaises(RuntimeError, boards.fetch, url)
+        self.assertEqual([url[8:9] for url, _ in self.calls], ["a", "a", "x"])
 
 
 class Readers(unittest.TestCase):
@@ -375,7 +467,8 @@ class Readers(unittest.TestCase):
         self.assertEqual((len(self.asked), len(found)), (6, 119))
 
     def test_neogov(self):
-        found = self.read("neogov", {"agency=co": """<ul><li class="list-item" data-job-id="55"><h3><a aria-label="x" class="item-details-link" href="/careers/co/jobs/55/treasurer-intern"
+        self.assertEqual(self.read("neogov", {"agency=co": '<h2 class="listing-title"></h2>No jobs found.'}, state="MA"), [])
+        found = self.read("neogov", {"agency=co": """<h2 class="listing-title"></h2><ul><li class="list-item" data-job-id="55"><h3><a aria-label="x" class="item-details-link" href="/careers/co/jobs/55/treasurer-intern"
             rel="">Treasurer-Controller Intern</a></h3><ul class="list-meta"> <li>10 Park Plaza, Everett</li><li>$16.50 - $24.00 Hourly</li></ul></li></ul>"""}, state="MA")
         self.assertEqual([(r["id"], r["title"], r["url"], parse.place(r["places"][0])[0]) for r in found],
                          [("55", "Treasurer-Controller Intern", "https://www.governmentjobs.com/careers/co/jobs/55/treasurer-intern", "Everett, MA")])
@@ -392,7 +485,64 @@ class Readers(unittest.TestCase):
             row % (5, 5, "Student Assistant &#x28;Audit Intern&#x29;", "Kings"), row % (6, 6, "Audit Intern", "Albany"))}, board="jobs.test")
         self.assertEqual([(r["id"], r["title"], r["places"], r["posted"], r["deadline"]) for r in found],
                          [("5", "Student Assistant (Audit Intern)", ["Brooklyn, NY"], "2026-12-01", "2027-01-06"), ("6", "Audit Intern", ["Albany County, NY"], "2026-12-01", "2027-01-06")])
-        self.assertEqual(found[0]["url"], "https://jobs.test/public/vacancyDetailsView.cfm?id=5")
+        self.assertEqual((found[0]["url"], found[0]["agency"]), ("https://jobs.test/public/vacancyDetailsView.cfm?id=5", "Taxation & Finance, State"))
+
+    def test_a_page_of_another_kind_is_not_an_empty_list(self):
+        for name, board in (("neogov", "co"), ("nystate", "jobs.test"), ("jobsnyc", "jobs.test"), ("successfactors", "jobs.test"), ("sitemap", "jobs.test/map.xml"), ("jobquery", "jobs.test")):
+            with self.assertRaisesRegex(RuntimeError, "couldn't be read"):
+                self.read(name, {"robots.txt": "", "": "<html><h1>Just a moment...</h1></html>"}, board=board, state="MA")
+
+    def test_agency_names(self):
+        for name, want in (("DEPT OF FINANCE", "Department of Finance"), ("Finance, Department of", "Department of Finance"), ("OFF OF PAYROLL ADMINISTRATION", "Office of Payroll Administration"),
+                           ("NYC HOUSING AUTHORITY", "NYC Housing Authority"), ("Taxation & Finance, State", "Taxation & Finance, State")):
+            self.assertEqual(boards.proper(name), want)
+
+    def test_new_york_citys_own_list(self):
+        link = "<url><loc>https://jobs.test/job/%s-jid-%d</loc></url>"
+        found = self.read("jobsnyc", {"vacanciessitemap": "<urlset>%s</urlset>" % "".join(link % row for row in (
+            ("tax-audit-intern-in-manhattan", 1), ("tax-audit-intern-in-manhattan", 2), ("college-aide-in-outside-nyc", 3), ("audit-intern-in-nyc-all-boros", 4), ("audit-intern-in-staten-island", 5)))}, board="jobs.test")
+        self.assertEqual([(r["id"], r["title"], r["places"]) for r in found], [
+            ("1", "tax audit intern", ["Manhattan, NY"]), ("2", "tax audit intern", ["Manhattan, NY"]), ("3", "college aide", []),
+            ("4", "audit intern", ["New York City, NY"]), ("5", "audit intern", ["Staten Island, NY"])])
+        board, page = {"twins": {"https://jobs.test/a"}}, """<h1>Tax Audit Intern</h1> Agency: <b>DEPT OF FINANCE</b> Posted on 12/16/2026 Location MANHATTAN Salary range: $17.00 – $19.50
+            Help the auditors. Job ID 816593 Posted until 2027-01-23 Title code 10234 %s"""
+        facts = '<script type="application/ld+json">{"@type": "JobPosting", "title": "Tax Audit Intern", "datePosted": "2026-12-17T11:37:45+00:00", "validThrough": "2126-12-17"}</script>'
+        with mock.patch.object(boards, "fetch", lambda *_, **__: page % facts):
+            first, other = boards.jobsnyc_detail(board, "https://jobs.test/a"), boards.jobsnyc_detail(board, "https://jobs.test/b")
+        self.assertEqual((first["title"], other["title"]), ("Tax Audit Intern (job 816593)", "Tax Audit Intern"))
+        self.assertEqual((first["agency"], first["posted"], first["deadline"], parse.pay(first["text"])), ("Department of Finance", "2026-12-16", "2027-01-23", "$17–19.50/hr"))
+        with mock.patch.object(boards, "fetch", lambda *_, **__: page % ""):
+            self.assertRaises(boards.NothingShown, boards.jobsnyc_detail, board, "https://jobs.test/a")
+
+    def test_usajobs(self):
+        def row(number, title, agency="Federal Deposit Insurance Corporation", department="Other Agencies and Independent Organizations", status=boards.OPEN):
+            return {"usajobsControlNumber": number, "positionTitle": title, "hiringAgencyName": agency, "hiringDepartmentName": department, "positionOpeningStatus": status,
+                    "positionOpenDate": "2026-10-19", "positionCloseDate": "2026-10-30", "positionlocations": [
+                        {"positionLocationCity": "Braintree", "positionLocationState": "Massachusetts", "positionLocationCountry": "United States"},
+                        {"positionLocationCity": "Naples", "positionLocationState": None, "positionLocationCountry": "Italy"}]}
+        first = {"data": [row(1, "Student Trainee"), row(2, "STUDENT TRAINEE (AUDIT)", "Office of Inspector General", "Department of Transportation")],
+                 "paging": {"metadata": {"continuationToken": "a+b"}}}
+        found = self.read("usajobs", {"continuationtoken=a%2Bb": {"data": [row(3, "Audit Intern", None, "Department of the Air Force"), row(4, "Audit Intern", status="Job closed")]},
+                                      "PositionSeries=0599": first, "PositionSeries=1199": {"data": []}}, series=["0599", "1199"])
+        self.assertEqual([(r["id"], r["title"], r["agency"]) for r in found], [
+            ("1", "Student Trainee (Financial Management)", "Federal Deposit Insurance Corporation"), ("2", "Student Trainee (Audit)", "Department of Transportation, Office of Inspector General"),
+            ("3", "Audit Intern", "Department of the Air Force")])
+        self.assertEqual((found[0]["places"], found[0]["deadline"], len(self.asked)), (["Braintree, Massachusetts", "Naples, Italy"], "2026-10-30", 3))
+        facts = dict(row(1, "Student Trainee"), minimumSalary=18.0, maximumSalary=24.5, salaryType="Per Hour")
+        for answer, want in ((facts, "$18–24.50/hr"), (dict(facts, positionOpeningStatus="Job canceled"), boards.Gone), (None, boards.NothingShown)):
+            with mock.patch.object(boards, "fetch", lambda url, **_: {"data": [{"summary": "Help."}] if "announcementtext" in url else [answer] if answer else []}):
+                if answer is facts:
+                    self.assertEqual(parse.pay(boards.usajobs_detail({}, "1")["text"]), want)
+                else:
+                    self.assertRaises(want, boards.usajobs_detail, {}, "1")
+
+    def test_jobquery(self):
+        rows = [{"requisitionId": "5_USA, MA", "title": "Finance Intern", "location": "Quincy, MA, USA", "datePosted": "2026-12-01"}, {"requisitionId": "6", "title": "Tax Intern"}]
+        found = self.read("jobquery", {"sitemap.xml": "<urlset><loc>https://jobs.test/job/x/finance-intern/5_USA%2C%20MA</loc><loc>https://jobs.test/about/6</loc></urlset>",
+                                       "search=intern": {"results": rows, "totalCount": 2}, "search=co-op": {"results": rows[:1], "totalCount": 1}}, board="jobs.test")
+        self.assertEqual([(r["id"], r["url"], r["places"], r["posted"]) for r in found], [("5_USA, MA", "https://jobs.test/job/x/finance-intern/5_USA%2C%20MA", ["Quincy, MA, USA"], "2026-12-01")])
+        with mock.patch.object(boards, "allowed", lambda _: True), mock.patch.object(boards, "fetch", lambda *_, **__: PAGE % "US"):
+            self.assertEqual((boards.jobquery_detail({}, "https://jobs.test/a")["posted"], boards.jobquery_detail({}, "https://jobs.test/a")["deadline"]), ("2026-12-14", ""))
 
     def test_taleo_columns_in_any_order(self):
         soon = boards.day(time.time() + 9 * 86400)
@@ -429,8 +579,13 @@ class Readers(unittest.TestCase):
         self.assertEqual(len(self.asked), 3)                    # the list of other pages is left alone
         found = self.read("sitemap", {"robots.txt": "", "/map.xml": links("/jobs/icims-tax-intern5001/")}, board="jobs.co.test/map.xml")
         self.assertEqual([r["title"] for r in found], ["icims tax intern"])
-        with self.assertRaisesRegex(RuntimeError, "empty"):     # as after a check for robots
-            self.read("sitemap", {"robots.txt": "", "/map.xml": ""}, board="jobs.co.test/map.xml")
+        with self.assertRaisesRegex(RuntimeError, "empty"):
+            self.read("sitemap", {"robots.txt": "", "/map.xml": links()}, board="jobs.co.test/map.xml")
+        with self.assertRaisesRegex(RuntimeError, "couldn't be read"):          # one of its lists is a check for robots
+            self.read("sitemap", {"robots.txt": "", "/map.xml": links("/jobs1.xml"), "/jobs1.xml": "Just a moment..."}, board="jobs.co.test/map.xml")
+        found = self.read("sitemap", {"robots.txt": "User-agent: *\nDisallow: /private/", "/map.xml": links("/jobs1.xml", "/private/jobs2.xml"), "/jobs1.xml": links("/job/tax-intern/123")},
+                          board="jobs.co.test/map.xml")
+        self.assertEqual((len(found), len(self.asked)), (1, 3))             # and one that is closed to us isn't opened
 
     def test_sitemap_posting(self):
         page = """<script type="application/ld+json">{"@type": "JobPosting", "title": "Tax Intern", "jobLocation": {"address": {"addressLocality": "%s", "addressCountry": "%s"}}}</script>
@@ -441,6 +596,8 @@ class Readers(unittest.TestCase):
             with mock.patch.object(boards, "fetch", lambda *_, **__: text), mock.patch.object(boards, "allowed", lambda _: True):
                 fact = boards.sitemap_detail({}, "https://jobs.co.test/x")
             self.assertEqual((fact["places"], fact["abroad"]), want)
+        with mock.patch.object(boards, "fetch", lambda *_, **__: page % ("Toronto", "Canada", many)), mock.patch.object(boards, "allowed", lambda _: True):
+            self.assertFalse(boards.sitemap_detail({}, "https://jobs.co.test/x")["abroad"])           # Toronto is only the first office
         page = '<script type="application/ld+json">{"@type": "JobPosting", "title": "Tax Intern", "datePosted": "2026-12-01", "validThrough": "2027-01-01"}</script>'
         with mock.patch.object(boards, "fetch", lambda *_, **__: page), mock.patch.object(boards, "allowed", lambda _: True):
             facts = [boards.sitemap_detail(board, "https://jobs.co.test/x") for board in ({}, {"dates": False})]
@@ -534,6 +691,7 @@ class Readers(unittest.TestCase):
         mine = boards.Robots("User-agent: *\nDisallow: /\n\nUser-agent: internship-list\nDisallow: /private/\nAllow: /private/jobs%20page")
         self.assertEqual([mine.allows("https://firm.test" + p) for p in ("/jobs", "/private/x", "/private/jobs%20page/1")], [True, False, True])
         self.assertTrue(boards.Robots("<html>Not found</html>").allows("https://firm.test/jobs"))
+        self.assertFalse(boards.Robots("\ufeffUser-agent: *\nDisallow: /").allows("https://firm.test/jobs"))
         self.assertTrue(boards.Robots("User-agent: *\nDisallow:\nAllow: /jobs\nDisallow: /jobs").allows("https://firm.test/jobs"))
 
     def test_a_page_its_owner_closes_to_robots_is_not_read(self):
@@ -694,11 +852,14 @@ class Workday(unittest.TestCase):
         todo = [{"ats": "workday", "kind": "company", "name": n, "key": n, "board": "x.wd%d/%s" % (1 if n.startswith("Busy") else 12, n[-1])}
                 for n in ("Busy 1", "Busy 2", "Calm 1", "Busy 3", "Calm 2", "Calm 3", "Busy 4")]
         state = {b["key"]: {"jobs": [], "ok": "2026-12-0%dT00:00:00Z" % n, "tried": "", "error": "", "fails": 0, "reads": {}} for n, b in enumerate(todo, 1)}
-        with mock.patch.object(time, "monotonic", lambda: clock[0]), mock.patch.object(time, "sleep", lambda s: clock.__setitem__(0, clock[0] + s)), \
+        def tick():                                             # time passes while we choose, too
+            clock[0] += 1e-6
+            return clock[0]
+        with mock.patch.object(time, "monotonic", tick), mock.patch.object(time, "sleep", lambda s: clock.__setitem__(0, clock[0] + s)), \
                 mock.patch.dict(boards.READERS, workday=read), mock.patch.object(boards, "workday_calls", boards.WorkdayCalls(patience=3)), \
                 mock.patch("builtins.print", lambda line, **_: lines.append(line)):
             scrape.workday_pass(todo, state)
-        self.assertEqual(order, [("Busy 1", 0), ("Calm 1", 4), ("Calm 2", 8), ("Calm 3", 12), ("Busy 2", 16), ("Busy 3", 46)])
+        self.assertEqual([(name, round(at)) for name, at in order], [("Busy 1", 0), ("Calm 1", 4), ("Calm 2", 8), ("Calm 3", 12), ("Busy 2", 16), ("Busy 3", 46)])
         self.assertEqual(lines[-2:], ["wd1      3 checked, 3 of them without an answer, 1 wait for the next run",
                                       "wd12     3 checked, 0 of them without an answer, 0 wait for the next run"])
 
@@ -758,6 +919,62 @@ class Updating(unittest.TestCase):
             raise boards.Gone("x")
         self.assertEqual(self.run_check(lambda b: [], gone, old, reads)[0], [])
 
+    def test_a_page_without_its_posting_gets_a_second_look(self):
+        def blank(*_):
+            raise boards.NothingShown("x")
+        reads = {}
+        old, _ = self.run_check(lambda b: [self.raw()], self.detail, reads=reads)
+        long_ago = {k: "2026-01-01T00:00:00Z" for k in reads}
+        once, _ = self.run_check(lambda b: [self.raw()], blank, old, reads=dict(long_ago))
+        self.assertEqual((len(once), once[0]["missed"]), (1, True))
+        self.assertNotIn("missed", self.run_check(lambda b: [self.raw()], self.detail, once, dict(long_ago))[0][0])
+        self.assertEqual(self.run_check(lambda b: [self.raw()], blank, once, dict(long_ago))[0], [])
+        self.assertEqual(self.run_check(lambda b: [self.raw()], blank)[0], [])           # never seen before, so nothing to keep
+
+    def test_a_page_that_cannot_be_read_lets_the_others_go_first(self):
+        def broken(*_):
+            raise RuntimeError("Board answered 500")
+        reads = {}
+        with mock.patch("builtins.print"):
+            jobs, _ = self.run_check(lambda b: [self.raw()], broken, reads=reads)
+        self.assertFalse(jobs[0].get("read"))
+        self.assertTrue(timedelta(days=2) < scrape.now() - scrape.when(reads[jobs[0]["id"]]) < scrape.DETAIL_AGAIN)
+
+    def test_a_list_that_is_suddenly_empty_is_not_believed_at_once(self):
+        board = dict(self.BOARD, ats="lever")
+        near_one = dict(self.raw(place="Boston, MA"), firstSeen="2026-12-01T00:00:00Z", places=["Boston, MA"], topic="accounting")
+        row = {"jobs": [near_one], "ok": "2026-12-01T00:00:00Z", "tried": "", "error": "", "fails": 0, "reads": {}}
+
+        def go(rows):
+            with mock.patch.dict(boards.READERS, lever=lambda b: rows), mock.patch("builtins.print"):
+                scrape.update(board, row)
+            return len(row["jobs"]), row["error"]
+        self.assertEqual(go([]), (1, "Its list came back empty"))
+        self.assertTrue(row["failing"])
+        self.assertEqual(go([dict(self.raw(place="Boston, MA"), partial=False)]), (1, ""))
+        self.assertEqual((row["failing"], "empty" in row), ("", False))
+        go([])
+        row["empty"] = scrape.stamp(scrape.now() - timedelta(hours=3))
+        self.assertEqual(go([]), (0, ""))
+        row["jobs"] = [near_one]
+        self.assertEqual(go([dict(self.raw(), title="Sales Manager")]), (0, ""))         # a list with other things on it is a real one
+
+    def test_a_closing_date_in_the_text_can_change(self):
+        board, text = dict(self.BOARD, ats="lever"), "Applications are due %s."
+        raw = dict(self.raw(place="Boston, MA"), text=text % "January 5, 2099", posted="2098-12-20", url="http://x.test/1")
+        job = scrape.build(raw, board, None)
+        self.assertEqual((job["deadline"], job["url"]), ("2099-01-05", "https://x.test/1"))
+        self.assertEqual(scrape.build(dict(raw, text=text % "January 31, 2099"), board, job)["deadline"], "2099-01-31")
+        self.assertEqual(scrape.build(dict(raw, text="Join us."), board, job)["deadline"], "")
+        self.assertEqual(scrape.build(dict(raw, deadline="2099-02-01"), board, job)["deadline"], "2099-02-01")
+
+    def test_the_agency_is_part_of_the_employers_name(self):
+        board = dict(self.BOARD, ats="lever", name="City")
+        job = scrape.build(dict(self.raw(), agency="Department of Finance"), board, None)
+        self.assertEqual(job["company"], "City, Department of Finance")
+        scrape.add_detail(job, {"agency": "Office of Payroll", "text": "x"}, board)
+        self.assertEqual(scrape.build(self.raw(), board, job)["company"], "City, Office of Payroll")      # a list without agencies keeps it
+
     def test_first_seen_and_places_survive_an_update(self):
         old, _ = self.run_check(lambda b: [self.raw()], self.detail)
         old[0]["firstSeen"] = "2026-01-01T00:00:00Z"
@@ -812,6 +1029,32 @@ class Updating(unittest.TestCase):
         self.assertEqual(stored(asks=True), ("near", True))
         self.assertEqual(stored(suits=False), ("elsewhere", False))
 
+    def test_a_place_that_is_only_the_country_could_be_here(self):
+        job = {"id": "1", "title": "Tax Intern", "topic": "accounting", "places": ["United States"], "more": "/1"}
+        self.assertEqual([scrape.settled(j) for j in (job, dict(job, read=True), dict(job, topic="finance"), dict(job, topic="finance", suits=True), dict(job, topic="finance", suits=False))],
+                         ["unsure", "unsure", "unsure", "unsure", "elsewhere"])
+        self.assertTrue(scrape.worth_reading(job, {"ats": "taleo"}, {}))
+        self.assertFalse(scrape.worth_reading(dict(job, read=True), {"ats": "taleo"}, {"1": scrape.stamp(scrape.now() - timedelta(hours=9))}))
+
+    def test_what_its_page_said_about_the_country_is_remembered(self):
+        job = {"id": "1", "title": "Tax Intern", "places": ["Chelmsford, MA"], "states": ["MA"], "abroad": True, "read": True, "firstSeen": "2026-12-01T00:00:00Z", "agency": "Unit"}
+        with mock.patch.object(scrape, "load", lambda path, default: {"x/y": {"jobs": [job], "ok": "2026-12-01T00:00:00Z"}} if path.endswith("quick.json") else default):
+            kept = scrape.load_state([{"key": "x/y", "ats": "x", "name": "Y", "kind": "company"}])["x/y"]["jobs"][0]
+        self.assertEqual((kept["abroad"], kept["company"]), (True, "Y, Unit"))
+
+    def test_the_longest_waiting_go_first_and_time_can_run_out(self):
+        clock, seen = [0.0], []
+        todo = [{"key": k, "ats": "lever", "kind": "firm"} for k in ("fresh", "old", "never", "older")]
+        state = {k: {"ok": ok, "tried": "", "jobs": []} for k, ok in (("fresh", "2026-12-09"), ("old", "2026-12-02"), ("never", ""), ("older", "2026-12-01"))}
+
+        def update(board, _):
+            seen.append(board["key"])
+            clock[0] += 10
+        with mock.patch.object(scrape, "update", update), mock.patch.object(scrape, "ThreadPoolExecutor", lambda _: real(1)), \
+                mock.patch.object(scrape.time, "monotonic", lambda: clock[0]), mock.patch.object(boards, "until", 25):
+            scrape.quick_pass(todo, state)
+        self.assertEqual(seen, ["never", "older", "old"])
+
     def test_whose_turn(self):
         def row(fails=0, **minutes):
             return dict({"ok": "", "tried": "", "fails": fails, "jobs": []}, **{k: scrape.stamp(scrape.now() - scrape.timedelta(minutes=m)) for k, m in minutes.items()})
@@ -865,6 +1108,7 @@ class Updating(unittest.TestCase):
 class WholeRun(unittest.TestCase):
     """Both kinds of run, with made-up boards and a folder of their own."""
     text = "Graduating Dec 2099 – May 2100"
+    places = "Boston, MA", "Dallas, TX", "Boston, MA"                # the third repeats the first
 
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -882,7 +1126,7 @@ class WholeRun(unittest.TestCase):
         def lever(board):
             if board["board"] == "broken":
                 raise RuntimeError("Board answered 500")
-            for n, place in enumerate(("Boston, MA", "Dallas, TX", "Boston, MA")):       # the third repeats the first
+            for n, place in enumerate(self.places):
                 yield {"id": str(n), "title": "Tax Intern Summer 2099", "url": "https://x.test/%d" % n, "places": [place], "text": self.text}
 
         def workday(board):
@@ -914,6 +1158,22 @@ class WholeRun(unittest.TestCase):
     def test_a_posting_elsewhere_that_names_an_office_here_might_count(self):
         self.text = "You can commute to our Dallas, TX or Waltham, MA office."
         self.assertEqual([(m["company"], m["places"]) for m in self.go()[1]["maybe"]], [("Quick Co", ["Dallas, TX"])])
+
+    def test_a_posting_that_only_names_the_country_might_count(self):
+        self.places = ("United States",)
+        self.assertEqual([(m["company"], m["places"]) for m in self.go()[1]["maybe"]], [("Quick Co", ["United States"])])
+        with mock.patch.object(parse, "is_match", lambda *_: False), mock.patch.object(parse, "topic", lambda *_: "finance"):
+            self.assertEqual(self.go()[1]["maybe"], [])                  # a finance posting that doesn't ask for accounting
+
+    def test_postings_go_when_their_list_has_failed_for_weeks(self):
+        self.go()
+        path = self.at("state", "quick.json")
+        for days, left in ((13, 1), (15, 0)):
+            state = scrape.load(path, {})
+            state["lever/quick"]["failing"] = scrape.stamp(scrape.now() - timedelta(days=days))
+            scrape.save(path, state)
+            with mock.patch.object(scrape, "due", lambda *_: False):
+                self.assertEqual(len(self.go()[0]), left)
 
     def test_a_published_posting_newer_than_the_memory_is_kept(self):
         jobs, _ = self.go()
