@@ -981,7 +981,7 @@
     "Accounting",
     "Finance"
    ],
-   "note": "The employer's site can't be read by a program, so this comes from a search engine's copy of its own page. Check there that it's still open.",
+   "note": "The employer's site can't be read by a program, so this comes from a search engine's copy of its own page. Check there that it's still open. In 2026 its interns started on June 8.",
    "pay": "$2,200–2,300/wk",
    "places": [
     "New York City, NY"
@@ -2276,6 +2276,8 @@
    "also": [],
    "board": "oracle/iapiqy.fa.ocs.oraclecloud.com/CX_1",
    "company": "Massport",
+   "dates": "May 31 – Aug 13",
+   "datesFrom": "https://iapiqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/334",
    "deadline": "",
    "fields": [
     "Finance"
@@ -2316,7 +2318,7 @@
    },
    "standing": "Junior or senior",
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-05-31"
    ],
    "states": [
     "MA"
@@ -2472,7 +2474,7 @@
    "graduation": "",
    "id": "hand/terraform-power-intern-financial-planning-accounting-new-york-city-ny",
    "kind": "company",
-   "note": "Seen on job boards on December 28. The link leads to TerraForm's own job list, where you can see whether it's still open.",
+   "note": "Seen on job boards on December 28. The link leads to TerraForm's own job list, where you can see whether it's still open. Its other finance internship in New York runs from June 1 to August 31.",
    "pay": "",
    "places": [
     "New York City, NY"
@@ -2495,6 +2497,8 @@
    "also": [],
    "board": "successfactors/jobs.rwe.com",
    "company": "RWE",
+   "dates": "From early June",
+   "datesFrom": "https://www.rwe.com/en/rwe-careers-portal/job-offers/details/?id=94035-en_GB",
    "deadline": "",
    "does": [
     "Collect SAP data and input it into Excel models for analysis",
@@ -2529,7 +2533,7 @@
     ]
    },
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-06-01/2027-06-09"
    ],
    "states": [
     "IL"
@@ -2557,6 +2561,8 @@
    "also": [],
    "board": "successfactors/jobs.rwe.com",
    "company": "RWE",
+   "dates": "From early June",
+   "datesFrom": "https://www.rwe.com/en/rwe-careers-portal/job-offers/details/?id=94035-en_GB",
    "deadline": "",
    "does": [
     "Assist in preparing workpapers and schedules for use in preparing income tax returns",
@@ -2593,7 +2599,7 @@
    },
    "standing": "Sophomore or above",
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-06-01/2027-06-09"
    ],
    "states": [
     "IL"
@@ -2742,6 +2748,8 @@
    ],
    "board": "workday/motorolasolutions.wd5/Careers",
    "company": "Motorola Solutions",
+   "dates": "From May",
+   "datesFrom": "https://www.motorolasolutions.com/en_us/about/careers.html",
    "deadline": "",
    "does": [
     "Support month-end close procedures, which may include revenue recognition, billing and accounts payable",
@@ -2782,7 +2790,7 @@
     ]
    },
    "starts": [
-    "2027-01-01/2027-12-31"
+    "2027-05-01/2027-05-31"
    ],
    "states": [
     "IL"
@@ -2810,6 +2818,8 @@
    "also": [],
    "board": "workable/tarte-inc",
    "company": "tarte",
+   "dates": "Jun 2 – Aug 5",
+   "datesFrom": "https://apply.workable.com/tarte-inc/j/6B5A5FD04A/",
    "deadline": "",
    "fields": [
     "Accounting"
@@ -2836,7 +2846,7 @@
     ]
    },
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-06-02"
    ],
    "states": [
     "NY"
@@ -3679,7 +3689,8 @@
    ],
    "board": "workday/transunion.wd5/TransUnion",
    "company": "TransUnion",
-   "dates": "From May or June",
+   "dates": "From May 24 or Jun 14",
+   "datesFrom": "https://transunion.wd5.myworkdayjobs.com/TransUnion/job/Chicago-Illinois/Accounting-Internship---Summer-2027_19043080",
    "deadline": "",
    "does": [
     "Support internal audit and advisory activities, including audit planning, risk identification and assessment",
@@ -3723,8 +3734,8 @@
     ]
    },
    "starts": [
-    "2027-05-01/2027-05-31",
-    "2027-06-01/2027-06-30"
+    "2027-05-24",
+    "2027-06-14"
    ],
    "states": [
     "IL"
@@ -4566,6 +4577,7 @@
    "board": "hand",
    "by": "hand",
    "company": "Parker Hannifin",
+   "dates": "Late May – mid August",
    "deadline": "",
    "fields": [
     "Accounting"
@@ -4592,7 +4604,7 @@
     ]
    },
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-05-21/2027-05-31"
    ],
    "title": "Accounting Internship Program Summer 2027",
    "topic": "accounting",
@@ -6500,6 +6512,9 @@
    "seasons": [
     "Summer 2027"
    ],
+   "send": [
+    "Resume"
+   ],
    "setting": "3 days in the office",
    "spots": {
     "boston": [
@@ -7094,6 +7109,8 @@
    "also": [],
    "board": "oracle/eehb.fa.us2.oraclecloud.com/CX_2005",
    "company": "Rockland Trust",
+   "dates": "June – August",
+   "datesFrom": "https://eehb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2005/job/3046",
    "deadline": "",
    "does": [
     "Assist in organizing, reviewing, and maintaining financial documents",
@@ -7132,7 +7149,7 @@
    },
    "standing": "Rising junior or senior",
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-06-01/2027-06-30"
    ],
    "states": [
     "MA"
@@ -8429,6 +8446,7 @@
    "also": [],
    "board": "ashby/blockhouse",
    "company": "Blockhouse",
+   "dates": "Right away",
    "deadline": "",
    "does": [
     "Build and maintain the product's accounting, tracking capital, performance and payouts by partner",
@@ -8463,6 +8481,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2026-11-05/2027-01-04"
+   ],
    "states": [
     "NY"
    ],
@@ -8675,6 +8696,8 @@
    "also": [],
    "board": "oracle/eehb.fa.us2.oraclecloud.com/CX_2005",
    "company": "Rockland Trust",
+   "dates": "June – August",
+   "datesFrom": "https://eehb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2005/job/3046",
    "deadline": "",
    "does": [
     "Assist with data entry and data quality assurance activities supporting the Fraud Prevention team",
@@ -8713,7 +8736,7 @@
    },
    "standing": "Rising junior or senior",
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-06-01/2027-06-30"
    ],
    "states": [
     "MA"
@@ -8738,6 +8761,8 @@
    "also": [],
    "board": "oracle/eehb.fa.us2.oraclecloud.com/CX_2005",
    "company": "Rockland Trust",
+   "dates": "June – August",
+   "datesFrom": "https://eehb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2005/job/3046",
    "deadline": "",
    "does": [
     "Conduct research on industry trends, competitive activity, and client markets",
@@ -8778,7 +8803,7 @@
    },
    "standing": "Rising junior or senior",
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-06-01/2027-06-30"
    ],
    "states": [
     "MA"
@@ -9939,7 +9964,8 @@
    ],
    "board": "workday/withum.wd108/CR_Career_Site",
    "company": "Withum",
-   "dates": "June – August",
+   "dates": "Jun 7 – Aug 13",
+   "datesFrom": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Whippany/Project-Management-Innovation-Summer-Internship-2027_JR-100749",
    "deadline": "",
    "does": [
     "Prepare and review tax documents",
@@ -10013,7 +10039,7 @@
    },
    "standing": "Junior or senior",
    "starts": [
-    "2027-06-01/2027-06-30"
+    "2027-06-07"
    ],
    "states": [
     "CA",
@@ -10051,7 +10077,8 @@
    ],
    "board": "workday/withum.wd108/CR_Career_Site",
    "company": "Withum",
-   "dates": "June – August",
+   "dates": "Jun 7 – Aug 13",
+   "datesFrom": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Whippany/Project-Management-Innovation-Summer-Internship-2027_JR-100749",
    "deadline": "",
    "does": [
     "Analyze and review client accounting records and financial statements",
@@ -10123,7 +10150,7 @@
    },
    "standing": "Junior or senior",
    "starts": [
-    "2027-06-01/2027-06-30"
+    "2027-06-07"
    ],
    "states": [
     "CA",
@@ -10843,6 +10870,8 @@
    "also": [],
    "board": "oracle/fa-eups-saasfaprod1.fa.ocs.oraclecloud.com/ULSolutionsCareers",
    "company": "UL Solutions",
+   "dates": "May – August",
+   "datesFrom": "https://www.ul.com/careers/internship",
    "deadline": "",
    "does": [
     "Extract data from financial systems and perform financial analyses to explain variances",
@@ -10890,7 +10919,7 @@
    },
    "standing": "Rising senior",
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-05-01/2027-05-31"
    ],
    "states": [
     "IL"
@@ -12649,5 +12678,5 @@
    "wide": true
   }
  ],
- "parser": 8
+ "parser": 9
 }
