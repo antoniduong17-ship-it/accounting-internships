@@ -149,7 +149,7 @@ export function drawDetail(job, fresh) {
     job.note && el("p", { class: "notice" }, job.note),
     minePart(job), sentIt && afterPart(job),
     el("section", null, pairs([
-      ["Pay", given(job.pay, "Not given"), anHour(job)], ["Starts", given(job.seasons.join(", ") || rightAway(job) && job.dates, "Not given"), days()], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
+      ["Pay", given(job.pay, "Not given"), anHour(job)], ["Starts", given(job.seasons.join(", ") || job.dates, "Not given"), job.seasons.length > 0 && days()], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
       ["Length", job.length], ["Hours", job.hours], ["Setting", job.setting], ["Graduating", job.graduation], ["Class", job.graduation ? "" : job.standing], ["GPA", job.gpa], ["Visa", job.visa === "No visa sponsorship" ? "No sponsorship" : job.visa],
       ["Who can apply", job.only], ["You need", job.needs.length > 0 && capital(list(job.needs.map(s => s.charAt(0).toLowerCase() + s.slice(1))))],
       ["Work", !job.own && job.fields.join(", ")], [job.posted ? "Posted" : "First seen", !job.own && capital(dayText(postedOn(job)))]])),

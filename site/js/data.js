@@ -97,6 +97,12 @@ export function startText(j, day = "") {
     return before && before[0] === before[1] && before[0].slice(0, 7) === first.slice(0, 7) ? String(d) : `${month(first, "short")} ${d}`;
   }), "or");
 }
+// The same by itself, for a posting that names no season: "From January or July 2027".
+export function startAlone(j, day = "") {
+  const text = startText(j, day), all = startsFrom(j, day), last = all[all.length - 1], year = text && last[0].slice(0, 4);
+  if (!text) return "";
+  return "F" + text.slice(1) + (all.some(([first]) => first.slice(0, 4) !== year) ? "" : (last[0] === last[1] ? ", " : " ") + year);
+}
 // When the employer's interns work, as its other pages say (runs in employers.json): in this season, or else in the latest one before it.
 export function runOf(j) {
   const season = j.seasons.length === 1 ? j.seasons[0] : "", part = season.split(" ")[0] + " ";
