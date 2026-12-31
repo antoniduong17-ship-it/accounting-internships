@@ -36,6 +36,7 @@ import parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "site", "data")
+EMPLOYERS = os.path.join(HERE, "..", "site", "employers.json")
 JOBS, STATUS, SOURCES, LINKS = (os.path.join(DATA, name + ".json") for name in ("jobs", "status", "sources", "links"))
 STATE = os.path.join(HERE, "state")
 
@@ -578,10 +579,17 @@ def publish(all_boards, state, ask=(), hand=()):
     jobs = [dict(j, spots=near.spots(j["places"]), graduates=parse.graduation_range(j["graduation"])) for j in found if settled(j) == "near"]
     before = load(JOBS, {}).get("jobs", [])
     jobs = sorted(jobs + by_hand(hand, {b["name"]: b["kind"] for b in list(ask) + all_boards}, jobs, before=before), key=lambda j: (j.get("posted") or j["firstSeen"][:10], j["id"]), reverse=True)
+    firms = load(EMPLOYERS, {})
     for j in jobs:
         if j["seasons"] and j.get("dates") == details.NOW:        # "to start as soon as possible" is there for every job, this one for the summer too
             j.pop("dates")
-        keep(j, "starts", details.starts(j.get("dates"), j["seasons"], j.get("posted") or j["firstSeen"][:10], j["title"]))
+        up = j.get("posted") or j["firstSeen"][:10]
+        keep(j, "starts", details.starts(j.get("dates"), j["seasons"], up, j["title"]))
+        # The posting names no day, but the employer does somewhere else, for all its interns of that season.
+        for r in (firms.get(j["company"]) or firms.get(j["company"].split(", ")[0]) or {}).get("runs", []):
+            days = details.starts(r["dates"], [r["season"]], up)
+            if j["seasons"] == [r["season"]] and not re.search(r"\d", j.get("dates") or "") and details.within(days, j.get("starts")):
+                j.update(dates=r["dates"], datesFrom=r["from"], starts=days)
     # Open somewhere else for certain, and maybe here too: the text also names an office nearby,
     # or the employer's site wouldn't list every office. In the second case, an employer that
     # posts the same job once per town has nothing more to say about it.

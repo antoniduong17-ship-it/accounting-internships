@@ -1541,7 +1541,7 @@ class WholeRun(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.at = lambda *names: os.path.join(folder.name, *names)
-        for name, value in dict(HERE=folder.name, DATA=folder.name, JOBS=self.at("jobs.json"), STATUS=self.at("status.json"), SOURCES=self.at("sources.json"), STATE=self.at("state")).items():
+        for name, value in dict(HERE=folder.name, DATA=folder.name, JOBS=self.at("jobs.json"), STATUS=self.at("status.json"), SOURCES=self.at("sources.json"), STATE=self.at("state"), EMPLOYERS=self.at("employers.json")).items():
             p = mock.patch.object(scrape, name, value)
             p.start()
             self.addCleanup(p.stop)
@@ -1607,6 +1607,21 @@ class WholeRun(unittest.TestCase):
         scrape.save(self.at("byhand.json"), [row, dict(row, title="Audit Intern", dates="Jul 6 – Aug 7 or Sep 8 – Dec 18"), dict(row, title="Tax Intern", seasons=[])])
         jobs, _ = self.go()
         self.assertEqual({j["title"]: j.get("starts") for j in jobs}, {"Tax Intern Summer 2099": ["2099-06-08"], "Accounting Intern": ["2099-07-01/2099-10-31"], "Audit Intern": ["2099-07-06", "2099-09-08"], "Tax Intern": None})
+        self.assertEqual(self.go()[0], jobs)
+
+    def test_when_the_employer_says_it_elsewhere(self):
+        self.text = "Summer 2099 internship."
+        row = {"employer": "Broken Co", "title": "Tax Intern", "url": "https://x.test/h", "places": ["Quincy, MA"], "seasons": ["Summer 2099"], "seen": "2026-12-30", "until": "2099-01-01"}
+        scrape.save(self.at("byhand.json"), [dict(row, title=title + " Tax Intern", **more) for title, more in {
+            "Bare": {}, "June": {"dates": "June – August"}, "May": {"dates": "Late May – August"}, "Exact": {"dates": "Jun 15 – Aug 20"}, "Fall": {"seasons": ["Fall 2099"]}, "Two": {"seasons": ["Spring 2099", "Summer 2099"]}}.items()])
+        runs = [{"season": "Summer 2099", "dates": "Jun 8 – Aug 14", "from": "https://x.test/program", "by": "its internship page"}, {"season": "Summer 2098", "dates": "Jun 2 – Aug 8", "from": "https://x.test/old", "by": "its internship page"}]
+        scrape.save(self.at("employers.json"), {"Broken Co": {"runs": runs}})
+        jobs, _ = self.go()
+        said = {j["title"].split()[0]: (j.get("dates"), j.get("datesFrom"), j["starts"]) for j in jobs if j["company"] == "Broken Co"}
+        self.assertEqual(said["Bare"], ("Jun 8 – Aug 14", "https://x.test/program", ["2099-06-08"]))
+        self.assertEqual(said["June"], said["Bare"])
+        self.assertEqual([said[x][1] for x in ("May", "Exact", "Fall", "Two")], [None] * 4)           # the posting itself knows better, or it is another season
+        self.assertEqual(said["Exact"][2], ["2099-06-15"])
         self.assertEqual(self.go()[0], jobs)
 
     def test_right_away_counts_only_without_a_season(self):

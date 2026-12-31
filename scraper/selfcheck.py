@@ -78,7 +78,7 @@ def links(byhand, lists, employers, events, today, guide={}):
             add(b.get("url"), "boards.json: %s" % b["name"])
     for name, e in employers.items():
         for key, url in [("site", e.get("site")), ("students", e.get("students")), ("page", e.get("page")), ("people", e.get("people", {}).get("url")), ("opens", e.get("opens", {}).get("from"))] + [
-                ("email", m["from"]) for m in e.get("email", [])] + [("ask", m["url"]) for m in e.get("ask", [])]:
+                ("email", m["from"]) for m in e.get("email", [])] + [("ask", m["url"]) for m in e.get("ask", [])] + [("runs", r["from"]) for r in e.get("runs", [])]:
             add(url, "employers.json: %s, %s" % (name, key))
         add(e.get("form", {}).get("from"), "employers.json: %s, form" % name)
     for name, g in guide.get("firms", {}).items():

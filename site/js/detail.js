@@ -1,6 +1,6 @@
 // Everything about one posting: the facts, what you'd do, how you match, how to get there and who to write to.
 import { $, el, fill, icon, sr, styled, away, isLink, plural, list, cityOf, daysFrom, shortDate, weekday, leftText, dayText, isoDay, localDay, shortId, copy, saveCalendar, capital, DAY } from "./util.js?v=dev";
-import { db, me, marks, home, miles, trip, hasTrain, byMiles, employer, inbox, boxesOf, shownAt, pageFor, stillOpen, stale, isRemote, anHour, opensText, postedOn, rightAway, knownAt, stepsAt } from "./data.js?v=dev";
+import { db, me, marks, home, miles, trip, hasTrain, byMiles, employer, inbox, boxesOf, shownAt, pageFor, stillOpen, stale, isRemote, anHour, opensText, postedOn, rightAway, runOf, knownAt, stepsAt } from "./data.js?v=dev";
 import { logo, bullet, tagsOf, closesText, opensLater, markButton, openLink, markOf, stageOf, setStage, setFacts, drop, peopleSearch, ownPeople, upFor, upText, siteSearch, stepList } from "./parts.js?v=dev";
 import { form } from "./ask.js?v=dev";
 import { verdict, hasDetails, skills } from "./match.js?v=dev";
@@ -128,6 +128,13 @@ export function drawDetail(job, fresh) {
   const small = at => el("span", { class: "small" },
       left != null && left >= 0 && el("button", { type: "button", class: "round", title: "Add the closing date to a calendar", "aria-label": "Add the closing date to a calendar", "data-key": at + " calendar", onclick: () => saveCalendar([{ title: `Last day to apply: ${job.title}, ${job.company}`, day: job.deadline, url: job.url, warn: 2 }], "closing-date") }, icon("calendar")),
       !job.own && el("button", { type: "button", class: "round", title: "Copy a link to this", "aria-label": "Copy a link to this", "data-key": at + " link", onclick: () => copy(`${location.origin}${location.pathname}#job=${shortId(job.id)}`, "Link copied.") }, icon("link")), !job.own && markButton("hidden", job));
+  const run = runOf(job), days = () => {                                                  // when it runs: by the posting, by another page of the employer, or as it was in an earlier year
+    if (rightAway(job)) return null;
+    const says = r => ["according to ", el("a", away(r.from), r.by)], before = run && run.season !== job.seasons[0] && !/\d/.test(job.dates);
+    const said = job.datesFrom ? [`${job.dates}, `, run && run.from === job.datesFrom ? says(run) : el("a", away(job.datesFrom), "as another page says")]
+      : [job.dates && before ? `${job.dates}. ` : job.dates, before && [`In ${run.season.slice(-4)} it was ${run.dates.replace(/^(Early|Mid|Late|From)\b/, w => w.toLowerCase())}, `, says(run)]];
+    return said.some(Boolean) ? [...said, run && run.note && `. ${run.note}`] : null;
+  };
   const given = (text, none) => text || !job.own && none;                                  // of your own entries, only what you filled in
   const sentIt = !["", "saved"].includes(stageOf(job.id));
   const kids = [
@@ -141,7 +148,7 @@ export function drawDetail(job, fresh) {
     job.note && el("p", { class: "notice" }, job.note),
     minePart(job), sentIt && afterPart(job),
     el("section", null, pairs([
-      ["Pay", given(job.pay, "Not given"), anHour(job)], ["Starts", given(job.seasons.join(", ") || rightAway(job) && job.dates, "Not given"), !rightAway(job) && job.dates], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
+      ["Pay", given(job.pay, "Not given"), anHour(job)], ["Starts", given(job.seasons.join(", ") || rightAway(job) && job.dates, "Not given"), days()], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
       ["Length", job.length], ["Hours", job.hours], ["Setting", job.setting], ["Graduating", job.graduation], ["Class", job.graduation ? "" : job.standing], ["GPA", job.gpa], ["Visa", job.visa === "No visa sponsorship" ? "No sponsorship" : job.visa],
       ["Who can apply", job.only], ["You need", job.needs.length > 0 && capital(list(job.needs.map(s => s.charAt(0).toLowerCase() + s.slice(1))))],
       ["Work", !job.own && job.fields.join(", ")], [job.posted ? "Posted" : "First seen", !job.own && capital(dayText(postedOn(job)))]])),

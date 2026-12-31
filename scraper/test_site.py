@@ -7,6 +7,7 @@ import re
 import unittest
 from datetime import date
 
+import details
 import near
 import parse
 
@@ -50,7 +51,7 @@ class WrittenByHand(unittest.TestCase):
         everyone = json.loads(read("employers.json"))
         for name, e in everyone.items():
             with self.subTest(name):
-                self.assertLessEqual(set(e), {"about", "site", "students", "email", "people", "linkedin", "phone", "offices", "takes", "note", "page", "ask", "also", "was", "opens", "form"})
+                self.assertLessEqual(set(e), {"about", "site", "students", "email", "people", "linkedin", "phone", "offices", "takes", "note", "page", "ask", "also", "was", "opens", "form", "runs"})
                 self.assertLessEqual(len(e.get("about", "")), 95)
                 self.assertLessEqual(len(e.get("note", "")), 200)
                 for url in [e.get("site"), e.get("students"), e.get("page"), e.get("people", {}).get("url")] + [m["from"] for m in e.get("email", [])] + [m["url"] for m in e.get("ask", [])]:
@@ -68,6 +69,18 @@ class WrittenByHand(unittest.TestCase):
                 # Other names, and the firms that are part of it now. One of those that is still on the list by itself would be found twice.
                 self.assertFalse({*e.get("also", []), *e.get("was", [])} & set(everyone))
                 self.assertTrue(all(isinstance(x, str) and x == x.strip() != "" for x in e.get("also", []) + e.get("was", [])))
+
+    def test_when_their_interns_work(self):
+        for name, e in json.loads(read("employers.json")).items():
+            for r in e.get("runs", []):
+                with self.subTest(name):
+                    self.assertLessEqual(set(r), {"season", "dates", "from", "by", "note"})
+                    self.assertRegex(r["season"], r"^(?:(?:Winter|Spring|Summer|Fall) )?20\d\d$")
+                    first = details.starts(r["dates"], [r["season"]], "2026-12-31")
+                    self.assertTrue(first and all(d[:7] == d[-10:][:7] and d[:4] in (r["season"][-4:], str(int(r["season"][-4:]) - 1)) for d in first), first)
+                    self.assertTrue(r["from"].startswith("https://") and re.match(r"(?:its|another|a|the) ", r["by"]) and not r["by"].endswith("."))
+                    self.assertTrue(len(r.get("note", "")) <= 130 and not r.get("note", "").endswith("."))
+            self.assertEqual(len({r["season"] for r in e.get("runs", [])}), len(e.get("runs", [])), name)
 
     def test_when_they_open(self):
         for name, e in json.loads(read("employers.json")).items():

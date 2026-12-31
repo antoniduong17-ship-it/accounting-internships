@@ -481,6 +481,11 @@ def starts(said, seasons, seen, title=""):
     return sorted(set(out))
 
 
+def within(days, room):
+    """Whether the first days that one page gives (as starts has them) fit into what another one leaves open."""
+    return bool(days) and all(any(r[:10] <= d[:10] and d[-10:] <= r[-10:] for r in room or []) for d in days)
+
+
 # Programs, each with how it is written; "excel", "word", "access" and "outlook" are also plain words.
 CODE = r"(?:Python|SQL|SAS|Stata|STATA|SPSS|MATLAB|Matlab|VBA|Tableau|Julia)"
 ERP = r"(?:SAP|Oracle|Net ?[Ss]uite|NETSUITE|People[Ss]oft|QuickBooks|Dynamics|Sage|Xero|ERPs?|Coupa|Concur|BlackLine|Hyperion)"

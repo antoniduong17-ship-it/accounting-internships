@@ -145,6 +145,14 @@ Two more keys help the search. `also` has other names people use, such as `"also
 
 `usual` is what the page shows, and `months` has its first and last month as numbers. "September and January" means two rounds, and "All year" goes with `[1, 12]`. `last` is the latest round that a source shows. `next` is a first day that the firm has announced itself. From that day the page says when it opened, and after 45 days it takes that day for the latest round. `from` is the page that says so and `by` whose page it is. `sure` is `firm` when that is the firm's own page, `campus` for a university's, `postings` when it comes from the dates on the firm's postings, and `guide` for anything else. `"once": true` marks a firm of which only one round is known, so that the page says "last" instead of "usually".
 
+`runs` says when its interns work, for a posting that names no day:
+
+```json
+"runs": [{"season": "Summer 2027", "dates": "Jun 1 – Aug 6", "from": "https://…", "by": "its internship page", "note": "Can move with your school's calendar"}]
+```
+
+A posting for that season takes the day from here if it names none itself and what it says leaves room for it. The page then links to `from`. Days of an earlier year only show as "In 2026 it was …", and neither the filters nor the alerts go by them.
+
 An address that is out of date, or shouldn't be here? [Tell us](https://github.com/antoniduong17-ship-it/accounting-internships/issues/new/choose).
 
 ## What comes after applying
@@ -167,7 +175,7 @@ Every step has the page that says so in `from` and whose page it is in `by`. Tha
 | File | What it holds |
 | --- | --- |
 | `scraper/byhand.json` | Postings that a person found and wrote up. See below |
-| `site/employers.json` | Employers, how to reach them, and when they usually open |
+| `site/employers.json` | Employers, how to reach them, when they usually open, and when their interns work |
 | `site/events.json` | Student events, programs and groups. Past ones disappear by themselves |
 | `site/prep.json` | Interview questions for each kind of work |
 | `site/guide.json` | The guide, and each employer's steps after an application |

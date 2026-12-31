@@ -51,7 +51,7 @@ export const keepKnown = () => store.set("people", known);
 export const knownAt = name => Object.values(known).filter(p => p.firm && [name, name.split(", ")[0]].includes(p.firm)).sort((a, b) => Boolean(b.email) - Boolean(a.email) || a.name.localeCompare(b.name));
 
 const COPIED = ("id title company url places spots fields kind seasons pay graduation graduates gpa standing visa hours setting short deadline posted firstSeen " +
-  "does send length dates starts tools topics majors cpa perks write zip note unsure noOffice by seen opens only needs own where").split(" ");
+  "does send length dates datesFrom starts tools topics majors cpa perks write zip note unsure noOffice by seen opens only needs own where").split(" ");
 export const copyOf = job => Object.fromEntries(COPIED.filter(k => job[k] && job[k].length !== 0).map(k => [k, job[k]]));
 
 // "New" means it arrived after your last visit. Reloads within half an hour are the same visit.
@@ -97,6 +97,11 @@ export function startText(j, day = "") {
     return before && before[0] === before[1] && before[0].slice(0, 7) === first.slice(0, 7) ? String(d) : `${month(first, "short")} ${d}`;
   }), "or");
 }
+// When the employer's interns work, as its other pages say (runs in employers.json): in this season, or else in the latest one before it.
+export function runOf(j) {
+  const season = j.seasons.length === 1 ? j.seasons[0] : "", part = season.split(" ")[0] + " ";
+  return (employer(j.company).runs || []).filter(r => /^[A-Z]/.test(season) && r.season.startsWith(part) && r.season <= season).sort((a, b) => b.season.localeCompare(a.season))[0];
+}
 // [low, high] in dollars an hour, whatever the posting gives it in.
 export function hourly(j) {
   const n = (String(j.pay || "").replace(/,/g, "").match(/[\d.]+/g) || []).map(Number);
@@ -110,7 +115,7 @@ export function anHour(j) {
   return r ? `about $${[...new Set(r.map(Math.round))].join("–")}/hr` : "";
 }
 // A posting may lack anything but its id, title, employer, link and place.
-const LISTS = ["places", "fields", "seasons", "starts", "graduates", "does", "send", "tools", "topics", "majors", "perks", "needs"], TEXTS = ["pay", "deadline", "posted", "graduation", "gpa", "standing", "visa", "hours", "setting", "length", "dates", "write", "note", "opens", "only"];
+const LISTS = ["places", "fields", "seasons", "starts", "graduates", "does", "send", "tools", "topics", "majors", "perks", "needs"], TEXTS = ["pay", "deadline", "posted", "graduation", "gpa", "standing", "visa", "hours", "setting", "length", "dates", "datesFrom", "write", "note", "opens", "only"];
 export function tidy(j) {
   for (const k of LISTS) if (!Array.isArray(j[k])) j[k] = [];
   if (!j.fields.length) j.fields = ["Accounting"];
