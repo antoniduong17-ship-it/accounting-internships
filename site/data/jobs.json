@@ -3,6 +3,77 @@
   {
    "abroad": false,
    "also": [],
+   "board": "page/www.simon-cpas.com/careers.htm",
+   "company": "Simon CPAs",
+   "cpa": true,
+   "deadline": "",
+   "does": [
+    "Prepare and review complex individual (1040) and business (1120, 1120S, 1065) tax returns",
+    "Conduct tax research and stay current on federal, state, and local tax regulations",
+    "Assist in organizing and maintaining client records, including tax documentation and payroll files",
+    "Support with bookkeeping tasks, including data entry and account reconciliations"
+   ],
+   "fields": [
+    "Tax",
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-31T10:02:06Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "hours": "Full-time or part-time",
+   "id": "page/www.simon-cpas.com/careers.htm:accounting-intern",
+   "kind": "firm",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Taxation"
+   ],
+   "more": "https://www.simon-cpas.com/careers.htm",
+   "pay": "",
+   "places": [
+    "Westwood, MA"
+   ],
+   "posted": "",
+   "read": true,
+   "seasons": [],
+   "send": [
+    "Resume",
+    "Cover letter"
+   ],
+   "spots": {
+    "boston": [
+     "Westwood, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Accounting Intern",
+   "tools": [
+    "Excel",
+    "QuickBooks",
+    "CCH"
+   ],
+   "topic": "accounting",
+   "topics": [
+    "Tax returns",
+    "Payroll",
+    "Tax planning",
+    "Bookkeeping",
+    "Cash flow",
+    "Financial reporting",
+    "Tax research",
+    "Financial statements"
+   ],
+   "url": "https://www.simon-cpas.com/careers.htm",
+   "work": [
+    "Tax"
+   ]
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "page/evolvedtax.com/careers",
    "company": "Evolved",
    "deadline": "",
@@ -2396,6 +2467,8 @@
    "also": [],
    "board": "successfactors/careers.turnerconstruction.com",
    "company": "Turner Construction",
+   "dates": "June – August",
+   "datesFrom": "https://careers.turnerconstruction.com/job/Buffalo-Summer-2027-Safety-Intern-Buffalo-NY-14202/1460895000/",
    "deadline": "",
    "does": [
     "Process accounts payable for subcontractor invoices",
@@ -2433,7 +2506,7 @@
     ]
    },
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-06-01/2027-06-30"
    ],
    "states": [
     "IL"
@@ -3328,6 +3401,8 @@
    "also": [],
    "board": "greenhouse/t2earlycareers",
    "company": "Take-Two Interactive",
+   "dates": "June – August",
+   "datesFrom": "https://careers.take2games.com/early-careers",
    "deadline": "",
    "does": [
     "Prepare tax computations supporting the U.S. tax returns",
@@ -3367,7 +3442,7 @@
     ]
    },
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-06-01/2027-06-30"
    ],
    "states": [
     "NY"
@@ -3623,6 +3698,8 @@
    "also": [],
    "board": "greenhouse/t2earlycareers",
    "company": "Take-Two Interactive",
+   "dates": "June – August",
+   "datesFrom": "https://careers.take2games.com/early-careers",
    "deadline": "",
    "does": [
     "Perform walkthroughs and testing of business process and IT internal controls",
@@ -3663,7 +3740,7 @@
     ]
    },
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-06-01/2027-06-30"
    ],
    "states": [
     "NY"
@@ -4188,6 +4265,7 @@
    "board": "hand",
    "by": "hand",
    "company": "CBRE",
+   "dates": "Jun 7 – Jul 30",
    "deadline": "",
    "does": [
     "Work in one area, such as client service, onboarding or finance",
@@ -4202,7 +4280,8 @@
    "graduation": "",
    "id": "hand/cbre-2027-investment-accounting-reporting-internship-summer-multiple-locations-summer-2027-new-york-city-ny",
    "kind": "company",
-   "note": "The employer's site can't be read by a program, so this comes from a search engine's copy of its own page. Check there that it's still open.",
+   "length": "8 weeks",
+   "note": "The employer's site can't be read by a program, so this comes from a search engine's copy of its own page, and the days from a copy of its sales internship. Check there that it's still open.",
    "pay": "",
    "places": [
     "New York City, NY"
@@ -4218,7 +4297,7 @@
     ]
    },
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-06-07"
    ],
    "title": "2027 Investment Accounting & Reporting Internship - Summer (Multiple Locations)",
    "topic": "accounting",
@@ -4522,9 +4601,9 @@
    "gpa": "",
    "graduates": [
     "2027-12",
-    "2028-06"
+    "2029-06"
    ],
-   "graduation": "Dec 2027 – Jun 2028",
+   "graduation": "Dec 2027 – Jun 2029",
    "id": "talnet/jefferies.tal.net/vx/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/2/feed:2066",
    "kind": "company",
    "majors": [
@@ -9069,6 +9148,7 @@
    ],
    "board": "workday/plantemoran.wd1/pmexternalcareers",
    "company": "Plante Moran",
+   "dates": "May 20 – 21",
    "deadline": "2027-03-30",
    "fields": [
     "Accounting"
@@ -9114,7 +9194,7 @@
    },
    "standing": "First-year or sophomore",
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-05-20"
    ],
    "states": [
     "CO",
@@ -12719,5 +12799,5 @@
    "wide": true
   }
  ],
- "parser": 10
+ "parser": 11
 }
