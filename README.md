@@ -14,7 +14,7 @@ GitHub Actions checks for new postings about every 10 minutes and republishes th
 - **Your list:** saved and applied postings, stages, notes, and a reminder to follow up. It downloads as a spreadsheet or a calendar, and a link carries it to another browser.
 - **People to write to:** addresses that employers publish for applicants, links to their recruiters' pages, small firms to ask, student events, and messages to start from.
 - **An answer when nothing is open.** Search for a firm that has no internship posted, and the page says when it usually starts taking applications, with a reminder for your calendar and the address to write to. All the dates are under "Meet people", "Opening dates".
-- **Updates** as feeds and as calendars of closing dates, and one [message a day on Discord](#alerts-on-discord) for whoever runs the site.
+- **Updates** as feeds and as calendars of closing dates, and [every new posting on Discord](#alerts-on-discord) for whoever runs the site.
 
 Your details, your list and your resume stay in your browser. The page sends them nowhere, and there is nothing to sign up for.
 
@@ -68,19 +68,27 @@ GitHub starts scheduled runs when it has room and often skips them. So each run 
 
 ## Alerts on Discord
 
-Once a day, `scraper/alerts.py` can tell a Discord channel what is new for one filter, what closes within three days, and which firms start to take applications. A day without news gets no message. Three settings steer it. They are in the repository's Settings, under Secrets and variables, Actions:
+`scraper/alerts.py` can tell a Discord channel about every new posting that fits one filter. Each has a message of its own, sent right after the update that found it, with the employer, the place, the kind of work, the season and the pay, whom it is for, and buttons to the posting and to its details on the page. Three more kinds of message are reminders:
+
+- A posting closes within three days, or its first day to apply has come.
+- A firm that announced its opening day opens tomorrow.
+- At the start of a month, one message names the firms that usually open then.
+
+Three settings steer it. They are in the repository's Settings, under Secrets and variables, Actions:
 
 | Name | Kind | What it is |
 | --- | --- | --- |
 | `DISCORD_WEBHOOK` | Secret | The channel's webhook. Without it, nothing is sent |
-| `ALERT_FILTER` | Secret | A link to the page with your filters chosen. Without it, the message covers tax, audit and accounting in all three areas |
-| `ALERT_HOUR` | Variable | From what hour in New York the message may go out. Without it, that is 17, so shortly after 5 pm |
+| `ALERT_FILTER` | Secret | A link to the page with your filters chosen. Without it, you hear about tax, audit and accounting in all three areas |
+| `ALERT_HOUR` | Variable | From what hour in New York the reminders go out. Without it, that is 17, so shortly after 5 pm, and 24 turns them off |
 
 To change the filter, choose on the page what you want, copy the address and save it as `ALERT_FILTER`. Places, kinds of work, seasons, kinds of employers and search words count. The filters for pay, train time and what fits you aren't in the address, because they say something about you.
 
-To get a message right away, open the Actions tab, choose **Update postings**, then **Run workflow**, and tick the box. To see what it would say, run `python3 scraper/alerts.py --show`.
+Between 11 pm and 7 am messages arrive without a sound. After one update there are ten new postings at most, and the rest follow ten minutes later. A posting that was up for more than two weeks before the site found it says "Found at" instead of "New at". One that an employer takes down and puts up again within two weeks isn't told twice.
 
-Anyone can read the logs of a public repository. So they say how many postings there were and nothing about the filter. What was sent is noted before the message goes out. If that note can't be kept, there is no message, instead of the same one every ten minutes.
+To see that it works, open the Actions tab, choose **Update postings**, then **Run workflow**, and tick the box: the three newest postings come once more. To see what the messages would say, run `python3 scraper/alerts.py --show`.
+
+Anyone can read the logs of a public repository. So they say how many postings there were and nothing about the filter. What was sent is noted before the messages go out. If that note can't be kept, there are none, instead of the same ones every ten minutes.
 
 ## The weekly check
 
@@ -143,7 +151,7 @@ A line in `byhand.json` needs `employer`, `title`, `url`, `places`, `seen` (the 
 - `only` says who alone may apply, such as "Students of the City University of New York", and `needs` what else an applicant must have.
 - `write` is the address for applications, when the posting asks for them by email.
 - `note` is anything else worth saying.
-- `unsure` marks a posting that was seen on a job board or a university's page, but not on the employer's own. The page says so, and it isn't in the messages on Discord.
+- `unsure` marks a posting that was seen on a job board or a university's page, but not on the employer's own. The page says so, and Discord hears of it only once someone has seen it on the employer's own page.
 - `noOffice` marks a posting that doesn't say for which office it is. `places` are then the employer's offices nearby.
 
 If the posting is on an employer's list that the scraper reads, the scraper takes it from there, even if its title alone wouldn't count, and what is written here only fills the gaps. It then leaves the page when the employer takes it down.

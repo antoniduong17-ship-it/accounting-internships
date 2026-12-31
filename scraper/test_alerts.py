@@ -21,7 +21,13 @@ def job(n=1, **more):
 
 
 def text_of(message):
-    return "\n".join([message["content"]] + [x for e in message["embeds"] for x in (e["title"], e["description"], e.get("footer", {}).get("text", ""))])
+    return "\n".join([message["content"]] + [x for e in message["embeds"] for x in (e.get("title", ""), e["description"], e.get("footer", {}).get("text", ""))])
+
+
+def look(jobs, seen=None, text="sort=new", employers=None, now=NOW, hour=17, **more):
+    """What comes of one look at the list: (messages, memory, new ones, waiting ones)."""
+    letters, known, new, left = alerts.prepare(jobs, employers or {}, {}, text, seen or {}, hour, now, **more)
+    return [x["message"] for x in letters], known, new, left
 
 
 class Filter(unittest.TestCase):
@@ -59,128 +65,152 @@ class Filter(unittest.TestCase):
         self.assertFalse(left("q=ma", title="Tax Intern, Marketing", spots={"chicago": ["Chicago, IL"]}, places=["Chicago, IL"]))
         self.assertTrue(left("q=illinois coop cpa", title="Tax Co-op", cpa=True, spots={"chicago": ["Chicago, IL"]}, places=["Chicago, IL"]))
 
-    def test_leads_back_to_the_page(self):
-        pick = alerts.chosen("stop=Braintree, MA&field=Tax~Audit&q=excel")
-        self.assertEqual(alerts.chosen(alerts.address(pick)), pick)
-        self.assertEqual(alerts.address(EVERY), alerts.feeds.home())
-
-
-class Timing(unittest.TestCase):
-    def test_once_a_day_from_the_hour_on(self):
-        yesterday = {"sent": "2026-12-29"}
-        self.assertTrue(alerts.due(yesterday, 17, NOW))
-        self.assertFalse(alerts.due({"sent": "2026-12-30"}, 17, NOW))
-        self.assertFalse(alerts.due(yesterday, 18, NOW))
-        self.assertTrue(alerts.due(yesterday, 17, NOW + timedelta(hours=5)))        # 10 at night
-        self.assertFalse(alerts.due(yesterday, 17, NOW + timedelta(hours=6)))       # 11
-        self.assertTrue(alerts.due({"sent": "2026-12-30"}, 17, NOW, asked=True))
-
-    def test_without_a_memory_it_has_one_chance(self):
-        self.assertTrue(alerts.due({}, 17, NOW))
-        self.assertFalse(alerts.due({}, 17, NOW + timedelta(minutes=10)))
-
-    def test_summer_time(self):
-        self.assertFalse(alerts.due({"sent": "x"}, 17, datetime(2027, 7, 1, 20, 59, tzinfo=timezone.utc)))
-        self.assertTrue(alerts.due({"sent": "x"}, 17, datetime(2027, 7, 1, 21, 0, tzinfo=timezone.utc)))
-
 
 class Told(unittest.TestCase):
-    def go(self, jobs, state=None, text="sort=new", employers=None, now=NOW):
-        return alerts.prepare(jobs, employers or {}, text, state or {}, now)
+    """What is told, when, and that it is told once."""
+    def setUp(self):
+        self.old = job(99, firstSeen="2026-12-01T10:00:00Z", posted="2026-12-01")
+        self.seen = look([self.old])[1]                                     # what is known after a first look
 
-    def test_each_posting_once(self):
-        message, state, found = self.go([job(1), job(2)])
-        self.assertEqual(found, (2, 0, 0))
-        self.assertEqual((state["sent"], state["seen"]), ("2026-12-30", ["x:1", "x:2"]))
-        self.assertEqual(self.go([job(1), job(2)], state)[0], None)
-        # One that came in between the last look and the last message still counts, an old one that only now fits doesn't.
-        later = NOW + timedelta(days=1)
-        self.assertEqual(self.go([job(1), job(3), job(4, firstSeen="2026-12-20T10:00:00Z")], state, now=later)[2], (1, 0, 0))
-        # The memory is about the whole list, so that it gives nobody's filter away.
-        one, other = (self.go([job(1), job(2, fields=["Audit"])], text=text)[1] for text in ("field=Tax", "field=Audit"))
+    def test_each_posting_has_its_own_message(self):
+        messages, seen, new, left = look([self.old, job(1), job(2, firstSeen="2026-12-30T11:00:00Z")], self.seen)
+        self.assertEqual((new, left), (2, 0))
+        self.assertEqual([m["content"] for m in messages], ["New at Firm 1 (Boston): tax", "New at Firm 2 (Boston): tax"])     # the newest is the last
+        self.assertEqual(look([self.old, job(1), job(2)], seen)[0], [])
+        self.assertEqual(look([job(3)], seen)[2], 1)
+
+    def test_at_any_hour_but_silently_at_night(self):
+        for hour, silent in ((3, True), (6, True), (7, False), (12, False), (22, False), (23, True)):
+            message, = look([job(1)], self.seen, now=datetime(2026, 12, 30, hour, 30, tzinfo=alerts.NEW_YORK))[0]
+            self.assertEqual(message.get("flags"), 4096 if silent else None, hour)
+
+    def test_what_isnt_new(self):
+        seen = look([job(1)], self.seen)[1]
+        week, month = NOW + timedelta(days=7), NOW + timedelta(days=30)
+        self.assertEqual(look([job(5, company="Firm 1", url="https://jobs.example.com/again")], seen, now=week)[2], 0)        # the same one again, under another id
+        self.assertEqual(look([job(5, company="Firm 1", seasons=["Summer 2028"])], seen, now=week)[2], 1)                     # for another season
+        self.assertEqual(look([job(5, company="Firm 1")], seen, now=month)[2], 1)                                             # put up again a month later
+        self.assertEqual(look([job(1)], look([], seen, now=month)[1], now=month)[2], 0)                                      # it was away and is back
+        self.assertEqual(look([job(1, unsure=True), job(2, deadline="2026-12-29"), job(3, posted="2023-03-09")], self.seen)[0], [])
+        self.assertEqual(look([job(1)], look([job(1, unsure=True)], self.seen)[1])[2], 1)                                     # now someone has seen it on the employer's own page
+
+    def test_an_old_posting_is_found_rather_than_new(self):
+        message, = look([job(1, posted="2026-10-08")], self.seen)[0]
+        self.assertTrue(message["content"].startswith("Found at Firm 1"))
+        self.assertIn("Posted October 8", text_of(message))
+
+    def test_without_a_memory(self):
+        fresh = (NOW - timedelta(minutes=5)).isoformat()
+        messages, seen, new, left = look([job(1), job(2, firstSeen=fresh)])
+        self.assertEqual(new, 1)
+        self.assertEqual(look([job(1), job(2)], seen)[2], 0)
+
+    def test_the_memory_gives_nobodys_filter_away(self):
+        rows = [job(1), job(2, fields=["Audit"]), job(3, deadline="2026-12-31")]
+        one, other = (look(rows, self.seen, text)[1] for text in ("field=Tax", "field=Audit"))
         self.assertEqual(one, other)
 
-    def test_nothing_to_tell(self):
-        self.assertEqual(self.go([job(1, unsure=True), job(2, deadline="2026-12-29"), job(3, posted="2023-03-09"), job(4, firstSeen="2026-12-01T10:00:00Z")])[0], None)
+    def test_many_at_once_take_turns(self):
+        rows = [job(n, firstSeen="2026-12-30T10:%02d:00Z" % n, deadline="2027-01-01") for n in range(1, 24)]
+        told, seen = [], self.seen
+        for new, left in ((10, 13), (10, 3), (3, 0), (0, 0)):
+            messages, seen, *counts = look(rows, seen)
+            self.assertEqual(counts, [new, left])
+            told += [m["content"] for m in messages]
+        self.assertEqual(len(told), 23)                                     # each once, and the card is the reminder as well
+        self.assertEqual(len(set(told)), 23)
+        self.assertTrue(told[9].startswith("New at Firm 23"))                # the newest come first
 
-    def test_the_day_is_new_yorks(self):
-        self.assertEqual(self.go([job(1)], now=datetime(2026, 12, 31, 3, 0, tzinfo=timezone.utc))[1]["sent"], "2026-12-30")
+    def test_closing_dates(self):
+        rows = [dict(self.old, deadline="2027-01-02"), job(98, firstSeen="2026-12-01T10:00:00Z", deadline="2027-01-03")]
+        seen = look(rows, now=NOW - timedelta(hours=5))[1]                     # before the hour for reminders
+        messages, seen, new, left = look(rows, seen)
+        self.assertEqual((new, [m["content"] for m in messages]), (0, ["Closes Saturday at Firm 99 (Boston): tax"]))
+        self.assertIn("**Closes Saturday, January 2**", text_of(messages[0]))
+        self.assertEqual(look(rows, seen)[0], [])
+        self.assertEqual(len(look(rows, seen, now=NOW + timedelta(days=1))[0]), 1)
+        self.assertEqual(look(rows, seen, now=NOW + timedelta(days=1), hour=24)[0], [])                                   # switched off
+        message, = look([job(1, deadline="2026-12-31")], self.seen)[0]          # new and closing: once is enough
+        self.assertEqual(message["content"], "New at Firm 1 (Boston): tax, closes tomorrow")
 
-    def test_closing_dates_get_one_word(self):
-        rows = [job(1, deadline="2027-01-02", firstSeen="2026-12-01T10:00:00Z"), job(2, deadline="2027-01-03", firstSeen="2026-12-01T10:00:00Z")]
-        message, state, found = self.go(rows)
-        self.assertEqual(found, (0, 1, 0))
-        self.assertIn("**closes Saturday, January 2**", text_of(message))
-        self.assertTrue(message["content"].startswith("Closing soon: Firm 1 (Boston)"))
-        self.assertEqual(self.go(rows, state)[0], None)
-        self.assertEqual(self.go([job(1, deadline="2026-12-31")])[2], (1, 0, 0))              # new and closing: once is enough
+    def test_a_posting_with_a_first_day(self):
+        row = job(1, opens="2027-01-04")
+        message, = look([row], self.seen)[0]
+        self.assertEqual(message["content"], "New at Firm 1 (Boston): tax, opens Monday")
+        self.assertIn("**You can apply from Monday, January 4**", text_of(message))
+        seen, day = look([row], self.seen)[1], datetime(2027, 1, 4, 3, 0, tzinfo=alerts.NEW_YORK)
+        self.assertEqual(look([row], seen, now=day)[0], [])                      # not in the middle of the night
+        message, = look([row], seen, now=day.replace(hour=8))[0]
+        self.assertEqual(message["content"], "Open now at Firm 1 (Boston): tax")
+        self.assertEqual(look([row], look([row], seen, now=day.replace(hour=8))[1], now=day.replace(hour=9))[0], [])
 
     def test_firms_that_open(self):
         def firm(**opens):
-            return {"about": "", "site": "https://firm.example.com/", "offices": ["Boston, MA"], "opens": opens}
+            return {"about": "Accounting firm", "site": "https://firm.example.com/", "offices": ["Boston, MA"], "opens": opens}
         firms = {"January": firm(usual="January to March", months=[1, 3]), "August": firm(usual="August", months=[8, 8]), "Always": firm(usual="All year", months=[1, 12]),
-                 "Exact": firm(usual="January", months=[1, 1], next="2027-01-11"), "Twice": firm(usual="September and January", months=[9, 1]), "Long": firm(usual="September to January", months=[9, 1]), "Seen once": firm(usual="January", months=[1, 1], once=True), "Firm 1": firm(usual="January", months=[1, 1])}
-        new_year, state = datetime(2027, 1, 4, 22, 5, tzinfo=timezone.utc), {"sent": "2026-12-30", "at": NOW.isoformat(), "seen": ["x:1"]}
-        message, after, found = self.go([job(1)], state, employers=firms, now=new_year)
-        self.assertEqual(found, (0, 0, 3))
-        self.assertIn("**[Seen once](https://firm.example.com/)** may start taking applications this month, as it did last time", text_of(message))
-        self.assertIn("**[Twice](https://firm.example.com/)** usually starts taking applications this month", text_of(message))
-        self.assertIn("**[January](https://firm.example.com/)** usually starts taking applications this month", text_of(message))
-        self.assertEqual(self.go([job(1)], after, employers=firms, now=new_year + timedelta(days=1))[0], None)
-        message, after, found = self.go([job(1)], after, employers=firms, now=datetime(2027, 1, 10, 22, 5, tzinfo=timezone.utc))
-        self.assertIn("**[Exact](https://firm.example.com/)** opens tomorrow", text_of(message))
-        self.assertIn("**[Exact](https://firm.example.com/)** opens tomorrow", text_of(self.go([job(1, company="Exact")], state, employers=firms, now=datetime(2027, 1, 10, 22, 5, tzinfo=timezone.utc))[0]))      # also when it has something on the list
+                 "Exact": firm(usual="January", months=[1, 1], next="2027-01-11", note="For summer 2028"), "Twice": firm(usual="September and January", months=[9, 1]), "Long": firm(usual="September to January", months=[9, 1]), "Seen once": firm(usual="January", months=[1, 1], once=True), "Firm 99": firm(usual="January", months=[1, 1])}
+        new_year = datetime(2027, 1, 4, 17, 5, tzinfo=alerts.NEW_YORK)
+        (message,), seen, *_ = look([self.old], self.seen, employers=firms, now=new_year)
+        self.assertEqual(message["content"], "Usually open their applications in January: January, Seen once and Twice")
+        self.assertIn("[Seen once](https://firm.example.com/), going by one earlier round", text_of(message))
+        self.assertEqual(look([self.old], seen, employers=firms, now=new_year + timedelta(days=1))[0], [])
+        (message,), seen, *_ = look([self.old], seen, employers=firms, now=new_year.replace(day=10))
+        self.assertEqual(message["content"], "Exact opens its internship applications tomorrow")
+        self.assertIn("For summer 2028.", text_of(message))
         for day in (11, 12, 25):                              # and nothing vaguer afterwards
-            self.assertEqual(self.go([job(1)], after, employers=firms, now=datetime(2027, 1, day, 22, 5, tzinfo=timezone.utc))[0], None)
-        self.assertEqual(self.go([], state, "area=chicago", firms, new_year)[0], None)
-        self.assertEqual(self.go([], state, "kind=company", firms, new_year)[0], None)
+            self.assertEqual(look([self.old], seen, employers=firms, now=new_year.replace(day=day))[0], [])
+        for text in ("area=chicago", "kind=company", "season=Summer 2028", "q=tax"):
+            self.assertEqual(look([], self.seen, text, firms, new_year)[0], [], text)
 
-    def test_a_posting_with_a_first_day(self):
-        row = job(1, firstSeen="2026-12-01T10:00:00Z", opens="2027-01-04")
-        self.assertEqual(self.go([row])[0], None)
-        message, after, found = self.go([row], now=datetime(2027, 1, 4, 22, 5, tzinfo=timezone.utc))
-        self.assertIn("**[Firm 1: Tax Intern](https://jobs.example.com/1)** opened today", text_of(message))
-        self.assertEqual(self.go([row], after, now=datetime(2027, 1, 5, 22, 5, tzinfo=timezone.utc))[0], None)
+    def test_once_more_to_see_that_it_works(self):
+        rows = [job(n, posted="2026-12-%02d" % n) for n in range(10, 20)]
+        seen = look(rows)[1]
+        messages, after, new, left = look(rows, seen, again=True)
+        self.assertEqual([m["content"][:14] for m in messages], ["New at Firm 17", "New at Firm 18", "New at Firm 19"])
+        self.assertEqual(after, seen)
+        self.assertEqual(len(look(rows + [job(1)], seen, again=True)[0]), 1)      # something new will do
 
 
 class Message(unittest.TestCase):
-    def test_what_it_says(self):
-        rows = [job(1, company="Withum", title="Audit [Winter] Intern_2028", places=["Braintree, MA", "Boston, MA"], spots={"boston": ["Braintree, MA", "Boston, MA"]}, pay="$30/hr", seasons=["Winter 2028"], deadline="2027-01-15", url="https://a.example.com/x (1)"),
-                job(2, company="City of New York, Department of Finance", kind="company", places=["Queens, NY"], spots={"nyc": ["Queens, NY"]}), job(3, company="Far LLP", setting="Remote", spots={"nyc": ["New York City, NY"]})]
-        message = alerts.prepare(rows, {}, "", {}, NOW)[0]
-        self.assertEqual(message["content"], "3 new accounting internships: Withum (Boston), City of New York (Queens), Far LLP (Remote)")
-        self.assertEqual([e["title"] for e in message["embeds"]], ["Massachusetts, 1 new", "New York City, 1 new", "Remote, 1 new"])
-        self.assertEqual(message["embeds"][0]["description"], "**[Audit (Winter) Intern\\_2028](https://a.example.com/x%%20%%281%%29)**\nWithum · Boston and 1 more · $30/hr · Winter 2028 · **closes January 15** · [details](%s#job=%s)" % (alerts.feeds.home(), alerts.feeds.short_id("x:1")))
-        self.assertEqual(message["embeds"][-1]["footer"]["text"], "Your filter: tax, audit, accounting in all three places. At most one message a day.")
-        self.assertEqual(message["allowed_mentions"], {"parse": []})
+    def card(self, text="", logos=None, **more):
+        return alerts.card(job(1, **more), alerts.chosen(text), logos or {}, TODAY)
 
-    def test_what_closes_soon_comes_first(self):
-        rows = [job(1, title="Audit Intern", company="A LLP"), job(2, title="Tax Intern", company="A LLP"), job(3, company="B LLP", posted="2026-12-01"), job(4, company="C LLP", deadline="2026-12-31", firstSeen="2026-12-01T10:00:00Z")]
-        message = alerts.prepare(rows, {}, "", {}, NOW)[0]
-        self.assertEqual([e["title"] for e in message["embeds"]], ["Closing soon", "Massachusetts, 3 new"])
-        self.assertEqual(message["content"], "3 new accounting internships: A LLP (Boston), B LLP (Boston). 1 closes soon")
-        # Every employer once before anyone twice.
-        self.assertEqual([x for x in message["embeds"][1]["description"].split("\n") if "LLP" in x][1][:5], "B LLP")
+    def test_what_it_says(self):
+        message = self.card(company="Withum", title="Audit [Winter] Intern_2028", places=["Braintree, MA", "Boston, MA"], spots={"boston": ["Braintree, MA", "Boston, MA"]}, fields=["Tax", "Audit"], pay="$30/hr", seasons=["Winter 2028"],
+                            deadline="2027-01-15", url="https://a.example.com/x (1)", standing="Junior or senior", gpa="3.0 or higher", dates="January – March", hours="40 hours a week", setting="Hybrid", logos={"Withum": {"file": "withum.png"}})
+        self.assertEqual(message["content"], "New at Withum (Boston and Braintree): tax and audit, Winter 2028, $30/hr")
+        self.assertEqual(message["embeds"], [{"title": "Audit [Winter] Intern\\_2028", "url": "https://a.example.com/x%20%281%29", "color": 0xCF202E, "thumbnail": {"url": alerts.feeds.home() + "logos/withum.png"},
+                                              "description": "**Closes January 15**\nJunior or senior · GPA 3.0 or higher\nJanuary – March · 40 hours a week · Hybrid", "footer": {"text": "Posted today"}}])
+        self.assertEqual([(b["label"], b["url"]) for b in message["components"][0]["components"]], [("Open the posting", "https://a.example.com/x%20%281%29"), ("Details", alerts.feeds.home() + "#job=" + alerts.feeds.short_id("x:1"))])
+        self.assertEqual(message["allowed_mentions"], {"parse": []})
+        self.assertNotIn("flags", message)
+
+    def test_where_it_is(self):
+        def where(text="", **more):
+            return alerts.where(job(1, **more), alerts.chosen(text))
+        many = {"spots": {"boston": ["Woburn, MA", "Braintree, MA", "Boston, MA"], "nyc": ["New York City, NY"]}}
+        self.assertEqual(where(**many), "Boston, Woburn and 2 more")
+        self.assertEqual(where("stop=Braintree, MA", **many), "Braintree, Boston and Woburn")
+        self.assertEqual(where("area=nyc", **many), "New York City")
+        self.assertEqual(where(setting="Remote"), "remote")
+        self.assertEqual(where(noOffice=True), "office not named")
+        self.assertIn("Boston, Woburn, Braintree, New York City", text_of(self.card(**many)))
+        self.assertIn("Department of Finance (Queens)", self.card(company="City of New York, Department of Finance", spots={"nyc": ["Queens, NY"]}, logos={"City of New York": {"file": "nyc.png"}})["content"])
 
     def test_nobody_is_pinged_and_nothing_is_formatted_by_a_title(self):
-        message = alerts.prepare([job(1, title="@everyone <@1> **Intern** `x` ||y|| # z", company="A*B")], {}, "", {}, NOW)[0]
+        message = self.card(title="@everyone <@1> **Intern** `x` ||y|| # z", company="A*B")
         self.assertIn("@everyone \\<@1\\> \\*\\*Intern\\*\\* \\`x\\` \\|\\|y\\|\\| \\# z", text_of(message))
         self.assertIn("A\\*B", message["content"])
 
-    def test_a_long_day_still_fits(self):
-        def many(n, **more):
-            return [job(100 * n + i, url="https://jobs.example.com/" + "long/" * 40 + str(i), title="Accounting internship " + "word " * 18, company="A firm with a long name %d%d" % (n, i), **more) for i in range(30)]
-        places = [{"spots": {"boston": ["Boston, MA"]}}, {"spots": {"nyc": ["New York City, NY"]}}, {"spots": {"chicago": ["Chicago, IL"]}}, {"setting": "Remote"}]
-        everything = [j for n, p in enumerate(places) for j in many(n, **p)]
-        ending = many(7, deadline="2026-12-31") and [dict(j, firstSeen="2026-12-01T10:00:00Z") for j in many(7, deadline="2026-12-31")]
-        for rows in (everything, many(0), everything + ending, ending):
-            message, state, found = alerts.prepare(rows, {}, "", {}, NOW)
-            self.assertFalse(alerts.too_long(message["embeds"]))
-            self.assertLessEqual(len(message["content"]), 300)
-            self.assertLessEqual(len(message["embeds"]), 10)
-            self.assertIn("more on the page", text_of(message))
-        message = alerts.prepare(everything, {}, "", {}, NOW)[0]
-        self.assertEqual([e["title"] for e in message["embeds"]], ["Massachusetts, 30 new", "New York City, 30 new", "Chicago, 30 new", "Remote, 30 new"])
+    def test_nothing_is_too_long_for_discord(self):
+        message = self.card(title="Accounting internship " * 30, note="word " * 200, url="https://jobs.example.com/" + "long/" * 200, company="A firm with a long name " * 40, only="Only " + "x" * 400)
+        box, = message["embeds"]
+        self.assertLessEqual(len(box["title"]), 256)
+        self.assertLessEqual(len(box["description"]), 1000)
+        self.assertLessEqual(len(message["content"]), 500)
+        self.assertEqual([b["label"] for b in message["components"][0]["components"]], ["Details"])          # the other link is too long for a button, and the title has it
+        self.assertEqual(alerts.cut("Tax Intern, Boston", 13), "Tax Intern…")
+        self.assertEqual(alerts.cut("x" * 20, 10), "x" * 9 + "…")
 
 
 class Discord(BaseHTTPRequestHandler):
@@ -208,7 +238,7 @@ class Sending(unittest.TestCase):
         self.url = "http://127.0.0.1:%d/api/webhooks/123/secret-word" % self.server.server_port
         Discord.answers, Discord.got = [], []
         folder = tempfile.TemporaryDirectory()
-        for thing in (mock.patch.object(alerts, "WEBHOOK", alerts.re.compile("http://127.*")), mock.patch.object(alerts, "MEMORY", os.path.join(folder.name, "alerts.json")), mock.patch.object(alerts, "MESSAGE", os.path.join(folder.name, "message.json"))):
+        for thing in (mock.patch.object(alerts, "WEBHOOK", alerts.re.compile("http://127.*")), mock.patch.object(alerts, "MEMORY", os.path.join(folder.name, "alerts.json")), mock.patch.object(alerts, "MESSAGES", os.path.join(folder.name, "messages.json"))):
             thing.start()
             self.addCleanup(thing.stop)
         self.addCleanup(folder.cleanup)
@@ -223,13 +253,14 @@ class Sending(unittest.TestCase):
     def test_sends(self):
         self.assertEqual(self.answers((200, {})), ("", []))
         path, agent, message = Discord.got[0]
-        self.assertEqual((path, message), ("/api/webhooks/123/secret-word?wait=true", {"content": "é"}))
+        self.assertEqual((path, message), ("/api/webhooks/123/secret-word?wait=true&with_components=true", {"content": "é"}))
         self.assertIn("internship-list", agent)
 
     def test_waits_when_asked(self):
         self.assertEqual(self.answers((429, {"Retry-After": "2"}), (200, {})), ("", [2.0]))
         self.assertEqual(self.answers((429, {"Retry-After": "900"}))[0], "Discord is busy (429)")
         self.assertEqual(self.answers((500, {}), (502, {}), (503, {}))[0], "Discord is busy (503)")
+        self.assertEqual(self.answers((200, {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset-After": "1.5"})), ("", [1.5]))        # before it has to be told
 
     def test_never_repeats_the_address(self):
         for code in (400, 401, 404):
@@ -255,23 +286,35 @@ class Sending(unittest.TestCase):
         self.assertNotIn("secret", str(said.mock_calls))
         return code, told
 
+    def test_one_odd_posting_doesnt_hold_up_the_others(self):
+        letters = [{"keys": [], "message": alerts.card(job(n), EVERY, {}, TODAY)} for n in (1, 2, 3)]
+        Discord.answers[:] = [(400, {}), (200, {}), (400, {}), (400, {}), (200, {})]
+        with mock.patch("builtins.print"):
+            self.assertEqual(alerts.send(self.url, letters, lambda s: None), (3, ""))
+        plain = Discord.got[1][2]
+        self.assertEqual(plain["content"], "New at Firm 1 (Boston): tax\nhttps://jobs.example.com/1")
+        self.assertNotIn("embeds", plain)
+
     def test_the_whole_way(self):
-        jobs = {"jobs": [job(1, firstSeen=datetime.now(timezone.utc).isoformat(), posted="")]}
-        real = alerts.load
-        with mock.patch.object(alerts, "load", lambda path, default: jobs if path == alerts.JOBS else {} if path == alerts.EMPLOYERS else real(path, default)):
-            self.assertEqual(self.run_main("--now", DISCORD_WEBHOOK=""), (0, ""))
-            self.assertEqual(self.run_main("--now"), (0, "send=true\n"))
-            # Discord is away: nothing is lost, and the next update tries again.
-            Discord.answers[:] = [(404, {})]
+        def now(n):
+            return job(n, firstSeen=datetime.now(timezone.utc).isoformat(), posted="")
+        jobs, real, files = {"jobs": [now(1), now(2), now(3)]}, alerts.load, (alerts.EMPLOYERS, alerts.LOGOS)
+        with mock.patch.object(alerts, "load", lambda path, default: jobs if path == alerts.JOBS else {} if path in files else real(path, default)), mock.patch.object(alerts, "PAUSE", 0):
+            self.assertEqual(self.run_main(DISCORD_WEBHOOK=""), (0, ""))
+            self.assertEqual(self.run_main(), (0, "note=true\nsend=true\n"))
+            # Discord goes away after the first message: nothing is lost or told twice, and the next update tries again.
+            Discord.answers[:] = [(200, {}), (404, {})]
             self.assertEqual(self.run_main("--send")[0], 1)
-            self.assertEqual(alerts.load(alerts.MEMORY, None), {})
-            self.run_main("--now")
-            Discord.answers[:] = [(200, {})]
+            self.assertEqual(self.run_main()[1].count("send=true"), 1)           # but not at once, when there is no such webhook
+            with mock.patch.object(alerts, "REST", timedelta(0)):
+                self.run_main()
+            Discord.answers[:] = [(200, {}), (200, {})]
             self.assertEqual(self.run_main("--send")[0], 0)
-            self.assertEqual(Discord.got[-1][2]["content"], "A new accounting internship: Firm 1 (Boston)")
-            before = len(Discord.got)
-            self.assertEqual(self.run_main("--now")[1].count("send=true"), 2)             # nothing new: no third message
-            self.assertEqual(len(Discord.got), before)
+            self.assertEqual(sorted(m["content"] for _, _, m in Discord.got[:1] + Discord.got[2:]), ["New at Firm %d (Boston): tax" % n for n in (1, 2, 3)])
+            before = self.run_main()[1]
+            self.assertEqual(before.count("send=true"), 2)                      # nothing new, so nothing to send or to note
+            self.assertEqual(before.count("note=true"), 2)
+            self.assertEqual(self.run_main("--again")[1].count("send=true"), 3)
 
 
 class Stale(unittest.TestCase):

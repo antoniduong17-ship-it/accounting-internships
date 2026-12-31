@@ -1,4 +1,5 @@
 """Checks on the page's own files: that they fit together, and that what people wrote into them is in order."""
+import calendar
 import glob
 import json
 import os
@@ -6,7 +7,6 @@ import re
 import unittest
 from datetime import date
 
-import alerts
 import near
 import parse
 
@@ -75,7 +75,7 @@ class WrittenByHand(unittest.TestCase):
                 self.assertTrue(e.get("offices"), "only firms with an office nearby, because the page and the alerts go by that")
                 self.assertTrue(0 < len(o["usual"]) <= 32 and o["usual"][0].isupper())
                 self.assertTrue(len(o["months"]) == 2 and all(m in range(1, 13) for m in o["months"]))
-                said = [alerts.MONTHS.index(m) + 1 for m in re.findall("|".join(alerts.MONTHS), o["usual"])]
+                said = [list(calendar.month_name).index(m) for m in re.findall("|".join(calendar.month_name[1:]), o["usual"])]
                 self.assertTrue(o["months"] == [1, 12] if o["usual"] == "All year" else not said or said[0] == o["months"][0])
                 self.assertTrue(" and " not in o["usual"] or said == o["months"])                     # two rounds
                 self.assertIn(o.get("once"), (None, True))
