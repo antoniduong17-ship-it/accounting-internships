@@ -31,8 +31,9 @@ export function tripBox(place) {
   return el("div", { class: "trip" }, el("p", { class: "sum" }, el("b", null, time(t.minutes)), ` by train, ${t.changes ? plural(t.changes, "change") : "no changes"}`), t.departs && el("p", null, `For example at ${t.departs}, there by ${t.reaches}.${t.late ? " No good train gets there earlier." : ""}`),
     el("ol", null, steps), el("p", { class: "hint" }, `A weekday morning${asOf()}, from station to station. Getting to and from the stations comes on top.`));
 }
+const officesOf = job => list(Object.values(job.near).flat().slice(0, 3).map(placeName));
 function gettingThere(job) {
-  if (isRemote(job)) return [el("p", null, `You work from home. The office is in ${list(Object.values(job.near).flat().slice(0, 3).map(placeName))}.`)];
+  if (isRemote(job)) return [el("p", null, `You work from home${officesOf(job) ? `. The office is in ${officesOf(job)}` : ", anywhere in the U.S"}.`)];
   const towns = [...(job.near.ma || [])].sort(byMiles), out = [];
   if (towns.length) {
     if (!home()) out.push(el("p", null, `${list([...towns.slice(0, 4).map(cityOf), ...(towns.length > 4 ? [plural(towns.length - 4, "more town")] : [])])}. `, el("button", { type: "button", class: "link", "data-key": "choose town", onclick: act.me }, "Choose your town"), " to see the train trip."));
@@ -123,7 +124,7 @@ export function drawDetail(job, fresh) {
   if (!job) { fill(box); return; }
   if (fresh) route = 0;
   const e = employer(job.company), left = job.deadline ? daysFrom(job.deadline) : null, same = db.jobs.filter(j => j.company === job.company && j.id !== job.id && stillOpen(j) && !stale(j) && !marks.hidden[j.id]);
-  const places = job.noOffice ? [el("span", { class: "place" }, `The posting names no office. ${job.company} has some in ${list(Object.values(job.near).flat().map(placeName))}.`)] : isRemote(job) ? [el("span", { class: "place" }, bullet("remote"), `Remote, office in ${list(Object.values(job.near).flat().slice(0, 3).map(placeName))}`)] : Object.keys(job.near).map(a => el("span", { class: "place" }, bullet(a), job.near[a].length > 3 ? `${job.near[a].slice(0, 3).map(placeName).join(", ")} and ${job.near[a].length - 3} more` : job.near[a].map(placeName).join(", ")));
+  const places = job.noOffice ? [el("span", { class: "place" }, `The posting names no office. ${job.company} has some in ${list(Object.values(job.near).flat().map(placeName))}.`)] : isRemote(job) ? [el("span", { class: "place" }, bullet("remote"), `Remote, ${officesOf(job) ? "office in " + officesOf(job) : "anywhere in the U.S."}`)] : Object.keys(job.near).map(a => el("span", { class: "place" }, bullet(a), job.near[a].length > 3 ? `${job.near[a].slice(0, 3).map(placeName).join(", ")} and ${job.near[a].length - 3} more` : job.near[a].map(placeName).join(", ")));
   if (job.own && job.where) places.push(el("span", { class: "place" }, job.where));
   const small = at => el("span", { class: "small" },
       left != null && left >= 0 && el("button", { type: "button", class: "round", title: "Add the closing date to a calendar", "aria-label": "Add the closing date to a calendar", "data-key": at + " calendar", onclick: () => saveCalendar([{ title: `Last day to apply: ${job.title}, ${job.company}`, day: job.deadline, url: job.url, warn: 2 }], "closing-date") }, icon("calendar")),

@@ -765,6 +765,11 @@ def setting(text):
     return ""
 
 
+def anywhere(text):
+    """Whether it can be done from home, wherever in the country that is, in the posting's own words."""
+    return bool(re.search(r"\b(?:remote(?:ly)?|work(?:ing)?|based|live|living|located|location|reside)\b[^.;]{0,60}\banywhere (?:in|within|across) the (?:contiguous |continental )?(?:U\.? ?S\.?(?: ?A\b)?(?!\w)|United States|country\b)", _sentences(text), re.I))
+
+
 _N = r"(\d\d?(?:\.\d+)?)"
 _RANGE = _N + r"(?: ?(?:-|–|to) ?" + _N + r")?"
 WEEKLY = re.compile(

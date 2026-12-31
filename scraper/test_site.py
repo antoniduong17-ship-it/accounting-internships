@@ -156,7 +156,7 @@ class WrittenByHand(unittest.TestCase):
         for r in rows:
             with self.subTest("%s, %s" % (r["employer"], r["title"])):
                 self.assertIn(r["employer"].split(", ")[0], names)
-                self.assertTrue(r["url"].startswith("https://") and near.spots(r["places"]))
+                self.assertTrue(r["url"].startswith("https://") and (near.spots(r["places"]) or (r["places"], r.get("setting")) == (["Remote"], "Remote")))
                 self.assertLessEqual(day(r["seen"]), day(r["until"]))
                 self.assertTrue(not r.get("opens") or day(r["opens"]) <= day(r["until"]))
                 self.assertTrue(not r.get("deadline") or r["deadline"] == r["until"])

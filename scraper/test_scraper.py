@@ -1609,6 +1609,27 @@ class WholeRun(unittest.TestCase):
         self.assertEqual({j["title"]: j.get("starts") for j in jobs}, {"Tax Intern Summer 2099": ["2099-06-08"], "Accounting Intern": ["2099-07-01/2099-10-31"], "Audit Intern": ["2099-07-06", "2099-09-08"], "Tax Intern": None})
         self.assertEqual(self.go()[0], jobs)
 
+    def test_from_home_anywhere_in_the_country(self):
+        for text, there in (("This position is fully remote and can be based anywhere in the U.S. Compensation: $20 an hour", True), ("Location: Remote (anywhere in the US)", True), ("Work from anywhere in the country.", True),
+                            ("Fully remote position. We have customers anywhere in the USA", False), ("This position is remote.", False), ("You can live anywhere in the USSR", False)):
+            self.assertEqual(parse.anywhere(text), there, text)
+        self.places = "Remote", "Dallas, TX", "Boston, MA"
+        self.more = ({"id": "8", "title": "Audit Intern Summer 2099", "url": "https://x.test/8", "places": ["Remote"], "text": "This position is fully remote, for people who live in Texas."},
+                     {"id": "9", "title": "Accounting Intern Summer 2099", "url": "https://x.test/9", "places": ["United States"], "text": "This is a remote internship. You can live anywhere in the United States."})
+        self.text = "This position is fully remote and can be based anywhere in the U.S. Application closes: February 14, 2099."
+        row = {"employer": "Broken Co", "title": "Tax Intern", "url": "https://x.test/h", "places": ["Remote"], "setting": "Remote", "seen": "2026-12-30", "until": "2099-01-01"}
+        scrape.save(self.at("byhand.json"), [row, dict(row, title="Far Tax Intern", places=["Dallas, TX"])])
+        jobs, status = self.go()
+        self.assertEqual(sorted((j["company"], j["url"][-1], j["setting"], str(j["spots"])) for j in jobs if not j["spots"]), [("Broken Co", "h", "Remote", "{}"), ("Quick Co", "0", "Remote", "{}"), ("Quick Co", "9", "Remote", "{}")])
+        self.assertEqual([j["url"] for j in jobs if j["spots"]], ["https://x.test/2"])
+        self.assertEqual(status["maybe"], [])
+        for name in ("new-ma.xml", "new-chicago.xml", "new-all.xml"):
+            with open(self.at(name), encoding="utf-8") as f:
+                self.assertEqual(f.read().count("<entry>"), 3 + (name != "new-chicago.xml"), name)
+        with open(self.at("closing-nyc.ics"), encoding="utf-8") as f:
+            self.assertIn("Tax Intern Summer 2099", f.read())
+        self.assertEqual(self.go()[0], jobs)
+
     def test_when_the_employer_says_it_elsewhere(self):
         self.text = "Summer 2099 internship."
         row = {"employer": "Broken Co", "title": "Tax Intern", "url": "https://x.test/h", "places": ["Quincy, MA"], "seasons": ["Summer 2099"], "seen": "2026-12-30", "until": "2099-01-01"}

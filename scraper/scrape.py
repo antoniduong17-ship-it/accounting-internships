@@ -54,7 +54,7 @@ STALE = timedelta(days=14)            # when an employer's list has been failing
 BACK_WITHIN = timedelta(days=7)       # a posting that is gone for less than this isn't new when it returns
 QUICK_MINUTES = 6                     # GitHub stops the whole update after 9
 DETAILS_PER_BOARD = 60
-PARSER = 9                            # raise this when parse.py or details.py learns to read more: stored postings nearby are then read again
+PARSER = 10                           # raise this when parse.py or details.py learns to read more: stored postings nearby are then read again
 CATCH_UP = 16                         # unread postings to finish before checking more Workday employers
 
 
@@ -142,12 +142,13 @@ def settled(job):
     """Where a posting belongs: 'near' goes on the page and 'elsewhere' is only
     remembered. 'unsure' waits for a better look, because a list may say just
     "Subang" or "3 Locations", and a job page may name only the main office."""
-    nearby, vague = near.spots(job["places"]), job["places"] == ["United States"]
+    nearby, places = near.spots(job["places"]), job["places"]
+    vague = places == ["United States"] or places == ["Remote"] and "more" in job and not job.get("read")
     if job["topic"] in ("finance", "plain") and not job.get("suits"):
         return "elsewhere" if "suits" in job or (job["places"] and not nearby and not vague) else "unsure"
     if not job["topic"]:
         return "elsewhere"
-    if nearby:
+    if nearby or job.get("anywhere") and places in (["United States"], ["Remote"]):        # from home, wherever that is
         return "near"
     return "unsure" if vague or job.get("partial") or (not job["places"] and "more" in job and not job.get("read")) else "elsewhere"
 
@@ -213,6 +214,9 @@ def read_text(job, page, pay=""):
         job["suits"] = parse.wants_accounting(page)
     for name in ("setting", "hours", "visa", "standing", "office"):
         keep(job, name, getattr(parse, name)(page))
+    keep(job, "anywhere", not near.spots(job["places"]) and job.get("setting") in (None, "Remote") and parse.anywhere(page))
+    if job.get("anywhere"):
+        job["setting"] = "Remote"
     if job.get("office") and not job.get("abroad"):
         set_places(job, job["places"])
     job["also"] = [p for p in (near.settle(parse.place(o)[0]) for o in parse.offices(text)) if near.area(p)]
@@ -554,7 +558,7 @@ def by_hand(rows, kinds, listed=(), day=None, before=()):
         for key in ("fields", "seasons"):
             job.setdefault(key, [])
         job["graduates"] = r.get("graduates") or parse.graduation_range(job["graduation"])
-        if r["until"] >= day.isoformat() and wanted(job, day) and job["spots"] and not any(
+        if r["until"] >= day.isoformat() and wanted(job, day) and (job["spots"] or r["places"] == ["Remote"]) and not any(
                 is_same(r, j) or (j["company"], j["title"].lower()) == (job["company"], job["title"].lower()) for j in listed):
             out.append(job)
     return out

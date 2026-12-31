@@ -44,10 +44,15 @@ def facts(job):
                                  job.get("graduation") and "Graduating " + job["graduation"] or job.get("standing"), job.get("gpa") and "GPA " + job["gpa"], closes) if x)
 
 
+def counts(job, areas):
+    """Whether it counts for these areas. What can be done from anywhere counts for all of them."""
+    return not job["spots"] or any(job["spots"].get(a) for a in areas)
+
+
 def feed(jobs, area, updated):
     where, areas = NAMES[area]
     text = lambda s: escape(BAD.sub("", s))
-    rows = sorted((j for j in jobs if any(j["spots"].get(a) for a in areas)), key=lambda j: (j["firstSeen"], j["id"]), reverse=True)[:NEWEST]
+    rows = sorted((j for j in jobs if counts(j, areas)), key=lambda j: (j["firstSeen"], j["id"]), reverse=True)[:NEWEST]
     out = ['<?xml version="1.0" encoding="utf-8"?>', '<feed xmlns="http://www.w3.org/2005/Atom">',
            "<title>New accounting internships%s</title>" % where, "<id>%sdata/new-%s.xml</id>" % (home(), area),
            '<link rel="self" type="application/atom+xml" href=%s/>' % quoteattr("%sdata/new-%s.xml" % (home(), area)), "<link href=%s/>" % quoteattr(home()),
@@ -81,7 +86,7 @@ def calendar(jobs, area, updated):
     out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Accounting internships//EN", "METHOD:PUBLISH", "X-WR-CALNAME:Internships closing%s" % where,
            "REFRESH-INTERVAL;VALUE=DURATION:PT6H", "X-PUBLISHED-TTL:PT6H"]
     for j in sorted(jobs, key=lambda j: (j.get("deadline") or "", j["id"])):
-        if j.get("deadline") and any(j["spots"].get(a) for a in areas):
+        if j.get("deadline") and counts(j, areas):
             day = date.fromisoformat(j["deadline"])
             out += ["BEGIN:VEVENT", "UID:%s@accounting-internships" % short_id(j["id"]), "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + day.strftime("%Y%m%d"),
                     "DTEND;VALUE=DATE:" + (day + timedelta(1)).strftime("%Y%m%d"), "SUMMARY:" + safe("Last day to apply: %s, %s" % (j["title"], j["company"])),

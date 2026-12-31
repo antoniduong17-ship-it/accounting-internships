@@ -30,7 +30,7 @@ export function farText(place, brief) {
 // The nearest town first, then how many more there are, then the other cities.
 export function placesText(job, first) {
   const areas = Object.keys(job.near).sort((a, b) => (b === first) - (a === first)), out = [];
-  if (!areas.length) return job.where ? [el("span", { class: "place" }, job.where)] : [];
+  if (!areas.length) return job.where ? [el("span", { class: "place" }, job.where)] : isRemote(job) && !job.own ? [el("span", { class: "place" }, "Remote"), el("span", null, "anywhere in the U.S.")] : [];
   if (isRemote(job)) return [el("span", { class: "place" }, "Remote"), el("span", null, `office in ${placeName(job.near[areas[0]][0])}`)];
   if (job.noOffice) return [el("span", { class: "place" }, "Office not named"), el("span", null, `maybe ${placeName(job.near[areas[0]][0])}`)];
   const ma = [...(job.near[areas[0]] || [])].sort(byMiles), far = farText(ma[0]);
