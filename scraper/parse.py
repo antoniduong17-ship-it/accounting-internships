@@ -43,6 +43,10 @@ NOT_FINANCE = re.compile(
     r"|investment bank\w*|institutions|trading|trader|equity research|product|design\w*|mba|ph\.?d)\b", re.I)
 
 
+# At an accounting firm these are finance internships too. At a bank they are something else.
+FIRM_FINANCE = re.compile(r"\b(corporate finance|investment bank\w*|m&a|restructuring|turnaround)(?!\w)", re.I)
+
+
 def is_internship(title):
     if not INTERN.search(title) or LAW_STUDENT.search(title):
         return False
@@ -84,7 +88,7 @@ def topic(title, kind, wide=False):
     if not PLAIN.sub("", title if kind == "firm" else GENERAL.sub("", title)):
         return "plain"
     title = FINANCE_TOO.sub("finance", title)
-    if SURELY_FINANCE.search(title) or FINANCE.search(title) and not NOT_FINANCE.search(title):
+    if SURELY_FINANCE.search(title) or kind == "firm" and FIRM_FINANCE.search(title) or FINANCE.search(title) and not NOT_FINANCE.search(title):
         return "finance"
     return "plain" if wide else ""
 
@@ -163,7 +167,7 @@ def fields(title, kind="company", described=(), wide=False):
     # A company's own risk team doesn't advise anyone.
     if re.search(r"\b(advisory|transactions?|valuations?|forensics?|deals?|due diligence%s)\b" % ("|risk|disputes?|litigation" if kind == "firm" else ""), title, re.I):
         out.append("Advisory")
-    if not out and other and (kind == "company" or FINANCE.search(title)):
+    if not out and other and (kind == "company" or FINANCE.search(title) or FIRM_FINANCE.search(title)):
         return [*described, "Finance"]
     if kind == "firm" and described and not set(out) - {"Accounting"}:
         return [*described, *out]
@@ -335,6 +339,18 @@ def season_over(names, today=None):
         if (year, month) >= (today.year, today.month):
             return False
     return True
+
+
+STALE_DAYS = 180
+
+
+def stale(job, today=None):
+    """True for a posting that has been up for half a year and names neither a closing date nor a season
+    that is still ahead, so that nothing in it says it is still meant (stale in data.js)."""
+    today = today or date.today()
+    if not job.get("posted") or job.get("deadline"):
+        return False
+    return (today - date.fromisoformat(job["posted"])).days > STALE_DAYS and (not job.get("seasons") or season_over(job["seasons"], today))
 
 
 # ---------- places ----------
@@ -718,8 +734,13 @@ PRESENT = r"(?:on-?site|in[- ]person|in[- ]office|(?:in|at|from) (?:the|our|thei
 DAYS = r"\b([1-5]|one|two|three|four|five)(?: ?(?:-|–|to) ?([1-5]|two|three|four|five))? (?:full )?days?"
 
 
+AT_HOME = re.compile(
+    r"\b(?:role|position|intern(?:ship)?|co-?op|placement|job|opportunity|program)s?\b (?:is|are|will be) (?:an? )?(?:fully |100% |entirely |completely )?(?:remote|virtual)(?=\s*(?:[.,;:!()–-]|and\b|for\b|with\b|$)|"
+    r" (?:role|position|internship|program|opportunity)\b)(?!-)|\b(?:fully|100%|entirely|completely) remote,? (?:\w+ )?(?:role|position|internship|co-?op|program|opportunity)\b|#LI-Remote\b", re.I)
+
+
 def setting(text):
-    """'On-site', '3 days in the office' or 'Hybrid' when a description says how often to come in, else ''."""
+    """'On-site', '3 days in the office', 'Hybrid' or 'Remote' when a description says where the work is done, else ''."""
     text = _sentences(text)
     days = [m for pattern in (DAYS + r" (?:a|per|each)? ?week\b[^.;]{0,25}?\b" + PRESENT, PRESENT + r"\b[^.;]{0,70}?" + DAYS.replace("days?", "days?(?: ?(?:a|per|each) ?| ?/ ?)week") + r"\b",
                               DAYS + r" in (?:the )?office\b", DAYS + r"/week,? " + PRESENT)
@@ -730,31 +751,57 @@ def setting(text):
         if low == 5:
             return "On-site"
         return "%s day%s in the office" % ("%d–%d" % (low, high) if high else low, "" if low == 1 and not high else "s")
+    said = re.search(r"\b(?:format|(?:work|remote|location) (?:arrangement|model|type|setting|format)|workplace(?: type)?):? (on-?site|in[- ]person|fully remote|remote)\b(?![\w /,-]*\bhybrid)", text, re.I)
+    if AT_HOME.search(text) or said and "remote" in said[1].lower():
+        return "Remote"
     if re.search(r"#LI-Hybrid\b", text, re.I) or any(
             re.search(r"\bhybrid\b", said, re.I) and not re.search(r"\b(?:remote (?:and|or) hybrid|hybrid (?:and|or) remote|some|may be|select|cloud|vehicles?)\b", said, re.I) for said in re.split(r"[.!?]", text)):
         return "Hybrid"
     if re.search(r"#LI-Onsite\b|\b(?:role|position|internship|job)\b (?:is|will be) (?:fully |100% )?(?:on-?site|in[- ]person)\b"
                  r"|\bthis is an? (?:fully |100% )?(?:on-?site|in[- ]person) (?:role|position|internship|job)\b|\bfully (?:on-?site|in[- ]person)\b(?! may)", text, re.I) and not re.search(
-            r"\bsome\b[^.]{0,60}\bfully in-person", text, re.I):
+            r"\bsome\b[^.]{0,60}\bfully in-person", text, re.I) or said:
         return "On-site"
     return ""
 
 
+_N = r"(\d\d?(?:\.\d+)?)"
+_RANGE = _N + r"(?: ?(?:-|–|to) ?" + _N + r")?"
+WEEKLY = re.compile(
+    r"(?<![\d./$])" + _RANGE + r"\+?(?: ?(?:hours|hrs)(?: (?:a|per|each) |/)week\b| ?(?:hours|hrs) weekly\b|[- ]hours?[- ]per[- ]week\b|[- ]hour (?:work[- ]?)?week\b)"
+    r"|\bhours per week:? " + _RANGE + r"(?![\d.]| ?(?:hours|hrs))|\bmon(?:day)?s?\b[^.;()]{0,30}\(~?" + _RANGE + r" (?:hours|hrs)\)", re.I)
+FULL_TIME = re.compile(
+    r"\bfull[- ]time,? (?:(?:paid|summer|winter|spring|fall|temporary|seasonal|hourly|in-person|on-?site|hybrid|\d+[- ]week),? ){0,3}(?:internships?|interns?|co-?ops?|schedule)\b"
+    r"|\b(?:internships?|co-?ops?|interns|programs?|schedule|(?:job|employment|time|position) type|assignment category)\b:?,? (?:(?:is|are|will be|work) )?(?:an? )?(?:(?:paid|seasonal|temporary|summer),? )*"
+    r"full[- ]time\b(?! (?:offers?|employ|opportunit|hires?|associates?|positions?|roles?|jobs?|staff|conversion|analyst))", re.I)
+PART_TIME = re.compile(r"\bpart[- ]time (?:\w+ )?(?:intern(?:ship)?|co-?op|position|role|job)\b|\b(?:employment|time|position|job) type:?,? part[- ]time\b", re.I)
+NOT_HOURS = re.compile(r"\bbenefit|\beligib|\bovertime\b|\b(?:exceed|more than|beyond)\b", re.I)         # about something other than the internship's own hours
+
+
 def hours(text):
-    """'20 hours a week', '20–40 hours a week', 'Part-time' or 'Year-round' when it isn't simply full-time, else ''."""
-    text = _sentences(text)
+    """'20 hours a week', '20–40 hours a week', '20+ hours a week', 'Full-time', 'Part-time', 'Full-time or part-time' or 'Year-round', else ''."""
+    text = re.sub(r"(\d) 1/2(?= (?:hours|hrs))", r"\1.5", _sentences(text))
     if re.search(r"\byear[- ]round (?:[\w-]+ ){0,2}(?:intern|co-?op|position|role)|\b(?:intern\w*|program)\b[^.;]{0,80}\b(?:up to|for) (?:one|a|1) (?:full )?year\b", text, re.I):
         return "Year-round"
-    found = []
-    for m in re.finditer(r"(?<![\d.])(\d\d?)(?:\.\d+)?(?: ?(?:-|–|to) ?(\d\d)(?:\.\d+)?)? ?(?:hours|hrs)(?: (?:a|per|each) |/)week\b", text, re.I):
-        around = text[max(0, m.start() - 60):m.end() + 40]
-        if not re.search(r"\bbenefit|\beligib|\bovertime\b|\bat least\b[^.]{0,20}$", around, re.I):
-            found.append((int(m[1]), int(m[2] or m[1])))
-    if found and all(8 <= low < 30 and low <= high <= 40 for low, high in found):        # not when it is full-time in summer
-        low, high = found[0]
-        return "%s hours a week" % (low if low == high else "%d–%d" % (low, high))
-    part = r"\bpart[- ]time (?:\w+ )?(?:intern(?:ship)?|co-?op|position|role|job)\b|\b(?:employment|time|position|job) type:?,? part[- ]time\b"
-    return "Part-time" if re.search(part, text, re.I) and not re.search(r"\bfull[- ]time\b|\b(?:for|to) part[- ]time roles\b", text, re.I) else ""
+    exact, bounds, span = {}, {}, lambda said: float(said.split("–")[-1]) - float(said.split("–")[0])
+    for m in WEEKLY.finditer(text):
+        before, low, *more = text[max(0, m.start() - 60):m.start()], *(n for n in m.groups() if n)
+        high = more[0] if more else low
+        if NOT_HOURS.search(before + text[m.end():m.end() + 40]) or not 8 <= float(low) <= float(high) <= 60:
+            continue
+        bound = re.search(r"\b(?:(at least|minimum(?: of)?|no (?:less|fewer) than)|up to)(?: approximately)? ?$", before, re.I) if low == high else None
+        (bounds if bound else exact)[(low + "+" if bound[1] else "Up to " + low) if bound else low if low == high else low + "–" + high] = float(low)
+    if exact and (len(exact) == 1 or all(low < 30 for low in exact.values())):
+        return max(exact, key=span) + " hours a week"          # "20" in a table and "10 to 20" in the text: the range says more
+    if not exact and len(bounds) == 1:
+        return next(iter(bounds)) + " hours a week"
+    full, part = (any(not NOT_HOURS.search(text[max(0, m.start() - 60):m.end() + 40]) for m in kind.finditer(text)) for kind in (FULL_TIME, PART_TIME))
+    if exact:                                                  # different hours at different times
+        return ""
+    if re.search(r"\bfull[- ]time (?:or|and|/|&) part[- ]time\b|\bpart[- ]time (?:or|and|/|&) full[- ]time\b|\bfull[- ]time: [^:]{0,80}\bpart[- ]time: ", text, re.I):
+        return "Full-time or part-time"
+    if part and not re.search(r"\bfull[- ]time\b|\b(?:for|to) part[- ]time roles\b", text, re.I):
+        return "Part-time"
+    return "Full-time" if full and not re.search(r"\bpart[- ]time\b", text, re.I) else ""
 
 
 def visa(text):
@@ -791,7 +838,7 @@ def standing(text):
                     if not rising and re.match(r"\)?,? or (?:an? )?graduate\b", text[m.end():], re.I):
                         return "%s or above" % names[0].capitalize()
                     return ("rising " if rising else "").capitalize() + (" or ".join(names) if rising else " or ".join(names).capitalize())
-        m = re.search(r"\b(sophomore|junior) (?:standing|status) or (?:higher|above)\b|\bat least (sophomore|junior) (?:standing|status)\b|\b(sophomore|junior)s? (?:and|or) (?:above|higher)\b", text, re.I)
+        m = re.search(r"\b(sophomore|junior) (?:standing|status) or (?:higher|above)\b|\b(?:at least|(?:at a )?minimum(?: of)?),? (?:an? )?(sophomore|junior) (?:standing|status)\b|\b(sophomore|junior)s? (?:and|or) (?:above|higher)\b", text, re.I)
         if m:
             return "%s or above" % next(filter(None, m.groups())).capitalize()
     m = re.search(r"\ban? (sophomore|junior|senior) or (?:an? )?(?:recent |new |college )+graduate\b", whole, re.I)

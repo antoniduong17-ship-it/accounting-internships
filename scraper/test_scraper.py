@@ -89,6 +89,10 @@ class Matching(unittest.TestCase):
                       "Royalties Intern", "Entity Risk Management Summer Intern", "Product Control Analyst Co-op", "Regulatory Reporting Intern"):
             self.assertEqual(parse.topic(title, "company"), "finance", title)
         self.assertEqual(parse.topic("Finance & Accounting Intern", "company"), "accounting")
+        # At an accounting firm, investment banking is a finance internship as well. It is listed if it asks for accounting students.
+        title = "Consultative Offerings - Investment Banking Summer Analyst - Corporate Finance"
+        self.assertEqual((parse.topic(title, "firm"), parse.topic(title, "company"), parse.fields(title, "firm")), ("finance", "", ["Finance"]))
+        self.assertEqual((parse.topic("Restructuring Intern", "firm"), parse.fields("Restructuring Intern", "firm")), ("finance", ["Finance"]))
         self.assertEqual((parse.topic("Intern, Assurance & Advisory Services", "company"), parse.topic("Mission Assurance Intern", "company")), ("accounting", ""))
         for title in ("Commercial Banking Intern", "Financial Planning Intern", "Product Intern", "Business Development Intern", "Finance Manager", "Financial Advisor Intern", "Financial Engineering Intern", "MBA Finance Intern", "Marketing Intern",
                       "Summer Analyst - Corporate Finance Advisory", "Finance Data Science Intern", "Summer Investment Banking Analyst", "Financial Analyst",
@@ -435,12 +439,26 @@ class Terms(unittest.TestCase):
                    ("Able to work from our Chelsea office 1-2 days a week.", "1–2 days in the office"), ("On-site five days a week", "On-site"), ("1 day a week in the office", "1 day in the office"),
                    ("This is a hybrid role.", "Hybrid"), ("#LI-Hybrid", "Hybrid"), ("This role is fully in person.", "On-site"), ("The position is on-site.", "On-site"),
                    ("Work Schedule: This is an onsite role with a 40-hour week.", "On-site"),
+                   ("The format of this placement is remote. Students telecommute.", "Remote"), ("This is a fully remote internship.", "Remote"), ("The internship is 100% remote.", "Remote"), ("#LI-Remote", "Remote"),
+                   ("Format: On-site; Full-time and part-time opportunities", "On-site"), ("Work arrangement: Remote", "Remote"), ("Work Arrangement: Hybrid (in-office and remote work)", "Hybrid"),
+                   ("Coinbase is a remote-first, but not remote-only company.", ""), ("The internship will be at least partially remote.", ""), ("This position is remote-friendly.", ""),
+                   ("The role is not eligible for remote work.", ""), ("Some positions may be open to remote or hybrid work.", ""),
                    ("Some roles may be hybrid.", ""), ("You may work from home 2 days a week.", ""), ("We build hybrid vehicles.", ""), ("Join us.", ""))
 
     def test_hours(self):
-        self.check(parse.hours, ("Work 20-40 hours per week.", "20–40 hours a week"), ("Approximately 20 hours a week", "20 hours a week"), ("40 hours per week", ""),
+        self.check(parse.hours, ("Work 20-40 hours per week.", "20–40 hours a week"), ("Approximately 20 hours a week", "20 hours a week"), ("40 hours per week", "40 hours a week"),
+                   ("Work Schedule: Full-time, 37.5 hours per week", "37.5 hours a week"), ("Must be able to work a full-time, 40-hour-per-week schedule", "40 hours a week"),
+                   ("An onsite role with a mandatory 40-hour work week", "40 hours a week"), ("Schedule: Full-time Internship: Monday to Thursday (~32 hours)", "32 hours a week"),
+                   ("Workweek Mon-Fri Hours Per Week 35 Workday From 8 AM", "35 hours a week"), ("Hours Per Week 20. Able to work 10 to 20 hours per week.", "10–20 hours a week"),
+                   ("Interns work 50-55 hours per week in the busy season.", "50–55 hours a week"),
+                   ("Available for the full term, at least 20 hours per week", "20+ hours a week"), ("You may work up to 20 hours per week.", "Up to 20 hours a week"),
+                   ("Up to 17 1/2 hours weekly when class is in session/Up to 35 hours weekly when it is not", ""),
                    ("Full-time in summer, 40 hours per week. 16 hours per week in the school year.", ""), ("A year-round paid internship. 16 hours per week.", "Year-round"),
                    ("The program lasts for up to one year.", "Year-round"), ("This is a part-time internship.", "Part-time"), ("Part-time internship, full-time in summer", ""),
+                   ("This is a full-time internship (5 days per week).", "Full-time"), ("This is a full-time, 10-week internship.", "Full-time"), ("Interns can be part-time or full-time.", "Full-time or part-time"),
+                   ("Full-Time: a minimum of 30 hours a week. Part-Time: a minimum of 20 hours and up to 29 hours per week.", "Full-time or part-time"),
+                   ("Some may require work hours that exceed the standard 40-hour work week.", ""), ("Strong interns receive full-time offers.", ""), ("The internship may lead to full-time employment.", ""),
+                   ("Full-time interns are eligible for benefits.", ""), ("Benefits go to interns scheduled to work a minimum of 30 hours per week.", ""),
                    ("Employees who work 20 hours per week are eligible for benefits.", ""), ("Join us.", ""))
 
     def test_visa(self):
@@ -452,7 +470,7 @@ class Terms(unittest.TestCase):
     def test_standing(self):
         self.check(parse.standing, ("We welcome rising seniors.", "Rising senior"), ("rising junior (graduating 2029) or senior (graduating 2028)", "Rising junior or senior"),
                    ("Current undergraduate student (sophomore or junior status)", "Sophomore or junior"), ("A junior or senior majoring in accounting", "Junior or senior"),
-                   ("Undergraduate (Junior/Senior) or Graduate student", "Junior or above"), ("You must be a junior in college to apply.", "Junior"), ("Sophomore standing or higher", "Sophomore or above"),
+                   ("Undergraduate (Junior/Senior) or Graduate student", "Junior or above"), ("You must be a junior in college to apply.", "Junior"), ("Sophomore standing or higher", "Sophomore or above"), ("Minimum Sophomore standing required, Junior or Senior standing preferred.", "Sophomore or above"),
                    ("Ideal candidates are rising seniors.", ""), ("Ideal qualifications: must be a rising junior or rising senior.", "Rising junior or senior"),
                    ("Have completed two years of college (rising juniors do qualify)", ""),
                    ("Work with junior and senior staff.", ""), ("90 credit hours completed", "90 credits or more"), ("Completed at least 60 credits", "60 credits or more"),
@@ -574,6 +592,19 @@ class Readers(unittest.TestCase):
             raise boards.Gone(url)
         with mock.patch.object(boards, "fetch", fetch), mock.patch.object(boards, "rules", {}), mock.patch.object(boards, "free_at", {}), mock.patch.dict(boards.PACE):
             return [dict(r) for r in boards.READERS[name](dict({"kind": "firm", "board": "co"}, **board))]
+
+    def test_avature_reads_a_list_of_its_own_to_the_end(self):
+        def page(ids, *next_ones):
+            jobs = "".join('<article class="article--result "><h3><a class="link" href="https://apply.co.test/en_US/careers/JobDetail/Tax-Intern/%d">Tax Intern %d</a></h3>'
+                           '<span>Co US</span><span class="list-item-location">%s</span></article>' % (n, n, spot) for n, spot in ids)
+            return jobs + "".join('<a href="https://apply.co.test/en_US/careers/SearchJobs/?3_5_3=4&amp;jobSort=relevancy&amp;jobRecordsPerPage=2&amp;jobOffset=%d">page</a>' % n for n in next_ones)
+        found = self.read("avature", {"jobOffset=2": page([(3, "Multiple Locations")], 0, 4), "jobOffset=4": page([(4, "Boston, Massachusetts, United States"), (1, "Boston")], 0, 2),
+                                      "3_5_3=4": page([(1, "Chicago, Illinois, United States; New York, New York, United States"), (2, "Tempe, Arizona, United States")], 2)},
+                          board="apply.co.test/en_US/careers", lists=["3_5_3=4&sort=relevancy"], rows=2)
+        self.assertEqual([(r["id"], r["places"], r["partial"]) for r in found], [("1", ["Chicago, Illinois", "New York, New York"], False), ("2", ["Tempe, Arizona"], False),
+                                                                                ("3", ["Multiple Locations"], True), ("4", ["Boston, Massachusetts"], False)])
+        self.assertEqual(self.asked, ["https://apply.co.test/en_US/careers/SearchJobs?3_5_3=4&sort=relevancy"] + [
+            "https://apply.co.test/en_US/careers/SearchJobs/?3_5_3=4&jobSort=relevancy&jobRecordsPerPage=2&jobOffset=%d" % n for n in (2, 4)])
 
     ROW = '''<li class="opening-job job"><a href="https://jobs.smartrecruiters.com/Co/%d-tax-intern" class="link"><h4 class="title">Tax Intern %d</h4>%s</a></li>'''
 

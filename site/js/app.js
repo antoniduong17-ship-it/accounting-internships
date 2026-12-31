@@ -1,12 +1,13 @@
 // Puts the page together: what is shown, what a click does, and when to look for new postings.
 import { $, el, fill, plural, toast, shortId, openDialog, closeDialog, ago, isLink, away, cityOf, isoDay, seen, byKey, onUndo } from "./util.js?v=dev";
-import { db, me, marks, keepMarks, home, saveMe, reread, load, loadMore, jobBy, inbox, shownAt, areaOf, trip, copyOf } from "./data.js?v=dev";
-import { pick, readAddress, writeAddress, matching, counts, clearFilters, toggle, placeName } from "./filters.js?v=dev";
+import { db, me, marks, keepMarks, home, saveMe, reread, load, loadMore, readings, forgetReadings, jobBy, inbox, shownAt, areaOf, trip, copyOf } from "./data.js?v=dev";
+import { pick, readAddress, writeAddress, matching, counts, clearFilters, toggle, placeName, forgetWords } from "./filters.js?v=dev";
 import * as list from "./list.js?v=dev";
 import * as detail from "./detail.js?v=dev";
 import * as mine from "./mine.js?v=dev";
 import * as people from "./people.js?v=dev";
 import * as you from "./you.js?v=dev";
+import * as ask from "./ask.js?v=dev";
 import { onMark } from "./parts.js?v=dev";
 import { onWrote } from "./write.js?v=dev";
 
@@ -216,7 +217,7 @@ const actions = {
   view: v => { if (current) hide(); if (mapping() && v === "mine") { showMap(false); setAddress(writeAddress(), null); } pick.view = v; if (v !== "open") clearTimeout(timer); draw(); scrollTo(0, 0); layoutMap(); (v === "open" ? $("title") : $(v).querySelector("h1"))?.focus({ preventScroll: true }); },
   search: text => { pick.view = "open"; clearFilters(); pick.q = text; draw(); scrollTo(0, 0); layoutMap(); heading().focus({ preventScroll: true }); },
 };
-for (const part of [list, detail, mine, people, you]) part.wire(actions);
+for (const part of [list, detail, mine, people, you, ask]) part.wire(actions);
 onMark(() => draw()); onWrote(() => draw());
 
 for (const b of document.querySelectorAll("[data-nav] [data-view]")) b.addEventListener("click", () => actions.view(b.dataset.view));
@@ -237,7 +238,7 @@ addEventListener("keydown", e => {
   if (e.key === "Escape" && !document.querySelector("dialog[open]")) { if (current) { e.preventDefault(); close(); } else if (narrow.matches && mapping()) $("map-done").click(); }
   if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); if (pick.view !== "open") actions.view("open"); $("q").focus(); }
   if ((e.key === "j" || e.key === "k") && !typing && !e.metaKey && !e.ctrlKey && pick.view === "open") {      // to the next or previous posting
-    const rows = [...document.querySelectorAll(".job h3 a")], at = rows.indexOf(document.activeElement.closest?.(".job")?.querySelector("h3 a")), next = rows[at + (e.key === "j" ? 1 : -1)];
+    const rows = [...document.querySelectorAll(".job h3 a")].filter(seen), at = rows.indexOf(document.activeElement.closest?.(".job")?.querySelector("h3 a")), next = rows[at + (e.key === "j" ? 1 : -1)];
     if (next) { next.focus(); next.scrollIntoView({ block: "nearest" }); }
   }
 });
@@ -272,8 +273,7 @@ async function drawSources() {
   const box = $("sources");
   if (!box.open || box.dataset.done) return;
   box.dataset.done = "1";
-  const boards = await fetch("data/sources.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({})), rows = new Map();
-  for (const b of Object.values(boards)) { const r = rows.get(b.name); rows.set(b.name, r ? { name: b.name, open: r.open + b.open, ok: r.ok > b.ok ? r.ok : b.ok, error: r.error && b.error } : { ...b }); }
+  const rows = await readings();
   fill(box.querySelector("ul"), ...[...rows.values()].sort((a, b) => b.open - a.open || a.name.localeCompare(b.name)).map(b => el("li", null, el("span", null, b.name), el("span", null, b.error ? (b.ok ? `Couldn't read it. Last read ${ago(b.ok)}` : "Couldn't read it yet") : b.ok ? `${b.open} open, ${ago(b.ok)}` : "Waiting for its first check"))));
 }
 function drawMaybe() {
@@ -292,7 +292,8 @@ async function refresh() {
     if (!db.ready) { $("count").textContent = "The postings didn't load"; fill($("list"), el("div", { class: "empty" }, el("p", null, "Check your connection. This page keeps trying."), el("button", { type: "button", class: "button", onclick: refresh }, "Try again now"))); clearTimeout(again); again = setTimeout(refresh, 15e3); }
     return;
   }
-  if (begun && !Object.keys(db.employers).length) { await loadMore(); changed = true; }      // these didn't come the first time
+  if (begun && !Object.keys(db.employers).length) { await loadMore(); forgetWords(); changed = true; }      // these didn't come the first time
+  forgetReadings();
   if (begun && !map && !narrow.matches) startMap();
   if (!changed) { if (drawnOn !== isoDay(new Date())) draw(); else list.drawChecked(); return; }
   reread();
@@ -328,7 +329,7 @@ async function begin() {
   if (!narrow.matches) startMap(); else if (history.state?.map && pick.view !== "mine") showMap(true);
   if (id && jobBy(id)) { current = id; reveal(jobBy(id)); draw(); }
   await loadMore();
-  people.forget(); draw();
+  people.forget(); forgetWords(); draw();
 }
 start();
 // A page that comes back from the browser's memory missed what other tabs did.

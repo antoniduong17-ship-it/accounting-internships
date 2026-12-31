@@ -7,6 +7,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      alert:
+        description: Send the Discord message now, whatever the time
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -101,6 +106,52 @@ jobs:
       - id: again
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
+
+      # Once a day, what is new goes to Discord (see scraper/alerts.py). The day is
+      # noted before the message goes out: when that note can't be kept, there is no
+      # message, instead of the same one every ten minutes. None of this can stop an update.
+      - uses: actions/cache/restore@v6
+        continue-on-error: true
+        with:
+          path: scraper/state/alerts.json
+          key: alerts-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: alerts-
+      - name: See whether there is something to tell
+        id: alert
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          ALERT_FILTER: ${{ secrets.ALERT_FILTER }}
+          ALERT_HOUR: ${{ vars.ALERT_HOUR }}
+        run: python3 scraper/alerts.py ${{ inputs.alert && '--now' || '' }}
+      - if: steps.alert.outputs.send == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: scraper/state/alerts.json
+          key: alerts-${{ github.run_id }}-${{ github.run_attempt }}
+      - id: noted
+        if: steps.alert.outputs.send == 'true'
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: scraper/state/alerts.json
+          key: alerts-${{ github.run_id }}-${{ github.run_attempt }}
+          lookup-only: true
+      - name: Send it
+        id: send
+        if: steps.noted.outputs.cache-hit == 'true'
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 scraper/alerts.py --send
+      # It didn't arrive, so the note is taken back and the next update tries again.
+      - if: steps.send.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: scraper/state/alerts.json
+          key: alerts-${{ github.run_id }}-${{ github.run_attempt }}-again
 
   # Workday hosts many of the employers and has to be read slowly: a few dozen
   # calls over several minutes, with rests when it asks. What this finds goes on

@@ -1,0 +1,67 @@
+name: Weekly check
+
+# Opens every link that a person wrote down, and says what runs out within a month.
+# What it finds goes into one issue, which it closes again when all is well.
+on:
+  schedule:
+    - cron: "17 10 * * 1"       # Mondays, early in the morning in New York
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      # What the updates learned: it says which job lists haven't been readable for days.
+      - uses: actions/cache/restore@v6
+        with:
+          path: scraper/state/quick.json
+          key: quick-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: quick-
+      - uses: actions/cache/restore@v6
+        with:
+          path: scraper/state/workday.json
+          key: workday-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: workday-
+
+      - name: Look at every link and date
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 scraper/selfcheck.py --issue
+
+      # The page leaves out what is gone. The next update picks this file up.
+      - name: Save which links are gone
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp site/data/links.json "$RUNNER_TEMP/links.json"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/links.json" site/data/links.json
+            git add site/data/links.json
+            if git diff --cached --quiet; then
+              echo "No change"
+              exit 0
+            fi
+            git commit -q -m "Note which links are gone"
+            if git push -q origin HEAD:main; then
+              echo "Saved"
+              exit 0
+            fi
+          done
+          echo "Could not save it after three tries"
+          exit 1

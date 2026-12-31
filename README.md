@@ -13,7 +13,8 @@ GitHub Actions checks for new postings about every 10 minutes and republishes th
 - **A match check.** Enter your graduation date and GPA, and paste your resume if you like. The page then shows which postings you fit and which of the skills they name your resume lacks.
 - **Your list:** saved and applied postings, stages, notes, and a reminder to follow up. It downloads as a spreadsheet or a calendar, and a link carries it to another browser.
 - **People to write to:** addresses that employers publish for applicants, links to their recruiters' pages, small firms to ask, student events, and messages to start from.
-- **Updates** as feeds and as calendars of closing dates.
+- **An answer when nothing is open.** Search for a firm that has no internship posted, and the page says when it usually starts taking applications, with a reminder for your calendar and the address to write to. All the dates are under "Meet people", "Opening dates".
+- **Updates** as feeds and as calendars of closing dates, and one [message a day on Discord](#alerts-on-discord) for whoever runs the site.
 
 Your details, your list and your resume stay in your browser. The page sends them nowhere, and there is nothing to sign up for.
 
@@ -28,7 +29,9 @@ Your details, your list and your resume stay in your browser. The page sends the
 
 It lists internships and co-ops whose title says tax, audit or accounting, and at accounting firms also advisory work and leadership programs. Two other kinds are listed only when the posting asks for accounting students, or describes work such as journal entries, reconciliations and month-end close: finance internships, and general ones such as "Summer 2028 Internship" or "Corporate Internship". New York City's "college aides" and the federal government's "student trainees" count as interns.
 
-A posting that names only remote work, or only a suburb of New York City or Chicago, is left out.
+Work that is done from home is listed when the employer's office is in one of these areas. It has a group of its own and shows whatever area you choose. A posting that names only remote work without an office, or only a suburb of New York City or Chicago, is left out.
+
+A posting that has been up for three months says so. One that has been up for more than six, and names neither a closing date nor a season that is still ahead, goes under "Probably stale" at the end of the list.
 
 ## How it works
 
@@ -63,6 +66,28 @@ What each run learns is kept in `scraper/state/`, which lives in the Actions cac
 
 GitHub starts scheduled runs when it has room and often skips them. So each run also waits ten minutes and, if nothing newer has started, starts the next one itself. The wait is a timer on the `next-check` environment, so no machine sits idle. To stop the updates, open the Actions tab, choose **Update postings**, then **Disable workflow** in the menu.
 
+## Alerts on Discord
+
+Once a day, `scraper/alerts.py` can tell a Discord channel what is new for one filter, what closes within three days, and which firms have started to take applications. A day without news gets no message. Three settings steer it. They are in the repository's Settings, under Secrets and variables, Actions:
+
+| Name | Kind | What it is |
+| --- | --- | --- |
+| `DISCORD_WEBHOOK` | Secret | The channel's webhook. Without it, nothing is sent |
+| `ALERT_FILTER` | Secret | A link to the page with your filters chosen. Without it, the message covers tax, audit and accounting in all three areas |
+| `ALERT_HOUR` | Variable | From what hour in New York the message may go out. Without it, that is 17, so shortly after 5 pm |
+
+To change the filter, choose on the page what you want, copy the address and save it as `ALERT_FILTER`. Places, kinds of work, seasons, kinds of employers and search words count. The filters for pay, train time and what fits you aren't in the address, because they say something about you.
+
+To get a message right away, open the Actions tab, choose **Update postings**, then **Run workflow**, and tick the box. To see what it would say, run `python3 scraper/alerts.py --show`.
+
+Anyone can read the logs of a public repository. So they say how many postings there were and nothing about the filter. What was sent is noted before the message goes out. If that note can't be kept, there is no message, instead of the same one every ten minutes.
+
+## The weekly check
+
+The list looks after itself, but nobody would notice that a link someone wrote down has died. So on Mondays `scraper/selfcheck.py` opens every link in the files under [Written by hand](#written-by-hand), as far as each site's `robots.txt` allows, and looks at what runs out within a month: the train timetable, notes with a last day, dated events, opening dates. It also checks that the page is up to date and that Discord still knows the webhook.
+
+What it finds goes into one issue with the label `weekly-check`. The issue is rewritten each week, gets a comment when something new breaks, and is closed when all is well. Links that are gone are also noted in `site/data/links.json`, and the page leaves them out until someone corrects them. To correct one, change it in the file it is in.
+
 ## Sites that don't want to be read
 
 The readers keep to each site's `robots.txt`, including any pause it asks for, and never try to get past a login, a block or a rate limit. On Workday, each employer's `robots.txt` says which of its job sites programs may read. It is checked about once a month, and a closed site is left alone. Employers that can't be read that way are listed on the page under "Meet people", with a link to their careers page.
@@ -86,17 +111,28 @@ Job exchanges such as the National Labor Exchange have many of these postings to
 
 Small firms can also have `"takes": true` if they take interns, a `note` on what their own site says about it, and the `page` that says so.
 
-An address that is out of date, or shouldn't be here? [Open an issue](https://github.com/antoniduong17-ship-it/accounting-internships/issues).
+Two more keys help the search. `also` has other names people use, such as `"also": ["Ernst & Young", "Big Four"]`, and `was` has firms that have become part of this one, such as `"was": ["Marcum"]`. Whoever searches for those then finds this employer, and is told why.
+
+`opens` says when an accounting firm starts taking applications for internships:
+
+```json
+"opens": {"usual": "August to October", "months": [8, 10], "last": {"month": "2026-08", "for": "Summer 2028"}, "next": "2027-01-20",
+  "note": "Winter interns are hired in the same round", "from": "https://…", "by": "Example Co", "sure": "firm"}
+```
+
+`usual` is what the page shows, and `months` has its first and last month as numbers. "September and January" means two rounds, and "All year" goes with `[1, 12]`. `last` is the latest round that a source shows. `next` is a first day that the firm has announced itself. `from` is the page that says so and `by` whose page it is. `sure` is `firm` when that is the firm's own page, `campus` for a university's, `postings` when it comes from the dates on the firm's postings, and `guide` for anything else.
+
+An address that is out of date, or shouldn't be here? [Tell us](https://github.com/antoniduong17-ship-it/accounting-internships/issues/new/choose).
 
 ## Written by hand
 
 | File | What it holds |
 | --- | --- |
 | `scraper/byhand.json` | Postings that a person found and wrote up. See below |
-| `site/employers.json` | Employers and how to reach them |
+| `site/employers.json` | Employers, how to reach them, and when they usually open |
 | `site/events.json` | Student events, programs and groups. Past ones disappear by themselves |
 | `site/prep.json` | Interview questions for each kind of work |
-| `site/trains.json` | One weekday morning of the MBTA's timetable, made by `tools/trains.py`. This edition ends on April 3, 2027. After that, run the script again with a later date |
+| `site/trains.json` | One weekday morning of the MBTA's timetable, made by `tools/trains.py`. This edition ends on April 3, 2027. After that, run the script again with a later date, and put the new last day into `TRAINS_UNTIL` in `scraper/selfcheck.py` |
 | `site/logos/` | Employers' logos, with `logos.json` saying whose is whose. They belong to the employers and only show who is hiring |
 
 The tests in `scraper/test_site.py` check these files and run before every update, so a slip stops the update instead of breaking the page.
@@ -148,7 +184,9 @@ If the posting is on an employer's list that the scraper reads, the scraper take
 
 `eightfold`, `neogov`, `applicantpro` (also isolved Hire), `clearcompany` (also HRM Direct), `trinet`, `zoho`, `avature`, `talnet`, `taleo`, `radancy`, `jobquery`, `nystate`, `jobsnyc`, `usajobs` and `kpmg` each serve one or a few employers here. Their readers in `scraper/boards.py` say what `board` means for them.
 
-If a board gives town names without states, add them: `"cities": {"Wakefield": "MA"}`. The same setting puts a building in its town: `"cities": {"Central Library": "Brooklyn, NY"}`. Three more settings are for single systems. `"dates": false` ignores the dates on a `sitemap` site that puts the same ones on every page, `"places": ["Boston, MA"]` gives the office for a `taleo` list that doesn't name one, and `"series": ["0599"]` says which kinds of federal job to take from `usajobs`.
+If a board gives town names without states, add them: `"cities": {"Wakefield": "MA"}`. The same setting puts a building in its town: `"cities": {"Central Library": "Brooklyn, NY"}`. Other settings are for single systems. `"dates": false` ignores the dates on a `sitemap` site that puts the same ones on every page, `"places": ["Boston, MA"]` gives the office for a `taleo` list that doesn't name one, and `"series": ["0599"]` says which kinds of federal job to take from `usajobs`.
+
+An `avature` board needs `search`, a list of words to look for there, or `lists`. Those are lists of the employer's own, such as all its student jobs, which are then read to the end. Each is written as the part of its address after the question mark.
 
 Two values of `ats` stand for something other than a job system:
 

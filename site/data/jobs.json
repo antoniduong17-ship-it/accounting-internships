@@ -1010,6 +1010,7 @@
    "gpa": "3.0 or higher",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time or part-time",
    "id": "adp/dccb0898-be57-45d0-9579-90956fca94e4/19000101_000003:9202990413002_510",
    "kind": "firm",
    "majors": [
@@ -1025,11 +1026,13 @@
    "seasons": [
     "Spring 2028"
    ],
+   "setting": "On-site",
    "spots": {
     "chicago": [
      "Chicago, IL"
     ]
    },
+   "standing": "Sophomore or above",
    "states": [
     "IL"
    ],
@@ -1061,6 +1064,7 @@
    "gpa": "3.0 or higher",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time or part-time",
    "id": "adp/dccb0898-be57-45d0-9579-90956fca94e4/19000101_000003:9202990413002_222",
    "kind": "firm",
    "majors": [
@@ -1076,11 +1080,13 @@
    "seasons": [
     "Fall 2027"
    ],
+   "setting": "On-site",
    "spots": {
     "chicago": [
      "Chicago, IL"
     ]
    },
+   "standing": "Sophomore or above",
    "states": [
     "IL"
    ],
@@ -1112,6 +1118,7 @@
    "gpa": "3.0 or higher",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time or part-time",
    "id": "adp/dccb0898-be57-45d0-9579-90956fca94e4/19000101_000003:9202990413002_176",
    "kind": "firm",
    "majors": [
@@ -1127,11 +1134,13 @@
    "seasons": [
     "Fall 2027"
    ],
+   "setting": "On-site",
    "spots": {
     "nyc": [
      "New York City, NY"
     ]
    },
+   "standing": "Sophomore or above",
    "states": [
     "NY"
    ],
@@ -1163,6 +1172,7 @@
    "gpa": "3.0 or higher",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time or part-time",
    "id": "adp/dccb0898-be57-45d0-9579-90956fca94e4/19000101_000003:9202990170337_57",
    "kind": "firm",
    "majors": [
@@ -1178,11 +1188,13 @@
    "seasons": [
     "Fall 2027"
    ],
+   "setting": "On-site",
    "spots": {
     "boston": [
      "Boston, MA"
     ]
    },
+   "standing": "Sophomore or above",
    "states": [
     "MA"
    ],
@@ -1214,6 +1226,7 @@
    "gpa": "3.0 or higher",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time or part-time",
    "id": "adp/dccb0898-be57-45d0-9579-90956fca94e4/19000101_000003:9202989943298_445",
    "kind": "firm",
    "majors": [
@@ -1229,11 +1242,13 @@
    "seasons": [
     "Spring 2028"
    ],
+   "setting": "On-site",
    "spots": {
     "nyc": [
      "New York City, NY"
     ]
    },
+   "standing": "Sophomore or above",
    "states": [
     "NY"
    ],
@@ -1265,6 +1280,7 @@
    "gpa": "3.0 or higher",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time or part-time",
    "id": "adp/dccb0898-be57-45d0-9579-90956fca94e4/19000101_000003:9202989943298_257",
    "kind": "firm",
    "majors": [
@@ -1280,11 +1296,13 @@
    "seasons": [
     "Spring 2028"
    ],
+   "setting": "On-site",
    "spots": {
     "boston": [
      "Boston, MA"
     ]
    },
+   "standing": "Sophomore or above",
    "states": [
     "MA"
    ],
@@ -1565,6 +1583,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "35–40 hours a week",
    "id": "pinpoint/weiweico:71672",
    "kind": "firm",
    "length": "90 days",
@@ -1614,6 +1633,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "35–40 hours a week",
    "id": "pinpoint/weiweico:48865",
    "kind": "firm",
    "length": "90 days",
@@ -1724,6 +1744,7 @@
    "gpa": "3.5 preferred",
    "graduates": [],
    "graduation": "",
+   "hours": "32 hours a week",
    "id": "page/www.ejccpa.com/careers:summer-2028-internship",
    "kind": "firm",
    "majors": [
@@ -1792,6 +1813,7 @@
    "gpa": "3.5 preferred",
    "graduates": [],
    "graduation": "",
+   "hours": "40 hours a week",
    "id": "page/www.ejccpa.com/careers:spring-2028-co-op",
    "kind": "firm",
    "majors": [
@@ -1860,6 +1882,7 @@
    "gpa": "3.5 preferred",
    "graduates": [],
    "graduation": "",
+   "hours": "40 hours a week",
    "id": "page/www.ejccpa.com/careers:fall-2027-co-op",
    "kind": "firm",
    "majors": [
@@ -2172,6 +2195,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "40 hours a week",
    "id": "workday/godirect.wd5/voya_jobs:JR0033513",
    "kind": "company",
    "label": "New York, NY",
@@ -2785,6 +2809,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time",
    "id": "jobvite/panynj:oj2gBfwW",
    "kind": "company",
    "length": "12 weeks",
@@ -2846,7 +2871,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
-   "hours": "20 hours a week",
+   "hours": "20+ hours a week",
    "id": "greenhouse/dataiku:6304228004",
    "kind": "company",
    "majors": [
@@ -2918,6 +2943,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "40 hours a week",
    "id": "successfactors/careers.amrize.com:1453209500",
    "kind": "company",
    "length": "10 weeks",
@@ -2988,6 +3014,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time",
    "id": "greenhouse/topelforman:8242090003",
    "kind": "firm",
    "majors": [
@@ -3182,6 +3209,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "40 hours a week",
    "id": "workday/vrtx.wd501/vertex_careers:REQ-31401-1",
    "kind": "company",
    "label": "Boston, MA",
@@ -4037,6 +4065,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "40 hours a week",
    "id": "workday/crowe.wd12/External_Careers:R-51518",
    "kind": "firm",
    "label": "Chicago, IL",
@@ -4629,6 +4658,7 @@
    "gpa": "3.0 or higher",
    "graduates": [],
    "graduation": "",
+   "hours": "35 hours a week",
    "id": "nystate/statejobs.ny.gov:230388",
    "kind": "company",
    "length": "At least 8 weeks",
@@ -4760,6 +4790,7 @@
     "2028-06"
    ],
    "graduation": "Dec 2027 or Jun 2028",
+   "hours": "Full-time",
    "id": "greenhouse/obracapitalinc:4545580009",
    "kind": "company",
    "length": "10 weeks",
@@ -4924,6 +4955,7 @@
     "2028-06"
    ],
    "graduation": "Fall 2027 or Spring 2028",
+   "hours": "40 hours a week",
    "id": "greenhouse/mongodb:8462947",
    "kind": "company",
    "length": "12 weeks",
@@ -4989,6 +5021,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time",
    "id": "jobvite/panynj:ogPbBfwB",
    "kind": "company",
    "length": "12 weeks",
@@ -5209,6 +5242,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "37.5 hours a week",
    "id": "adp/ee890b7a-c9a4-4880-b61b-79abf60f096e:9200948409474_85",
    "kind": "company",
    "length": "10 weeks",
@@ -5275,6 +5309,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "40 hours a week",
    "id": "workday/vrtx.wd501/vertex_careers:REQ-31400-1",
    "kind": "company",
    "label": "Boston, MA",
@@ -5390,6 +5425,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "35–40 hours a week",
    "id": "sitemap/careers.franklintempleton.com/earlycareers/us/en/sitemap.xml:FTGFTMUS869867EARLYCAREERSENUS",
    "kind": "company",
    "majors": [
@@ -5516,6 +5552,7 @@
     ""
    ],
    "graduation": "May 2028 or later",
+   "hours": "40 hours a week",
    "id": "workday/golubcapital.wd501/Golub_Capital_Careers:R-12173",
    "kind": "company",
    "label": "Chicago",
@@ -7558,6 +7595,7 @@
     ""
    ],
    "graduation": "Dec 2027 or later",
+   "hours": "40 hours a week",
    "id": "workday/entegris.wd1/EntegrisCareers:REQ-15845",
    "kind": "company",
    "label": "Billerica, MA",
@@ -7738,6 +7776,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "40 hours a week",
    "id": "greenhouse/sharkninjaoperatingllc:4727554006",
    "kind": "company",
    "more": "4727554006",
@@ -8578,6 +8617,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "40 hours a week",
    "id": "greenhouse/hasbro:4470038009",
    "kind": "company",
    "length": "10–12 weeks",
@@ -9502,6 +9542,7 @@
    "posted": "2026-10-13",
    "read": true,
    "seasons": [],
+   "setting": "Remote",
    "spots": {
     "nyc": [
      "New York City, NY"
@@ -10539,6 +10580,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "40 hours a week",
    "id": "greenhouse/sharkninjaoperatingllc:4713890006",
    "kind": "company",
    "majors": [
@@ -10606,6 +10648,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "40 hours a week",
    "id": "greenhouse/sharkninjaoperatingllc:4713888006",
    "kind": "company",
    "majors": [
@@ -11459,6 +11502,7 @@
    "gpa": "3.0 or higher",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time or part-time",
    "id": "avature/forvis.avature.net/campuscareers:15248",
    "kind": "firm",
    "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Summer-2028-Chicago/15248",
@@ -11516,6 +11560,7 @@
    "gpa": "3.0 or higher",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time or part-time",
    "id": "avature/forvis.avature.net/campuscareers:15247",
    "kind": "firm",
    "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Summer-2028-Chicago/15247",
@@ -11576,6 +11621,7 @@
    "gpa": "3.0 or higher",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time or part-time",
    "id": "avature/forvis.avature.net/campuscareers:14824",
    "kind": "firm",
    "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Tax-Winter-2028-Chicago/14824",
@@ -11633,6 +11679,7 @@
    "gpa": "3.0 or higher",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time or part-time",
    "id": "avature/forvis.avature.net/campuscareers:14823",
    "kind": "firm",
    "more": "https://forvis.avature.net/campuscareers/JobDetail/Chicago-Illinois-United-States-Intern-Audit-Winter-2028-Chicago/14823",
@@ -11691,6 +11738,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time",
    "id": "greenhouse/omccorp:6015072004",
    "kind": "company",
    "majors": [
@@ -11888,5 +11936,5 @@
    "wide": true
   }
  ],
- "parser": 6
+ "parser": 7
 }

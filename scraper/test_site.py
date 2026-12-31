@@ -6,6 +6,7 @@ import re
 import unittest
 from datetime import date
 
+import alerts
 import near
 import parse
 
@@ -46,9 +47,10 @@ class Files(unittest.TestCase):
 
 class WrittenByHand(unittest.TestCase):
     def test_employers(self):
-        for name, e in json.loads(read("employers.json")).items():
+        everyone = json.loads(read("employers.json"))
+        for name, e in everyone.items():
             with self.subTest(name):
-                self.assertLessEqual(set(e), {"about", "site", "students", "email", "people", "linkedin", "phone", "offices", "takes", "note", "page", "ask"})
+                self.assertLessEqual(set(e), {"about", "site", "students", "email", "people", "linkedin", "phone", "offices", "takes", "note", "page", "ask", "also", "was", "opens"})
                 self.assertLessEqual(len(e.get("about", "")), 95)
                 self.assertLessEqual(len(e.get("note", "")), 200)
                 for url in [e.get("site"), e.get("students"), e.get("page"), e.get("people", {}).get("url")] + [m["from"] for m in e.get("email", [])] + [m["url"] for m in e.get("ask", [])]:
@@ -59,6 +61,28 @@ class WrittenByHand(unittest.TestCase):
                 if "phone" in e:
                     self.assertRegex(e["phone"], r"^\d{3}-\d{3}-\d{4}$")
                 self.assertTrue(all(near.spots([o]) for o in e.get("offices", [])), e.get("offices"))
+                # Other names, and the firms that are part of it now. One of those that is still on the list by itself would be found twice.
+                self.assertFalse({*e.get("also", []), *e.get("was", [])} & set(everyone))
+                self.assertTrue(all(isinstance(x, str) and x == x.strip() != "" for x in e.get("also", []) + e.get("was", [])))
+
+    def test_when_they_open(self):
+        for name, e in json.loads(read("employers.json")).items():
+            if "opens" not in e:
+                continue
+            o = e["opens"]
+            with self.subTest(name):
+                self.assertLessEqual(set(o), {"usual", "months", "last", "next", "note", "from", "by", "sure"})
+                self.assertTrue(e.get("offices"), "only firms with an office nearby, because the page and the alerts go by that")
+                self.assertTrue(0 < len(o["usual"]) <= 32 and o["usual"][0].isupper())
+                self.assertTrue(len(o["months"]) == 2 and all(m in range(1, 13) for m in o["months"]))
+                said = [alerts.MONTHS.index(m) + 1 for m in re.findall("|".join(alerts.MONTHS), o["usual"])]
+                self.assertTrue(o["months"] == [1, 12] if o["usual"] == "All year" else not said or said[0] == o["months"][0])
+                self.assertTrue(" and " not in o["usual"] or said == o["months"])                     # two rounds
+                self.assertTrue(o["by"] and o["from"].startswith(("https://", "http://")))
+                self.assertIn(o["sure"], ("firm", "campus", "postings", "guide"))
+                self.assertRegex(o.get("last", {}).get("month", "2026-09"), r"^20\d\d-(0[1-9]|1[0-2])$")
+                self.assertTrue(not o.get("next") or day(o["next"]))
+                self.assertTrue(len(o.get("note", "")) <= 130 and not o.get("note", "").endswith("."))      # the page puts the stop
 
     def test_logos(self):
         for name, l in json.loads(read("logos", "logos.json")).items():

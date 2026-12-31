@@ -1,6 +1,6 @@
 // Pieces that several views share: logos, tags, places and the buttons for your marks.
 import { el, fill, icon, cityOf, plural, daysFrom, shortDate, leftText, dayText, away, isLink, store, toast } from "./util.js?v=dev";
-import { db, marks, keepMarks, home, AREAS, miles, trip, hasTrain, byMiles, isNew, postedOn, employer, copyOf, areaOf } from "./data.js?v=dev";
+import { db, marks, keepMarks, home, AREAS, miles, trip, hasTrain, byMiles, isNew, postedOn, employer, boxesOf, shownAt, copyOf, areaOf, isRemote } from "./data.js?v=dev";
 import { placeName } from "./filters.js?v=dev";
 
 const LITTLE = /^(the|of|and|for|a|an|de|llp|llc|inc|co|company|cpas?|pc|group|&)$/i;
@@ -14,7 +14,7 @@ export function logo(name, size) {
   else { box.append(initials(name)); let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 997; box.dataset.tone = h % 5; }
   return box;
 }
-export const bullet = a => el("span", { class: "bullet", "data-area": a, "aria-hidden": "true" }, AREAS[a].letter);
+export const bullet = a => el("span", { class: "bullet", "data-area": a, "aria-hidden": "true" }, a === "remote" ? icon("home") : AREAS[a].letter);
 export const tag = (text, kind, title) => el("span", { class: "tag" + (kind ? " " + kind : ""), title }, text);
 
 // "25 min by train", "7 mi, no train" or "10 mi from Boston".
@@ -31,6 +31,7 @@ export function farText(place, brief) {
 export function placesText(job, first) {
   const areas = Object.keys(job.near).sort((a, b) => (b === first) - (a === first)), out = [];
   if (!areas.length) return job.where ? [el("span", { class: "place" }, job.where)] : [];
+  if (isRemote(job)) return [el("span", { class: "place" }, "Remote"), el("span", null, `office in ${placeName(job.near[areas[0]][0])}`)];
   const ma = [...(job.near[areas[0]] || [])].sort(byMiles), far = farText(ma[0]);
   out.push(el("span", { class: "place" }, placeName(ma[0]), far && el("span", { class: "far" }, " " + far)));
   if (ma.length > 1) out.push(el("span", { title: ma.slice(1).map(cityOf).join(", ") }, areas[0] === "ma" ? [`${ma.length - 1} more `, el("span", { class: "wide" }, ma.length > 2 ? "offices " : "office "), "nearby"] : ma.slice(1).map(cityOf).join(", ")));
@@ -47,9 +48,12 @@ export function tagsOf(job) {
   if (job.short) out.push(tag("Short program", "", "A few days at the firm, not an internship"));
   if (job.unsure) out.push(tag("Not confirmed", "warn", "Seen on job boards, but not on the employer's own page"));
   else if (job.by === "hand") out.push(tag("Added by hand", "", "A program can't read its job list. A person last saw this posting on " + shortDate(job.seen)));
-  if (!job.gone && -daysFrom(postedOn(job)) > 365) out.push(tag("Old posting", "", "It has been up for more than a year, so ask whether it's still active"));
+  if (!job.gone && upFor(job) >= 90) out.push(tag("Up " + upText(upFor(job)), "warn", `Posted ${dayText(postedOn(job))}, so it may be filled. Ask before you spend much time on it`));
   return out;
 }
+// How long a posting has been up: "4 months", "3 years".
+export const upFor = job => job.posted ? -daysFrom(job.posted) : 0;
+export const upText = days => days < 730 ? plural(Math.round(days / 30.4), "month") : plural(Math.floor(days / 365), "year");
 export const opensLater = job => Boolean(job.opens) && daysFrom(job.opens) > 0;
 export const closesText = job => { const n = daysFrom(job.deadline); return n < 0 ? "Closed " + shortDate(job.deadline) : n > 1 ? `Closes ${shortDate(job.deadline)}` : `Closes ${leftText(n)}`; };
 export const postedText = job => (job.posted ? "Posted " : "First seen ") + dayText(postedOn(job));
@@ -95,6 +99,13 @@ export function markButton(name, job, wide) {
     title: wide ? null : on ? yes : off, "aria-label": wide ? null : `${on ? yes : off}: ${job.title}, ${job.company}`, onclick: e => { e.stopPropagation(); setMark(name, job); } }, icon(glyph), wide && (on ? yes : off));
 }
 // ---------- people at an employer ----------
+// The quickest ways to reach it: a shared address, the main office, or the page that names people.
+export function contactBits(name) {
+  const e = employer(name), box = boxesOf(name)[0], page = shownAt(name)[0], named = ownPeople(name);
+  return [box ? el("span", { class: "long" }, icon("mail"), box.to) : page && el("a", { ...away(page.url), class: "quiet" }, icon("mail"), "Address on its page"),
+    e.phone && el("a", { href: "tel:" + e.phone.replace(/[^\d+]/g, ""), class: "quiet" }, icon("phone"), e.phone),
+    named && el("a", { ...away(named.url), class: "quiet" }, icon("people"), /form/i.test(named.what) ? "Contact form" : "People to write to")];
+}
 // The page of its own site that names people or has a form for them.
 export const ownPeople = name => { const p = employer(name).people; return p && isLink(p.url) ? p : null; };
 export function peopleSearch(name, words) {

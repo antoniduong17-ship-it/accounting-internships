@@ -1,12 +1,12 @@
 // What you're looking for: the choices, which postings they leave, and in what order.
 import { store, cityOf, daysFrom } from "./util.js?v=dev";
-import { db, me, marks, home, AREAS, isNew, stillOpen, closesSoon, postedOn, hourly, trip, miles, hasTrain, everything, inbox, shownAt, areaOf } from "./data.js?v=dev";
+import { db, me, marks, home, AREAS, isNew, stillOpen, stale, isRemote, closesSoon, postedOn, hourly, trip, miles, hasTrain, everything, inbox, shownAt, areaOf, namesOf } from "./data.js?v=dev";
 import { verdict, hasDetails } from "./match.js?v=dev";
 
 export const VIEWS = ["open", "mine", "people"];
 export const SORTS = { best: "Best for you", near: "Nearest first", train: "Shortest train trip", place: "By place", new: "Newest first", closing: "Closing soonest", pay: "Highest pay", employer: "By employer" };
 export const LISTS = ["area", "stop", "field", "season", "kind"];
-const NOTHING = () => ({ q: "", area: [], stop: [], field: [], season: [], kind: [], only: "", pay: 0, within: 0, train: false, fit: false, inbox: false, offer: false, housing: false });
+const NOTHING = () => ({ q: "", area: [], stop: [], field: [], season: [], kind: [], only: "", pay: 0, within: 0, train: false, remote: false, fit: false, inbox: false, offer: false, housing: false });
 export const pick = { ...NOTHING(), sort: "", view: "open" };
 export const NO_SEASON = "none";
 
@@ -28,7 +28,7 @@ export function readAddress() {
   pick.view = OLD_VIEW[view] || (VIEWS.includes(view) ? view : "open");
   pick.sort = [p.get("sort"), old.sort].find(s => s in SORTS) || "";
   // These say something about you, so they are remembered but stay out of the address.
-  for (const k of ["train", "fit", "inbox", "offer", "housing"]) pick[k] = kept[k] === true;
+  for (const k of ["train", "remote", "fit", "inbox", "offer", "housing"]) pick[k] = kept[k] === true;
   for (const k of ["pay", "within"]) pick[k] = Number(kept[k]) || 0;
   const from = p.get("from");
   if (from) me.from = from === "Boston" ? "" : from;
@@ -41,16 +41,17 @@ export function writeAddress(job) {
     const text = Array.isArray(pick[k]) ? pick[k].join("~") : pick[k];
     if (text && !(k === "view" && text === "open")) p.set(k, text);
   }
-  const { area, stop, field, season, kind, sort, pay, within, train, fit, inbox, offer, housing } = pick;
-  store.set("filters", { area, stop, field, season, kind, sort, pay, within, train, fit, inbox, offer, housing });
+  const { area, stop, field, season, kind, sort, pay, within, train, remote, fit, inbox, offer, housing } = pick;
+  store.set("filters", { area, stop, field, season, kind, sort, pay, within, train, remote, fit, inbox, offer, housing });
   return String(p) ? "#" + p : location.pathname + location.search;
 }
 
 // ---------- which postings ----------
-const words = new WeakMap();
+let words = new WeakMap();
+export const forgetWords = () => { words = new WeakMap(); };              // when what is known about employers comes in
 function textOf(j) {
-  if (!words.has(j)) words.set(j, [j.title, j.company, ...j.places, ...Object.keys(j.near).map(a => AREAS[a].name), ...j.fields, ...j.seasons, j.setting, j.hours, j.standing, j.visa,
-    ...(j.does || []), ...(j.tools || []), ...(j.topics || []), ...(j.majors || []), ...(j.perks || [])].join(" ").toLowerCase());
+  if (!words.has(j)) words.set(j, [j.title, ...namesOf(j.company), ...j.places, ...Object.keys(j.near).flatMap(a => [AREAS[a].name, AREAS[a].also]), ...j.fields, ...j.seasons, j.setting, j.hours, j.standing, j.visa, j.cpa && "CPA",
+    ...(j.does || []), ...(j.tools || []), ...(j.topics || []), ...(j.majors || []), ...(j.perks || [])].filter(Boolean).join(" ").toLowerCase().replace(/\bco-op\b/g, "co-op coop"));
   return words.get(j);
 }
 // Without a town there is no train time to filter by, so that choice then counts for nothing.
@@ -65,11 +66,22 @@ export const shownIn = j => Object.keys(j.near).filter(a => {
   return stops.length ? stops.some(s => mine.includes(s)) : pick.area.includes(a);       // choosing a town narrows its area to that town
 });
 // The places around Boston that the choices leave. A Chicago opening isn't "In Braintree" because the firm has an office there too.
-const mine = j => { const stops = pick.stop.filter(s => areaOf(s) === "ma"); return shownIn(j).includes("ma") ? placesIn(j, "ma").filter(p => !stops.length || stops.includes(p)) : []; };
+const mine = j => { if (isRemote(j)) return []; const stops = pick.stop.filter(s => areaOf(s) === "ma"); return shownIn(j).includes("ma") ? placesIn(j, "ma").filter(p => !stops.length || stops.includes(p)) : []; };
 const near = j => Math.min(...mine(j).map(p => miles(p) ?? 999), 9999), quickest = j => Math.min(...mine(j).map(p => trip(p)?.minutes ?? 9999), 9999);
+// A short word has to start one: "ey" is the firm, not a part of "survey". And "MA" isn't the start of "manage".
+let last = { q: null, tests: [] };
+function wanted() {
+  if (last.q !== pick.q) last = { q: pick.q, tests: pick.q.toLowerCase().split(/\s+/).map(w => {
+    const start = w.length < 4 && new RegExp("(^|[^a-z0-9])" + w.replace(/[^a-z0-9]/g, "\\$&") + (/^(ma|ny|il)$/.test(w) ? "(?![a-z0-9])" : ""));
+    return text => start ? start.test(text) : text.includes(w);
+  }) };
+  return last.tests;
+}
 const tests = {
-  q: j => pick.q.toLowerCase().split(/\s+/).every(w => textOf(j).includes(w)),
-  place: j => shownIn(j).length > 0,
+  q: j => wanted().every(test => test(textOf(j))),
+  // Work from home can be done from any of the areas, but it isn't "in Braintree".
+  place: j => isRemote(j) ? !pick.stop.length || pick.area.length > 0 : shownIn(j).length > 0,
+  remote: j => !pick.remote || isRemote(j),
   field: j => !pick.field.length || pick.field.some(f => j.fields.includes(f)),
   season: j => !pick.season.length || pick.season.some(s => s === NO_SEASON ? !j.seasons.length : j.seasons.includes(s)),
   kind: j => !pick.kind.length || pick.kind.includes(j.kind),
@@ -80,12 +92,14 @@ const tests = {
   housing: j => !pick.housing || (j.perks || []).some(x => /Housing|Relocation/.test(x)),
   only: j => !pick.only || (pick.only === "new" ? isNew(j) : closesSoon(j)),
 };
-export const openNow = () => db.jobs.filter(j => !marks.hidden[j.id] && stillOpen(j));
+const listed = j => !marks.hidden[j.id] && stillOpen(j), passes = (j, skip) => Object.keys(tests).every(k => k === skip || tests[k](j));
+export const openNow = () => db.jobs.filter(j => listed(j) && !stale(j));
 // Skip one test to count what choosing another of its options would show.
-export const matching = skip => openNow().filter(j => Object.keys(tests).every(k => k === skip || tests[k](j)));
+export const matching = skip => openNow().filter(j => passes(j, skip));
+export const staleOnes = () => db.jobs.filter(j => listed(j) && stale(j) && passes(j));
 export const hiddenJobs = () => db.jobs.filter(j => marks.hidden[j.id]);
 export const filterCount = () => pick.area.length + pick.stop.length + pick.field.length + moreCount() + (pick.only ? 1 : 0);
-export const moreCount = () => pick.season.length + pick.kind.length + ["pay", "train", "inbox", "offer", "housing"].filter(k => pick[k]).length + (within() ? 1 : 0) + (pick.fit && hasDetails() ? 1 : 0);
+export const moreCount = () => pick.season.length + pick.kind.length + ["pay", "train", "remote", "inbox", "offer", "housing"].filter(k => pick[k]).length + (within() ? 1 : 0) + (pick.fit && hasDetails() ? 1 : 0);
 export const clearFilters = () => Object.assign(pick, NOTHING());
 export function toggle(name, value) { const i = pick[name].indexOf(value); if (i < 0) pick[name].push(value); else pick[name].splice(i, 1); }
 
@@ -97,7 +111,7 @@ export const seasonsInUse = () => [...new Set([...db.jobs.flatMap(j => j.seasons
 const byNew = (a, b) => postedOn(b).localeCompare(postedOn(a)) || Boolean(b.posted) - Boolean(a.posted) || a.company.localeCompare(b.company) || a.title.localeCompare(b.title);
 const top = j => (hourly(j) || [0, 0])[1];
 // The order of the areas, with the Boston area before the rest of Massachusetts.
-const firstArea = j => { const a = shownIn(j)[0] || Object.keys(j.near)[0]; return Object.keys(AREAS).indexOf(a) * 2 + (a === "ma" && !(j.spots.boston || []).length ? 1 : 0); };
+const firstArea = j => { if (isRemote(j)) return 9; const a = shownIn(j)[0] || Object.keys(j.near)[0]; return Object.keys(AREAS).indexOf(a) * 2 + (a === "ma" && !(j.spots.boston || []).length ? 1 : 0); };
 const LEVELS = ["Fits you", "Nothing rules you out", "Check what they ask for", "Asks for something else"];
 const level = j => { const v = verdict(j); return v.state === "no" ? 3 : v.check.length ? 2 : v.state === "yes" ? 0 : 1; };
 const cached = f => { const m = new Map(); return j => { if (!m.has(j)) m.set(j, f(j)); return m.get(j); }; };
@@ -117,7 +131,7 @@ export function sorted(jobs) {
   return [...jobs].sort(by);
 }
 export function groupOf(j) {
-  const sort = sortNow(), byArea = () => { const a = shownIn(j)[0] || Object.keys(j.near)[0]; return a === "ma" && !(j.spots.boston || []).length ? "Farther out in Massachusetts" : a === "ma" ? "Boston area" : AREAS[a].name; };
+  const sort = sortNow(), byArea = () => { if (isRemote(j)) return "Remote"; const a = shownIn(j)[0] || Object.keys(j.near)[0]; return a === "ma" && !(j.spots.boston || []).length ? "Farther out in Massachusetts" : a === "ma" ? "Boston area" : AREAS[a].name; };
   if (sort === "place") return byArea();
   if (sort === "employer") return j.company;
   if (sort === "pay") return j.pay ? "Pay listed" : "Pay not listed";
@@ -141,7 +155,7 @@ export function groupOf(j) {
 }
 // How many openings each place on the map has, with the other choices as they are.
 export function counts() {
-  const found = matching("place"), out = new Map(), zips = new Map();
+  const found = matching("place").filter(j => !isRemote(j)), out = new Map(), zips = new Map();
   for (const j of found) for (const a of Object.keys(j.near)) for (const p of placesIn(j, a)) out.set(p, (out.get(p) || 0) + 1);
   for (const s of pick.stop) if (!out.has(s)) out.set(s, 0);
   return { places: out, zips, areas: Object.fromEntries(Object.keys(AREAS).map(a => [a, found.filter(j => placesIn(j, a).length).length])) };

@@ -14,6 +14,8 @@ site's files are put together from both:
   site/data/status.json    when the lists were last checked, and employers to ask; changes every run
   site/data/sources.json   when each employer was last checked
   site/data/new-*.xml      a feed of new postings, and closing-*.ics a calendar of closing dates (see feeds.py)
+
+site/data/links.json comes from the weekly check (see selfcheck.py): links that are gone.
 """
 import argparse
 import json
@@ -34,7 +36,7 @@ import parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "site", "data")
-JOBS, STATUS, SOURCES = (os.path.join(DATA, name + ".json") for name in ("jobs", "status", "sources"))
+JOBS, STATUS, SOURCES, LINKS = (os.path.join(DATA, name + ".json") for name in ("jobs", "status", "sources", "links"))
 STATE = os.path.join(HERE, "state")
 
 BOARD_AGAIN = timedelta(minutes=50)   # employers with nothing nearby, or on Workday, are checked about once an hour
@@ -51,7 +53,7 @@ STALE = timedelta(days=14)            # when an employer's list has been failing
 BACK_WITHIN = timedelta(days=7)       # a posting that is gone for less than this isn't new when it returns
 QUICK_MINUTES = 6                     # GitHub stops the whole update after 9
 DETAILS_PER_BOARD = 60
-PARSER = 6                            # raise this when parse.py or details.py learns to read more: stored postings nearby are then read again
+PARSER = 7                            # raise this when parse.py or details.py learns to read more: stored postings nearby are then read again
 CATCH_UP = 16                         # unread postings to finish before checking more Workday employers
 
 
@@ -569,7 +571,8 @@ def fill_in(jobs, rows):
 def publish(all_boards, state, ask=(), hand=()):
     """Write the site's files from what both kinds of run know."""
     over = {link for row in state.values() for link, there in row.get("met", {}).items() if not there}
-    hand = [r for r in hand if r["url"] not in over]
+    gone = load(LINKS, {}).get("gone", {})                      # what the weekly check found (selfcheck.py)
+    hand = [r for r in hand if r["url"] not in over and r["url"] not in gone]
     read = [row for row in (state[b["key"]] for b in all_boards) if not row.get("failing") or now() - when(row["failing"]) < STALE]
     found = [j for j in fill_in(tidy([j for row in read for j in row["jobs"]]), hand) if wanted(j)]
     jobs = [dict(j, spots=near.spots(j["places"]), graduates=parse.graduation_range(j["graduation"])) for j in found if settled(j) == "near"]

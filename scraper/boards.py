@@ -1088,22 +1088,35 @@ def kpmg_detail(board, url):
 
 
 def avature(board):
-    """board is HOST/PATH, such as apply.deloitte.com/en_US/careers. "search"
-    lists what to look for there, and "rows" is how many it shows at a time."""
+    """board is HOST/PATH, such as apply.deloitte.com/en_US/careers. "lists" are lists of its own to read to the end, each by the part
+    of its address after the question mark. "search" is what to look for there, and "rows" is how many it shows at a time."""
     seen, size = set(), board.get("rows", 10)
-    for words in board["search"]:
+
+    def postings(page):
+        rows = re.findall(r'<article class="[^"]*article--result.*?</article>', page, re.S)
+        for text in rows:
+            link = re.search(r'<a[^>]* href="(https://[^"]+/JobDetail/[^"]+/(\d+))"[^>]*>(.*?)</a>', text, re.S)
+            if link and link[2] not in seen:
+                seen.add(link[2])
+                spots = [squash(x) for x in re.findall(r'<span(?: class="list-item-location")?>(.*?)</span>', text, re.S)]
+                yield {"id": link[2], "title": squash(link[3]), "url": link[1], "more": link[1],
+                       "partial": "Multiple Locations" in spots,
+                       "places": [re.sub(r",? ?United States$", "", p) for p in re.split(r"\s*;\s*", spots[-1])] if spots else []}
+        return len(rows)
+
+    for query in board.get("lists", []):
+        address, at = "https://%s/SearchJobs?%s" % (board["board"], query), 0
+        while address and at < 20 * size:
+            page = fetch(address, raw=True)
+            yield from postings(page)
+            # The page's own link to the next one keeps the list's filter. An address put together here would lose it.
+            further = {int(m[2]): html.unescape(m[1]) for m in re.finditer(r'href="(https://[^"]+/SearchJobs[^"]*[?&;]jobOffset=(\d+)[^"]*)"', page)}
+            at = min((n for n in further if n > at), default=None)
+            address = further.get(at)
+    for words in board.get("search", []):
         for offset in range(0, 3 * size, size):
             page = fetch("https://%s/SearchJobs/%s?listFilterMode=1&jobRecordsPerPage=%d&jobOffset=%d" % (board["board"], quote(words), size, offset), raw=True)
-            rows = re.findall(r'<article class="[^"]*article--result.*?</article>', page, re.S)
-            for text in rows:
-                link = re.search(r'<a[^>]* href="(https://[^"]+/JobDetail/[^"]+/(\d+))"[^>]*>(.*?)</a>', text, re.S)
-                if link and link[2] not in seen:
-                    seen.add(link[2])
-                    spots = [squash(x) for x in re.findall(r'<span(?: class="list-item-location")?>(.*?)</span>', text, re.S)]
-                    yield {"id": link[2], "title": squash(link[3]), "url": link[1], "more": link[1],
-                           "partial": "Multiple Locations" in spots,
-                           "places": [re.sub(r",? ?United States$", "", p) for p in re.split(r"\s*;\s*", spots[-1])] if spots else []}
-            if len(rows) < size:
+            if (yield from postings(page)) < size:
                 break
 
 

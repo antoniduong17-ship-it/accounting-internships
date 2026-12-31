@@ -3,6 +3,7 @@ __pycache__/
 # Written again on every run.
 site/data/*
 !site/data/jobs.json
+!site/data/links.json
 *.tmp
 # What each run learns. GitHub Actions keeps it in its cache.
 scraper/state/

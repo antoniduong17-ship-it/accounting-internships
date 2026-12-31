@@ -1,12 +1,13 @@
 // People to meet: firms to write to, events, programs, groups, and messages that work.
-import { $, el, fill, icon, sr, away, isLink, plural, daysFrom, shortDate, localDay, isoDay, dayText, saveCalendar } from "./util.js?v=dev";
-import { db, home, AREAS, employer, boxesOf, shownAt, stillOpen, areaOf, near, tidy } from "./data.js?v=dev";
+import { $, el, fill, icon, sr, away, isLink, plural, daysFrom, shortDate, monthYear, localDay, isoDay, dayText, saveCalendar } from "./util.js?v=dev";
+import { db, home, AREAS, employer, namesOf, shownAt, stillOpen, stale, opensText, areaOf, near, tidy } from "./data.js?v=dev";
 import { pick, toggle, placeName } from "./filters.js?v=dev";
-import { logo, bullet, tag, placesText } from "./parts.js?v=dev";
+import { logo, bullet, tag, placesText, contactBits } from "./parts.js?v=dev";
 import { TEMPLATES, compose, lastWrote } from "./write.js?v=dev";
 import { classYear, CLASSES } from "./match.js?v=dev";
+import { opensPart, openAbout, nextOpening, remind, suggestLink } from "./ask.js?v=dev";
 
-export const TABS = { firms: "Firms", events: "Events", programs: "Programs", messages: "Messages" };
+export const TABS = { firms: "Firms", opens: "Opening dates", events: "Events", programs: "Programs", messages: "Messages" };
 export const show = { tab: "firms", q: "", inbox: false, takes: false, small: false, all: false };
 let act = {};
 export const wire = actions => { act = actions; };
@@ -25,14 +26,14 @@ export function firms() {
     all.set(name, { kind: "firm", takes: Boolean(e.takes), url: e.page || e.students || e.site, ...old, name, places, spots: old && !e.offices.length ? old.spots : spotsOf(places) });
   }
   const open = new Map();
-  for (const j of db.jobs) if (stillOpen(j)) open.set(j.company, (open.get(j.company) || 0) + 1);
+  for (const j of db.jobs) if (stillOpen(j) && !stale(j)) open.set(j.company, (open.get(j.company) || 0) + 1);
   cache = [...all.values()].map(f => ({ ...f, e: employer(f.name), n: open.get(f.name) || 0 })).filter(f => f.url).map(tidy);
   return cache;
 }
 const hasBox = f => (f.e.email || []).length > 0 || shownAt(f.name).length > 0;
 const inArea = f => !pick.area.length && !pick.stop.length || Object.keys(f.near).some(a => pick.area.includes(a)) || pick.stop.some(s => f.places.includes(s));
 function firmsShown() {
-  const words = show.q.toLowerCase().split(/\s+/).filter(Boolean), text = f => [f.name, f.note, f.e.note, f.e.about, ...f.places].join(" ").toLowerCase();
+  const words = show.q.toLowerCase().split(/\s+/).filter(Boolean), text = f => [...namesOf(f.name), f.note, f.e.note, f.e.about, ...f.places].join(" ").toLowerCase();
   const rank = f => (f.takes ? 0 : 1) + (hasBox(f) ? 0 : 1);
   return firms().filter(f => inArea(f) && (!show.inbox || hasBox(f)) && (!show.takes || f.takes) && (!show.small || f.e.phone) && words.every(w => text(f).includes(w)))
     .sort((a, b) => home() && (!pick.area.length || pick.area.includes("ma")) ? near(a) - near(b) || rank(a) - rank(b) : rank(a) - rank(b) || a.name.localeCompare(b.name));
@@ -44,13 +45,13 @@ export function firmCounts() {
   return out;
 }
 function firmRow(f) {
-  const last = lastWrote(f.name), box = boxesOf(f.name)[0], page = shownAt(f.name)[0];
+  const last = lastWrote(f.name);
   return el("li", { class: "firm" }, logo(f.name),
     el("div", { class: "about" }, el("h3", null, el("a", away(f.url), f.name), f.takes && tag("Takes interns", "good"), last && tag("You wrote " + dayText(isoDay(new Date(last.at))))),
       el("p", { class: "who" }, placesText(f)),
       (f.note || f.e.note || f.e.about) && el("p", { class: "does" }, f.note || f.e.note || f.e.about),
       el("p", { class: "facts" }, f.n > 0 && el("button", { type: "button", class: "link", "data-key": "openings " + f.name, onclick: () => act.search(f.name) }, `${plural(f.n, "opening")} on the list`),
-        box ? el("span", { class: "long" }, icon("mail"), box.to) : page && el("a", { ...away(page.url), class: "quiet" }, icon("mail"), "Address on its page"), f.e.phone && el("a", { href: "tel:" + f.e.phone.replace(/[^\d+]/g, ""), class: "quiet" }, icon("phone"), f.e.phone), f.e.people && isLink(f.e.people.url) && el("a", { ...away(f.e.people.url), class: "quiet" }, icon("people"), /form/i.test(f.e.people.what) ? "Contact form" : "People to write to"))),
+        contactBits(f.name), f.e.opens && el("span", null, icon("calendar"), opensText(f.e.opens)))),
     el("button", { type: "button", class: "button", "data-key": "write " + f.name, onclick: () => compose({ firm: f.name, kind: "firm" }), "aria-label": "Write to " + f.name }, icon("mail"), "Write"));
 }
 function firmsTab() {
@@ -60,8 +61,32 @@ function firmsTab() {
     el("div", { class: "find" }, el("label", { class: "search" }, sr("Search firms"), icon("search"), el("input", { type: "search", value: show.q, placeholder: "Firm or town", "data-key": "firm q", autocomplete: "off", spellcheck: "false", oninput: e => { show.q = e.target.value; act.draw(); } })),
       el("div", { class: "chips" }, box("takes", "Takes interns"), box("inbox", "Has an email"), box("small", "Has a phone number"))),
     el("p", { class: "found", role: "status" }, plural(found.length, "employer")),
-    found.length ? el("ul", { class: "rows" }, few.map(firmRow)) : el("div", { class: "empty" }, el("p", null, "No employer matches. Try fewer words or another area.")),
+    found.length ? el("ul", { class: "rows" }, few.map(firmRow)) : el("div", { class: "empty" }, el("p", null, "No employer matches. Try fewer words or another area, or ", suggestLink("suggest it", show.q), " on GitHub.")),
     found.length > few.length && el("p", { class: "rest" }, el("button", { type: "button", class: "button", "data-key": "all firms", onclick: () => { show.all = true; act.draw(); $("people").querySelectorAll(".firm h3 a")[few.length]?.focus({ preventScroll: true }); } }, `Show all ${found.length}`)),
+  ];
+}
+
+// ---------- when firms take applications ----------
+const withDates = () => firms().filter(f => f.e.opens && inArea(f));
+function openingRow(f) {
+  const o = f.e.opens, page = f.e.students || f.url;
+  return el("li", { class: "firm" }, logo(f.name),
+    el("div", { class: "about" }, el("h3", null, el("a", away(page), f.name)), el("p", { class: "who" }, placesText(f)), el("p", { class: "does" }, opensPart(o)),
+      f.n > 0 && el("p", { class: "facts" }, el("button", { type: "button", class: "link", "data-key": "openings " + f.name, onclick: () => act.search(f.name) }, `${plural(f.n, "opening")} on the list`))),
+    remind(f.name, o, page));
+}
+function opensTab() {
+  const groups = new Map(), day = f => nextOpening(f.e.opens);
+  for (const f of withDates()) {
+    const [title, order] = !day(f) ? ["All year", "9999"] : openAbout(f.e.opens) ? ["Open about now", "0"] : [monthYear(day(f)), day(f).slice(0, 7)];
+    if (!groups.has(title)) groups.set(title, { title, order, rows: [] });
+    groups.get(title).rows.push(f);
+  }
+  const inOrder = [...groups.values()].sort((a, b) => a.order.localeCompare(b.order));
+  return [
+    el("p", { class: "lead" }, "When accounting firms usually start taking applications, often a year or more before the internship. It comes from their own pages and from universities' career offices, and it can shift, so look a little earlier."),
+    ...inOrder.map(g => el("section", { class: "month" }, el("h2", null, g.title), el("ul", { class: "rows" }, g.rows.sort((a, b) => day(a).localeCompare(day(b)) || a.name.localeCompare(b.name)).map(openingRow)))),
+    !inOrder.length && el("div", { class: "empty" }, el("p", null, "Nothing known for this area yet.")),
   ];
 }
 
@@ -108,8 +133,8 @@ const messagesTab = () => [el("p", { class: "lead" }, "Six messages for differen
   el("ul", { class: "messages" }, Object.entries(TEMPLATES).map(([k, t]) => el("li", null, el("h3", null, t.name), el("p", null, t.when), el("ul", { class: "bullets" }, t.tips.slice(0, 2).map(x => el("li", null, x))), el("button", { type: "button", class: "button", "data-key": "message " + k, onclick: () => compose({ kind: k }), "aria-label": `Write: ${t.name}` }, "Write it"))))];
 
 export function drawPeople() {
-  const body = { firms: firmsTab, events: eventsTab, programs: programsTab, messages: messagesTab }[show.tab]();
-  const n = { firms: firms().filter(inArea).length, events: eventsShown("event").length, programs: eventsShown("program").length + eventsShown("group").length };
+  const body = { firms: firmsTab, opens: opensTab, events: eventsTab, programs: programsTab, messages: messagesTab }[show.tab]();
+  const n = { firms: firms().filter(inArea).length, opens: withDates().length, events: eventsShown("event").length, programs: eventsShown("program").length + eventsShown("group").length };
   fill($("people"), el("h1", { tabindex: "-1" }, "Meet people"),
     el("div", { class: "tabs-in", role: "group", "aria-label": "Show" }, Object.entries(TABS).map(([k, text]) => el("button", { type: "button", "data-key": "tab " + k, "aria-pressed": String(show.tab === k), onclick: () => { show.tab = k; act.draw(); } }, text, n[k] > 0 && el("span", { class: "n" }, String(n[k]))))),
     show.tab !== "messages" && el("div", { class: "chips areas-in", role: "group", "aria-label": "Area" }, Object.entries(AREAS).map(([a, { name, brief }]) => el("button", { type: "button", class: "chip", "data-key": "people " + a, "aria-pressed": String(pick.area.includes(a)), onclick: () => act.area(a) }, bullet(a), brief || name)),

@@ -1,10 +1,11 @@
 // The list of openings, the ones closing next, and the bar above them.
 import { $, el, fill, icon, plural, list as words, daysFrom, shortId, weekday, ago, isLink, HOUR } from "./util.js?v=dev";
-import { db, me, home, employer, AREAS, FIELDS, KINDS, isNew, closesSoon, hourly } from "./data.js?v=dev";
-import { pick, SORTS, NO_SEASON, sortNow, matching, sorted, groupOf, shownIn, toggle, counts, filterCount, moreCount, seasonsInUse, openNow, hiddenJobs, placeName } from "./filters.js?v=dev";
+import { db, me, home, employer, AREAS, FIELDS, KINDS, isNew, closesSoon, hourly, anHour, isRemote } from "./data.js?v=dev";
+import { pick, SORTS, NO_SEASON, sortNow, matching, staleOnes, sorted, groupOf, shownIn, toggle, counts, filterCount, moreCount, seasonsInUse, openNow, hiddenJobs, placeName } from "./filters.js?v=dev";
 import { logo, bullet, tag, placesText, tagsOf, closesText, postedText, markButton, openLink, setMark } from "./parts.js?v=dev";
 import { verdict, hasDetails, fitText } from "./match.js?v=dev";
 import { payChart } from "./pay.js?v=dev";
+import { asked, answer, isName, renamed, suggestLink, nextRound } from "./ask.js?v=dev";
 
 const PER_EMPLOYER = 4;
 const expanded = new Set();
@@ -77,7 +78,7 @@ function facts(job) {
   const v = hasDetails() ? verdict(job) : null, bits = [];
   bits.push(job.seasons.length ? job.seasons.map(s => /^\d+$/.test(s) ? "In " + s : s).join(", ") : null);
   if (!v) bits.push(job.graduation ? "Graduating " + job.graduation : job.standing, job.gpa && "GPA " + job.gpa);
-  const more = [job.length, job.hours, job.setting, !v && job.visa, !v && job.only];                      // on a phone these wait until the posting is open
+  const more = [job.length, !/^(full-time|40 hours a week|3[5-9][\d.]* hours a week)/i.test(job.hours) && job.hours, !isRemote(job) && job.setting, !v && job.visa, !v && job.only];                      // on a phone these wait until the posting is open
   return [...bits.filter(Boolean).map(t => el("span", null, t)), ...more.filter(Boolean).map(t => el("span", { class: "minor" }, t))];
 }
 // Whom you could write to shows before you open a posting.
@@ -103,17 +104,18 @@ function row(job, area) {
       el("p", { class: "who" }, el("b", null, job.company), placesText(job, area || shownIn(job)[0])),
       job.does && job.does.length > 0 && el("p", { class: "does" }, job.does[0]),
       el("p", { class: "facts" }, fitTag(job), facts(job), reach(job))),
-    el("div", { class: "money" }, job.pay ? el("b", null, job.pay) : el("span", { class: "none" }, "Pay not given"),
+    el("div", { class: "money" }, job.pay ? el("b", null, job.pay) : el("span", { class: "none" }, "Pay not given"), anHour(job) && el("span", null, anHour(job)),
       el("span", { class: job.deadline && daysFrom(job.deadline) <= 7 ? "soon" : "" }, job.deadline ? closesText(job) : postedText(job))),
     el("div", { class: "acts" }, markButton("saved", job), markButton("applied", job), markButton("hidden", job), openLink(job)));
 }
+let unfolded = false;
 export function drawList() {
-  const found = sorted(matching()), sort = sortNow(), groups = new Map(), out = [];
+  const found = sorted(matching()), old = sorted(staleOnes()), sort = sortNow(), groups = new Map(), out = [];
   opened = act.current();
   for (const j of found) { const g = groupOf(j); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(j); }
   if (sort === "pay" && found.filter(hourly).length > 5) out.push(el("section", { class: "chart" }, el("h2", null, "What they pay"), payChart(found, act.open)));
   for (const [name, jobs] of groups) {
-    const area = Object.entries(AREAS).find(([, a]) => a.name === name)?.[0] || (/Boston area|Massachusetts/.test(name) ? "ma" : "");
+    const area = Object.entries(AREAS).find(([, a]) => a.name === name)?.[0] || (/Boston area|Massachusetts/.test(name) ? "ma" : name === "Remote" ? "remote" : "");
     // One employer can post a job for every team. Show a few, then offer the rest.
     const all = new Map(), shown = new Map(), ul = el("ul");
     for (const j of jobs) all.set(j.company, (all.get(j.company) || 0) + 1);
@@ -128,13 +130,26 @@ export function drawList() {
         expanded.add(key); drawList(); document.querySelector(`[data-key="${CSS.escape("job " + next.id)}"]`)?.focus({ preventScroll: true });
       } }, `Show ${total - PER_EMPLOYER} more from ${j.company}`)));
     }
-    out.push(el("section", { class: "group" }, el("h2", null, area && bullet(area), name, el("span", { class: "n" }, String(jobs.length))), ul));
+    out.push(el("section", { class: "group" }, el("h2", null, area && bullet(area), name, el("span", { class: "n" }, String(jobs.length))), area === "remote" && el("p", { class: "hint" }, "Done from home, so they show whatever area you choose."), ul));
   }
-  const active = filterCount() > 0 || pick.q;
+  const alone = !found.length;                                    // then there is no point in keeping them folded
+  if (old.length) out.push(el("details", { class: "group stale", open: alone || unfolded },
+    el("summary", { "data-key": "stale", onclick: e => { if (!alone) unfolded = !e.currentTarget.parentNode.open; } }, el("h2", null, "Probably stale", el("span", { class: "n" }, String(old.length)))),
+    el("p", { class: "hint" }, "Up for more than six months, with no closing date and no season. Ask whether they're still meant before you spend time on them."), el("ul", null, old.map(j => row(j)))));
+  const active = filterCount() > 0 || pick.q, far = found.filter(isRemote).length;
   if (me.visa && found.length) out.unshift(el("p", { class: "notice visa" }, `${plural(found.filter(j => j.visa).length, "of these postings says", "of these postings say")} that ${found.filter(j => j.visa).length === 1 ? "it doesn't" : "they don't"} sponsor a visa. The others don't mention it, so ask before you apply.`));
-  fill($("found"), ...(active ? [el("span", { role: "status" }, plural(found.length, "opening") + (pick.stop.length ? ` in ${words(pick.stop.map(placeName))}` : "") + (pick.q ? ` for “${pick.q}”` : "")), el("button", { type: "button", class: "link", "data-key": "clear", onclick: act.clear }, "Clear all")] : []));
+  fill($("found"), ...(active ? [el("span", { role: "status" }, (pick.area.length && !pick.remote && far < found.length && far ? `${plural(found.length - far, "opening")} and ${far} to do from home` : plural(found.length, "opening")) + (pick.stop.length ? ` in ${words(pick.stop.map(placeName))}` : "") + (pick.q ? ` for “${pick.q}”` : "")), el("button", { type: "button", class: "link", "data-key": "clear", onclick: act.clear }, "Clear all")] : []));
   $("found").hidden = !active;
-  if (!found.length) out.push(el("div", { class: "empty" }, el("h2", null, active ? "Nothing matches" : "No open postings right now"), el("p", null, active ? "Try removing a filter or searching for something shorter." : "New ones appear here as employers add them."), active && el("button", { type: "button", class: "button", onclick: act.clear }, "Clear all filters")));
+  // Someone who looks for an employer gets an answer, also when it has nothing here.
+  const answers = pick.q ? asked(pick.q, [...found, ...old]) : [], was = pick.q ? renamed(pick.q, [...new Set([...found, ...old].map(j => j.company))]) : [];
+  if (was.length) out.unshift(el("p", { class: "hint was" }, was.join(" ")));
+  // Postings by others that only mention the name come after the answer.
+  const theirs = [...found, ...old].some(j => isName(pick.q, j.company)), cards = answers.length > 0 && el("section", { class: "answers" }, theirs && el("h2", null, "Nothing here right now from"), el("ul", null, answers.map(answer)));
+  if (cards) theirs || !found.length ? out.push(cards) : out.unshift(cards);
+  const next = theirs && nextRound(pick.q, [...found, ...old]);
+  if (next) out.push(next);
+  if (!found.length && !old.length && !answers.length) out.push(el("div", { class: "empty" }, el("h2", null, active ? "Nothing matches" : "No open postings right now"), el("p", null, active ? "Try removing a filter or searching for something shorter." : "New ones appear here as employers add them."), active && el("button", { type: "button", class: "button", onclick: act.clear }, "Clear all filters")));
+  if (pick.q && !found.length && !old.length && !answers.some(x => x.exact)) out.push(el("p", { class: "hint suggest" }, "Is an employer missing here? ", suggestLink("Suggest it", answers.length ? "" : pick.q), " on GitHub, where anyone can read it."));
   const hidden = hiddenJobs();
   if (hidden.length) out.push(el("details", { class: "hidden-jobs" }, el("summary", null, `${plural(hidden.length, "posting")} you've hidden`), el("ul", null, hidden.map(j => el("li", null, el("span", null, el("b", null, j.title), ", " + j.company), el("button", { type: "button", class: "link", "data-key": "back " + j.id, onclick: () => setMark("hidden", j) }, "Put it back"))))));
   fill($("list"), ...out);
@@ -176,7 +191,7 @@ export function drawFilters() {
     part("Pay", el("div", { class: "slider" }, el("input", { type: "range", min: 0, max: 50, step: 1, value: pick.pay, "aria-label": "Lowest pay an hour", "aria-valuetext": amountText(), "data-key": "pay", oninput: slide }), amount), silent),
     part("Getting there", town ? el("div", { class: "chips" }, [[0, "Any distance"], [30, "30 min"], [45, "45 min"], [60, "1 hour"], [90, "1½ hours"]].map(([v, text]) => chip("within " + v, pick.within === v, text, () => { pick.within = v; act.draw(); })))
       : el("p", { class: "hint" }, "Choose your town to filter by train time. ", el("button", { type: "button", class: "link", onclick: act.me }, "Choose it")),
-      check("train", "Only towns with a train station")),
+      check("train", "Only towns with a train station"), check("remote", "Only work from home", () => matching("remote").filter(isRemote).length)),
     part("Also", hasDetails() && check("fit", "Hide what doesn't fit my details", () => matching("fit").filter(j => verdict(j).state !== "no").length),
       check("inbox", "Has an email address to write to", () => matching("inbox").filter(act.hasInbox).length),
       check("offer", "Can lead to a full-time offer", () => matching("offer").filter(perk(/^Can lead to a full-time offer$/)).length),

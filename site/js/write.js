@@ -1,6 +1,6 @@
 // Messages to recruiters, alumni and small firms: templates, filled in from your details, that you send from your own mail.
 import { $, el, fill, icon, away, isLink, copy, toast, store, openDialog, closeDialog, monthYear, isoDay, dayText, cityOf, capital, list } from "./util.js?v=dev";
-import { me, marks, keepMarks, written, boxesOf, shownAt, pageFor, inbox, home, employer, byMiles } from "./data.js?v=dev";
+import { me, marks, keepMarks, written, boxesOf, shownAt, pageFor, inbox, home, employer, byMiles, isRemote } from "./data.js?v=dev";
 import { pick, shownIn, placesIn, placeName } from "./filters.js?v=dev";
 import { classYear } from "./match.js?v=dev";
 import { ownPeople, peopleSearch } from "./parts.js?v=dev";
@@ -8,6 +8,7 @@ import { ownPeople, peopleSearch } from "./parts.js?v=dev";
 const an = word => (/^[aeiou]/i.test(word) ? "an " : "a ") + word;
 // The office that a message is about: the only one, the one you picked or the one nearest to you. Otherwise a blank with all of them.
 function placeFor(job) {
+  if (isRemote(job)) return "";
   const here = shownIn(job).flatMap(a => placesIn(job, a)), all = here.length ? here : Object.values(job.near).flat(), picked = pick.stop.filter(p => all.includes(p)), near = all.filter(p => /, MA$/.test(p)).sort(byMiles);
   if (all.length < 2) return all.length ? placeName(all[0]) : job.where || "";
   if (picked.length === 1) return placeName(picked[0]);

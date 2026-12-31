@@ -1,17 +1,17 @@
 // Everything the page knows: postings, employers, towns and trains, and what this browser remembers about you.
-import { store, isLink, HOUR, daysFrom, isoDay, cityOf, shortId } from "./util.js?v=dev";
+import { store, isLink, HOUR, daysFrom, isoDay, cityOf, shortId, weekday, shortDate } from "./util.js?v=dev";
 import { makeTrains } from "./trains.js?v=dev";
 
 // The three places the page covers. The scraper splits Massachusetts in two; here it is one.
 export const AREAS = {
   ma: { letter: "M", name: "Massachusetts", from: ["boston", "mass"] },
-  nyc: { letter: "N", name: "New York City", brief: "New York", from: ["nyc"] },
-  chicago: { letter: "C", name: "Chicago", from: ["chicago"] },
+  nyc: { letter: "N", name: "New York City", brief: "New York", also: "NYC", from: ["nyc"] },
+  chicago: { letter: "C", name: "Chicago", also: "Illinois", from: ["chicago"] },
 };
 export const FIELDS = ["Tax", "Audit", "Accounting", "Finance", "Advisory"];
 export const KINDS = { firm: "Accounting firms", company: "Other employers" };
 
-export const db = { jobs: [], status: {}, towns: {}, trains: null, employers: {}, logos: {}, events: [], prep: {}, ready: false };
+export const db = { jobs: [], status: {}, towns: {}, trains: null, employers: {}, logos: {}, events: [], prep: {}, gone: {}, readings: null, ready: false };
 
 // ---------- you ----------
 const BLANK = { name: "", school: "", major: "", grad: "", year: "", yearIn: 0, gpa: "", visa: false, cpa: false, from: "", resume: "" };
@@ -76,12 +76,20 @@ export const areaOf = place => /, NY$/.test(place) ? "nyc" : /, IL$/.test(place)
 export const stillOpen = j => !j.deadline || daysFrom(j.deadline) >= 0;
 export const closesSoon = j => Boolean(j.deadline) && daysFrom(j.deadline) >= 0 && daysFrom(j.deadline) <= 7;
 export const postedOn = j => j.posted || j.firstSeen.slice(0, 10);
+export const isRemote = j => j.setting === "Remote";
+// Up for half a year, and it names neither a closing date nor a season: nothing in it says it is still meant (stale in parse.py).
+export const stale = j => Boolean(j.posted) && !j.deadline && !j.seasons.length && -daysFrom(j.posted) > 180;
 // [low, high] in dollars an hour, whatever the posting gives it in.
 export function hourly(j) {
   const n = (String(j.pay || "").replace(/,/g, "").match(/[\d.]+/g) || []).map(Number);
   if (!n.length || /stipend|total|day/i.test(j.pay)) return null;
   const per = { yr: v => (v < 1000 ? v * 1000 : v) / 2080, mo: v => v * 12 / 2080, wk: v => v / 40 }[j.pay.slice(-2)] || (v => v);
   return [per(Math.min(...n)), per(Math.max(...n))];
+}
+// "about $22–46/hr", for pay that is given by the year, the month or the week.
+export function anHour(j) {
+  const r = /\/(yr|mo|wk)$/.test(j.pay) && hourly(j);
+  return r ? `about $${[...new Set(r.map(Math.round))].join("–")}/hr` : "";
 }
 // A posting may lack anything but its id, title, employer, link and place.
 const LISTS = ["places", "fields", "seasons", "graduates", "does", "send", "tools", "topics", "majors", "perks", "needs"], TEXTS = ["pay", "deadline", "posted", "graduation", "gpa", "standing", "visa", "hours", "setting", "length", "dates", "write", "note", "opens", "only"];
@@ -111,6 +119,17 @@ export const jobBy = short => everything().find(j => shortId(j.id) === short);
 // ---------- employers ----------
 // "City of New York, Department of Finance" shares what is known about the City of New York.
 export const employer = name => db.employers[name] || db.employers[name.split(", ")[0]] || {};
+// What else people call it: "Big 4", "Ernst & Young", or a firm that has become part of it.
+export const namesOf = name => { const e = employer(name); return [name, ...(e.also || []), ...(e.was || [])]; };
+// "Usually takes applications from August to October", or the day it announced. For a while after that day it says when it was.
+export const JUST = 45;
+export function opensText(o) {
+  const u = o.usual || "", low = u.charAt(0).toLowerCase() + u.slice(1);
+  const left = o.next ? daysFrom(o.next) : -999;
+  if (left > -JUST) return left >= 0 ? `Opens ${weekday(o.next)}` : `Opened ${shortDate(o.next)}`;
+  if (/^all year$/i.test(u)) return "Takes applications all year";
+  return `Usually takes applications ${/ to /.test(u) ? `from ${u}` : /^(fall|winter|spring|summer)$/.test(low) ? `in the ${low}` : /^(early|mid|late)/.test(low) ? `in ${low}` : `in ${u}`}`;
+}
 // Addresses for a posting: the one it names itself, then the employer's own, unless that is for another department ("only").
 export const inbox = j => [...(j.write ? [{ to: j.write, for: "Named in this posting", from: j.url }] : []), ...boxesOf(j.company).filter(e => e.to !== j.write)];
 // A department's own address comes first in its postings and last anywhere else.
@@ -130,14 +149,38 @@ let last = "";
 export async function load() {
   const first = !db.ready;
   const [list, status, towns, trains] = await Promise.all([get("data/jobs.json"), quiet("data/status.json", db.status), first ? quiet("towns.json", {}) : db.towns, first ? quiet("trains.json", null) : null]);
-  db.status = status; db.towns = towns;
+  db.status = status; db.towns = towns; leaveOut();
   if (first && trains) db.trains = makeTrains(trains), db.rawTrains = trains;
   const text = JSON.stringify(list.jobs), changed = text !== last;
   last = text; db.ready = true;
   if (changed) db.jobs = list.jobs.filter(j => j && j.id && typeof j.title === "string" && typeof j.company === "string" && isLink(j.url) && j.spots).map(tidy);
   return changed;
 }
+// When each employer's job list was last read, by its name. It is a large file, so it comes when something asks for it.
+let lists = null;
+export const readings = () => lists = lists || fetch("data/sources.json", { cache: "no-cache" }).then(r => r.json()).then(all => {
+  const out = new Map();
+  for (const b of Object.values(all)) { const r = out.get(b.name); out.set(b.name, r ? { ...r, open: r.open + b.open, ok: r.ok > b.ok ? r.ok : b.ok, error: r.error && b.error } : { ...b }); }
+  return db.readings = out;
+}).catch(() => db.readings = db.readings || new Map());
+export const needReadings = then => { if (!lists) readings().then(then); };          // after a failure it waits for the page's next look at the list
+export const forgetReadings = () => { lists = null; };
 // What can come a moment later, after the list is on the screen.
 export async function loadMore() {
-  [db.employers, db.logos, db.events, db.prep] = await Promise.all([quiet("employers.json", {}), quiet("logos/logos.json", {}), quiet("events.json", []), quiet("prep.json", {})]);
+  let links;
+  [db.employers, db.logos, db.events, db.prep, links] = await Promise.all([quiet("employers.json", {}), quiet("logos/logos.json", {}), quiet("events.json", []), quiet("prep.json", {}), quiet("data/links.json", {})]);
+  db.gone = links.gone || {}; leaveOut();
+}
+// Links that the weekly check found gone stay out until someone corrects them (scraper/selfcheck.py).
+function leaveOut() {
+  const gone = url => url in db.gone;
+  for (const a of db.status.ask || []) if (gone(a.url)) a.url = "";
+  for (const e of Object.values(db.employers)) {
+    for (const k of ["site", "students", "page"]) if (gone(e[k])) delete e[k];
+    if (e.people && gone(e.people.url)) delete e.people;
+    if (e.opens && gone(e.opens.from)) delete e.opens.from;
+    if (e.email) e.email = e.email.filter(m => !gone(m.from));
+    if (e.ask) e.ask = e.ask.filter(a => !gone(a.url));
+  }
+  db.events = db.events.filter(x => !gone(x.url));
 }

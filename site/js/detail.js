@@ -1,7 +1,8 @@
 // Everything about one posting: the facts, what you'd do, how you match, how to get there and who to write to.
 import { $, el, fill, icon, sr, styled, away, isLink, plural, list, cityOf, daysFrom, shortDate, weekday, leftText, dayText, isoDay, localDay, shortId, copy, saveCalendar, capital, DAY } from "./util.js?v=dev";
-import { db, me, marks, home, miles, trip, hasTrain, byMiles, employer, inbox, boxesOf, shownAt, pageFor, stillOpen, postedOn } from "./data.js?v=dev";
-import { logo, bullet, tagsOf, closesText, opensLater, markButton, openLink, markOf, stageOf, setStage, setFacts, drop, peopleSearch, ownPeople } from "./parts.js?v=dev";
+import { db, me, marks, home, miles, trip, hasTrain, byMiles, employer, inbox, boxesOf, shownAt, pageFor, stillOpen, stale, isRemote, anHour, opensText, postedOn } from "./data.js?v=dev";
+import { logo, bullet, tagsOf, closesText, opensLater, markButton, openLink, markOf, stageOf, setStage, setFacts, drop, peopleSearch, ownPeople, upFor, upText } from "./parts.js?v=dev";
+import { form } from "./ask.js?v=dev";
 import { verdict, hasDetails, skills } from "./match.js?v=dev";
 import { payAmong } from "./pay.js?v=dev";
 import { compose, lastWrote } from "./write.js?v=dev";
@@ -30,6 +31,7 @@ export function tripBox(place) {
     el("ol", null, steps), el("p", { class: "hint" }, `A weekday morning${asOf()}, from station to station. Getting to and from the stations comes on top.`));
 }
 function gettingThere(job) {
+  if (isRemote(job)) return [el("p", null, `You work from home. The office is in ${list(Object.values(job.near).flat().slice(0, 3).map(placeName))}.`)];
   const towns = [...(job.near.ma || [])].sort(byMiles), out = [];
   if (towns.length) {
     if (!home()) out.push(el("p", null, `${list(towns.slice(0, 4).map(cityOf))}${towns.length > 4 ? ` and ${towns.length - 4} more towns` : ""}. `, el("button", { type: "button", class: "link", "data-key": "choose town", onclick: act.me }, "Choose your town"), " to see the train trip."));
@@ -109,8 +111,8 @@ export function drawDetail(job, fresh) {
   const box = $("detail");
   if (!job) { fill(box); return; }
   if (fresh) route = 0;
-  const e = employer(job.company), left = job.deadline ? daysFrom(job.deadline) : null, same = db.jobs.filter(j => j.company === job.company && j.id !== job.id && stillOpen(j) && !marks.hidden[j.id]);
-  const places = Object.keys(job.near).map(a => el("span", { class: "place" }, bullet(a), job.near[a].length > 3 ? `${job.near[a].slice(0, 3).map(placeName).join(", ")} and ${job.near[a].length - 3} more` : job.near[a].map(placeName).join(", ")));
+  const e = employer(job.company), left = job.deadline ? daysFrom(job.deadline) : null, same = db.jobs.filter(j => j.company === job.company && j.id !== job.id && stillOpen(j) && !stale(j) && !marks.hidden[j.id]);
+  const places = isRemote(job) ? [el("span", { class: "place" }, bullet("remote"), `Remote, office in ${list(Object.values(job.near).flat().slice(0, 3).map(placeName))}`)] : Object.keys(job.near).map(a => el("span", { class: "place" }, bullet(a), job.near[a].length > 3 ? `${job.near[a].slice(0, 3).map(placeName).join(", ")} and ${job.near[a].length - 3} more` : job.near[a].map(placeName).join(", ")));
   if (job.own && job.where) places.push(el("span", { class: "place" }, job.where));
   const small = at => el("span", { class: "small" },
       left != null && left >= 0 && el("button", { type: "button", class: "round", title: "Add the closing date to a calendar", "aria-label": "Add the closing date to a calendar", "data-key": at + " calendar", onclick: () => saveCalendar([{ title: `Last day to apply: ${job.title}, ${job.company}`, day: job.deadline, url: job.url, warn: 2 }], "closing-date") }, icon("calendar")),
@@ -121,12 +123,13 @@ export function drawDetail(job, fresh) {
       el("div", { class: "title" }, logo(job.company, "big"), el("div", null, el("h2", { id: "detail-title", tabindex: "-1" }, job.title), el("p", null, isLink(e.site) ? el("a", away(e.site), job.company) : el("b", null, job.company), e.about && el("span", { class: "about" }, e.about)))),
       el("p", { class: "where" }, places, tagsOf(job))),
     el("div", { class: "actions" }, openLink(job, true), !job.own && markButton("saved", job, true), !job.own && markButton("applied", job, true), small("top")),
-    job.gone && el("p", { class: "notice" }, "This posting has left the employer's list. What you see is a copy from before."),
+    job.gone && el("p", { class: "notice" }, "This posting has left the employer's list. What you see is a copy from before.", e.opens && ` ${job.company}: ${opensText(e.opens).replace(/^[A-Z]/, c => c.toLowerCase())}.`),
+    !job.gone && !job.own && stale(job) && el("p", { class: "notice" }, `It has been up for ${upText(upFor(job))} and names no closing date and no season. Ask whether it's still meant before you spend time on it.`),
     opensLater(job) && el("p", { class: "notice" }, `You can apply from ${weekday(job.opens)}. Save it, and My list reminds you.`),
     job.note && el("p", { class: "notice" }, job.note),
     minePart(job),
     el("section", null, pairs([
-      ["Pay", given(job.pay, "Not given")], ["Starts", given(job.seasons.join(", "), "Not given"), job.dates], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
+      ["Pay", given(job.pay, "Not given"), anHour(job)], ["Starts", given(job.seasons.join(", "), "Not given"), job.dates], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
       ["Length", job.length], ["Hours", job.hours], ["Setting", job.setting], ["Graduating", job.graduation], ["Class", job.graduation ? "" : job.standing], ["GPA", job.gpa], ["Visa", job.visa === "No visa sponsorship" ? "No sponsorship" : job.visa],
       ["Who can apply", job.only], ["You need", job.needs.length > 0 && capital(list(job.needs.map(s => s.charAt(0).toLowerCase() + s.slice(1))))],
       ["Work", !job.own && job.fields.join(", ")], [job.posted ? "Posted" : "First seen", !job.own && capital(dayText(postedOn(job)))]])),
@@ -139,7 +142,8 @@ export function drawDetail(job, fresh) {
     prepPart(job),
     part("How the pay compares", payAmong(job)),
     same.length > 0 && part(`${job.own ? "On the list" : "More"} from ${job.company}`, el("ul", { class: "same" }, same.slice(0, 6).map(j => el("li", null, el("a", { href: "#job=" + shortId(j.id), "data-key": "same " + j.id, onclick: ev => act.open(j, ev) }, j.title), el("span", null, [...new Set(Object.values(j.near).flat().slice(0, 2).map(placeName))].join(", "), j.deadline ? ", " + closesText(j).toLowerCase() : ""))))),
-    !job.own && el("p", { class: "fine" }, job.unsure ? `Someone noted this down on ${shortDate(job.seen)} without seeing the employer's own posting. ` : job.by === "hand" ? `Someone wrote this up by hand from the posting on ${shortDate(job.seen)}. ` : "The facts above are picked out of the posting automatically. ", "Check them on the posting before you apply."),
+    !job.own && el("p", { class: "fine" }, job.unsure ? `Someone noted this down on ${shortDate(job.seen)} without seeing the employer's own posting. ` : job.by === "hand" ? `Someone wrote this up by hand from the posting on ${shortDate(job.seen)}. ` : "The facts above are picked out of the posting automatically. ", "Check them on the posting before you apply. ",
+      el("a", { ...away(form("something-is-wrong", { title: `Wrong: ${job.title}, ${job.company}`.slice(0, 200), posting: `${job.title}, ${job.company}`, link: job.url })), "data-key": "wrong" }, "Something wrong?")),
   ];
   const at = box.scrollTop;
   fill(box, el("div", { class: "bar" }, el("button", { type: "button", class: "back", "data-key": "close detail", onclick: act.close }, icon("left"), document.body.dataset.view === "mine" ? "My list" : "All openings"), small("bar"), el("button", { type: "button", class: "round x", "aria-label": "Close", "data-key": "x detail", onclick: act.close }, icon("hide"))), el("div", { class: "inside" }, kids.filter(Boolean)));

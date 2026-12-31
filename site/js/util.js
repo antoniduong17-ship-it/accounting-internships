@@ -25,6 +25,7 @@ export function icon(name, cls) {
 // Colors and sizes that depend on the data are set from here, because the page allows no inline styles.
 export const styled = (node, vars) => { for (const [k, v] of Object.entries(vars)) k.startsWith("--") ? node.style.setProperty(k, v) : node.style[k] = v; return node; };
 export const sr = text => el("span", { class: "sr" }, text);
+export const REPO = "https://github.com/antoniduong17-ship-it/accounting-internships";
 export const isLink = url => /^https?:\/\//.test(url || "");           // a few small firms have no https
 export const away = href => ({ href, target: "_blank", rel: "noopener noreferrer" });
 export const plural = (n, word, many) => `${n.toLocaleString("en-US")} ${n === 1 ? word : many || word + "s"}`;
@@ -73,7 +74,9 @@ export const store = {
 };
 
 // ---------- where the keyboard is ----------
-export const seen = n => Boolean(n) && n.getClientRects().length > 0 && getComputedStyle(n).visibility === "visible" && !n.closest("[inert]");
+export const seen = n => Boolean(n) && n.getClientRects().length > 0 && getComputedStyle(n).visibility === "visible" && !n.closest("[inert]") && !folded(n);
+// Some browsers still give a size to what a closed <details> holds.
+const folded = n => { const box = n.closest("details:not([open])"); return Boolean(box) && !n.closest("summary"); };
 export const byKey = key => key ? [...document.querySelectorAll(`[data-key="${CSS.escape(key)}"]`)].find(seen) || null : null;
 let settle = () => {};
 export const onUndo = f => { settle = f; };          // called with the key of the button that the focus should go back to
