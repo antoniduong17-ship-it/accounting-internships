@@ -11667,6 +11667,7 @@
    "also": [],
    "board": "greenhouse/sharkninjaoperatingllc",
    "company": "SharkNinja",
+   "dates": "Jan – Jun or Jul – Dec",
    "deadline": "",
    "does": [
     "Maintain and validate standard costing assumptions including factory costs, freight, amortization and overhead",
@@ -11675,6 +11676,7 @@
     "Participate in month-end close with a focus on purchases and inventory reconciliation"
    ],
    "fields": [
+    "Accounting",
     "Finance"
    ],
    "firstSeen": "2026-12-30T03:42:43Z",
@@ -11684,6 +11686,7 @@
    "hours": "40 hours a week",
    "id": "greenhouse/sharkninjaoperatingllc:4713890006",
    "kind": "company",
+   "length": "22–26 weeks",
    "majors": [
     "Accounting",
     "Finance",
@@ -11692,7 +11695,9 @@
     "Supply chain"
    ],
    "more": "4713890006",
+   "note": "One application for several teams, finance among them. The posting names no months, but SharkNinja's student page says that its co-ops usually run from January to June or from July to December.",
    "pay": "$26–35/hr",
+   "picked": true,
    "places": [
     "Needham, MA"
    ],
@@ -11705,6 +11710,10 @@
      "Needham, MA"
     ]
    },
+   "starts": [
+    "2027-01-01/2027-01-31",
+    "2027-07-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -11718,7 +11727,7 @@
     "SQL",
     "Salesforce"
    ],
-   "topic": "plain",
+   "topic": "accounting",
    "topics": [
     "Reconciliations",
     "Cost accounting",
@@ -11735,6 +11744,7 @@
    "also": [],
    "board": "greenhouse/sharkninjaoperatingllc",
    "company": "SharkNinja",
+   "dates": "May or June – August",
    "deadline": "",
    "does": [
     "Maintain and validate standard costing assumptions including factory costs, freight, amortization and overhead",
@@ -11743,6 +11753,7 @@
     "Participate in month-end close with a focus on purchases and inventory reconciliation"
    ],
    "fields": [
+    "Accounting",
     "Finance"
    ],
    "firstSeen": "2026-12-30T03:42:43Z",
@@ -11752,6 +11763,7 @@
    "hours": "40 hours a week",
    "id": "greenhouse/sharkninjaoperatingllc:4713888006",
    "kind": "company",
+   "length": "11–13 weeks",
    "majors": [
     "Accounting",
     "Finance",
@@ -11760,7 +11772,9 @@
     "Supply chain"
    ],
    "more": "4713888006",
+   "note": "One application for several teams, finance among them. The posting names no months, but SharkNinja's other internships for summer 2027 start in May or June.",
    "pay": "$26–35/hr",
+   "picked": true,
    "places": [
     "Needham, MA"
    ],
@@ -11773,6 +11787,10 @@
      "Needham, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-05-31",
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "MA"
    ],
@@ -11786,7 +11804,7 @@
     "SQL",
     "Salesforce"
    ],
-   "topic": "plain",
+   "topic": "accounting",
    "topics": [
     "Reconciliations",
     "Cost accounting",
@@ -12743,6 +12761,63 @@
    "unsure": true,
    "url": "https://careers.rhsmith.umd.edu/jobs/alvarez-marsal-llc-intern-transfer-pricing-nyc-summer-2027/",
    "visa": "No visa sponsorship"
+  },
+  {
+   "board": "hand",
+   "by": "hand",
+   "company": "Gilbane",
+   "deadline": "",
+   "does": [
+    "Set up new projects in the books",
+    "Prepare general ledger entries",
+    "Help close the month and prepare reports"
+   ],
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-31T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "hand/gilbane-accounting-intern-nationwide-2027-2027-boston-ma",
+   "kind": "company",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Business"
+   ],
+   "noOffice": true,
+   "note": "For any of Gilbane's U.S. offices, with start dates in 2027, so say which city and which months you want. This is Wentworth's public copy of the posting, which stays up until May 12. Gilbane's own job site was down when we looked.",
+   "pay": "$17–32/hr",
+   "places": [
+    "Boston, MA",
+    "New York City, NY",
+    "Chicago, IL"
+   ],
+   "posted": "2026-08-17",
+   "seasons": [
+    "2027"
+   ],
+   "seen": "2026-12-31",
+   "setting": "On-site",
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "starts": [
+    "2027-01-01/2027-12-31"
+   ],
+   "title": "Accounting Intern – Nationwide 2027",
+   "topic": "accounting",
+   "unsure": true,
+   "url": "https://coopsandcareers.wit.edu/jobs/gilbane-building-company-accounting-intern-nationwide-2027/"
   },
   {
    "abroad": false,
