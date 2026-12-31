@@ -1803,6 +1803,5 @@
   {"ats": "none", "kind": "firm", "name": "Reliable Tax Service", "places": ["Quincy, MA"], "note": "Takes accounting and finance students as interns all year.", "takes": true, "url": "https://reliabletaxservice.com/careers-internships/"},
   {"ats": "none", "kind": "firm", "name": "Accurate Accounting Associates", "places": ["Quincy, MA", "Wellesley, MA"], "note": "Takes interns for 3 to 6 months. It strongly prefers people who speak Chinese.", "takes": true, "url": "https://www.accurate-aa.com/careers.html"},
   {"ats": "none", "kind": "firm", "name": "DavisKelly LLP", "places": ["Wilmington, MA"], "note": "Looks for part-time interns. Its page gives no date.", "takes": true, "url": "https://daviskellyllp.com/current-openings.html"},
-  {"ats": "none", "kind": "firm", "name": "D&T Tax", "places": ["Queens, NY", "Brooklyn, NY"], "note": "Lists a tax internship. Its page gives no date.", "takes": true, "url": "https://dttaxusa.com/en_US/careers-opportunity/"},
-  {"ats": "none", "kind": "company", "name": "NeuroSync", "places": ["Holliston, MA"], "note": "Looked for an accounting intern for January to May 2027.", "takes": true, "url": "https://career.babson.edu/jobs/neurosync-accounting-intern/"}
+  {"ats": "none", "kind": "firm", "name": "D&T Tax", "places": ["Queens, NY", "Brooklyn, NY"], "note": "Lists a tax internship. Its page gives no date.", "takes": true, "url": "https://dttaxusa.com/en_US/careers-opportunity/"}
 ]

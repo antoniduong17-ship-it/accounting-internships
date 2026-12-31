@@ -108,7 +108,7 @@ def verdict(url, status, final, text, posting=False):
     deep, landed = urlsplit(url).path.strip("/"), urlsplit(final)
     if deep and not landed.path.strip("/") and not landed.fragment and not landed.query and not urlsplit(url).query:
         return "gone", "leads to the front page"
-    if posting and CLOSED.search(boards.page_text(text)[:20000] if text else ""):
+    if posting and text and CLOSED.search(boards.squash(boards.page_text(text))[:20000]):       # without the texts that a script keeps ready
         return "closed", "seems to say that it has closed"
     return "ok", ""
 

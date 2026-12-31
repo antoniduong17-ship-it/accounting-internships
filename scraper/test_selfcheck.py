@@ -43,6 +43,7 @@ class Links(unittest.TestCase):
         self.assertEqual(says(page, text="<title>Interns</title><p>This position has been filled.</p>", posting=True), "closed")
         self.assertEqual(says(page, text="<title>Interns</title><p>This position has been filled.</p>"), "ok")
         self.assertEqual(says(page, text="<title>Interns</title><p>Apply by June 1.</p>", posting=True), "ok")
+        self.assertEqual(says(page, text='<title>Interns</title><p>Apply.</p><script type="application/json">{"gone": "This job is no longer available."}</script>', posting=True), "ok")
 
     def test_what_keeps_a_link_from_being_opened(self):
         with mock.patch.object(selfcheck.boards, "allowed", return_value=False):
