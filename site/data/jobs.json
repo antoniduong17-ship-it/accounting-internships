@@ -5152,10 +5152,10 @@
    "also": [],
    "board": "workday/biibhr.wd3/external",
    "company": "Biogen",
-   "dates": "From mid May",
+   "dates": "Mid May – November",
    "deadline": "",
    "does": [
-    "Test the design and operating effectiveness of Sarbanes-Oxley controls Independently follow-up",
+    "Test the design and operating effectiveness of Sarbanes-Oxley controls",
     "Assist in the planning activities and execute test plans on various financial, operational and IT audits",
     "Execute test plans of remediation actions related to higher and moderate risk audit observations"
    ],
@@ -5177,7 +5177,6 @@
     "Business"
    ],
    "more": "/job/Cambridge-MA/Co-op--Internal-Audit_REQ24679",
-   "partial": true,
    "pay": "$23–29/hr",
    "places": [
     "Cambridge, MA"
@@ -5185,9 +5184,6 @@
    "posted": "2026-12-09",
    "read": true,
    "seasons": [],
-   "send": [
-    "Resume"
-   ],
    "setting": "2–3 days in the office",
    "spots": {
     "boston": [
@@ -5206,8 +5202,8 @@
    ],
    "topic": "accounting",
    "topics": [
-    "SOX",
     "Internal audit",
+    "SOX",
     "Internal controls",
     "Financial reporting"
    ],
@@ -5218,7 +5214,13 @@
    "also": [],
    "board": "workday/biibhr.wd3/external",
    "company": "Biogen",
+   "dates": "Mid May – August",
    "deadline": "",
+   "does": [
+    "Test the design and operating effectiveness of Sarbanes-Oxley controls",
+    "Assist in the planning activities and execute test plans on various financial, operational and IT audits",
+    "Execute test plans of remediation actions related to higher and moderate risk audit observations"
+   ],
    "fields": [
     "Audit"
    ],
@@ -5226,9 +5228,16 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "40 hours a week",
    "id": "workday/biibhr.wd3/external:REQ24678",
    "kind": "company",
    "label": "Cambridge, MA",
+   "length": "14 weeks",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Business"
+   ],
    "more": "/job/Cambridge-MA/Intern--Internal-Audit_REQ24678",
    "pay": "$23–29/hr",
    "places": [
@@ -5246,13 +5255,22 @@
     ]
    },
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-05-10/2027-05-20"
    ],
    "states": [
     "MA"
    ],
    "title": "Intern, Internal Audit",
+   "tools": [
+    "Microsoft Office"
+   ],
    "topic": "accounting",
+   "topics": [
+    "Internal audit",
+    "SOX",
+    "Internal controls",
+    "Financial reporting"
+   ],
    "url": "https://biibhr.wd3.myworkdayjobs.com/external/job/Cambridge-MA/Intern--Internal-Audit_REQ24678"
   },
   {
