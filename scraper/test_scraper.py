@@ -306,7 +306,7 @@ class Places(unittest.TestCase):
         self.assertEqual(parse.state_in_title("Tax Intern, Core Tax"), "")
 
     def test_abroad(self):
-        for text in ("Toronto, Ontario, Canada", "Bogota, Colombia", "Warsaw, Poland", "London, United Kingdom"):
+        for text in ("Milano", "Zürich", "Genève", "Toronto, Ontario, Canada", "Bogota, Colombia", "Warsaw, Poland", "London, United Kingdom"):
             self.assertEqual(parse.place(text)[1], "XX", text)
 
 

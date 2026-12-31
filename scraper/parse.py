@@ -396,7 +396,8 @@ ABROAD = re.compile(
     r"|paris|amsterdam|berlin|munich|frankfurt|zurich|geneva|madrid|barcelona|milan|stockholm|copenhagen|warsaw|prague|budapest|abu dhabi|riyadh|tel aviv|s[aã]o paulo|bogot[aá]|montevideo"
     r"|israel|uae|dubai|saudi arabia|south africa|egypt|nigeria|kenya|cayman islands|bermuda|costa rica|colombia|argentina|chile|hungary|romania|czech\w*|portugal|turkey|pakistan"
     r"|peru|ecuador|guatemala|greece|finland|bulgaria|serbia|ukraine|qatar|kuwait|morocco|ghana|bangladesh|sri lanka|krak[oó]w|wroc[lł]aw|belfast|mississauga|monterrey|guadalajara"
-    r"|bangkok|jakarta|kuala lumpur|subang|ho chi minh|hanoi|taipei|seoul|osaka|shenzhen|guangzhou|chengdu|foshan)\b", re.I)
+    r"|bangkok|jakarta|kuala lumpur|subang|ho chi minh|hanoi|taipei|seoul|osaka|shenzhen|guangzhou|chengdu|foshan"
+    r"|milano|torino|firenze|m[uü]nchen|k[oö]ln|zürich|gen[eè]ve|lausanne|wien|praha|lisboa|warszawa|brussels|bruxelles|københavn)\b", re.I)
 
 
 def _own(name, where):
