@@ -108,6 +108,7 @@ def chosen(text):
     pick["area"] = [a for a in AREAS if a in {OLD_AREA.get(x, x) for x in pick["area"]}]
     pick["stop"] = [re.sub(r"^[a-z]+/", "", s) for s in pick["stop"]]
     pick["q"] = asked.get("q", [""])[0].strip()
+    pick["start"] = "".join(re.findall(r"^20\d\d-[01]\d-[0-3]\d$", asked.get("start", [""])[0]))
     about = {k: asked.get(k, [""])[0].strip().replace(",", ".") for k in ("grad", "gpa", "visa")}
     pick["me"] = {k: v for k, v in about.items() if re.fullmatch({"grad": r"20\d\d-(0[1-9]|1[0-2])", "gpa": r"[0-4](\.\d+)?", "visa": "1|yes"}[k], v)}
     return pick
@@ -202,8 +203,13 @@ def rules_out(job, me, today):
     return bool(gpa and me.get("gpa") and "prefer" not in job["gpa"] and float(me["gpa"]) < float(gpa[0]) or me.get("visa") and job.get("visa"))
 
 
+def too_early(job, day):
+    """Whether it surely starts before that day, with every group that it takes in (tests.start in filters.js)."""
+    return bool(job.get("starts")) and all(s[-10:] < day for s in job["starts"])
+
+
 def fits(job, pick, employers, today):
-    return (placed(job, pick) and not rules_out(job, pick["me"], today) and (not pick["field"] or any(f in pick["field"] for f in job.get("fields") or ["Accounting"]))
+    return (placed(job, pick) and not rules_out(job, pick["me"], today) and not too_early(job, pick["start"]) and (not pick["field"] or any(f in pick["field"] for f in job.get("fields") or ["Accounting"]))
             and (not pick["season"] or any(s in pick["season"] for s in job.get("seasons") or ["none"]))
             and (not pick["kind"] or job.get("kind") in pick["kind"])
             and (not pick["q"] or all(says(words_of(job, employers), w) for w in pick["q"].lower().split())))
@@ -342,13 +348,26 @@ def letter(words, boxes, silent=False, buttons=()):
     return out
 
 
+def first_days(job):
+    """'June 7 or 21' or 'early June', as far as the posting tells more than the season (startText in data.js)."""
+    said, before = [], ""
+    for s in job.get("starts") or []:
+        first, last = date.fromisoformat(s[:10]), date.fromisoformat(s[-10:])
+        if first.month != last.month:
+            return ""
+        about = {1: "early " if last.day < 10 else "", 10: "mid ", 21: "late "}.get(first.day, "")
+        said.append(about + first.strftime("%B") if first != last else str(first.day) if before == s[:7] else "%s %d" % (first.strftime("%B"), first.day))
+        before = s[:7] if first == last else ""
+    return series(said, "or")
+
+
 def headline(job, pick, today, why="new"):
-    """'New at Withum (Braintree): tax, Winter 2028, $30/hr'"""
+    """'New at Withum (Braintree): tax, Winter 2028 from January 3, $30/hr'"""
     up = (today - date.fromisoformat(job["posted"])).days if job.get("posted") else 0
     lead = {"new": "New at" if up <= A_WHILE else "Found at", "opened": "Open now at", "again": "Open again at"}.get(why) or "Closes %s at" % day_name(job["deadline"], today, brief=True)
     closes = why != "closing" and job.get("deadline") and (date.fromisoformat(job["deadline"]) - today).days < 7 and "closes " + day_name(job["deadline"], today, brief=True)
     opens = job.get("opens", "") > today.isoformat() and "opens " + day_name(job["opens"], today, brief=True)
-    facts = [series([f.lower() for f in job.get("fields") or ["Accounting"]]), job.get("short") and "short program", series(job.get("seasons") or [], "or"), re.sub("^Up", "up", job.get("pay") or ""), opens, closes]
+    facts = [series([f.lower() for f in job.get("fields") or ["Accounting"]]), job.get("short") and "short program", " from ".join(x for x in (series(job.get("seasons") or [], "or"), len(job.get("seasons") or []) == 1 and first_days(job)) if x), re.sub("^Up", "up", job.get("pay") or ""), opens, closes]
     return plain("%s %s (%s): %s" % (lead, job["company"], where(job, pick), ", ".join(x for x in facts if x)))
 
 

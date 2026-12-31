@@ -38,7 +38,7 @@ def up(*jobs):
 class Filter(unittest.TestCase):
     def test_reads_a_link_to_the_page(self):
         pick = alerts.chosen("https://someone.github.io/accounting-internships/#stop=Braintree%2C+MA~Quincy%2C+MA&area=nyc&field=Tax%7EAudit&season=none&kind=firm&q=excel&sort=pay&job=abc")
-        self.assertEqual(pick, {"area": ["nyc"], "stop": ["Braintree, MA", "Quincy, MA"], "field": ["Tax", "Audit"], "season": ["none"], "kind": ["firm"], "q": "excel", "me": {}})
+        self.assertEqual(pick, {"area": ["nyc"], "stop": ["Braintree, MA", "Quincy, MA"], "field": ["Tax", "Audit"], "season": ["none"], "kind": ["firm"], "q": "excel", "start": "", "me": {}})
         self.assertEqual(alerts.chosen("area=boston~mass")["area"], ["ma"])                                # as older links have it
         self.assertEqual(alerts.chosen(" ")["field"], ["Tax", "Audit", "Accounting"])                    # nothing saved
         self.assertFalse(any(alerts.chosen("https://someone.github.io/accounting-internships/").values()))  # everything, as asked
@@ -70,6 +70,19 @@ class Filter(unittest.TestCase):
         self.assertFalse(left("q=ma", title="Tax Intern, Marketing", spots={"chicago": ["Chicago, IL"]}, places=["Chicago, IL"]))
         self.assertTrue(left("q=illinois coop cpa", title="Tax Co-op", cpa=True, spots={"chicago": ["Chicago, IL"]}, places=["Chicago, IL"]))
 
+
+    def test_a_first_day_of_your_own(self):
+        def left(starts, day="2027-07-01"):
+            return alerts.fits(job(starts=starts), alerts.chosen("start=" + day), {}, TODAY)
+        self.assertEqual(alerts.chosen("https://example.com/#start=2027-07-01")["start"], "2027-07-01")
+        self.assertEqual([alerts.chosen("start=" + x)["start"] for x in ("July", "2027-7-1", "")], ["", "", ""])
+        self.assertEqual([left([x]) for x in ("2027-06-30", "2027-07-01", "2027-08-16")], [False, True, True])
+        self.assertTrue(left(["2027-06-07", "2027-07-06"]))                       # a second group is late enough
+        self.assertTrue(left(["2027-07-01/2027-07-31"]))
+        self.assertTrue(left(["2027-05-01/2027-07-31"]))                          # it may start late enough, and nobody knows
+        self.assertFalse(left(["2027-05-01/2027-05-31"]))
+        self.assertTrue(alerts.fits(job(), alerts.chosen("start=2027-07-01"), {}, TODAY))
+        self.assertTrue(left(["2026-01-05"], ""))
 
     def test_reads_what_you_say_about_yourself(self):
         self.assertEqual(alerts.chosen("https://example.com/#field=Tax&grad=2028-12&gpa=3.2&visa=1")["me"], {"grad": "2028-12", "gpa": "3.2", "visa": "1"})
@@ -319,6 +332,17 @@ class Message(unittest.TestCase):
         self.assertEqual([(b["label"], b["url"]) for b in message["components"][0]["components"]], [("Open the posting", "https://a.example.com/x%20%281%29"), ("Details", alerts.feeds.home() + "#job=" + alerts.feeds.short_id("x:1"))])
         self.assertEqual(message["allowed_mentions"], {"parse": []})
         self.assertNotIn("flags", message)
+
+    def test_from_which_day(self):
+        def said(*starts, seasons=("Summer 2027",)):
+            return self.card(seasons=list(seasons), starts=list(starts))["content"].split(": ", 1)[1]
+        self.assertEqual(said("2027-06-07"), "tax, Summer 2027 from June 7")
+        self.assertEqual(said("2027-06-07", "2027-06-21"), "tax, Summer 2027 from June 7 or 21")
+        self.assertEqual(said("2027-05-24", "2027-06-14"), "tax, Summer 2027 from May 24 or June 14")
+        self.assertEqual(said("2027-06-01/2027-06-09"), "tax, Summer 2027 from early June")
+        self.assertEqual(said("2027-05-21/2027-05-31", "2027-06-01/2027-06-30"), "tax, Summer 2027 from late May or June")
+        self.assertEqual(said("2027-05-01/2027-07-31"), "tax, Summer 2027")
+        self.assertEqual(said("2028-01-03", "2028-06-05", seasons=("Winter 2028", "Summer 2028")), "tax, Winter 2028 or Summer 2028")
 
     def test_a_posting_that_says_little(self):
         self.assertNotIn("description", self.card()["embeds"][0])

@@ -1,5 +1,5 @@
 // Everything the page knows: postings, employers, towns and trains, and what this browser remembers about you.
-import { store, isLink, HOUR, daysFrom, isoDay, cityOf, shortId, weekday, shortDate } from "./util.js?v=dev";
+import { store, isLink, HOUR, daysFrom, isoDay, localDay, cityOf, shortId, weekday, shortDate, list } from "./util.js?v=dev";
 import { makeTrains } from "./trains.js?v=dev";
 
 // The three places the page covers. The scraper splits Massachusetts in two; here it is one.
@@ -51,7 +51,7 @@ export const keepKnown = () => store.set("people", known);
 export const knownAt = name => Object.values(known).filter(p => p.firm && [name, name.split(", ")[0]].includes(p.firm)).sort((a, b) => Boolean(b.email) - Boolean(a.email) || a.name.localeCompare(b.name));
 
 const COPIED = ("id title company url places spots fields kind seasons pay graduation graduates gpa standing visa hours setting short deadline posted firstSeen " +
-  "does send length dates tools topics majors cpa perks write zip note unsure noOffice by seen opens only needs own where").split(" ");
+  "does send length dates starts tools topics majors cpa perks write zip note unsure noOffice by seen opens only needs own where").split(" ");
 export const copyOf = job => Object.fromEntries(COPIED.filter(k => job[k] && job[k].length !== 0).map(k => [k, job[k]]));
 
 // "New" means it arrived after your last visit. Reloads within half an hour are the same visit.
@@ -82,6 +82,20 @@ export const postedOn = j => j.posted || j.firstSeen.slice(0, 10);
 export const isRemote = j => j.setting === "Remote";
 // Up for half a year, and it names neither a closing date nor a season: nothing in it says it is still meant (stale in parse.py).
 export const stale = j => Boolean(j.posted) && !j.deadline && !j.seasons.length && -daysFrom(j.posted) > 180;
+// When it can start (starts in details.py): a day, or the first and the last one that the posting leaves open, which are months apart when it names only a season.
+// With a day of your own, the groups that start before it don't count.
+export const startsFrom = (j, day = "") => j.starts.map(s => [s.slice(0, 10), s.slice(-10)]).filter(([, last]) => last >= day).sort((a, b) => a[1].localeCompare(b[1]));
+export const dayKnown = ([first, last]) => first.slice(0, 7) === last.slice(0, 7);
+// "from Jun 7 or 21", "from early June", or nothing when only the season is known.
+export function startText(j, day = "") {
+  const all = startsFrom(j, day), month = (s, how) => localDay(s).toLocaleDateString("en-US", { month: how }), about = { 1: "early ", 10: "mid ", 21: "late " };
+  if (!all.length || !all.every(dayKnown)) return "";
+  return "from " + list(all.map(([first, last], i) => {
+    const d = +first.slice(8), before = all[i - 1];
+    if (first !== last) return (d === 1 && +last.slice(8) > 9 ? "" : about[d]) + month(first, "long");
+    return before && before[0] === before[1] && before[0].slice(0, 7) === first.slice(0, 7) ? String(d) : `${month(first, "short")} ${d}`;
+  }), "or");
+}
 // [low, high] in dollars an hour, whatever the posting gives it in.
 export function hourly(j) {
   const n = (String(j.pay || "").replace(/,/g, "").match(/[\d.]+/g) || []).map(Number);
@@ -95,7 +109,7 @@ export function anHour(j) {
   return r ? `about $${[...new Set(r.map(Math.round))].join("–")}/hr` : "";
 }
 // A posting may lack anything but its id, title, employer, link and place.
-const LISTS = ["places", "fields", "seasons", "graduates", "does", "send", "tools", "topics", "majors", "perks", "needs"], TEXTS = ["pay", "deadline", "posted", "graduation", "gpa", "standing", "visa", "hours", "setting", "length", "dates", "write", "note", "opens", "only"];
+const LISTS = ["places", "fields", "seasons", "starts", "graduates", "does", "send", "tools", "topics", "majors", "perks", "needs"], TEXTS = ["pay", "deadline", "posted", "graduation", "gpa", "standing", "visa", "hours", "setting", "length", "dates", "write", "note", "opens", "only"];
 export function tidy(j) {
   for (const k of LISTS) if (!Array.isArray(j[k])) j[k] = [];
   if (!j.fields.length) j.fields = ["Accounting"];

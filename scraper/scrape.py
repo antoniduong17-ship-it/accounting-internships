@@ -53,7 +53,7 @@ STALE = timedelta(days=14)            # when an employer's list has been failing
 BACK_WITHIN = timedelta(days=7)       # a posting that is gone for less than this isn't new when it returns
 QUICK_MINUTES = 6                     # GitHub stops the whole update after 9
 DETAILS_PER_BOARD = 60
-PARSER = 7                            # raise this when parse.py or details.py learns to read more: stored postings nearby are then read again
+PARSER = 8                            # raise this when parse.py or details.py learns to read more: stored postings nearby are then read again
 CATCH_UP = 16                         # unread postings to finish before checking more Workday employers
 
 
@@ -578,6 +578,8 @@ def publish(all_boards, state, ask=(), hand=()):
     jobs = [dict(j, spots=near.spots(j["places"]), graduates=parse.graduation_range(j["graduation"])) for j in found if settled(j) == "near"]
     before = load(JOBS, {}).get("jobs", [])
     jobs = sorted(jobs + by_hand(hand, {b["name"]: b["kind"] for b in list(ask) + all_boards}, jobs, before=before), key=lambda j: (j.get("posted") or j["firstSeen"][:10], j["id"]), reverse=True)
+    for j in jobs:
+        keep(j, "starts", details.starts(j.get("dates"), j["seasons"], j.get("posted") or j["firstSeen"][:10], j["title"]))
     # Open somewhere else for certain, and maybe here too: the text also names an office nearby,
     # or the employer's site wouldn't list every office. In the second case, an employer that
     # posts the same job once per town has nothing more to say about it.

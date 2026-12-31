@@ -1,7 +1,7 @@
 // The list of openings, the ones closing next, and the bar above them.
 import { $, el, fill, icon, plural, list as words, daysFrom, shortId, weekday, ago, isLink, HOUR } from "./util.js?v=dev";
-import { db, me, home, employer, AREAS, FIELDS, KINDS, isNew, closesSoon, hourly, anHour, isRemote } from "./data.js?v=dev";
-import { pick, SORTS, NO_SEASON, sortNow, matching, staleOnes, sorted, groupOf, shownIn, toggle, counts, filterCount, moreCount, seasonsInUse, openNow, hiddenJobs, placeName } from "./filters.js?v=dev";
+import { db, me, home, employer, AREAS, FIELDS, KINDS, isNew, closesSoon, hourly, anHour, isRemote, startsFrom, startText } from "./data.js?v=dev";
+import { pick, SORTS, NO_SEASON, isDay, sortNow, matching, staleOnes, sorted, groupOf, shownIn, toggle, counts, filterCount, moreCount, seasonsInUse, openNow, hiddenJobs, placeName } from "./filters.js?v=dev";
 import { logo, bullet, tag, placesText, tagsOf, closesText, postedText, markButton, openLink, setMark } from "./parts.js?v=dev";
 import { verdict, hasDetails, fitText } from "./match.js?v=dev";
 import { payChart } from "./pay.js?v=dev";
@@ -76,7 +76,7 @@ export function drawBar() {
 // ---------- the list ----------
 function facts(job) {
   const v = hasDetails() ? verdict(job) : null, bits = [];
-  bits.push(job.seasons.length ? job.seasons.map(s => /^\d+$/.test(s) ? "In " + s : s).join(", ") : null);
+  bits.push(job.seasons.length ? [job.seasons.map(s => /^\d+$/.test(s) ? "In " + s : s).join(", "), job.seasons.length < 2 && startText(job, pick.start)].filter(Boolean).join(" ") : null);
   if (!v) bits.push(job.graduation ? "Graduating " + job.graduation : job.standing, job.gpa && "GPA " + job.gpa);
   const more = [job.length, !/^(full-time|40 hours a week|3[5-9][\d.]* hours a week)/i.test(job.hours) && job.hours, !isRemote(job) && job.setting, !v && job.visa, !v && job.only];                      // on a phone these wait until the posting is open
   return [...bits.filter(Boolean).map(t => el("span", null, t)), ...more.filter(Boolean).map(t => el("span", { class: "minor" }, t))];
@@ -179,14 +179,19 @@ export function drawFilters() {
   const box = $("filters-body"), slider = box.querySelector("input[type=range]"), part = (title, ...kids) => el("section", null, el("h3", null, title), kids);
   if (!$("filters").open) return;
   if (slider && slider === document.activeElement && Number(slider.value) === pick.pay) { for (const f of live) f(); return; }
-  const amount = el("output", null, amountText()), silent = el("p", { class: "hint" }), town = home() && db.trains, perk = test => j => (j.perks || []).some(x => test.test(x));
+  const amount = el("output", null, amountText()), silent = el("p", { class: "hint" }), early = el("p", { class: "hint" }), town = home() && db.trains, perk = test => j => (j.perks || []).some(x => test.test(x));
   live = [
     () => { $("filters-done").textContent = `Show ${plural(matching().length, "opening")}`; },
+    () => {
+      const out = matching("start").length - matching().length, open = matching().filter(j => !startsFrom(j, pick.start).some(([first]) => first >= pick.start)).length;
+      early.hidden = !pick.start; early.textContent = `Leaves out ${plural(out, "posting")} that ${out === 1 ? "starts" : "start"} earlier.${open ? ` ${plural(open, "other")} may do so too, but ${open === 1 ? "doesn't" : "don't"} say, so ask.` : ""}`;
+    },
     () => { const n = matching("pay").filter(j => !j.pay).length; silent.hidden = !pick.pay || !n; silent.textContent = `Leaves out ${plural(n, "posting")} that ${n === 1 ? "doesn't" : "don't"} give the pay.`; },
   ];
   const slide = e => { pick.pay = Number(e.target.value); amount.textContent = amountText(); e.target.setAttribute("aria-valuetext", amountText()); act.soon(); };
   fill(box,
-    part("Starts", chips("season", [...seasonsInUse().map(s => [s, /^\d+$/.test(s) ? s + ", season not given" : s]), [NO_SEASON, "Not given"]], (j, v) => v === NO_SEASON ? !j.seasons.length : j.seasons.includes(v))),
+    part("Starts", chips("season", [...seasonsInUse().map(s => [s, /^\d+$/.test(s) ? s + ", season not given" : s]), [NO_SEASON, "Not given"]], (j, v) => v === NO_SEASON ? !j.seasons.length : j.seasons.includes(v)),
+      el("label", { class: "field first-day" }, el("span", null, "Not before"), el("input", { type: "date", value: pick.start, min: "2020-01-01", max: "2099-12-31", "data-key": "start", onchange: e => { const v = e.target.value; if (!v || isDay(v)) { pick.start = v; act.draw(); } } })), early),
     part("Employer", chips("kind", Object.entries(KINDS), (j, v) => j.kind === v)),
     part("Pay", el("div", { class: "slider" }, el("input", { type: "range", min: 0, max: 50, step: 1, value: pick.pay, "aria-label": "Lowest pay an hour", "aria-valuetext": amountText(), "data-key": "pay", oninput: slide }), amount), silent),
     part("Getting there", town ? el("div", { class: "chips" }, [[0, "Any distance"], [30, "30 min"], [45, "45 min"], [60, "1 hour"], [90, "1½ hours"]].map(([v, text]) => chip("within " + v, pick.within === v, text, () => { pick.within = v; act.draw(); })))

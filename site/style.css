@@ -298,6 +298,7 @@ dialog[open] { animation: up .22s cubic-bezier(.2, .8, .3, 1); }
 .wrong { color: var(--hot) !important; font-weight: 550; } p.wrong { margin-top: 1rem; }
 .twin { position: absolute; top: 0; left: 0; visibility: hidden; white-space: pre-wrap; overflow-wrap: break-word; }
 .field :is(input, select, textarea), .note textarea { width: 100%; min-height: 2.75rem; padding: .5625rem .875rem; border: 1px solid var(--rim); border-radius: .625rem; background: var(--paper); } .field textarea, .note textarea { resize: vertical; line-height: 1.5; }
+.first-day { max-width: 13rem; margin-top: .875rem; } .first-day + .hint { margin-top: .5rem; }
 .field select, .card select { appearance: none; -webkit-appearance: none; padding-right: 2.5rem; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23767b84' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .8125rem center / 1.0625rem; cursor: pointer; }
 .field :is(input, select, textarea):focus, .note textarea:focus { outline: 3px solid var(--focus); outline-offset: -1px; border-color: transparent; }
 .body > .field, .body > .two, #write-body-box > .field { margin-top: 1rem; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }

@@ -10,6 +10,7 @@ GitHub Actions checks for new postings about every 10 minutes and republishes th
 
 - **A map** of Greater Boston, New York City and Chicago with the openings on it. Pick your Massachusetts town, and it draws the train trip to each office and says how long it takes.
 - **Every posting opened up:** pay next to similar jobs, dates, duties, what to send, and questions to expect in the interview.
+- **A first day of your own.** Under "Filters", say from when you can work. What surely starts earlier then leaves the list, and the rest comes in the order of its first day, with what doesn't give one marked as such.
 - **A match check.** Enter your graduation date and GPA, and paste your resume if you like. The page then shows which postings you fit and which of the skills they name your resume lacks.
 - **Your list:** saved and applied postings, stages, notes, and a reminder to follow up. It downloads as a spreadsheet or a calendar, and a link carries it to another browser.
 - **People to write to:** addresses that employers publish for applicants, links to their recruiters' pages, small firms to ask, student events, and messages to start from.
@@ -38,7 +39,7 @@ A posting that has been up for three months says so. One that has been up for mo
 ## How it works
 
 1. `scraper/scrape.py` reads the boards listed in `scraper/boards.json`, using the readers in `scraper/boards.py`.
-2. `scraper/parse.py` picks out the season, pay, closing date, GPA, graduation window, class year, hours, days in the office and visa rules where the posting gives them. When pay differs by region, it takes the figure for the office nearby. The closing date is the last day to apply. Workday takes a posting down as its end date begins, so for Workday that is the day before. `scraper/details.py` adds what the job itself is like: two to four of the posting's own duties, when it runs, what to send, the software and accounting subjects it names, and who alone may apply. What a posting isn't clear about is left out.
+2. `scraper/parse.py` picks out the season, pay, closing date, GPA, graduation window, class year, hours, days in the office and visa rules where the posting gives them. When pay differs by region, it takes the figure for the office nearby. The closing date is the last day to apply. Workday takes a posting down as its end date begins, so for Workday that is the day before. `scraper/details.py` adds what the job itself is like: two to four of the posting's own duties, when it can start and how long it runs, what to send, the software and accounting subjects it names, and who alone may apply. What a posting isn't clear about is left out.
 3. `scraper/near.py` works out which area each office is in. `site/towns.json` has the position and train lines of every Massachusetts town, from the US Census Bureau and the MBTA.
 4. The list goes to `site/data/jobs.json`. The workflow commits that file only when it changes, then publishes the `site` folder to GitHub Pages.
 5. `scraper/feeds.py` writes the feeds (`new-all.xml`, `new-ma.xml`, `new-nyc.xml`, `new-chicago.xml`) and the calendars of closing dates (`closing-all.ics` and so on) into `site/data/` for each area.
@@ -86,7 +87,7 @@ Three settings steer it. They are in the repository's Settings, under Secrets an
 | `ALERT_FILTER` | Secret | A link to the page with your filters chosen. Without it, you hear about tax, audit and accounting in all three areas |
 | `ALERT_HOUR` | Variable | From what hour in New York the reminders go out. Without it, that is 17, so shortly after 5 pm, and 24 turns them off |
 
-To change the filter, choose on the page what you want, copy the address and save it as `ALERT_FILTER`. Places, kinds of work, seasons, kinds of employers and search words count. The filters for pay, train time and what fits you aren't in the address, because they say something about you.
+To change the filter, choose on the page what you want, copy the address and save it as `ALERT_FILTER`. Places, kinds of work, seasons, a first day of your own, kinds of employers and search words count. The filters for pay, train time and what fits you aren't in the address, because they say something about you.
 
 To hear only of postings that you can apply to, add to the address when you graduate and your GPA, such as `&grad=2028-12&gpa=3.2`, and `&visa=1` if you need a visa. A posting that rules you out in its own words then stays away. One that is unclear comes in, for example when it only prefers a higher GPA, or asks for a junior and you will be one by the time it starts. The page's match check goes by the same rules.
 
@@ -179,6 +180,7 @@ A line in `byhand.json` needs `employer`, `title`, `url`, `places`, `seen` (the 
 
 - `opens` is the first day to apply.
 - `only` says who alone may apply, such as "Students of the City University of New York", and `needs` what else an applicant must have.
+- `dates` says when it runs, such as `Jun 1 – Aug 7` or `Late May – mid August`, and `May 18 – Jul 24 or Jul 6 – Aug 28` for two groups. The page and the alerts read the first day from it.
 - `write` is the address for applications, when the posting asks for them by email.
 - `note` is anything else worth saying.
 - `unsure` marks a posting that was seen on a job board or a university's page, but not on the employer's own. The page says so, and Discord hears of it only once someone has seen it on the employer's own page.

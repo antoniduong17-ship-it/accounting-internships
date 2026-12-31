@@ -111,8 +111,28 @@ class Facts(unittest.TestCase):
         self.check("dates", ("Internship Dates: June 8, 2027 – July 30, 2027", "Jun 8 – Jul 30"), ("This internship is scheduled for January 11,2027 – June 28, 2027.", "Jan 11 – Jun 28"),
                    ("Internship dates: 5/17/2027 to 8/13/2027", "May 17 – Aug 13"), ("The internship starts June 7, 2027.", "From Jun 7"), ("A paid internship beginning in May/June 2027", "From May or June"),
                    ("Our program takes place from early June to mid August.", "Early June – mid August"), ("The internship runs from June 3 to August 2</span><span>7, 2027.", "Jun 3 – Aug 27"),
+                   ("The internship lasts 12 consecutive weeks and includes two cohorts lasting from dates in May until August and June until September.", "May – August or June – September"),
+                   ("Summer Session 1: Monday, June 7, 2027 - Friday, July 30, 2027. Summer Session 2: Monday, June 21, 2027 - Friday, August 13, 2027.", "Jun 7 – Jul 30 or Jun 21 – Aug 13"),
+                   ("Join us for the summer internship (June - August). Program dates: June 7, 2027 to August 13, 2027.", "Jun 7 – Aug 13"),
+                   ("Our internships run from January to April and from June to August.", None),
                    ("Applications for the internship are accepted from November 13, 2026, through January 1, 2027.", None),
                    ("Interns graduating between December 2027 and June 2028", None), ("Interview period: October 1 to November 15", None))
+
+    def test_starts(self):
+        def first(said, *seasons, seen="2026-10-01", title=""):
+            return details.starts(said, seasons, seen, title)
+        for said, seasons, days in (
+                ("Jun 7 – Aug 13", ["Summer 2027"], ["2027-06-07"]), ("From Jun 7", ["Summer 2027"], ["2027-06-07"]), ("June 7 to August 20, 2027", ["Summer 2027"], ["2027-06-07"]),
+                ("Jun 7 – Jul 30 or Jun 21 – Aug 13", ["Summer 2027"], ["2027-06-07", "2027-06-21"]), ("June 7 to July 30, or June 21 to August 13", ["Summer 2027"], ["2027-06-07", "2027-06-21"]),
+                ("May 17 or 24 – Aug 6", ["Summer 2027"], ["2027-05-17", "2027-05-24"]), ("From May 24 or Jun 14", ["Summer 2027"], ["2027-05-24", "2027-06-14"]),
+                ("Jan 5 – Apr 16 or May 25 – Aug 6", ["Spring 2027", "Summer 2027"], ["2027-01-05", "2027-05-25"]), ("Jan – Apr 2028 or Jun – Aug 2028", ["Spring 2028", "Summer 2028"], ["2028-01-01/2028-01-31", "2028-06-01/2028-06-30"]),
+                ("Early June – mid August", ["Summer 2028"], ["2028-06-01/2028-06-09"]), ("Mid January – mid April", ["Winter 2028"], ["2028-01-10/2028-01-20"]), ("Late May or early June – August", ["Summer 2027"], ["2027-05-21/2027-05-31", "2027-06-01/2027-06-09"]),
+                ("Jul 5 – Dec 17", ["Fall 2027"], ["2027-07-05"]), ("Dec 6 2027 – Mar 3 2028", ["Winter 2028"], ["2027-12-06"]), ("Dec 6 – Mar 3 2028", ["Winter 2028"], ["2027-12-06"]),
+                ("June – August", [], ["2027-06-01/2027-06-30"]), ("From November", [], ["2026-11-01/2026-11-30"]),              # the next one after the day it was up
+                ("", ["Summer 2027"], ["2027-05-01/2027-07-31"]), ("", ["Fall 2027"], ["2027-07-01/2027-10-31"]), ("", ["2028"], ["2028-01-01/2028-12-31"]), ("", [], []), (None, [], [])):
+            self.assertEqual(first(said, *seasons), days, (said, seasons))
+        self.assertEqual(first("", "Summer 2027", title="May 2027 College Leadership Program"), ["2027-05-01/2027-05-31"])
+        self.assertEqual(first("", "Summer 2027", title="Tax Intern (Class of May 2028)"), ["2027-05-01/2027-07-31"])
 
     def test_tools(self):
         self.check("tools", ("Proficiency in Microsoft Office, especially Excel and PowerPoint", ["Excel", "PowerPoint"]), ([under("What we offer", "Training"), "Experience with QuickBooks is a plus."], ["QuickBooks"]), ("Microsoft Office skills", ["Microsoft Office"]),

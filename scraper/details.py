@@ -3,6 +3,7 @@
 details(page) has an entry for each thing the description is clear about, and nothing for the rest: a wrong
 fact is worse than a missing one. Like parse.py, this is all pure functions, tested without a network.
 """
+import calendar
 import html
 import re
 
@@ -399,7 +400,7 @@ def _count(found, year):
 
 def dates(told):
     """"Jun 1 – Aug 7", "Early June – mid August", "From Jun 1": when the program runs, never when to apply."""
-    spans, starts, ends, asked = {}, {}, {}, []
+    spans, begins, starts, ends, asked = {}, {}, {}, {}, []
     either = WHEN + r"(?:\s*(?:/|\bor\b)\s*" + WHEN + ")?"
     for head, said in told:
         said = re.sub(r"\b(1[0-2]|0?[1-9])/([0-3]?\d)/(?:20)?(\d\d)\b", lambda m: "%s %s, 20%s" % (MONTHS[int(m[1]) - 1], m[2], m[3]), said)
@@ -413,22 +414,62 @@ def dates(told):
             year = one[3] or two[3] or one[7] or 2000
             lasts = _count(two, year) - _count(one, year)
             if 20 < (lasts if one[3] and two[3] else lasts % 360) < 370:
-                season = re.findall(r"\b(winter|spring|summer|fall)\b", said[:m.start()], re.I)
-                spans[_day(one) + " – " + _day(two, True)] = season[-1].lower() if season else ""
+                season, span = re.findall(r"\b(winter|spring|summer|fall)\b", said[:m.start()], re.I), _day(one) + " – " + _day(two, True)
+                spans[span], begins[span] = season[-1].lower() if season else "", _count(one, 2000) % 360
         for word, into in ((r"\b(?:start(?:s|ing)?|begin(?:s|ning)?|commenc(?:es?|ing))\b", starts), (r"\b(?:end(?:s|ing)?|conclud(?:es?|ing)|finish(?:es|ing)?)\b", ends)):
             m = re.search(word + r"(?:(?!\b(?:end|conclud|until|through|before|after|by)|[.;]).){0,90}?(?<!\w)" + either, whole, re.I)
             if m:
                 into[_day(m.groups())] = 1
     if len(spans) > 1:                                           # winter's and summer's dates in a posting for one of them
         spans = {span: 1 for span, season in spans.items() if season and asked.count(season) > max([asked.count(a) for a in asked if a != season] or [0])} or spans
+    for span in list(spans):                                     # "June – August" and "Jun 7 – Aug 13" are the same summer
+        if len(spans) > 1 and not re.search(r"\d", span) and any(re.search(r"\d", x) and begins[x] // 30 == begins[span] // 30 for x in spans):
+            spans.pop(span)
     for days in starts, ends:                                    # "June" and "June 7" are the same start
         for day in list(days):
             if len(days) > 1 and not re.search(r"\d", day) and any(re.search(r"\d", d) and re.search(r"\b" + d[:3], day) for d in days):
                 days.pop(day)
-    found = list(spans)[0] if len(spans) == 1 else ""
+    found, both = list(spans)[0] if len(spans) == 1 else "", sorted(spans, key=begins.get)
+    if len(both) == 2 and begins[both[1]] - begins[both[0]] < 50:        # two groups: "from dates in May until August and June until September"
+        found = " or ".join(both)
     if not found and len(starts) == 1:
         found = "%s – %s" % (list(starts)[0], list(ends)[0]) if len(ends) == 1 and not spans else "From " + list(starts)[0]
     return found[:1].upper() + found[1:]
+
+
+# The months in which a season's jobs start, with the co-ops from July to December in the fall.
+SEASON = {"winter": (1, 3), "spring": (1, 4), "summer": (5, 7), "fall": (7, 10), "": (1, 12)}
+SAID = re.compile(r"(?:\b(early|mid|late)[ -])?\b(%s)(?: (\d{1,2})(?!\d))?(?:,? (20\d\d))?|(?<=\bor )(\d{1,2})(?!\d)|(–|\bto\b)" % MONTH, re.I)
+
+
+def starts(said, seasons, seen, title=""):
+    """When it can start, by its dates ("Jun 7 – Jul 30 or Jun 21 – Aug 13"), its title ("May 2027 Leadership Program") or its seasons: ["2027-06-07", "2027-06-21"].
+    What it leaves open is the first and the last day that it can be: "early June" is "2027-06-01/2027-06-09", and "Summer 2027" without
+    any dates "2027-05-01/2027-07-31". seen is a day when the posting was up, for one that names no year."""
+    out, parts, named = [], [[]], [(m[1] or "").lower() and (m[1].lower(), int(m[2])) or ("", int(m[2])) for m in (re.fullmatch(r"(?:([A-Z][a-z]+) )?(20\d\d)", s) for s in seasons) if m]
+    said = said or "".join(m[0] for m in re.finditer(r"\b%s 20\d\d\b" % MONTH, title)) * (not re.search(r"\bgrad|\bappl|\bdeadline|\bclass of", title, re.I))
+    for part, month, day, year, other, to in SAID.findall(said):
+        if to:
+            parts.append([])
+        elif other:                                              # "May 17 or 24"
+            parts[-1] += [("", parts[-1][-1][1], int(other), parts[-1][-1][3])] if parts[-1] else []
+        else:
+            parts[-1].append((part.lower(), [m[:3].lower() for m in MONTHS].index(month[:3].lower()) + 1, int(day or 0), int(year or 0)))
+    for n, group in enumerate(parts):
+        after = parts[n + 1][0] if n + 1 < len(parts) and parts[n + 1] else None
+        for part, month, day, year in group if n == 0 else group[1:] if after else []:      # between two dashes the first one ends what came before
+            if not year and after and after[3]:
+                year = after[3] - (after[1] < month)
+            if not year:
+                year = next((y for s, y in named if SEASON.get(s, (1, 12))[0] <= month <= SEASON.get(s, (1, 12))[1] + 1), named[0][1] if named else 0)
+            if not year:
+                year = int(seen[:4]) + ("%02d" % month < seen[5:7])
+            last = calendar.monthrange(year, month)[1]
+            first, last = (day, day) if 0 < day <= last else {"early": (1, 9), "mid": (10, 20), "late": (21, last)}.get(part, (1, last))
+            out.append("%d-%02d-%02d" % (year, month, first) + ("/%d-%02d-%02d" % (year, month, last) if last > first else ""))
+    if not out:
+        out = ["%d-%02d-01/%d-%02d-%02d" % (y, a, y, b, calendar.monthrange(y, b)[1]) for (a, b), y in ((SEASON[s], y) for s, y in named if s in SEASON)]
+    return sorted(set(out))
 
 
 # Programs, each with how it is written; "excel", "word", "access" and "outlook" are also plain words.
