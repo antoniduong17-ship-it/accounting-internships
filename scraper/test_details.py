@@ -115,6 +115,7 @@ class Facts(unittest.TestCase):
                    ("Summer Session 1: Monday, June 7, 2027 - Friday, July 30, 2027. Summer Session 2: Monday, June 21, 2027 - Friday, August 13, 2027.", "Jun 7 – Jul 30 or Jun 21 – Aug 13"),
                    ("Join us for the summer internship (June - August). Program dates: June 7, 2027 to August 13, 2027.", "Jun 7 – Aug 13"),
                    ("Our internships run from January to April and from June to August.", None),
+                   ("This application is for a full-time (40 hours/week) 14-week internship role from mid-May - August 2027*.", "Mid May – August"),
                    ("Applications for the internship are accepted from November 13, 2026, through January 1, 2027.", None),
                    ("This role is for an immediate start.", "Right away"), ("Paid internship, starting immediately.", "Right away"), ([under("Start date", "ASAP")], "Right away"), ("Our tax interns start as soon as possible.", "Right away"),
                    ("The internship starts June 7, 2027, or immediately for students who are free.", "From Jun 7"), ("Send your resume as soon as possible.", None), ("A great place to start. Immediate feedback on your work.", None), ("Interns make an immediate impact.", None),
@@ -216,7 +217,9 @@ class Reading(unittest.TestCase):
     def test_graduation_at_the_earliest(self):
         for text, want, dates in (("Expected graduation of May 2028, at the earliest", "May 2028 or later", ["2028-05", ""]), ("Graduating in June 2029 at the latest", "Jun 2029 or earlier", ["", "2029-06"]),
                                   ("with a graduation date of Winter 2027 or Spring 2028", "Winter 2027 or Spring 2028", ["2027-12", "2028-06"]),
-                                  ("with an expected graduation date in Winter 2027 or Summer 2028", "Winter 2027 or Summer 2028", ["2027-12", "2028-09"])):
+                                  ("with an expected graduation date in Winter 2027 or Summer 2028", "Winter 2027 or Summer 2028", ["2027-12", "2028-09"]),
+                                  ("Preferred graduation between December 2027 – June 2028 and December 2028 – June 2029", "Dec 2027 – Jun 2029", ["2027-12", "2029-06"]),
+                                  ("Graduating from May 2028 to August 2028, or May 2029 to August 2029", "May 2028 – Aug 2029", ["2028-05", "2029-08"])):
             self.assertEqual((parse.graduation(text), parse.graduation_range(want)), (want, dates), text)
         self.assertEqual(parse.seasons("Financial Analyst Intern", "Currently enrolled with a graduation date of Winter 2027 or Spring 2028"), [])
 

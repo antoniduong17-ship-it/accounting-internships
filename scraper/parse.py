@@ -9,7 +9,7 @@ from datetime import date, timedelta
 # ---------- is this an accounting internship? ----------
 
 INTERN = re.compile(
-    r"\b(interns?|internships?|co-?ops?|externs?|externships?|summer (?:[\w&]+ ){0,2}analysts?"
+    r"\b(interns?|internships?|co[- ]?ops?|externs?|externships?|summer (?:[\w&]+ ){0,2}analysts?"
     r"|summer leadership|leadership (?:program|academy)|college aides?|student (?:trainee|cooperative)s?)\b", re.I)      # the last three are New York City's and federal
 ACCOUNTING = re.compile(
     r"\b(accounting|accountants?|tax|taxation|audit(?:s|ing|or|ors)?|assurance|bookkeep\w*|controllers?(?:hip)?"
@@ -29,7 +29,7 @@ NOT_INTERN = re.compile(
     r"\b(senior|sr\.?|manager|director|supervisor|partner|principal|lead|experienced|vice president|vp|recruiter"
     r"|coordinator|internal audit (?:associate|analyst)|new grad(?:uate)?|full[- ]time (?:associate|analyst|staff)|associate)\b", re.I)
 LAW_STUDENT = re.compile(r"\b(?:JD|J\.D\.?|LLM|LL\.M\.?|law)(?!\w)", re.I)      # "Boston - Tax JD - Intern"
-REALLY_INTERN = re.compile(r"\b(interns?|internships?|co-?ops?|externs?|externships?|summer leadership|summer (?:[\w&]+ ){0,2}analysts?|college aides?|student (?:trainee|cooperative)s?)\b", re.I)
+REALLY_INTERN = re.compile(r"\b(interns?|internships?|co[- ]?ops?|externs?|externships?|summer leadership|summer (?:[\w&]+ ){0,2}analysts?|college aides?|student (?:trainee|cooperative)s?)\b", re.I)
 
 
 FINANCE = re.compile(
@@ -57,7 +57,7 @@ def is_internship(title):
 
 def is_short(title):
     """True for an accounting firm's leadership program, which lasts a few days and isn't an internship."""
-    return is_internship(title) and not re.search(r"\b(?:interns?|internships?|co-?ops?|externs?|externships?|analyst|college aides?|student (?:trainee|cooperative)s?)\b", title, re.I)
+    return is_internship(title) and not re.search(r"\b(?:interns?|internships?|co[- ]?ops?|externs?|externships?|analyst|college aides?|student (?:trainee|cooperative)s?)\b", title, re.I)
 
 
 def is_match(title, kind):
@@ -378,7 +378,7 @@ CITIES = {
     "bethesda": "MD",
 }
 # What can be in a title that says nothing about the work: "Summer 2028 Internship - Boston, MA".
-PLAIN = re.compile(r"\b(?:intern\w*|co-?ops?|winter|spring|summer|fall|autumn|busy season|programs?|positions?|opportunit\w+|openings?|students?"
+PLAIN = re.compile(r"\b(?:intern\w*|co[- ]?ops?|winter|spring|summer|fall|autumn|busy season|programs?|positions?|opportunit\w+|openings?|students?"
                    r"|college|campus|paid|part[- ]time|full[- ]time|hybrid|on-?site|in[- ]person|semester|term|session|and|or|for|the|our|in|%s)\b|,\s*[A-Z]{2}\b|[^a-z]+" % "|".join(re.escape(c) for c in sorted(CITIES, key=len, reverse=True)), re.I)
 # And what a company may call an internship that can be in any department.
 GENERAL = re.compile(r"\b(?:business|corporate|functions?|general|graduate|headquarters|hq|nyc|operations|summer analyst|undergraduate|us)\b", re.I)
@@ -661,7 +661,8 @@ def graduation(text):
         chunk, before = re.split(r"(?<=[a-z)])[.;!?]\s", text[m.start():m.start() + 170])[0], text[max(0, m.start() - 30):m.start()]
         w = re.search(WHEN + r"\s*(-|–|—|/|to|and|through|thru|or)\s*" + WHEN, chunk, re.I)
         if w:
-            return "%s %s %s" % (_when(w[1]), "or" if w[2].lower() in ("or", "/") else "–", _when(w[3]))
+            more = re.match(r"(?:\s*(?:,|&|\band\b|\bor\b))+\s*(?:between |from )?" + WHEN + r"\s*(?:-|–|—|to|and|through|thru)\s*" + WHEN, chunk[w.end():], re.I)      # "December 2027 – June 2028 and December 2028 – June 2029"
+            return "%s %s %s" % (_when(w[1]), "or" if w[2].lower() in ("or", "/") and not more else "–", _when(more[2] if more else w[3]))
         w = re.search(r"(?:" + WHEN + r"|\b(20[23]\d))(?:\s*(?:or|and)\s*(?:later|after|beyond)|,? at the earliest)\b", chunk, re.I) or \
             re.search(r"(?:after|no earlier than|on or after)\s*(?:" + WHEN + r"|(20[23]\d)\b)", chunk, re.I)
         if w:

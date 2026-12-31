@@ -316,7 +316,7 @@ def data_center(address):
 
 RULES_AGAIN = 30            # days before reading an employer's robots.txt again
 SITEMAP_FULL = 100          # a sitemap this long has probably been cut off
-STUDENT = re.compile(r"\bintern(?:s|ships?)?\b|\bco-?op\b|\bstudent|\bcampus|\bearly (?:career|talent)", re.I)
+STUDENT = re.compile(r"\bintern(?:s|ships?)?\b|\bco[- ]?ops?\b|\bstudent|\bcampus|\bearly (?:career|talent)", re.I)
 SEASONAL = re.compile(r"\bseasonal|\btemporary", re.I)
 
 
@@ -783,18 +783,19 @@ def smartrecruiters(board):
             if page.count('class="opening-job') < 24:
                 break
 
-    page = fetch("%s/%s?search=intern" % (root, board["board"]), raw=True)
-    groups = page.split("<section data-qty=")[1:]
-    for group in groups:
-        town = squash(re.search(r"<h3[^>]*>(.*?)</h3>", group, re.S)[1])
-        yield from rows(group, town)
-        more = re.search(r'data-more="([^"]+)" href="\?search=intern&amp;page=0&amp;(location=[^"]+)"', group)
-        if more and near.area(near.settle(parse.place(town)[0])):
-            yield from pages(0, "%s?search=intern&page=%%d&%s" % (more[1], more[2].replace("%", "%%")), town)
-    if not groups:
-        first = list(rows(page))              # none when the employer designed its own page
-        yield from first
-        yield from pages(1 if first else 0, "/%s/api/more?search=intern&page=%%d" % board["board"])
+    for words in ("intern", "co-op"):
+        page = fetch("%s/%s?search=%s" % (root, board["board"], words), raw=True)
+        groups = page.split("<section data-qty=")[1:]
+        for group in groups:
+            town = squash(re.search(r"<h3[^>]*>(.*?)</h3>", group, re.S)[1])
+            yield from rows(group, town)
+            more = re.search(r'data-more="([^"]+)" href="\?search=%s&amp;page=0&amp;(location=[^"]+)"' % words, group)
+            if more and near.area(near.settle(parse.place(town)[0])):
+                yield from pages(0, "%s?search=%s&page=%%d&%s" % (more[1], words, more[2].replace("%", "%%")), town)
+        if not groups:
+            yield from rows(page)
+            begun = 'class="opening-job' in page  # not when the employer designed its own page
+            yield from pages(1 if begun else 0, "/%s/api/more?search=%s&page=%%d" % (board["board"], words))
 
 
 def facts_detail(board, url):
@@ -846,16 +847,17 @@ def jazzhr_detail(board, url):
 
 def jobvite(board):
     seen = set()
-    for number in range(8):
-        page = fetch("https://jobs.jobvite.com/%s/search?q=intern&p=%d" % (board["board"], number), raw=True)
-        rows = re.findall(r'jv-job-list-name">\s*<a href="([^"]+)">(.*?)</a>.*?jv-job-list-location">(.*?)</td>', page, re.S)
-        fresh = [r for r in rows if r[0] not in seen]
-        for path, title, spot in fresh:
-            seen.add(path)
-            yield {"id": path.rsplit("/", 1)[-1], "title": squash(title), "url": "https://jobs.jobvite.com" + path,
-                   "more": "https://jobs.jobvite.com" + path, "places": re.split(r"\s*;\s*", squash(spot))}
-        if not fresh:
-            break
+    for words in ("intern", "co-op"):
+        for number in range(8):
+            page = fetch("https://jobs.jobvite.com/%s/search?q=%s&p=%d" % (board["board"], words, number), raw=True)
+            rows = re.findall(r'jv-job-list-name">\s*<a href="([^"]+)">(.*?)</a>.*?jv-job-list-location">(.*?)</td>', page, re.S)
+            fresh = [r for r in rows if r[0] not in seen]
+            for path, title, spot in fresh:
+                seen.add(path)
+                yield {"id": path.rsplit("/", 1)[-1], "title": squash(title), "url": "https://jobs.jobvite.com" + path,
+                       "more": "https://jobs.jobvite.com" + path, "places": re.split(r"\s*;\s*", squash(spot))}
+            if not fresh:
+                break
 
 
 def jobvite_detail(board, url):
@@ -893,19 +895,20 @@ def zoho(board):
 def eightfold(board):
     """board: HOST/DOMAIN/KIND. A site has one of two kinds of search, "apply" or "pcsx"; the other answers 403."""
     host, domain, kind = board["board"].split("/")
-    path = {"apply": "apply/v2/jobs?domain=%s&num=10&query=intern&start=%d", "pcsx": "pcsx/search?domain=%s&location=&query=intern&start=%d"}[kind]
+    path = {"apply": "apply/v2/jobs?domain=%s&num=10&query=%s&start=%d", "pcsx": "pcsx/search?domain=%s&location=&query=%s&start=%d"}[kind]
     seen = set()
-    for start in range(0, 150, 10):
-        found = fetch("https://%s/api/%s" % (host, path % (domain, start)))
-        found = found.get("data") or found
-        fresh = [job for job in found.get("positions") or [] if job["id"] not in seen]
-        for job in fresh:
-            seen.add(job["id"])
-            url = "https://%s/careers/job/%s" % (host, job["id"])
-            yield {"id": str(job["id"]), "title": job["name"], "url": url, "more": url, "posted": day(job.get("postedTs") or job.get("t_create") or ""),
-                   "places": job.get("locations") or [job.get("location") or ""]}
-        if not fresh or len(seen) >= (found.get("count") or 0):
-            break
+    for words in ("intern", "co-op"):
+        for start in range(0, 150, 10):
+            found = fetch("https://%s/api/%s" % (host, path % (domain, words, start)))
+            found = found.get("data") or found
+            fresh = [job for job in found.get("positions") or [] if job["id"] not in seen]
+            for job in fresh:
+                seen.add(job["id"])
+                url = "https://%s/careers/job/%s" % (host, job["id"])
+                yield {"id": str(job["id"]), "title": job["name"], "url": url, "more": url, "posted": day(job.get("postedTs") or job.get("t_create") or ""),
+                       "places": job.get("locations") or [job.get("location") or ""]}
+            if not fresh or start + 10 >= (found.get("count") or 0):
+                break
 
 
 def eightfold_detail(board, url):
@@ -916,16 +919,19 @@ def eightfold_detail(board, url):
 def neogov(board):
     """governmentjobs.com, where many public agencies post. board: the agency's name in the
     address. The list gives street and town only, so the board says which state it is in."""
-    page = fetch("https://www.governmentjobs.com/careers/home/index?agency=%s&sort=PositionTitle&isDescendingSort=false&keyword=intern" % board["board"],
-                 raw=True, headers={"X-Requested-With": "XMLHttpRequest"})
-    if "listing-title" not in page:           # it says "No jobs found" when there are none
-        raise RuntimeError("The site's list couldn't be read")
-    for row in page.split('<li class="list-item"')[1:]:
-        link = re.search(r'<a[^>]*href="(/careers/[^"]+/jobs/(\d+)/[^"]*)"[^>]*>(.*?)</a>', row, re.S)
-        spot = re.search(r'class="list-meta">\s*<li>(.*?)</li>', row, re.S)
-        if link:
-            url = "https://www.governmentjobs.com" + link[1]
-            yield {"id": link[2], "title": squash(link[3]), "url": url, "more": url, "places": ["%s, %s" % (squash(spot[1]), board["state"])] if spot else []}
+    seen = set()
+    for words in ("intern", "co-op"):
+        page = fetch("https://www.governmentjobs.com/careers/home/index?agency=%s&sort=PositionTitle&isDescendingSort=false&keyword=%s" % (board["board"], words),
+                     raw=True, headers={"X-Requested-With": "XMLHttpRequest"})
+        if "listing-title" not in page:           # it says "No jobs found" when there are none
+            raise RuntimeError("The site's list couldn't be read")
+        for row in page.split('<li class="list-item"')[1:]:
+            link = re.search(r'<a[^>]*href="(/careers/[^"]+/jobs/(\d+)/[^"]*)"[^>]*>(.*?)</a>', row, re.S)
+            spot = re.search(r'class="list-meta">\s*<li>(.*?)</li>', row, re.S)
+            if link and link[2] not in seen:
+                seen.add(link[2])
+                url = "https://www.governmentjobs.com" + link[1]
+                yield {"id": link[2], "title": squash(link[3]), "url": url, "more": url, "places": ["%s, %s" % (squash(spot[1]), board["state"])] if spot else []}
 
 
 def neogov_detail(board, url):

@@ -385,7 +385,7 @@ WHEN = (r"(?:(early|mid(?:dle)?|late|(?:the )?(?:end|beginning|start|middle) of)
 TO = r"\s*(?:-|–|—|\bto\b|\bthrough\b|\bthru\b|\buntil\b|\btill\b|(?:\band |, )(?:will )?(?:ends?|ending|concludes?|concluding|finish(?:es)?|runs? (?:through|until))(?: on| in)?)\s*"
 RUNS = re.compile(r"\b(?:intern\w*|programs?|co-?ops?|dates?|duration|term|period|availab\w+|assignment|semester|season|summer|winter|spring|fall|runs?|length|commit\w*|full[- ]time|start\w*|begin\w*|hours|weeks?)\b", re.I)
 NOT_RUNS = re.compile(
-    r"\bappl(?:y|ied|ying|ications?)\b|\bdeadline|\breview|\binterview|\boffers?\b|\bgraduat|\bdegrees?\b|\bposted\b|\bpublish|\baccept|\brecruit|\bselection\b|\btimeline\b|\bfiscal\b|\bholiday|\benrol|\bmatriculat|\bdue\b|\bas of\b", re.I)
+    r"\bappl(?:y|ied|ying|ications?)\b(?! is for an? )|\bdeadline|\breview|\binterview|\boffers?\b|\bgraduat|\bdegrees?\b|\bposted\b|\bpublish|\baccept|\brecruit|\bselection\b|\btimeline\b|\bfiscal\b|\bholiday|\benrol|\bmatriculat|\bdue\b|\bas of\b", re.I)
 
 
 NOW = "Right away"

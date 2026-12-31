@@ -53,6 +53,13 @@ class Matching(unittest.TestCase):
         self.assertFalse(parse.is_match("Resource Management Intern", "firm"))
         self.assertFalse(parse.is_match("2027 Business Technology Advisory Consulting Intern", "firm"))
 
+    def test_a_co_op_without_its_hyphen(self):
+        for title in ("Accounting Co op", "Co op, IT SOX and Audit", "Tax Co Op Fall 2099", boards.title_from_path("/job/Quincy-MA/Co-op--Internal-Audit_R1"), boards.words_of("fall-2099-accounting-co-op")):
+            self.assertTrue(parse.is_match(title, "company"), title)
+        for title in ("Audit Co-operative Banks", "Tax Co Op Manager", "Accounting Co Operations Lead"):
+            self.assertFalse(parse.is_match(title, "company"), title)
+        self.assertTrue(boards.STUDENT.search("Co Op (Fixed Term)") and boards.STUDENT.search("Co-ops"))
+
     def test_law_student_roles_are_not_accounting(self):
         for title in ("Boston - Tax JD - Intern - Summer 2027", "Tax LLM Intern", "Tax Law Internship"):
             self.assertFalse(parse.is_match(title, "firm"), title)
@@ -611,18 +618,20 @@ class Readers(unittest.TestCase):
     def test_smartrecruiters_reads_a_long_list_page_by_page(self):
         spot = '<ul><li class="job-desc">Boston, MA</li><li class="job-desc">Intern</li></ul>'
         found = self.read("smartrecruiters", {
-            "/co?search": "".join(self.ROW % (n, n, spot) for n in range(49)),
-            "page=1": "".join(self.ROW % (n, n, spot) for n in range(48, 72)), "page=2": self.ROW % (90, 90, spot)})
-        self.assertEqual((len(found), len(self.asked)), (73, 3))
+            "/co?search=intern": "".join(self.ROW % (n, n, spot) for n in range(49)),
+            "search=intern&page=1": "".join(self.ROW % (n, n, spot) for n in range(48, 72)), "search=intern&page=2": self.ROW % (90, 90, spot),
+            "/co?search=co-op": self.ROW % (90, 90, spot), "search=co-op&page=1": self.ROW % (91, 91, spot)})
+        self.assertEqual((len(found), len(self.asked)), (74, 5))
         self.assertEqual((found[0]["id"], found[0]["title"], found[0]["places"]), ("0", "Tax Intern 0", ["Boston, MA"]))
 
     def test_smartrecruiters_opens_only_the_towns_the_site_covers(self):
-        more = '<a data-more="/co/api/more" href="?search=intern&amp;page=0&amp;location=%s" class="more">More</a>'
-        page = "".join('<section data-qty="9"><h3 class="opening-title">%s</h3>%s%s</section>' % (town, self.ROW % (n, n, ""), more % code)
-                       for n, (town, code) in enumerate((("Chicago, IL", "Chicago%2C%20IL"), ("Peoria, IL", "Peoria%2C%20IL"))))
-        found = self.read("smartrecruiters", {"/co?search": page, "location=Chicago%2C%20IL": self.ROW % (0, 0, "") + self.ROW % (7, 7, "")})
-        self.assertEqual([(r["id"], r["places"]) for r in found], [("0", ["Chicago, IL"]), ("7", ["Chicago, IL"]), ("1", ["Peoria, IL"])])
-        self.assertEqual(len(self.asked), 2)
+        more = '<a data-more="/co/api/more" href="?search=%s&amp;page=0&amp;location=%s" class="more">More</a>'
+        page = lambda words, *towns: "".join('<section data-qty="9"><h3 class="opening-title">%s</h3>%s%s</section>' % (town, self.ROW % (n, n, ""), more % (words, town.replace(", ", "%2C%20")))
+                                             for n, town in towns)
+        found = self.read("smartrecruiters", {"/co?search=intern": page("intern", (0, "Chicago, IL"), (1, "Peoria, IL")), "search=intern&page=0&location=Chicago%2C%20IL": self.ROW % (0, 0, "") + self.ROW % (7, 7, ""),
+                                              "/co?search=co-op": page("co-op", (0, "Chicago, IL"), (8, "Boston, MA")), "search=co-op&page=0&location=": self.ROW % (9, 9, "")})
+        self.assertEqual([(r["id"], r["places"]) for r in found], [("0", ["Chicago, IL"]), ("7", ["Chicago, IL"]), ("1", ["Peoria, IL"]), ("9", ["Chicago, IL"]), ("8", ["Boston, MA"])])
+        self.assertEqual(len(self.asked), 5)
 
     def test_smartrecruiters_page_of_the_employers_own_design(self):
         found = self.read("smartrecruiters", {"/co?search": "<h1>Work for the city</h1>", "page=0": self.ROW % (5, 5, "")})
@@ -644,6 +653,14 @@ class Readers(unittest.TestCase):
                            ({"PrimaryLocation": "United Arab Emirates", "workLocation": [dict(office, Country="AE")]}, [])):
             with self.subTest(item), mock.patch.object(boards, "fetch", lambda *_: {"items": [dict({"workLocation": [office, {}]}, **item)]}):
                 self.assertEqual(boards.oracle_detail({"board": "host.test/CX"}, "7")["places"], want)
+
+    def test_a_search_for_interns_leaves_out_co_ops(self):
+        row = '<td class="jv-job-list-name"> <a href="/co/job/%s">%s</a></td><td class="jv-job-list-location">Quincy, MA</td>'
+        found = self.read("jobvite", {"q=intern&p=0": row % ("a", "Tax Intern"), "q=co-op&p=0": row % ("a", "Tax Intern") + row % ("b", "Tax Co-op"), "&p=1": ""})
+        self.assertEqual([(r["id"], r["title"]) for r in found], [("a", "Tax Intern"), ("b", "Tax Co-op")])
+        item = '<h2 class="listing-title"></h2><li class="list-item"><a href="/careers/co/jobs/%d/x">%s</a><ul class="list-meta"> <li>Quincy</li></ul>'
+        found = self.read("neogov", {"keyword=intern": item % (5, "Tax Intern"), "keyword=co-op": item % (6, "Tax Co-op")}, state="MA")
+        self.assertEqual([(r["id"], r["places"]) for r in found], [("5", ["Quincy, MA"]), ("6", ["Quincy, MA"])])
 
     def test_neogov(self):
         self.assertEqual(self.read("neogov", {"agency=co": '<h2 class="listing-title"></h2>No jobs found.'}, state="MA"), [])
@@ -833,10 +850,10 @@ class Readers(unittest.TestCase):
         self.assertRaises(RuntimeError, self.read, "zoho", {"": "<h1>We'll be right back</h1>"})
 
     def test_eightfold_goes_page_by_page(self):
-        def rows(ids):
-            return {"positions": [{"id": n, "name": "Tax Intern", "locations": ["Boston, MA, United States", "New York, NY"], "t_create": 1767052800} for n in ids], "count": 12}
-        found = self.read("eightfold", {"start=0": rows(range(10)), "start=10": rows([10, 11])}, board="co.eightfold.ai/co.com/apply")
-        self.assertEqual((len(found), len(self.asked), found[0]["posted"], found[0]["places"]), (12, 2, "2025-12-30", ["Boston, MA, United States", "New York, NY"]))
+        def rows(ids, count=12):
+            return {"positions": [{"id": n, "name": "Tax Intern", "locations": ["Boston, MA, United States", "New York, NY"], "t_create": 1767052800} for n in ids], "count": count}
+        found = self.read("eightfold", {"query=intern&start=0": rows(range(10)), "query=intern&start=10": rows([10, 11]), "query=co-op&start=0": rows([3, 12], 2)}, board="co.eightfold.ai/co.com/apply")
+        self.assertEqual((len(found), len(self.asked), found[0]["posted"], found[0]["places"]), (13, 3, "2025-12-30", ["Boston, MA, United States", "New York, NY"]))
         self.assertEqual(found[0]["url"], "https://co.eightfold.ai/careers/job/0")
         found = self.read("eightfold", {"pcsx/search": {"data": rows([1])}}, board="jobs.co.test/co.com/pcsx")
         self.assertEqual([r["id"] for r in found], ["1"])
