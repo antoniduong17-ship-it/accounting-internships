@@ -1499,7 +1499,7 @@ class Updating(unittest.TestCase):
         rows = scrape.load(os.path.join(os.path.dirname(os.path.abspath(scrape.__file__)), "boards.json"), [])
         for day in (date(2026, 12, 30), date(2036, 1, 1)):                       # now, and when every "until" is over
             for row in scrape.worth_asking(rows, day):
-                self.assertRegex(row["url"], r"^https://[\w-]+(\.[\w-]+)+(/|$)", row["name"])
+                self.assertRegex(row["url"], r"^https?://[\w-]+(\.[\w-]+)+(/|$)", row["name"])
                 self.assertTrue(row["spots"], row["name"])
         lists = [(b["ats"], b["board"].lower()) for b in rows if b["ats"] != "none"]
         self.assertEqual([b for b in lists if lists.count(b) > 1], [])

@@ -32,6 +32,7 @@ export function placesText(job, first) {
   const areas = Object.keys(job.near).sort((a, b) => (b === first) - (a === first)), out = [];
   if (!areas.length) return job.where ? [el("span", { class: "place" }, job.where)] : [];
   if (isRemote(job)) return [el("span", { class: "place" }, "Remote"), el("span", null, `office in ${placeName(job.near[areas[0]][0])}`)];
+  if (job.noOffice) return [el("span", { class: "place" }, "Office not named"), el("span", null, `maybe ${placeName(job.near[areas[0]][0])}`)];
   const ma = [...(job.near[areas[0]] || [])].sort(byMiles), far = farText(ma[0]);
   out.push(el("span", { class: "place" }, placeName(ma[0]), far && el("span", { class: "far" }, " " + far)));
   if (ma.length > 1) out.push(el("span", { title: ma.slice(1).map(cityOf).join(", ") }, areas[0] === "ma" ? [`${ma.length - 1} more `, el("span", { class: "wide" }, ma.length > 2 ? "offices " : "office "), "nearby"] : ma.slice(1).map(cityOf).join(", ")));

@@ -128,6 +128,7 @@ class Told(unittest.TestCase):
         self.assertEqual(self.go([job(1)], after, employers=firms, now=new_year + timedelta(days=1))[0], None)
         message, after, found = self.go([job(1)], after, employers=firms, now=datetime(2027, 1, 10, 22, 5, tzinfo=timezone.utc))
         self.assertIn("**[Exact](https://firm.example.com/)** opens tomorrow", text_of(message))
+        self.assertIn("**[Exact](https://firm.example.com/)** opens tomorrow", text_of(self.go([job(1, company="Exact")], state, employers=firms, now=datetime(2027, 1, 10, 22, 5, tzinfo=timezone.utc))[0]))      # also when it has something on the list
         for day in (11, 12, 25):                              # and nothing vaguer afterwards
             self.assertEqual(self.go([job(1)], after, employers=firms, now=datetime(2027, 1, day, 22, 5, tzinfo=timezone.utc))[0], None)
         self.assertEqual(self.go([], state, "area=chicago", firms, new_year)[0], None)

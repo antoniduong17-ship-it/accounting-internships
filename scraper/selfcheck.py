@@ -108,7 +108,8 @@ def verdict(url, status, final, text, posting=False):
     deep, landed = urlsplit(url).path.strip("/"), urlsplit(final)
     if deep and not landed.path.strip("/") and not landed.fragment and not landed.query and not urlsplit(url).query:
         return "gone", "leads to the front page"
-    if posting and text and CLOSED.search(boards.squash(boards.page_text(text))[:20000]):       # without the texts that a script keeps ready
+    shown = re.split(r"<script\b", boards.page_text(text), flags=re.I)[0] if posting and text else ""       # without the texts that a script keeps ready, also when a long page was cut off inside one
+    if CLOSED.search(boards.squash(shown)[:20000]):
         return "closed", "seems to say that it has closed"
     return "ok", ""
 
@@ -120,8 +121,8 @@ def look(url, posting=False):
         if not boards.allowed(url):
             return "skipped", ""
         return verdict(url, *visit(url), posting=posting)
-    except boards.RateLimited:
-        return "unclear", "asked us to slow down"
+    except boards.RateLimited as e:
+        return "unclear", "no time left for it" if "time" in str(e) else "asked us to slow down"
     except (OSError, http.client.HTTPException, RuntimeError, ValueError) as e:
         reason = getattr(e, "reason", e)
         return "unclear", re.sub(r"\s+", " ", str(reason) or type(reason).__name__)[:80]
@@ -135,6 +136,7 @@ def check_links(found, again=20):
         sites, end = defaultdict(list), time.monotonic() + minutes * 60
         for url in urls:
             sites[urlsplit(url).netloc].append(url)
+        boards.until = end                       # a few sites want ten minutes between two pages: a wait that can't end in time doesn't start
 
         def one_site(urls):
             misses = 0
@@ -154,6 +156,7 @@ def check_links(found, again=20):
     if doubtful:
         time.sleep(again)
         look_at(doubtful, MINUTES / 4)
+    boards.until = float("inf")
     return out
 
 

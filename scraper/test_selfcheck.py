@@ -44,6 +44,7 @@ class Links(unittest.TestCase):
         self.assertEqual(says(page, text="<title>Interns</title><p>This position has been filled.</p>"), "ok")
         self.assertEqual(says(page, text="<title>Interns</title><p>Apply by June 1.</p>", posting=True), "ok")
         self.assertEqual(says(page, text='<title>Interns</title><p>Apply.</p><script type="application/json">{"gone": "This job is no longer available."}</script>', posting=True), "ok")
+        self.assertEqual(says(page, text='<title>Interns</title><p>Apply.</p><script type="application/json">{"gone": "This job is no longer available.", "and": "so on', posting=True), "ok")
 
     def test_what_keeps_a_link_from_being_opened(self):
         with mock.patch.object(selfcheck.boards, "allowed", return_value=False):
@@ -70,6 +71,17 @@ class Links(unittest.TestCase):
         with mock.patch.object(selfcheck, "look", side_effect=look), mock.patch.object(selfcheck.time, "sleep"):
             out = selfcheck.check_links({"https://slow.test/%d" % i: ["events.json: x"] for i in range(9)})
         self.assertEqual((len(asked), len(out)), (selfcheck.GIVE_UP, 9))
+
+    def test_a_site_that_wants_long_rests_gets_them_and_holds_nobody_up(self):
+        answer, rests = mock.MagicMock(status=200), []
+        answer.__enter__.return_value = answer
+        answer.headers.get.return_value, answer.read.return_value, answer.geturl.return_value = "text/html", b"<title>Interns</title>", "https://rest.test/x"
+        with mock.patch.object(selfcheck.boards, "allowed", return_value=True), mock.patch.dict(selfcheck.boards.PACE, {"rest.test": 600}), mock.patch.dict(selfcheck.boards.free_at, clear=True), \
+                mock.patch.object(selfcheck.urllib.request, "urlopen", return_value=answer), mock.patch.object(selfcheck.time, "sleep", side_effect=rests.append):
+            out = selfcheck.check_links({"https://rest.test/%d" % i: ["events.json: x"] for i in range(4)})
+        self.assertEqual([out["https://rest.test/%d" % i] for i in range(4)], [("ok", ""), ("ok", ""), ("unclear", "no time left for it"), ("unclear", "no time left for it")])
+        self.assertTrue(590 < max(rests) <= 600)
+        self.assertEqual(selfcheck.boards.until, float("inf"))
 
 
 class Dates(unittest.TestCase):

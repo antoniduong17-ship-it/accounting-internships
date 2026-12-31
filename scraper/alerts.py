@@ -193,10 +193,10 @@ def opening(employers, today):
     return out
 
 
-def firm_fits(name, employers, pick, listed):
-    """A firm that has something on the list needs no word, and about the rest of the filter nobody knows yet."""
+def firm_fits(name, employers, pick):
+    """Whether a firm that opens is in the filter. What it will ask for, and for which season, nobody knows yet."""
     here = set(pick["area"]) | {area_of(s) for s in pick["stop"]} or set(AREAS)
-    return (name not in listed and not pick["q"] and not pick["season"] and (not pick["kind"] or "firm" in pick["kind"])
+    return (not pick["q"] and not pick["season"] and (not pick["kind"] or "firm" in pick["kind"])
             and bool(here & {area_of(p) for p in employers[name].get("offices", [])}))
 
 
@@ -254,7 +254,7 @@ def some(names, most, others):
 def headline(new, ending, starting, pick):
     """The line that a phone shows."""
     if not new and not ending:
-        return plain("Opening now: " + some([name for name, _, _ in starting], 3, "other"))[:300]
+        return plain("Applications opening: " + some([name for name, _, _ in starting], 3, "other"))[:300]
     who, order = OrderedDict(), list(AREAS) + ["remote"]
     for j in sorted(new or ending, key=lambda j: order.index(group_of(j, pick))):
         who.setdefault(j["company"].split(", ")[0], re.split(r" and \d|, ", where(j, pick))[0])
@@ -305,7 +305,7 @@ def compose(new, ending, starting, pick, today):
         rest = len(ending) - ENDING
         urgent.append({"title": "Closing soon", "color": AMBER, "description": "\n".join([lines(j, pick, today) for j in ending[:ENDING]] + ([link("and %d more on the page" % rest, address(pick, sort="closing"))] if rest > 0 else []))})
     if starting:
-        other.append({"title": "Opening now", "color": GREEN, "description": "\n".join(["**%s** %s" % (link(name, url), what) for name, what, url in starting[:STARTING]] + (["and %d more" % (len(starting) - STARTING)] if len(starting) > STARTING else []))})
+        other.append({"title": "Applications opening", "color": GREEN, "description": "\n".join(["**%s** %s" % (link(name, url), what) for name, what, url in starting[:STARTING]] + (["and %d more" % (len(starting) - STARTING)] if len(starting) > STARTING else []))})
     # The places take turns, so that a busy one doesn't take all the room. Massachusetts comes first on the page and gets two.
     shown, turns = {k: [] for k in groups}, [k for k in ("ma", "nyc", "ma", "chicago", "remote")]
     while turns and sum(map(len, shown.values())) < ITEMS:
@@ -332,8 +332,9 @@ def prepare(everything, employers, text, memory, now):
     but = {j["id"] for j in new}
     last = [j for j in ending if j["id"] in ours and "closing " + j["id"] not in told and j["id"] not in but]
     start = [("%s: %s" % (j["company"], j["title"]), "opened " + day_name(j["opens"], today), j["url"]) for j in opened if j["id"] in ours and "opened " + j["id"] not in told and j["id"] not in but]
+    # An announced day is always worth a word, a usual month only when the firm has nothing on the list.
     listed = {j["company"].split(", ")[0] for j in everything}
-    start += [(name, what, employers[name].get("students") or employers[name].get("site") or "") for key, name, what in firms if key not in told and firm_fits(name, employers, pick, listed)]
+    start += [(name, what, employers[name].get("students") or employers[name].get("site") or "") for key, name, what in firms if key not in told and (what.startswith("opens ") or name not in listed) and firm_fits(name, employers, pick)]
     after = {"sent": day, "at": now.isoformat(), "seen": sorted(j["id"] for j in everything if when(j["firstSeen"]) >= now - LATE - timedelta(days=1)),
              "told": sorted({"closing " + j["id"] for j in ending} | {"opened " + j["id"] for j in opened} | {key for key, _, _ in firms})}
     return compose(new, last, start, pick, today) if new or last or start else None, after, (len(new), len(last), len(start))

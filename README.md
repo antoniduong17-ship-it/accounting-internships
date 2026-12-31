@@ -68,7 +68,7 @@ GitHub starts scheduled runs when it has room and often skips them. So each run 
 
 ## Alerts on Discord
 
-Once a day, `scraper/alerts.py` can tell a Discord channel what is new for one filter, what closes within three days, and which firms have started to take applications. A day without news gets no message. Three settings steer it. They are in the repository's Settings, under Secrets and variables, Actions:
+Once a day, `scraper/alerts.py` can tell a Discord channel what is new for one filter, what closes within three days, and which firms start to take applications. A day without news gets no message. Three settings steer it. They are in the repository's Settings, under Secrets and variables, Actions:
 
 | Name | Kind | What it is |
 | --- | --- | --- |
@@ -143,7 +143,8 @@ A line in `byhand.json` needs `employer`, `title`, `url`, `places`, `seen` (the 
 - `only` says who alone may apply, such as "Students of the City University of New York", and `needs` what else an applicant must have.
 - `write` is the address for applications, when the posting asks for them by email.
 - `note` is anything else worth saying.
-- `unsure` marks a posting that was only seen on job boards. The page says so and shows little more than its title and place.
+- `unsure` marks a posting that was only seen on job boards. The page says so, and it isn't in the messages on Discord.
+- `noOffice` marks a posting that doesn't say for which office it is. `places` are then the employer's offices nearby.
 
 If the posting is on an employer's list that the scraper reads, the scraper takes it from there, even if its title alone wouldn't count, and what is written here only fills the gaps. It then leaves the page when the employer takes it down.
 

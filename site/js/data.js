@@ -48,7 +48,7 @@ for (const k in marks) marks[k] = readMarks(k);
 export const written = store.get("written", {});     // employer: when you last wrote to it
 
 const COPIED = ("id title company url places spots fields kind seasons pay graduation graduates gpa standing visa hours setting short deadline posted firstSeen " +
-  "does send length dates tools topics majors cpa perks write zip note unsure by seen opens only needs own where").split(" ");
+  "does send length dates tools topics majors cpa perks write zip note unsure noOffice by seen opens only needs own where").split(" ");
 export const copyOf = job => Object.fromEntries(COPIED.filter(k => job[k] && job[k].length !== 0).map(k => [k, job[k]]));
 
 // "New" means it arrived after your last visit. Reloads within half an hour are the same visit.
@@ -128,7 +128,7 @@ export function opensText(o) {
   const left = o.next ? daysFrom(o.next) : -999;
   if (left > -JUST) return left >= 0 ? `Opens ${weekday(o.next)}` : `Opened ${shortDate(o.next)}`;
   if (/^all year$/i.test(u)) return "Takes applications all year";
-  return `Usually takes applications ${/ to /.test(u) ? `from ${u}` : /^(fall|winter|spring|summer)$/.test(low) ? `in the ${low}` : /^(early|mid|late)/.test(low) ? `in ${low}` : `in ${u}`}`;
+  return `Usually takes applications ${/ to /.test(u) ? `from ${/^(early|mid|late)/.test(low) ? low : u}` : /^(fall|winter|spring|summer)$/.test(low) ? `in the ${low}` : /^(early|mid|late)/.test(low) ? `in ${low}` : `in ${u}`}`;
 }
 // Addresses for a posting: the one it names itself, then the employer's own, unless that is for another department ("only").
 export const inbox = j => [...(j.write ? [{ to: j.write, for: "Named in this posting", from: j.url }] : []), ...boxesOf(j.company).filter(e => e.to !== j.write)];

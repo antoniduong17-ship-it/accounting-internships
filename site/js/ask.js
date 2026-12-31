@@ -84,16 +84,17 @@ export function nextRound(q, shown) {
 }
 export function answer({ name, open, was }) {
   const e = employer(name), a = (db.status.ask || []).find(x => x.name === name), read = db.readings && db.readings.get(name), o = e.opens;
-  const page = pageOf(e, a), note = (a && a.note) || e.note;
+  const page = pageOf(e, a), note = (a && a.note) || e.note, round = o && (!open.length || nextOpening(o));      // with something open, only a round that is still to come
   const state = open.length ? `${plural(open.length, "opening")} on the list, but ${open.length === 1 ? "it doesn't" : "they don't"} match everything you chose.`
     : read && read.ok ? `Nothing for accounting interns on its job list right now. ${read.error ? "Last" : "We"} read it ${ago(read.ok)}.`
     : db.readings ? "Nothing here for accounting interns right now. We can't read its job list, so look at its page too." : "Nothing here for accounting interns right now.";
   return el("li", { class: "answer" }, logo(name), el("div", { class: "about" },
     el("h3", null, name), e.about && el("p", { class: "who" }, e.about), was && el("p", null, was),
     el("p", null, state), !open.length && note && el("p", null, note),
-    !open.length && o && el("p", { class: "opens" }, icon("calendar"), el("span", null, opensPart(o))),
+    round && el("p", { class: "opens" }, icon("calendar"), el("span", null, opensPart(o))),
     !open.length && el("p", { class: "facts" }, contactBits(name)),
     el("div", { class: "row" }, open.length > 0 && el("button", { type: "button", class: "button main", "data-key": "show " + name, onclick: () => act.search(name) }, open.length === 1 ? "Show it" : `Show all ${open.length}`),
+      open.length > 0 && round && remind(name, o, page),
       !open.length && [page ? el("a", { ...away(page), class: "button" }, "Its " + pageFor(page), icon("out")) : el("a", { ...away(`https://www.google.com/search?q=${encodeURIComponent(name + " accounting internship")}`), class: "button" }, "Search the web", icon("out")),
         el("button", { type: "button", class: "button", "data-key": "write " + name, onclick: () => compose({ firm: name, kind: "firm" }) }, icon("mail"), "Write to them"), o && remind(name, o, page)])));
 }
