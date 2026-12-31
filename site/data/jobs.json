@@ -3684,7 +3684,7 @@
    "board": "hand",
    "by": "hand",
    "company": "Whoop",
-   "dates": "June 7 to August 20, 2027",
+   "dates": "Jun 7 – Aug 20",
    "deadline": "2027-01-10",
    "does": [
     "Keep schedules for prepaid expenses, fixed assets and accruals",
@@ -4593,6 +4593,57 @@
    ],
    "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210812023",
    "visa": "No visa sponsorship"
+  },
+  {
+   "board": "hand",
+   "by": "hand",
+   "company": "Finz",
+   "deadline": "2027-01-13",
+   "does": [
+    "Keep books in QuickBooks and reconcile bank and vendor accounts",
+    "Prepare journal entries and help close the month",
+    "Check entries and reports that the software made"
+   ],
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-31T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "hours": "Part-time",
+   "id": "hand/finz-accounting-operations-intern-new-york-city-ny",
+   "kind": "company",
+   "majors": [
+    "Accounting",
+    "Finance"
+   ],
+   "noOffice": true,
+   "note": "A New York company whose software does bookkeeping with AI. The posting gives no season, hours or pay. This is Babson College's public copy of it, and you apply on Handshake.",
+   "pay": "",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-13",
+   "seasons": [],
+   "seen": "2026-12-31",
+   "send": [
+    "Resume",
+    "Cover letter"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "title": "Accounting Operations Intern",
+   "tools": [
+    "QuickBooks",
+    "Excel"
+   ],
+   "topic": "accounting",
+   "unsure": true,
+   "url": "https://career.babson.edu/jobs/finz-accounting-operations-intern/"
   },
   {
    "abroad": false,
@@ -6592,7 +6643,7 @@
    "hours": "40 hours a week",
    "id": "hand/opensesame-accounting-finance-internship-summer-2027-summer-2027-remote",
    "kind": "company",
-   "note": "The application needs a short creative project of your own, such as a video or slides, that shows something you built with AI. Without it, nobody reads the application. If school starts before August 28, you can begin up to two weeks earlier.",
+   "note": "For students, and for graduates of the past 12 months. The application needs a short creative project of your own, such as a video or slides, that shows something you built with AI. Without it, nobody reads the application. If school starts before August 28, you can begin up to two weeks earlier.",
    "pay": "$20/hr",
    "places": [
     "Remote"
@@ -6608,7 +6659,6 @@
    ],
    "setting": "Remote",
    "spots": {},
-   "standing": "Current students, or graduates of the past 12 months",
    "starts": [
     "2027-06-17"
    ],
@@ -9546,6 +9596,60 @@
    "topic": "accounting",
    "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2027-Expo---Summer-Student-Leadership-Program_JR-03362",
    "visa": "No visa sponsorship"
+  },
+  {
+   "board": "hand",
+   "by": "hand",
+   "company": "CFI Partners",
+   "dates": "June – August",
+   "deadline": "2027-01-25",
+   "does": [
+    "Help the finance team with its daily analyses",
+    "Prepare portfolio accounting and reconcile data",
+    "Present a summer project at the end"
+   ],
+   "fields": [
+    "Accounting",
+    "Finance"
+   ],
+   "firstSeen": "2026-12-31T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "hand/cfi-partners-2027-summer-accounting-and-operations-intern-summer-2027-chicago-il",
+   "kind": "company",
+   "length": "8 weeks",
+   "majors": [
+    "Accounting"
+   ],
+   "note": "Chicago Fundamental Investment Partners, which invests in loans and bonds. June to August is still tentative. This is Babson College's public copy of the posting, and you apply on Handshake.",
+   "pay": "",
+   "perks": [
+    "Can lead to a full-time offer"
+   ],
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-10-26",
+   "seasons": [
+    "Summer 2027"
+   ],
+   "seen": "2026-12-31",
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "standing": "Rising senior",
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
+   "title": "2027 Summer Accounting and Operations Intern",
+   "tools": [
+    "Excel"
+   ],
+   "topic": "accounting",
+   "url": "https://career.babson.edu/jobs/chicago-fundamental-investment-partners-llc-2027-summer-accounting-and-operations-intern/"
   },
   {
    "abroad": false,
