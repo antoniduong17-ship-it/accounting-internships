@@ -129,6 +129,46 @@
   },
   {
    "abroad": false,
+   "agency": "Insurance Fund",
+   "also": [],
+   "board": "nystate/statejobs.ny.gov",
+   "company": "New York State, Insurance Fund",
+   "deadline": "2027-03-12",
+   "fields": [
+    "Accounting",
+    "Finance"
+   ],
+   "firstSeen": "2026-12-31T16:52:15Z",
+   "gpa": "2.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "nystate/statejobs.ny.gov:231663",
+   "kind": "company",
+   "listed": "2027-03-12",
+   "more": "https://statejobs.ny.gov/public/vacancyDetailsView.cfm?id=231663",
+   "pay": "$21.63–22.63/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-31",
+   "read": true,
+   "says": "2027-03-12",
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Investment Accounting Finance Intern",
+   "topic": "accounting",
+   "url": "https://statejobs.ny.gov/public/vacancyDetailsView.cfm?id=231663",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "abroad": false,
    "also": [],
    "board": "workday/hl.wd1/Campus",
    "company": "Houlihan Lokey",
