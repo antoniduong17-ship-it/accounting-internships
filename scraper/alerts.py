@@ -189,7 +189,7 @@ def opening(employers, today):
             if (date.fromisoformat(first) - today).days < 2:
                 out.append(("%s %s" % (name, first), name, "opens " + day_name(first, today)))
         elif o and first[:7] != today.isoformat()[:7] and today.month in (o["months"] if " and " in o["usual"] else o["months"][:1]) and o["months"] != [1, 12]:      # "September and January" are two rounds
-            out.append(("%s %s" % (name, today.strftime("%Y-%m")), name, "usually starts taking applications this month"))
+            out.append(("%s %s" % (name, today.strftime("%Y-%m")), name, "may start taking applications this month, as it did last time" if o.get("once") else "usually starts taking applications this month"))
     return out
 
 

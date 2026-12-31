@@ -46,6 +46,7 @@ MINUTES = 12                             # and after this long, so is everything
 MANY = 150                               # of the links that nobody could open, this many are named
 CLOSED = re.compile(r"(?:no longer (?:available|accepting|active|open)|(?:position|posting|job|opportunity|role) (?:has been|is|was) (?:filled|closed|removed|expired)|applications (?:are|is|have) (?:now )?closed"
                     r"|(?:job|posting|position) (?:not found|you (?:are|were) looking for)|has expired)", re.I)
+NOT_YET = re.compile(r"\b(?:until|once|when|if|after|unless|before)\s+(?:[\w'’-]+\s+){0,3}$", re.I)      # "until the opportunity is filled" says that it's open
 MISSING = re.compile(r"\b404\b|not found|page (?:can ?not|can't) be found|page (?:does ?n.t|does not|no longer) exist", re.I)
 SKIP = re.compile(r"(?:^|\.)(?:linkedin\.com|joinhandshake\.com|indeed\.com|myworkdayjobs\.com|myworkdaysite\.com)$")      # closed to programs, or read by the scraper at its own pace
 
@@ -109,7 +110,8 @@ def verdict(url, status, final, text, posting=False):
     if deep and not landed.path.strip("/") and not landed.fragment and not landed.query and not urlsplit(url).query:
         return "gone", "leads to the front page"
     shown = re.split(r"<script\b", boards.page_text(text), flags=re.I)[0] if posting and text else ""       # without the texts that a script keeps ready, also when a long page was cut off inside one
-    if CLOSED.search(boards.squash(shown)[:20000]):
+    said = boards.squash(shown)[:20000]
+    if any(not NOT_YET.search(said[max(0, m.start() - 60):m.start()]) for m in CLOSED.finditer(said)):
         return "closed", "seems to say that it has closed"
     return "ok", ""
 

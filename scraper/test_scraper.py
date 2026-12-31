@@ -1635,6 +1635,7 @@ class WholeRun(unittest.TestCase):
         row = {"employer": "Quick Co", "title": "Something else", "url": listed["url"], "places": ["Chicago, IL"], "seen": "2026-12-30", "until": "2099-01-01", "pay": "$17/hr", "does": ["File invoices"], "fields": ["Audit"], "seasons": ["Fall 2099"]}
         scrape.save(self.at("byhand.json"), [row])
         self.assertEqual(self.go()[0], [dict(listed, pay="$17/hr", does=["File invoices"], fields=["Audit"], picked=True)])
+        self.assertEqual(scrape.fill_in([dict(listed, topics=["Tax provision"])], [dict(row, topics=["Payroll"])])[0]["topics"], ["Payroll"])      # a menu can fool us, not a person
         scrape.save(self.at("byhand.json"), [dict(row, deadline="2020-01-01")])
         self.assertEqual(self.go()[0], [])                               # it says there that it has closed
 

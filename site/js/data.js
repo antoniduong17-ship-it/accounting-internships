@@ -121,14 +121,14 @@ export const jobBy = short => everything().find(j => shortId(j.id) === short);
 export const employer = name => db.employers[name] || db.employers[name.split(", ")[0]] || {};
 // What else people call it: "Big 4", "Ernst & Young", or a firm that has become part of it.
 export const namesOf = name => { const e = employer(name); return [name, ...(e.also || []), ...(e.was || [])]; };
-// "Usually takes applications from August to October", or the day it announced. For a while after that day it says when it was.
+// "Usually takes applications from August to October", or "Last took" when only one round is known, or the day it announced. For a while after that day it says when it was.
 export const JUST = 45;
 export function opensText(o) {
   const u = o.usual || "", low = u.charAt(0).toLowerCase() + u.slice(1);
   const left = o.next ? daysFrom(o.next) : -999;
   if (left > -JUST) return left >= 0 ? `Opens ${weekday(o.next)}` : `Opened ${shortDate(o.next)}`;
   if (/^all year$/i.test(u)) return "Takes applications all year";
-  return `Usually takes applications ${/ to /.test(u) ? `from ${/^(early|mid|late)/.test(low) ? low : u}` : /^(fall|winter|spring|summer)$/.test(low) ? `in the ${low}` : /^(early|mid|late)/.test(low) ? `in ${low}` : `in ${u}`}`;
+  return `${o.once ? "Last took" : "Usually takes"} applications ${/ to /.test(u) ? `from ${/^(early|mid|late)/.test(low) ? low : u}` : /^(fall|winter|spring|summer)$/.test(low) ? `in the ${low}` : /^(early|mid|late)/.test(low) ? `in ${low}` : `in ${u}`}`;
 }
 // Addresses for a posting: the one it names itself, then the employer's own, unless that is for another department ("only").
 export const inbox = j => [...(j.write ? [{ to: j.write, for: "Named in this posting", from: j.url }] : []), ...boxesOf(j.company).filter(e => e.to !== j.write)];

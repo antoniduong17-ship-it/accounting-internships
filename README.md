@@ -120,7 +120,7 @@ Two more keys help the search. `also` has other names people use, such as `"also
   "note": "Winter interns are hired in the same round", "from": "https://…", "by": "Example Co", "sure": "firm"}
 ```
 
-`usual` is what the page shows, and `months` has its first and last month as numbers. "September and January" means two rounds, and "All year" goes with `[1, 12]`. `last` is the latest round that a source shows. `next` is a first day that the firm has announced itself. `from` is the page that says so and `by` whose page it is. `sure` is `firm` when that is the firm's own page, `campus` for a university's, `postings` when it comes from the dates on the firm's postings, and `guide` for anything else.
+`usual` is what the page shows, and `months` has its first and last month as numbers. "September and January" means two rounds, and "All year" goes with `[1, 12]`. `last` is the latest round that a source shows. `next` is a first day that the firm has announced itself. `from` is the page that says so and `by` whose page it is. `sure` is `firm` when that is the firm's own page, `campus` for a university's, `postings` when it comes from the dates on the firm's postings, and `guide` for anything else. `"once": true` marks a firm of which only one round is known, so that the page says "last" instead of "usually".
 
 An address that is out of date, or shouldn't be here? [Tell us](https://github.com/antoniduong17-ship-it/accounting-internships/issues/new/choose).
 
@@ -143,7 +143,7 @@ A line in `byhand.json` needs `employer`, `title`, `url`, `places`, `seen` (the 
 - `only` says who alone may apply, such as "Students of the City University of New York", and `needs` what else an applicant must have.
 - `write` is the address for applications, when the posting asks for them by email.
 - `note` is anything else worth saying.
-- `unsure` marks a posting that was only seen on job boards. The page says so, and it isn't in the messages on Discord.
+- `unsure` marks a posting that was seen on a job board or a university's page, but not on the employer's own. The page says so, and it isn't in the messages on Discord.
 - `noOffice` marks a posting that doesn't say for which office it is. `places` are then the employer's offices nearby.
 
 If the posting is on an employer's list that the scraper reads, the scraper takes it from there, even if its title alone wouldn't count, and what is written here only fills the gaps. It then leaves the page when the employer takes it down.

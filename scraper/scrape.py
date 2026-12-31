@@ -565,7 +565,7 @@ def fill_in(jobs, rows):
     def read(job):
         return next((r for r in rows if is_same(r, job)), {})
     # What kind of work it is, a person sees better than we do.
-    return [dict(job, **{k: v for k, v in read(job).items() if k not in ("employer", "title", "url", "places", "seen", "until", "unsure") and (k == "fields" or not job.get(k))}) for job in jobs]
+    return [dict(job, **{k: v for k, v in read(job).items() if k not in ("employer", "title", "url", "places", "seen", "until", "unsure") and (k in ("fields", "topics") or not job.get(k))}) for job in jobs]
 
 
 def publish(all_boards, state, ask=(), hand=()):

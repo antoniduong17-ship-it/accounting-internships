@@ -119,10 +119,11 @@ class Told(unittest.TestCase):
         def firm(**opens):
             return {"about": "", "site": "https://firm.example.com/", "offices": ["Boston, MA"], "opens": opens}
         firms = {"January": firm(usual="January to March", months=[1, 3]), "August": firm(usual="August", months=[8, 8]), "Always": firm(usual="All year", months=[1, 12]),
-                 "Exact": firm(usual="January", months=[1, 1], next="2027-01-11"), "Twice": firm(usual="September and January", months=[9, 1]), "Long": firm(usual="September to January", months=[9, 1]), "Firm 1": firm(usual="January", months=[1, 1])}
+                 "Exact": firm(usual="January", months=[1, 1], next="2027-01-11"), "Twice": firm(usual="September and January", months=[9, 1]), "Long": firm(usual="September to January", months=[9, 1]), "Seen once": firm(usual="January", months=[1, 1], once=True), "Firm 1": firm(usual="January", months=[1, 1])}
         new_year, state = datetime(2027, 1, 4, 22, 5, tzinfo=timezone.utc), {"sent": "2026-12-30", "at": NOW.isoformat(), "seen": ["x:1"]}
         message, after, found = self.go([job(1)], state, employers=firms, now=new_year)
-        self.assertEqual(found, (0, 0, 2))
+        self.assertEqual(found, (0, 0, 3))
+        self.assertIn("**[Seen once](https://firm.example.com/)** may start taking applications this month, as it did last time", text_of(message))
         self.assertIn("**[Twice](https://firm.example.com/)** usually starts taking applications this month", text_of(message))
         self.assertIn("**[January](https://firm.example.com/)** usually starts taking applications this month", text_of(message))
         self.assertEqual(self.go([job(1)], after, employers=firms, now=new_year + timedelta(days=1))[0], None)

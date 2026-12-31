@@ -47,7 +47,7 @@ export function tagsOf(job) {
   if (left === 0 || left === 1) out.push(tag(left ? "Closes tomorrow" : "Closes today", "hot"));
   if (opensLater(job)) out.push(tag("Opens " + shortDate(job.opens), "warn", "You can't apply yet"));
   if (job.short) out.push(tag("Short program", "", "A few days at the firm, not an internship"));
-  if (job.unsure) out.push(tag("Not confirmed", "warn", "Seen on job boards, but not on the employer's own page"));
+  if (job.unsure) out.push(tag("Not confirmed", "warn", "Seen on a job board or a university's page, but not on the employer's own"));
   else if (job.by === "hand") out.push(tag("Added by hand", "", "A program can't read its job list. A person last saw this posting on " + shortDate(job.seen)));
   if (!job.gone && upFor(job) >= 90) out.push(tag("Up " + upText(upFor(job)), "warn", `Posted ${dayText(postedOn(job))}, so it may be filled. Ask before you spend much time on it`));
   return out;

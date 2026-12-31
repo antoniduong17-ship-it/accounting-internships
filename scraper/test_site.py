@@ -71,13 +71,14 @@ class WrittenByHand(unittest.TestCase):
                 continue
             o = e["opens"]
             with self.subTest(name):
-                self.assertLessEqual(set(o), {"usual", "months", "last", "next", "note", "from", "by", "sure"})
+                self.assertLessEqual(set(o), {"usual", "months", "last", "next", "note", "from", "by", "sure", "once"})
                 self.assertTrue(e.get("offices"), "only firms with an office nearby, because the page and the alerts go by that")
                 self.assertTrue(0 < len(o["usual"]) <= 32 and o["usual"][0].isupper())
                 self.assertTrue(len(o["months"]) == 2 and all(m in range(1, 13) for m in o["months"]))
                 said = [alerts.MONTHS.index(m) + 1 for m in re.findall("|".join(alerts.MONTHS), o["usual"])]
                 self.assertTrue(o["months"] == [1, 12] if o["usual"] == "All year" else not said or said[0] == o["months"][0])
                 self.assertTrue(" and " not in o["usual"] or said == o["months"])                     # two rounds
+                self.assertIn(o.get("once"), (None, True))
                 self.assertTrue(o["by"] and o["from"].startswith(("https://", "http://")))
                 self.assertIn(o["sure"], ("firm", "campus", "postings", "guide"))
                 self.assertRegex(o.get("last", {}).get("month", "2026-09"), r"^20\d\d-(0[1-9]|1[0-2])$")

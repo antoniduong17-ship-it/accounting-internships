@@ -66,11 +66,11 @@ export function openAbout(o) {
 }
 const monthName = s => localDay(s).toLocaleDateString("en-US", { month: "long" });
 export const opensPart = o => [
-  el("b", null, opensText(o) + "."), o.last && ` Its last round opened in ${monthYear(o.last.month + "-01")}${o.last.for ? `, for ${o.last.for.replace(/\b(Summer|Winter|Spring|Fall)\b/g, s => s.toLowerCase())}` : ""}.`, o.note && ` ${o.note}.`, " ",
+  el("b", null, opensText(o) + "."), o.last && ` Its last round opened in ${monthYear(o.last.month + "-01")}${o.last.for ? `, for ${o.last.for.replace(/\b(Summer|Winter|Spring|Fall)\b/g, s => s.toLowerCase())}` : ""}.`, o.once && " We know of no round before that.", o.note && ` ${o.note}.`, " ",
   isLink(o.from) && el("a", { ...away(o.from), class: "quiet" }, o.sure === "firm" ? "Its own page says so" : `Source: ${o.by}`)];
 export function remind(name, o, page) {
   const day = nextOpening(o);
-  return day && el("button", { type: "button", class: "button", "data-key": "remind " + name, "aria-label": `Add a reminder for ${name} to a calendar`, onclick: () => saveCalendar([{ title: o.next === day ? `${name} opens its internship applications` : `${name} usually opens its internship applications about now`, day, url: page, text: opensText(o) + ".", warn: 0 }], "opening") }, icon("calendar"), `Remind me ${o.next === day ? "that day" : "in " + monthName(day)}`);
+  return day && el("button", { type: "button", class: "button", "data-key": "remind " + name, "aria-label": `Add a reminder for ${name} to a calendar`, onclick: () => saveCalendar([{ title: o.next === day ? `${name} opens its internship applications` : `${name} ${o.once ? "may open" : "usually opens"} its internship applications about now`, day, url: page, text: opensText(o) + ".", warn: 0 }], "opening") }, icon("calendar"), `Remind me ${o.next === day ? "that day" : "in " + monthName(day)}`);
 }
 
 // ---------- the answer ----------

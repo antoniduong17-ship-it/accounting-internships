@@ -41,6 +41,9 @@ class Links(unittest.TestCase):
         self.assertEqual(says("https://firm.test/", final="https://www.firm.test/"), "ok")
         self.assertEqual(says(page, text="<title>Page not found | Firm</title>"), "gone")
         self.assertEqual(says(page, text="<title>Interns</title><p>This position has been filled.</p>", posting=True), "closed")
+        for words, want in (("Candidates are considered as they apply, until the opportunity is filled. Apply expeditiously.", "ok"), ("If this job is no longer available, look at our list.", "ok"), ("We tell you once the tax position has been filled.", "ok"),
+                            ("If you came here from a list: sorry, this job is no longer available.", "closed"), ("We read them until the position is filled. The position has been filled.", "closed")):
+            self.assertEqual(says(page, text="<title>Interns</title><p>%s</p>" % words, posting=True), want, words)
         self.assertEqual(says(page, text="<title>Interns</title><p>This position has been filled.</p>"), "ok")
         self.assertEqual(says(page, text="<title>Interns</title><p>Apply by June 1.</p>", posting=True), "ok")
         self.assertEqual(says(page, text='<title>Interns</title><p>Apply.</p><script type="application/json">{"gone": "This job is no longer available."}</script>', posting=True), "ok")
