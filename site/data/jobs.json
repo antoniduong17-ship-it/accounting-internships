@@ -3674,6 +3674,198 @@
    "url": "https://apply.workable.com/j/238B72EFD8"
   },
   {
+   "board": "hand",
+   "by": "hand",
+   "company": "Alvarez & Marsal Tax",
+   "deadline": "2027-03-02",
+   "does": [
+    "Keep projects for the tax practice's software on track",
+    "Write training material and guides",
+    "Build and test small tools in Power Apps, Power Automate and Power BI"
+   ],
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-30T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "hand/alvarez-marsal-tax-intern-tax-technology-enablement-summer-2027-summer-2027-boston-ma",
+   "kind": "firm",
+   "majors": [
+    "Accounting",
+    "Business",
+    "Data analytics",
+    "Information systems"
+   ],
+   "noOffice": true,
+   "note": "This is Middlebury College's copy. Its Apply button is for Middlebury students, so look for it on your own school's Handshake too.",
+   "pay": "$40/hr",
+   "places": [
+    "Boston, MA",
+    "New York City, NY",
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-16",
+   "seasons": [
+    "Summer 2027"
+   ],
+   "seen": "2026-12-30",
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "title": "Intern, Tax Technology Enablement – Summer 2027",
+   "tools": [
+    "Excel",
+    "PowerPoint",
+    "SharePoint",
+    "Power BI",
+    "Power Automate"
+   ],
+   "topic": "accounting",
+   "unsure": true,
+   "url": "https://elc.middlebury.edu/jobs/alvarez-marsal-llc-intern-tax-technology-enablement-summer-2027/",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "board": "hand",
+   "by": "hand",
+   "company": "Alvarez & Marsal Tax",
+   "cpa": true,
+   "deadline": "2027-03-02",
+   "does": [
+    "Help check a company's taxes before it is bought or sold",
+    "Research federal, state and international tax questions",
+    "Prepare reports and presentations for clients"
+   ],
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-30T12:00:00Z",
+   "gpa": "",
+   "graduates": [
+    "2027-12",
+    "2028-06"
+   ],
+   "graduation": "Dec 2027 – Jun 2028",
+   "id": "hand/alvarez-marsal-tax-intern-corporate-transaction-tax-advisory-summer-2027-summer-2027-boston-ma",
+   "kind": "firm",
+   "majors": [
+    "Accounting",
+    "Taxation"
+   ],
+   "noOffice": true,
+   "note": "This is Middlebury College's copy. Its Apply button is for Middlebury students, so look for it on your own school's Handshake too.",
+   "pay": "$45/hr",
+   "places": [
+    "Boston, MA",
+    "New York City, NY",
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-16",
+   "seasons": [
+    "Summer 2027"
+   ],
+   "seen": "2026-12-30",
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "standing": "Graduate student",
+   "title": "Intern, Corporate Transaction Tax & Advisory – Summer 2027",
+   "tools": [
+    "Excel",
+    "PowerPoint"
+   ],
+   "topic": "accounting",
+   "topics": [
+    "Due diligence",
+    "Tax research",
+    "Tax planning",
+    "International tax"
+   ],
+   "unsure": true,
+   "url": "https://elc.middlebury.edu/jobs/alvarez-marsal-llc-intern-corporate-transaction-tax-advisory-ctta-summer-2027/",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "board": "hand",
+   "by": "hand",
+   "company": "Alvarez & Marsal Tax",
+   "cpa": true,
+   "deadline": "2027-03-02",
+   "does": [
+    "Research tax questions about retirement plans and executive pay, and write up the answers",
+    "Prepare tax returns for employee benefit plans",
+    "Bring data together in Excel to test retirement plans"
+   ],
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-30T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "hours": "Part-time",
+   "id": "hand/alvarez-marsal-tax-intern-compensation-benefits-tax-boston-ma",
+   "kind": "firm",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Taxation"
+   ],
+   "noOffice": true,
+   "note": "This is MIT's copy. Its Apply button is for MIT students, so look for it on your own school's Handshake too. It gives no season.",
+   "pay": "$35/hr",
+   "places": [
+    "Boston, MA",
+    "New York City, NY",
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-16",
+   "seasons": [],
+   "seen": "2026-12-30",
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "title": "Intern, Compensation & Benefits Tax",
+   "tools": [
+    "Excel"
+   ],
+   "topic": "accounting",
+   "topics": [
+    "Tax research",
+    "Tax returns",
+    "Payroll"
+   ],
+   "unsure": true,
+   "url": "https://capd.mit.edu/jobs/alvarez-marsal-llc-intern-compensation-benefits-tax/",
+   "visa": "No visa sponsorship"
+  },
+  {
    "abroad": false,
    "also": [],
    "board": "adp/f98dcc65-de04-4653-a85c-aa231d5992ae",
@@ -11318,6 +11510,68 @@
    ],
    "topic": "accounting",
    "url": "https://www.paycomonline.net/v4/ats/web.php/portal/E52B20C642EFD2F1B34D5B54FA07B56C/jobs/501633"
+  },
+  {
+   "board": "hand",
+   "by": "hand",
+   "company": "Andersen",
+   "cpa": true,
+   "deadline": "2027-05-01",
+   "does": [
+    "Research tax rules and write memos on what they mean for a client",
+    "Help with tax returns for people, estates, gifts and trusts"
+   ],
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-30T12:00:00Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "hand/andersen-tax-services-intern-summer-2028-summer-2028-boston-ma",
+   "kind": "firm",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Economics",
+    "Taxation"
+   ],
+   "needs": [
+    "Be in the third year of a four-year degree, or the fourth of five"
+   ],
+   "noOffice": true,
+   "note": "This is Suffolk University's copy. Its Apply button is for Suffolk students. Andersen's own job list is down until about January 15, and it takes resumes by email meanwhile.",
+   "pay": "",
+   "places": [
+    "Boston, MA",
+    "New York City, NY",
+    "Chicago, IL"
+   ],
+   "posted": "2026-09-04",
+   "seasons": [
+    "Summer 2028"
+   ],
+   "seen": "2026-12-30",
+   "spots": {
+    "boston": [
+     "Boston, MA"
+    ],
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "title": "Tax Services Intern – Summer 2028",
+   "topic": "accounting",
+   "topics": [
+    "Tax returns",
+    "Tax research",
+    "Tax compliance"
+   ],
+   "unsure": true,
+   "url": "https://careers.suffolk.edu/jobs/andersen-tax-services-intern-summer-2028-2/"
   },
   {
    "abroad": false,
