@@ -315,7 +315,7 @@ def _told(rows):
     """[(what introduces it, sentence)]: "Resume" in a list means something only below "Please submit the following". A heading itself is ("#", heading)."""
     out, head, lead, sub = [], "", "", ""
     for kind, text in rows:
-        said = [bit[at:at + 1500] for bit in re.split(r"(?<!e\.g)(?<!i\.e)(?<=[a-z0-9)%\"”’\]][.!?;]) (?=[A-Z“\"(])", text) for at in range(0, len(bit), 1500)]          # no sentence is that long
+        said = [bit[at:at + 1500] for bit in re.split(r"(?<!e\.g)(?<!i\.e)(?:(?<=[a-z0-9)%\"”’\]*][.!?;])|(?<=[a-z0-9)%\"”’\]][.!?]\*)) (?=[A-Z“\"(*])", text) for at in range(0, len(bit), 1500)]          # no sentence is that long
         out += [("#" if kind == "#" and not text.endswith(".") else re.sub(r"\s+", " ", " ".join((head, lead, sub)) if kind == "-" else head).strip(), bit) for bit in said]
         if kind == "-":
             sub = text if text.endswith(":") else sub
@@ -439,6 +439,11 @@ def dates(told):
         found = " or ".join(both)
     if not found and len(starts) == 1:
         found = "%s – %s" % (list(starts)[0], list(ends)[0]) if len(ends) == 1 and not spans else "From " + list(starts)[0]
+    if len(spans) == len(starts) == 1:                           # "June – August", and elsewhere "starts on June 7"
+        begin, end = found.split(" – ")
+        first, exact = list(starts)[0], lambda day: 2 * bool(re.search(r"\d", day)) or " " in day
+        if " or " not in begin + first and exact(first) > exact(begin) and any(m[:3] in begin and m[:3] in first for m in MONTHS):
+            found = first + " – " + end
     if not spans and not starts and any(AT_ONCE.search(head[-90:] + " | " + said) for head, said in told):
         found = NOW
     return found[:1].upper() + found[1:]

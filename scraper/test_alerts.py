@@ -143,6 +143,14 @@ class Told(unittest.TestCase):
         self.assertEqual(new([job(1, unsure=True), job(2, deadline="2026-12-29"), job(3, posted="2023-03-09")], self.seen), 0)
         self.assertEqual(new([job(1)], look([job(1, unsure=True)], self.seen)[1]), 1)                                      # now someone has seen it on the employer's own page
 
+    def test_a_posting_waits_for_its_text(self):
+        bare = job(1, more="/1", firstSeen="2026-12-30T21:55:00Z")
+        messages, seen, over = look([bare], self.seen)
+        self.assertEqual(messages, [])                                      # its first day isn't known yet
+        self.assertEqual(len(look([dict(bare, read=True)], seen)[0]), 1)
+        self.assertEqual(look([dict(bare, read=True, starts=["2027-05-10/2027-05-20"])], seen, "start=2027-06-10")[0], [])
+        self.assertEqual(len(look([bare], seen, now=NOW + timedelta(hours=12))[0]), 1)                                      # it can't be read: better than nothing
+
     def test_an_old_posting_is_found_rather_than_new(self):
         message, = look([job(1, posted="2026-10-08")], self.seen)[0]
         self.assertTrue(message["content"].startswith("Found at Firm 1"))

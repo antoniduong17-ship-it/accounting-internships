@@ -64,6 +64,7 @@ USUAL_HOUR = 17
 JUST_NOW = timedelta(minutes=20)                # without a memory, only what came in since then is new
 REST = timedelta(hours=1)                       # after Discord said that there is no such webhook: it asks not to be tried over and over
 REMEMBER = timedelta(days=90)                   # how long a posting that has left the list is remembered
+UNREAD = timedelta(hours=12)                    # how long a new posting waits for its text: some job sites turn us away for a while
 GONE = timedelta(hours=2)                       # how long it has to be off the list before its messages go: now and then an employer's list loses one for an hour
 SWEEP = 25                                      # messages taken down after one update, the rest follow after the next one
 A_WHILE = 14                                    # days after which a posting is found rather than new
@@ -229,6 +230,11 @@ def came_in(jobs, seen, now):
         return [j for j in jobs if when(j["firstSeen"]) >= now - JUST_NOW]
     lately = (now.astimezone(NEW_YORK).date() - timedelta(A_WHILE)).isoformat()
     return [j for j in jobs if marks(j)[0] not in seen and seen.get(marks(j)[1], "") < lately]
+
+
+def unread(job, now):
+    """Whether its text is still to come. Only that says when it starts and who can apply."""
+    return "more" in job and not job.get("read") and now - when(job["firstSeen"]) < UNREAD
 
 
 def newest(jobs):
@@ -417,8 +423,8 @@ def prepare(everything, employers, logos, text, memory, hour, now, again=False):
     A letter is {message, keys: what is told with it, about: what decides how long it stays}."""
     here, pick, seen = now.astimezone(NEW_YORK), chosen(text), memory.get("seen", {})
     today, day, awake, evening = here.date(), here.date().isoformat(), MORNING <= here.hour < NIGHT, hour <= here.hour < NIGHT
-    # What nobody has seen on the employer's own page waits until someone has.
-    sure = newest(j for j in everything if not j.get("unsure"))
+    # What nobody has seen on the employer's own page waits until someone has, and a new posting until its text is there.
+    sure = newest(j for j in everything if not j.get("unsure") and not unread(j, now))
     ours = [j for j in sure if not is_over(j, today) and fits(j, pick, employers, today)]
     mine, soon, opened = {j["id"] for j in ours}, ending_soon(sure, today), just_opened(sure, today)
     recent = lambda days: {k: d for k, d in days.items() if d >= (today - REMEMBER).isoformat()}
