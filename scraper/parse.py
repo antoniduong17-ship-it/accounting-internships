@@ -9,7 +9,7 @@ from datetime import date, timedelta
 # ---------- is this an accounting internship? ----------
 
 INTERN = re.compile(
-    r"\b(interns?|internships?|co[- ]?ops?|externs?|externships?|summer (?:[\w&]+ ){0,2}analysts?"
+    r"\b(interns?|internships?|co[- ]?ops?|externs?|externships?|summer (?:[\w&]+ ){0,2}analysts?|summer students?"
     r"|summer leadership|leadership (?:program|academy)|college aides?|student (?:trainee|cooperative)s?)\b", re.I)      # the last three are New York City's and federal
 ACCOUNTING = re.compile(
     r"\b(accounting|accountants?|tax|taxation|audit(?:s|ing|or|ors)?|assurance|bookkeep\w*|controllers?(?:hip)?"
@@ -29,7 +29,7 @@ NOT_INTERN = re.compile(
     r"\b(senior|sr\.?|manager|director|supervisor|partner|principal|lead|experienced|vice president|vp|recruiter"
     r"|coordinator|internal audit (?:associate|analyst)|new grad(?:uate)?|full[- ]time (?:associate|analyst|staff)|associate)\b", re.I)
 LAW_STUDENT = re.compile(r"\b(?:JD|J\.D\.?|LLM|LL\.M\.?|law)(?!\w)", re.I)      # "Boston - Tax JD - Intern"
-REALLY_INTERN = re.compile(r"\b(interns?|internships?|co[- ]?ops?|externs?|externships?|summer leadership|summer (?:[\w&]+ ){0,2}analysts?|college aides?|student (?:trainee|cooperative)s?)\b", re.I)
+REALLY_INTERN = re.compile(r"\b(interns?|internships?|co[- ]?ops?|externs?|externships?|summer leadership|summer (?:[\w&]+ ){0,2}analysts?|summer students?|college aides?|student (?:trainee|cooperative)s?)\b", re.I)
 
 
 FINANCE = re.compile(
@@ -57,7 +57,7 @@ def is_internship(title):
 
 def is_short(title):
     """True for an accounting firm's leadership program, which lasts a few days and isn't an internship."""
-    return is_internship(title) and not re.search(r"\b(?:interns?|internships?|co[- ]?ops?|externs?|externships?|analyst|college aides?|student (?:trainee|cooperative)s?)\b", title, re.I)
+    return is_internship(title) and not re.search(r"\b(?:interns?|internships?|co[- ]?ops?|externs?|externships?|analyst|summer students?(?! leadership)|college aides?|student (?:trainee|cooperative)s?)\b", title, re.I)
 
 
 def is_match(title, kind):
@@ -738,7 +738,8 @@ DAYS = r"\b([1-5]|one|two|three|four|five)(?: ?(?:-|–|to) ?([1-5]|two|three|fo
 
 AT_HOME = re.compile(
     r"\b(?:role|position|intern(?:ship)?|co-?op|placement|job|opportunity|program)s?\b (?:is|are|will be) (?:an? )?(?:fully |100% |entirely |completely )?(?:remote|virtual)(?=\s*(?:[.,;:!()–-]|and\b|for\b|with\b|$)|"
-    r" (?:role|position|internship|program|opportunity)\b)(?!-)|\b(?:fully|100%|entirely|completely) remote,? (?:\w+ )?(?:role|position|internship|co-?op|program|opportunity)\b|#LI-Remote\b", re.I)
+    r" (?:role|position|internship|program|opportunity)\b)(?!-)|\b(?:fully|100%|entirely|completely) remote,? (?:\w+ )?(?:role|position|internship|co-?op|program|opportunity)\b"
+    r"|\bthis (?:is|will be) an? (?:(?:fully|100%|paid|full-time|part-time|temporary|summer),? ){0,3}remote,? (?:\w+ )?(?:role|position|internship|co-?op|program|opportunity|job)\b|#LI-Remote\b", re.I)
 
 
 def setting(text):
@@ -769,6 +770,29 @@ def setting(text):
 def anywhere(text):
     """Whether it can be done from home, wherever in the country that is, in the posting's own words."""
     return bool(re.search(r"\b(?:remote(?:ly)?|work(?:ing)?|based|live|living|located|location|reside)\b[^.;]{0,60}\banywhere (?:in|within|across) the (?:contiguous |continental )?(?:U\.? ?S\.?(?: ?A\b)?(?!\w)|United States|country\b)", _sentences(text), re.I))
+
+
+NATIONWIDE = re.compile(
+    r"(?=.*(?:\b(?:united states|usa?|nationwide)\b|\bu\.s\.))(?:[\s,;:/|()–—-]|\bu\.s\.(?:a\.)?|\b(?:united states(?: of america)?|usa?|nationwide|(?:fully |100% )?remote(?:ly)?|virtual"
+    r"|work[ -]?(?:from|at|@)[ -]?home|home|office|based|any ?where|any|locations?|states?|city|in|within|the|all|only|employees?|workers?|positions?|flexible)\b)+", re.I)
+
+
+def nationwide(place):
+    """Whether a list's own place names the whole country and nothing smaller, such as "US - Remote (Any Location)" or "United States"."""
+    return bool(NATIONWIDE.fullmatch(clean(place)))
+
+
+_IN_THE_US = r"(?:any|(?:the )?(?:contiguous |continental )?(?:U\.? ?S\b|USA\b|United States))"
+TIED = re.compile(
+    r"\b(?:resid\w+|live|living|located|based|hir(?:e|es|ing)|remote\w*|available|open|eligible)\b.{0,80}\b(?:following|these|those|approved|eligible|certain|select(?:ed)?|specific|listed) (?:U\.?S\.? |\w+ )?"
+    r"(?:states|locations|cities|areas|regions)\b|\b(?:approved|eligible|listed) states\b"
+    r"|\bcommut(?:able|e|ing)\b|\b(?:\d+|an?)[ -]?(?:miles?|hours?|minutes?)\b.{0,30}\b(?:from|of|to) (?:the|our|an?|one of)\b.{0,30}\b(?:office|headquarters|location|campus|site)\b"
+    r"|\b(?:must|should|only|required to|needs? to|have to|candidates?|applicants?|residents?|open to|preference)\b.{0,60}\b(?:resid(?:e|es|ing|ents?)|live|living|located|based)\b.{0,30}\b(?:in|within|near|of) (?!" + _IN_THE_US + ")", re.I)
+
+
+def tied(text):
+    """Whether a remote job is only for people in some states or near an office after all. What it pays in which state doesn't count."""
+    return any(TIED.search(s) and not re.search(r"\b(?:pay|paid|salary|compensation|wages?|range|rate|benefits)\b|\$", s, re.I) for s in re.split(r"(?<=[.;!?])\s+|\n+", _sentences(text)))
 
 
 _N = r"(\d\d?(?:\.\d+)?)"

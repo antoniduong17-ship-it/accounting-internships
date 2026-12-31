@@ -32,7 +32,7 @@ Your details, your list, your contacts and your resume stay in your browser. The
 
 It lists internships and co-ops whose title says tax, audit or accounting, and at accounting firms also advisory work and leadership programs. Two other kinds are listed only when the posting asks for accounting students, or describes work such as journal entries, reconciliations and month-end close: finance internships, and general ones such as "Summer 2028 Internship" or "Corporate Internship". New York City's "college aides" and the federal government's "student trainees" count as interns.
 
-Work that is done from home is listed when the employer's office is in one of these areas. It has a group of its own and shows whatever area you choose. So is work that can be done from anywhere in the U.S., when the posting says that in so many words. One that is just called remote, or names only a suburb of New York City or Chicago, is left out.
+Work that is done from home is listed when the employer's office is in one of these areas. It has a group of its own and shows whatever area you choose. So is work that can be done from anywhere in the U.S., when the posting says that in so many words, or when its place is only "Remote, United States" and nothing in it ties the job to certain states or an office. One that is just called remote, or names only a suburb of New York City or Chicago, is left out.
 
 A posting that has been up for three months says so. One that has been up for more than six, and names neither a closing date nor a season that is still ahead, goes under "Probably stale" at the end of the list.
 
@@ -136,7 +136,7 @@ Small firms can also have `"takes": true` if they take interns, a `note` on what
 
 Two more keys help the search. `also` has other names people use, such as `"also": ["Ernst & Young", "Big Four"]`, and `was` has firms that have become part of this one, such as `"was": ["Marcum"]`. Whoever searches for those then finds this employer, and is told why.
 
-`opens` says when an accounting firm starts taking applications for internships:
+`opens` says when an accounting firm, or a company with six-month co-ops, starts taking applications:
 
 ```json
 "opens": {"usual": "August to October", "months": [8, 10], "last": {"month": "2026-08", "for": "Summer 2028"}, "next": "2027-01-20",

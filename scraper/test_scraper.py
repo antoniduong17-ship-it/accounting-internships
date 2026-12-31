@@ -60,6 +60,11 @@ class Matching(unittest.TestCase):
             self.assertFalse(parse.is_match(title, "company"), title)
         self.assertTrue(boards.STUDENT.search("Co Op (Fixed Term)") and boards.STUDENT.search("Co-ops"))
 
+    def test_a_summer_student_is_an_intern(self):
+        for title in ("Summer Student - Derivatives Accounting", "Tax Summer Students 2099"):
+            self.assertTrue(parse.is_match(title, "company") and not parse.is_short(title), title)
+        self.assertFalse(parse.is_match("Student Accounts Representative, Summer", "company"))
+
     def test_law_student_roles_are_not_accounting(self):
         for title in ("Boston - Tax JD - Intern - Summer 2027", "Tax LLM Intern", "Tax Law Internship"):
             self.assertFalse(parse.is_match(title, "firm"), title)
@@ -330,6 +335,23 @@ class Places(unittest.TestCase):
             self.assertEqual(parse.office(text), want, text)
         for text, want in (("RATE: $26 LOCATION: New York City, NY DURATION: May 17th", "New York City, NY"), ("Location: Remote", ""), ("Our location: a short walk from Boston, MA", "")):
             self.assertEqual(parse.location(text), want, text)
+
+
+class FromHome(unittest.TestCase):
+    def test_a_place_that_names_the_whole_country(self):
+        for place in ("US - Remote (Any Location)", "Remote - United States", "Remote, USA", "United States", "United States (Remote)", "US Remote", "Work@Home USA", "Remote (U.S.)", "USA - Remote Worker",
+                      "Home Based - United States", "Remote Nationwide", "Anywhere in the US (Remote)"):
+            self.assertTrue(parse.nationwide(place), place)
+        for place in ("Remote", "Any Location", "Remote - Pennsylvania", "US-PA-Remote", "Remote - East Coast US", "Austin, TX, United States", "New York, NY, USA", "Remote, Canada", "Remote - CA, US", "US Bank Tower", ""):
+            self.assertFalse(parse.nationwide(place), place)
+
+    def test_tied_to_some_states_or_an_office(self):
+        for text in ("Candidates must reside in one of the following states: AL, AZ, CO.", "You must live in Ohio.", "This role is remote but within 50 miles of our Dallas office.", "Must be within commuting distance.",
+                     "Open to residents of Wisconsin only", "This position is remote and open to people in the following states: WI, CO, TX", "We are hiring in select states only.", "Remote in these locations: Ohio, Kentucky"):
+            self.assertTrue(parse.tied(text), text)
+        for text in ("You must reside in the United States.", "Must be located in the U.S. to apply", "This is a remote position.", "Work within a team in these areas: tax, audit", "Prepare certain state tax returns and these state filings.",
+                     "Help with tax filings in certain states.", "For candidates located in New York, the pay range is $20 to $30.", "Applicants in certain states may see a different salary."):
+            self.assertFalse(parse.tied(text), text)
 
 
 class Areas(unittest.TestCase):
@@ -905,6 +927,15 @@ class Readers(unittest.TestCase):
                     self.assertEqual((fact["title"], fact["places"], fact["posted"]), want)
                 else:
                     self.assertRaises(boards.Gone, boards.sitemap_detail, {}, "https://jobs.co.test/job/tax-and-audit-intern/12345")
+
+    def test_a_posting_from_home_without_a_town(self):
+        facts = '<script type="application/ld+json">{"@type": "JobPosting", "title": "Tax Intern", "description": "Help with returns."%s}</script><h1>Tax Intern</h1>'
+        living = ', "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": %s'
+        for page, places in ((facts % "" + "<h3><i></i>  Remote - United States </h3><p>Apply</p>", ["Remote - United States"]), (facts % "" + "<h3>United States</h3>", []), (facts % "" + "<h3>Remote - Ohio</h3>", []),
+                             (facts % (living % '{"@type": "Country", "name": "USA"}'), ["Remote, United States"]), (facts % (living % '[{"@type": "State", "name": "Ohio"}]'), []),
+                             (facts % (living % '[{"@type": "Country", "name": "US"}, {"@type": "Country", "name": "Canada"}]'), []), (facts % ', "applicantLocationRequirements": {"@type": "Country", "name": "US"}', [])):
+            with mock.patch.object(boards, "fetch", lambda *_, **__: page), mock.patch.object(boards, "allowed", lambda _: True):
+                self.assertEqual(boards.sitemap_detail({}, "https://jobs.co.test/job/tax-intern/12345")["places"], places, page)
 
     def test_successfactors_reads_the_town_from_the_link(self):
         links = ["https://jobs.co.test/Co/job/" + x for x in ("Chicago-GL-Accounting-Intern%2C-Summer-2027-IL-60654-4704/11/", "North-Reading-Tax-&amp;-Audit-Co-Op-MA/12/",
@@ -1645,6 +1676,17 @@ class WholeRun(unittest.TestCase):
                 self.assertEqual(f.read().count("<entry>"), 3 + (name != "new-chicago.xml"), name)
         with open(self.at("closing-nyc.ics"), encoding="utf-8") as f:
             self.assertIn("Tax Intern Summer 2099", f.read())
+        self.assertEqual(self.go()[0], jobs)
+
+    def test_from_home_by_the_lists_own_place(self):
+        def row(n, place, text):
+            return {"id": n, "title": "Audit Intern %s Summer 2099" % n, "url": "https://x.test/" + n, "places": [place], "text": text}
+        self.text = "This position is remote."
+        self.places = "Remote - United States", "Dallas, TX", "Boston, MA"
+        self.more = (row("7", "US - Remote (Any Location)", "Help with SOX."), row("8", "Remote - United States", "Help with SOX. You must live in Ohio."), row("9", "United States", "Help with SOX."),
+                     row("10", "United States", "This is a remote position."), row("11", "Remote", "This is a remote position."), row("12", "Remote - US", "This is a hybrid role."))
+        jobs, status = self.go()
+        self.assertEqual(sorted((j["url"].rsplit("/", 1)[1], j["setting"]) for j in jobs if not j["spots"]), [("0", "Remote"), ("10", "Remote"), ("7", "Remote")])
         self.assertEqual(self.go()[0], jobs)
 
     def test_when_the_employer_says_it_elsewhere(self):

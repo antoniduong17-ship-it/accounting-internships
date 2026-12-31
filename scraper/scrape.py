@@ -54,7 +54,7 @@ STALE = timedelta(days=14)            # when an employer's list has been failing
 BACK_WITHIN = timedelta(days=7)       # a posting that is gone for less than this isn't new when it returns
 QUICK_MINUTES = 6                     # GitHub stops the whole update after 9
 DETAILS_PER_BOARD = 60
-PARSER = 11                           # raise this when parse.py or details.py learns to read more: stored postings nearby are then read again
+PARSER = 12                           # raise this when parse.py or details.py learns to read more: stored postings nearby are then read again
 CATCH_UP = 16                         # unread postings to finish before checking more Workday employers
 
 
@@ -114,6 +114,8 @@ def set_places(job, places, cities=None):
     job["abroad"] = not home
     job["places"] = sorted(names, key=lambda p: near.AREAS.index(near.area(p)) if near.area(p) else len(near.AREAS))
     job["states"] = sorted({f[1] for f in home if f[1]})
+    whole = [text for text in places if text and parse.nationwide(text)]
+    keep(job, "nationwide", whole and ("remote" if any(parse.REMOTE.search(text) for text in whole) else "country"))
 
 
 def place_from_title(job, cities=None):
@@ -214,7 +216,8 @@ def read_text(job, page, pay=""):
         job["suits"] = parse.wants_accounting(page)
     for name in ("setting", "hours", "visa", "standing", "office"):
         keep(job, name, getattr(parse, name)(page))
-    keep(job, "anywhere", not near.spots(job["places"]) and job.get("setting") in (None, "Remote") and parse.anywhere(page))
+    from_home = job.get("nationwide") == "remote" or job.get("nationwide") and job.get("setting") == "Remote"           # the list says "Remote - United States"
+    keep(job, "anywhere", not near.spots(job["places"]) and job.get("setting") in (None, "Remote") and (parse.anywhere(page) or from_home and not parse.tied(page)))
     if job.get("anywhere"):
         job["setting"] = "Remote"
     if job.get("office") and not job.get("abroad"):

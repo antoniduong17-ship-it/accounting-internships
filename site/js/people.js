@@ -85,7 +85,7 @@ function opensTab() {
   }
   const inOrder = [...groups.values()].sort((a, b) => a.order.localeCompare(b.order));
   return [
-    el("p", { class: "lead" }, "When accounting firms usually start taking applications, often a year or more before the internship. It comes from their own pages and from universities' career offices, and it can shift, so look a little earlier."),
+    el("p", { class: "lead" }, "When accounting firms usually start taking applications, often a year or more before the internship, and when a few companies near Boston post their six-month co-ops. It comes from their own pages and from universities' career offices, and it can shift, so look a little earlier."),
     ...inOrder.map(g => el("section", { class: "month" }, el("h2", null, g.title), el("ul", { class: "rows" }, g.rows.sort((a, b) => day(a).localeCompare(day(b)) || a.name.localeCompare(b.name)).map(openingRow)))),
     !inOrder.length && el("div", { class: "empty" }, el("p", null, "Nothing known for this area yet.")),
   ];

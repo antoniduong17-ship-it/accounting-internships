@@ -229,6 +229,11 @@ def page_facts(page, start=None):
                       else ", ".join(address[k] for k in ("addressLocality", "addressRegion") if isinstance(address.get(k), str)))
         country = address.get("addressCountry") if isinstance(address, dict) else ""
         countries.append(country.get("name") if isinstance(country, dict) else country)
+    # From home, and the only place it asks for is the country.
+    living = info.get("applicantLocationRequirements") if str(info.get("jobLocationType")).upper() == "TELECOMMUTE" else None
+    living = [str(x.get("name") or "") for x in (living if isinstance(living, list) else [living]) if isinstance(x, dict)]
+    if living and not any(places) and all(parse.nationwide(x) for x in living):
+        places = ["Remote, United States"]
     return {"title": info.get("title"), "posted": day(info.get("datePosted")), "deadline": last_day(info.get("validThrough")),
             "places": [p for p in places if p], "text": (info.get("description") or page_text(page, start)) + salary(info),
             "abroad": foreign(countries)}
@@ -1277,6 +1282,8 @@ def sitemap_detail(board, url):
         detail = shown_facts(page, url)
     if len(offices) > 1:
         detail.update(places=offices, abroad=False)           # the standard facts may name only the first
+    if not any(detail["places"]):                             # they may name none, and the line under the title says "Remote - United States"
+        detail["places"] = [text for text, _ in lines_of(page.partition("</h1>")[2][:3000]) if parse.nationwide(text) and parse.REMOTE.search(text)][:1]
     detail["posted"] = day(job.get("postedDate")) or detail["posted"]                 # the standard facts may have a later one
     ends = (day_before if ".myworkday" in str(job.get("applyUrl")) else last_day)(job.get("postingEndDate") or job.get("endDate"))
     if ends and not detail.get("deadline") and not parse.deadline(parse.clean(detail["text"])):
