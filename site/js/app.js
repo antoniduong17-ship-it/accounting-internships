@@ -256,8 +256,10 @@ function arrived() {
   if (id && jobBy(id)) { current = id; reveal(jobBy(id)); } else hide();
   draw();
 }
-addEventListener("popstate", arrived);
-addEventListener("hashchange", () => { if (location.hash !== shownAddress) arrived(); });
+// Browsers tell of one change twice. Safari can be late with the second, and that must not undo what you clicked in between.
+let told = "";
+addEventListener("popstate", () => { told = location.href; arrived(); });
+addEventListener("hashchange", e => { if (e.newURL !== told && location.hash !== shownAddress) arrived(); });
 // Another tab saved, applied or changed your details.
 addEventListener("storage", e => { if (/^ai:(my\.(saved|applied|hidden)|written|me)$/.test(e.key || "")) { reread(); people.forget(); if (db.ready) draw(document.activeElement?.tagName !== "TEXTAREA"); } });
 
