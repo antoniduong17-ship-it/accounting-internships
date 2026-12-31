@@ -173,8 +173,9 @@ export function readPeople(text) {
 }
 function takeIn(people) {
   let n = 0;
+  const is = (a, b) => (a || "").toLowerCase() === (b || "").toLowerCase(), surname = p => p.name.trim().split(/\s+/).pop();
   for (const p of people) {
-    const same = Object.values(known).find(k => p.email && k.email && k.email.toLowerCase() === p.email.toLowerCase() || k.name.toLowerCase() === p.name.toLowerCase() && (k.firm || "") === (p.firm || ""));
+    const same = Object.values(known).find(k => p.email && is(k.email, p.email) && is(surname(k), surname(p)) || is(k.name, p.name) && is(k.firm, p.firm));      // a team can share one address, so that alone doesn't make it the same person
     if (same) { for (const k in p) if (!same[k]) same[k] = p[k]; }
     else { known[newId()] = { id: lastId, added: Date.now(), changed: Date.now(), ...p }; n++; }
   }
@@ -186,7 +187,7 @@ export function openPaste() {
   const area = el("textarea", { rows: "8", spellcheck: "false", placeholder: "Dana Smith, Example & Co, Campus recruiter, dana.smith@example.com" }), says = el("p", { class: "hint", role: "status" }), go = $("paste-save");
   const look = () => {
     const { people, all, linkedin } = readPeople(area.value); ready = people;
-    says.textContent = !area.value.trim() ? "" : !all ? "No names in there that this page can read." : `${linkedin ? `${plural(all, "person", "people")}, ${people.length} of them at employers on this page` : plural(all, "person", "people")}${people.length ? ": " + list(people.slice(0, 4).map(p => p.name + (p.firm ? ` (${p.firm})` : ""))) + (people.length > 4 ? ` and ${people.length - 4} more` : "") : ""}.`;
+    says.textContent = !area.value.trim() ? "" : !all ? "No names in there that this page can read." : `${linkedin ? `${plural(all, "person", "people")}, ${people.length} of them at employers on this page` : plural(all, "person", "people")}${people.length ? ": " + list([...people.slice(0, 4).map(p => p.name + (p.firm ? ` (${p.firm})` : "")), ...(people.length > 4 ? [`${people.length - 4} more`] : [])]) : ""}.`;
     go.disabled = !ready.length; go.textContent = ready.length ? `Add ${plural(ready.length, "person", "people")}` : "Add them";
   };
   const file = el("input", { type: "file", accept: ".csv,.tsv,.txt,text/csv", hidden: true, onchange: async e => { const f = e.target.files[0]; if (f && f.size < 5e6) { area.value = await f.text(); look(); } e.target.value = ""; } });

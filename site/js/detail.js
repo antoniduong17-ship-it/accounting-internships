@@ -35,7 +35,7 @@ function gettingThere(job) {
   if (isRemote(job)) return [el("p", null, `You work from home. The office is in ${list(Object.values(job.near).flat().slice(0, 3).map(placeName))}.`)];
   const towns = [...(job.near.ma || [])].sort(byMiles), out = [];
   if (towns.length) {
-    if (!home()) out.push(el("p", null, `${list(towns.slice(0, 4).map(cityOf))}${towns.length > 4 ? ` and ${towns.length - 4} more towns` : ""}. `, el("button", { type: "button", class: "link", "data-key": "choose town", onclick: act.me }, "Choose your town"), " to see the train trip."));
+    if (!home()) out.push(el("p", null, `${list([...towns.slice(0, 4).map(cityOf), ...(towns.length > 4 ? [plural(towns.length - 4, "more town")] : [])])}. `, el("button", { type: "button", class: "link", "data-key": "choose town", onclick: act.me }, "Choose your town"), " to see the train trip."));
     else {
       const at = Math.min(route, towns.length - 1);
       if (towns.length > 1) out.push(el("div", { class: "chips", role: "group", "aria-label": "Office" }, towns.slice(0, 8).map((p, i) => el("button", { type: "button", class: "chip", "data-key": "route " + p, "aria-pressed": String(i === at), onclick: () => { route = i; act.route(p); act.draw(); } }, cityOf(p)))));
