@@ -2,41 +2,6 @@
  "jobs": [
   {
    "abroad": false,
-   "board": "workday/biibhr.wd3/external",
-   "company": "Biogen",
-   "deadline": "",
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-31T10:07:53Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "workday/biibhr.wd3/external:REQ24679",
-   "kind": "company",
-   "label": "Cambridge, MA",
-   "more": "/job/Cambridge-MA/Co-op--Internal-Audit_REQ24679",
-   "partial": true,
-   "pay": "",
-   "places": [
-    "Cambridge, MA"
-   ],
-   "posted": "",
-   "seasons": [],
-   "spots": {
-    "boston": [
-     "Cambridge, MA"
-    ]
-   },
-   "states": [
-    "MA"
-   ],
-   "title": "Co op, Internal Audit",
-   "topic": "accounting",
-   "url": "https://biibhr.wd3.myworkdayjobs.com/external/job/Cambridge-MA/Co-op--Internal-Audit_REQ24679"
-  },
-  {
-   "abroad": false,
    "also": [],
    "board": "page/www.simon-cpas.com/careers.htm",
    "company": "Simon CPAs",
@@ -5024,6 +4989,72 @@
     "Financial reporting"
    ],
    "url": "https://biibhr.wd3.myworkdayjobs.com/external/job/Cambridge-MA/Co-op--IT-SOX-and-Audit_REQ24681"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "workday/biibhr.wd3/external",
+   "company": "Biogen",
+   "dates": "From mid May",
+   "deadline": "",
+   "does": [
+    "Test the design and operating effectiveness of Sarbanes-Oxley controls Independently follow-up",
+    "Assist in the planning activities and execute test plans on various financial, operational and IT audits",
+    "Execute test plans of remediation actions related to higher and moderate risk audit observations"
+   ],
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-31T10:07:53Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "hours": "40 hours a week",
+   "id": "workday/biibhr.wd3/external:REQ24679",
+   "kind": "company",
+   "label": "Cambridge, MA",
+   "length": "28 weeks",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Business"
+   ],
+   "more": "/job/Cambridge-MA/Co-op--Internal-Audit_REQ24679",
+   "partial": true,
+   "pay": "$23–29/hr",
+   "places": [
+    "Cambridge, MA"
+   ],
+   "posted": "2026-12-09",
+   "read": true,
+   "seasons": [],
+   "send": [
+    "Resume"
+   ],
+   "setting": "2–3 days in the office",
+   "spots": {
+    "boston": [
+     "Cambridge, MA"
+    ]
+   },
+   "starts": [
+    "2027-05-10/2027-05-20"
+   ],
+   "states": [
+    "MA"
+   ],
+   "title": "Co-op, Internal Audit",
+   "tools": [
+    "Microsoft Office"
+   ],
+   "topic": "accounting",
+   "topics": [
+    "SOX",
+    "Internal audit",
+    "Internal controls",
+    "Financial reporting"
+   ],
+   "url": "https://biibhr.wd3.myworkdayjobs.com/external/job/Cambridge-MA/Co-op--Internal-Audit_REQ24679"
   },
   {
    "abroad": false,
