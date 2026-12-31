@@ -2,7 +2,7 @@ import json
 import os
 import unittest
 import urllib.error
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from unittest import mock
 
 import selfcheck
@@ -102,6 +102,9 @@ class Dates(unittest.TestCase):
         self.assertIn("`down` can go", self.out(lists=[{"name": "A", "down": "2027-01-15"}])[0])
         self.assertIn("Only 0 events", self.out(events=[])[0])
         self.assertIn("It's time to look up the dates again. Someone last did on June 1, 2026.", self.out(looked_up={"the dates": ("2026-06-01", 200)})[0])
+        opens = lambda **o: {"A": {"opens": o}, "B": {}}
+        self.assertIn("`opens` in `site/employers.json` needs a new look: A.", self.out(employers=opens(next=(TODAY - timedelta(45)).isoformat()))[0])
+        self.assertEqual(self.out(employers=opens(next=(TODAY - timedelta(44)).isoformat())) + self.out(employers=opens(usual="May")), [])
 
     def test_lists_that_have_been_failing_for_days(self):
         lists = [{"ats": "lever", "board": n, "name": n.upper()} for n in "abc"]

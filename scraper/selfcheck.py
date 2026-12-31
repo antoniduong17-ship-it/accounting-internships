@@ -37,6 +37,7 @@ SITE = os.path.join(HERE, "..", "site")
 LINKS = os.path.join(SITE, "data", "links.json")
 LABEL = "weekly-check"
 SOON = 30                                # days of warning
+BEGUN = 45                               # days after which a round that a firm had announced is no news any more (JUST in site/js/data.js)
 LOOKED_UP = {"when firms usually open (opens in employers.json)": ("2026-12-30", 240), "addresses and contact pages (employers.json)": ("2026-12-30", 300)}      # when someone last went through these, and after how many days it's time again
 TRAINS_UNTIL = "2027-04-03"              # the last day of the timetable in trains.json
 FEW_EVENTS = 8                           # in the next two months
@@ -169,7 +170,7 @@ def day_text(text):
     return "%s %d" % (day.strftime("%B"), day.day)
 
 
-def running_out(byhand, lists, events, today, trains=TRAINS_UNTIL, looked_up=LOOKED_UP):
+def running_out(byhand, lists, events, today, trains=TRAINS_UNTIL, looked_up=LOOKED_UP, employers={}):
     soon, out = (today + timedelta(SOON)).isoformat(), []
     if trains <= soon:
         out.append("The train times end on %s. The MBTA's next timetable goes into `site/trains.json` with `tools/trains.py`, and its last day into `TRAINS_UNTIL` in `scraper/selfcheck.py`." % day_text(trains))
@@ -192,6 +193,9 @@ def running_out(byhand, lists, events, today, trains=TRAINS_UNTIL, looked_up=LOO
     ahead = [x for x in events if x["kind"] == "event" and today.isoformat() <= x["date"] <= (today + timedelta(60)).isoformat()]
     if len(ahead) < FEW_EVENTS:
         out.append("Only %d events are left for the next two months in `site/events.json`." % len(ahead))
+    past = sorted(name for name, e in employers.items() if e.get("opens", {}).get("next", "9999") <= (today - timedelta(BEGUN)).isoformat())
+    if past:
+        out.append("The first day that these firms had announced is long past, so `opens` in `site/employers.json` needs a new look: %s." % ", ".join(past))
     for what, (day, days) in looked_up.items():
         if today >= date.fromisoformat(day) + timedelta(days):
             out.append("It's time to look up %s again. Someone last did on %s." % (what, "%s, %s" % (day_text(day), day[:4])))
@@ -303,7 +307,7 @@ def main():
         alerts.save(LINKS, kept)
     states = dict(alerts.load(os.path.join(HERE, "state", "quick.json"), {}), **alerts.load(os.path.join(HERE, "state", "workday.json"), {}))
     other = [x for x in (page_problem(now), webhook_problem(os.environ.get("DISCORD_WEBHOOK", "").strip())) if x]
-    body = report(found, results, running_out(byhand, lists, events, today), failing(states, lists, now), other, today)
+    body = report(found, results, running_out(byhand, lists, events, today, employers=employers), failing(states, lists, now), other, today)
     count = lambda state: sum(s == state for s, _ in results.values())
     print("%d links: %d open, %d gone, %d maybe closed, %d unclear, %d not looked at" % (len(found), *map(count, ("ok", "gone", "closed", "unclear", "skipped"))))
     if asked.issue:

@@ -126,7 +126,7 @@ export const JUST = 45;
 export function opensText(o) {
   const u = o.usual || "", low = u.charAt(0).toLowerCase() + u.slice(1);
   const left = o.next ? daysFrom(o.next) : -999;
-  if (left > -JUST) return left >= 0 ? `Opens ${weekday(o.next)}` : `Opened ${shortDate(o.next)}`;
+  if (left > -JUST) return left > 0 ? `Opens ${weekday(o.next)}` : left === 0 ? "Opens today" : `Opened ${shortDate(o.next)}`;
   if (/^all year$/i.test(u)) return "Takes applications all year";
   return `${o.once ? "Last took" : "Usually takes"} applications ${/ to /.test(u) ? `from ${/^(early|mid|late)/.test(low) ? low : u}` : /^(fall|winter|spring|summer)$/.test(low) ? `in the ${low}` : /^(early|mid|late)/.test(low) ? `in ${low}` : `in ${u}`}`;
 }
@@ -169,7 +169,11 @@ export const forgetReadings = () => { lists = null; };
 export async function loadMore() {
   let links;
   [db.employers, db.logos, db.events, db.prep, links] = await Promise.all([quiet("employers.json", {}), quiet("logos/logos.json", {}), quiet("events.json", []), quiet("prep.json", {}), quiet("data/links.json", {})]);
-  db.gone = links.gone || {}; leaveOut();
+  db.gone = links.gone || {}; leaveOut(); moveOn();
+}
+// A first day that a firm had announced and that is long past was its latest round. What we say about that round is over then.
+function moveOn() {
+  for (const { opens: o } of Object.values(db.employers)) if (o && o.next && daysFrom(o.next) <= -JUST) { o.last = { month: o.next.slice(0, 7) }; delete o.next; delete o.note; }
 }
 // Links that the weekly check found gone stay out until someone corrects them (scraper/selfcheck.py).
 function leaveOut() {

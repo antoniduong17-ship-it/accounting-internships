@@ -120,7 +120,7 @@ Two more keys help the search. `also` has other names people use, such as `"also
   "note": "Winter interns are hired in the same round", "from": "https://…", "by": "Example Co", "sure": "firm"}
 ```
 
-`usual` is what the page shows, and `months` has its first and last month as numbers. "September and January" means two rounds, and "All year" goes with `[1, 12]`. `last` is the latest round that a source shows. `next` is a first day that the firm has announced itself. `from` is the page that says so and `by` whose page it is. `sure` is `firm` when that is the firm's own page, `campus` for a university's, `postings` when it comes from the dates on the firm's postings, and `guide` for anything else. `"once": true` marks a firm of which only one round is known, so that the page says "last" instead of "usually".
+`usual` is what the page shows, and `months` has its first and last month as numbers. "September and January" means two rounds, and "All year" goes with `[1, 12]`. `last` is the latest round that a source shows. `next` is a first day that the firm has announced itself. From that day the page says when it opened, and after 45 days it takes that day for the latest round. `from` is the page that says so and `by` whose page it is. `sure` is `firm` when that is the firm's own page, `campus` for a university's, `postings` when it comes from the dates on the firm's postings, and `guide` for anything else. `"once": true` marks a firm of which only one round is known, so that the page says "last" instead of "usually".
 
 An address that is out of date, or shouldn't be here? [Tell us](https://github.com/antoniduong17-ship-it/accounting-internships/issues/new/choose).
 

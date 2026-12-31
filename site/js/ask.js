@@ -51,22 +51,23 @@ export function asked(q, shown) {
 // ---------- when it opens ----------
 // "September and January" are two rounds, "August to October" is one long one.
 const rounds = o => / and /.test(o.usual) ? o.months : o.months.slice(0, 1), allYear = o => o.months[0] === 1 && o.months[1] === 12;
-// The day to look again: the one it announced, or the first of the month in which it usually starts.
+// The day to look again: the one it announced, or the first of the month in which it usually starts. Never today.
 export function nextOpening(o) {
-  if (o.next && localDay(o.next) >= today()) return o.next;
-  const now = today(), first = m => new Date(now.getFullYear() + (new Date(now.getFullYear(), m - 1, 1) < now ? 1 : 0), m - 1, 1);
+  if (o.next && daysFrom(o.next) > 0) return o.next;
+  const now = today(), first = m => new Date(now.getFullYear() + (new Date(now.getFullYear(), m - 1, 1) <= now ? 1 : 0), m - 1, 1);
   return allYear(o) ? "" : rounds(o).map(m => isoDay(first(m))).sort()[0];
 }
-// Whether it opened a short while ago, or this is the time of year in which it takes applications.
+// Whether the round it announced began today or a short while ago.
+const begun = o => Boolean(o.next) && daysFrom(o.next) <= 0 && daysFrom(o.next) > -JUST;
+// Whether that is so, or this is the time of year in which it takes applications.
 export function openAbout(o) {
-  const left = o.next ? daysFrom(o.next) : -999;
-  if (left > -JUST) return left < 0;
+  if (o.next && daysFrom(o.next) > -JUST) return begun(o);
   const m = today().getMonth() + 1, [a, b] = o.months;
   return rounds(o).length > 1 ? o.months.includes(m) : a <= b ? m >= a && m <= b : m >= a || m <= b;
 }
 const monthName = s => localDay(s).toLocaleDateString("en-US", { month: "long" });
 export const opensPart = o => [
-  el("b", null, opensText(o) + "."), o.last && ` Its last round opened in ${monthYear(o.last.month + "-01")}${o.last.for ? `, for ${o.last.for.replace(/\b(Summer|Winter|Spring|Fall)\b/g, s => s.toLowerCase())}` : ""}.`, o.once && " We know of no round before that.", o.note && ` ${o.note}.`, " ",
+  el("b", null, opensText(o) + "."), o.last && ` ${begun(o) ? "The round before" : "Its last round"} opened in ${monthYear(o.last.month + "-01")}${o.last.for ? `, for ${o.last.for.replace(/\b(Summer|Winter|Spring|Fall)\b/g, s => s.toLowerCase())}` : ""}.`, o.once && " We know of no round before that.", o.note && ` ${o.note}.`, " ",
   isLink(o.from) && el("a", { ...away(o.from), class: "quiet" }, o.sure === "firm" ? "Its own page says so" : `Source: ${o.by}`)];
 export function remind(name, o, page) {
   const day = nextOpening(o);
@@ -79,7 +80,7 @@ const pageOf = (e, a) => [e.students, a && a.url, e.page, e.site].find(isLink);
 export function nextRound(q, shown) {
   const name = [...new Set(shown.map(j => j.company.split(", ")[0]))].find(n => isName(q, n)), e = name && employer(name);
   if (!e || !e.opens || !nextOpening(e.opens)) return null;
-  return el("section", { class: "answers" }, el("h2", null, "Its next round"), el("ul", null, el("li", { class: "answer" }, logo(name), el("div", { class: "about" }, el("h3", null, name),
+  return el("section", { class: "answers" }, el("h2", null, begun(e.opens) ? "Its latest round" : "Its next round"), el("ul", null, el("li", { class: "answer" }, logo(name), el("div", { class: "about" }, el("h3", null, name),
     el("p", { class: "opens" }, icon("calendar"), el("span", null, opensPart(e.opens))), el("div", { class: "row" }, remind(name, e.opens, pageOf(e)))))));
 }
 export function answer({ name, open, was }) {
