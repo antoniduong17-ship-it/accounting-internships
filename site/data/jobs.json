@@ -4299,6 +4299,56 @@
   {
    "board": "hand",
    "by": "hand",
+   "company": "Karbone",
+   "deadline": "2027-01-15",
+   "does": [
+    "Send invoices, collect payments and record deposits",
+    "Contact clients about overdue accounts",
+    "Post transactions in the accounting software"
+   ],
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-31T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "hours": "15–20 hours a week",
+   "id": "hand/karbone-accounting-intern-spring-2027-new-york-city-ny",
+   "kind": "company",
+   "majors": [
+    "Accounting",
+    "Finance"
+   ],
+   "note": "The work is at the office in Midtown Manhattan. This is Pace University's public copy of the posting, and you apply on Handshake.",
+   "pay": "",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-15",
+   "seasons": [
+    "Spring 2027"
+   ],
+   "seen": "2026-12-31",
+   "setting": "On-site",
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "starts": [
+    "2027-01-01/2027-04-30"
+   ],
+   "title": "Accounting Intern",
+   "tools": [
+    "Excel"
+   ],
+   "topic": "accounting",
+   "url": "https://careerservices.pace.edu/jobs/karbone-accounting-intern/"
+  },
+  {
+   "board": "hand",
+   "by": "hand",
    "company": "CBRE",
    "dates": "Jun 7 – Jul 30",
    "deadline": "",
@@ -4615,6 +4665,50 @@
    ],
    "url": "https://careers.chiesi.com/job/Boston%2C-MA-Intern%2C-Business-Analyst-Summer-2027-MA-02108/1379950557/",
    "wide": true
+  },
+  {
+   "board": "hand",
+   "by": "hand",
+   "company": "Tax Technologies",
+   "deadline": "2027-01-11",
+   "does": [
+    "Help prepare federal, state and local income tax returns",
+    "Prepare documentation for workpapers",
+    "Research notices from tax authorities and answer them"
+   ],
+   "fields": [
+    "Tax",
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-31T12:00:00Z",
+   "gpa": "3.4 preferred",
+   "graduates": [],
+   "graduation": "",
+   "hours": "15–29 hours a week",
+   "id": "hand/tax-technologies-corporate-accounting-and-tax-internship-year-round-part-time-new-york-city-ny",
+   "kind": "company",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Taxation"
+   ],
+   "note": "The work is at a client's office in the New York City area. This is Pace University's public copy of the posting, and you apply on Handshake. First-years and sophomores are preferred, but others may apply.",
+   "pay": "$18/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-11",
+   "seasons": [],
+   "seen": "2026-12-31",
+   "setting": "3 days in the office",
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "title": "Corporate Accounting and Tax Internship (Year-Round, Part Time)",
+   "topic": "accounting",
+   "url": "https://careerservices.pace.edu/jobs/tax-technologies-inc-corporate-accounting-and-tax-internship-opportunity-year-round-part-time/"
   },
   {
    "abroad": false,
@@ -5188,6 +5282,80 @@
   {
    "board": "hand",
    "by": "hand",
+   "company": "Virtu Financial",
+   "deadline": "2027-01-08",
+   "does": [
+    "Prepare workpapers and journal entries",
+    "Analyze accounts for the tax team"
+   ],
+   "fields": [
+    "Accounting",
+    "Tax"
+   ],
+   "firstSeen": "2026-12-31T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "hand/virtu-financial-accounting-tax-internship-new-york-city-ny",
+   "kind": "company",
+   "noOffice": true,
+   "note": "Full-time in the summer and 20 hours a week during the semester. This is Pace University's public copy of the posting, and you apply on Handshake.",
+   "pay": "",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-08",
+   "seasons": [],
+   "seen": "2026-12-31",
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "title": "Accounting/Tax Internship",
+   "topic": "accounting",
+   "unsure": true,
+   "url": "https://careerservices.pace.edu/jobs/virtu-financial-llc-accounting-tax-internship-2/"
+  },
+  {
+   "board": "hand",
+   "by": "hand",
+   "company": "Naviaux Associates",
+   "deadline": "2027-01-08",
+   "does": [
+    "Help the partners with tax filings, research and financial models",
+    "Write to clients"
+   ],
+   "fields": [
+    "Tax",
+    "Advisory"
+   ],
+   "firstSeen": "2026-12-31T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "hand/naviaux-associates-tax-intern-chicago-il",
+   "kind": "firm",
+   "note": "This is Villanova University's public copy of the posting, and you apply on Handshake. It gives no season, hours or pay.",
+   "pay": "",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-08",
+   "seasons": [],
+   "seen": "2026-12-31",
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "title": "Tax Intern",
+   "topic": "accounting",
+   "url": "https://connections.villanova.edu/jobs/naviaux-associates-llc-tax-intern-2/"
+  },
+  {
+   "board": "hand",
+   "by": "hand",
    "company": "Louis Vuitton",
    "dates": "Jan – Jun",
    "deadline": "",
@@ -5423,6 +5591,49 @@
     "Financial analysis"
    ],
    "url": "https://jobs.jobvite.com/panynj/job/ogPbBfwB"
+  },
+  {
+   "board": "hand",
+   "by": "hand",
+   "company": "Davis, Ward & Hochman",
+   "deadline": "2027-01-07",
+   "does": [
+    "Help with audits, reviews and compilations for businesses of all kinds",
+    "Prepare the forms that plan and complete an audit",
+    "Work directly with partners and senior staff"
+   ],
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-31T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "hours": "2–3 days a week",
+   "id": "hand/davis-ward-hochman-audit-intern-new-york-city-ny",
+   "kind": "firm",
+   "majors": [
+    "Accounting"
+   ],
+   "note": "The firm takes interns all year. This is St. John's University's public copy of its posting, and you apply on Handshake.",
+   "pay": "",
+   "perks": [
+    "Can lead to a full-time offer"
+   ],
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-07",
+   "seasons": [],
+   "seen": "2026-12-31",
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "title": "Audit Intern",
+   "topic": "accounting",
+   "url": "https://careerservices.stjohns.edu/jobs/davis-ward-hochman-llp-audit-intern-3/"
   },
   {
    "abroad": false,
@@ -8091,6 +8302,43 @@
     "Financial reporting"
    ],
    "url": "https://aarcorp.taleo.net/careersection/aar_mobile/jobdetail.ftl?job=18991&lang=en"
+  },
+  {
+   "board": "hand",
+   "by": "hand",
+   "company": "SJ Associates NYC",
+   "deadline": "2027-01-11",
+   "does": [
+    "Keep clients' files in order",
+    "Enter data into the tax software"
+   ],
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-31T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "hand/sj-associates-nyc-tax-support-file-room-intern-new-york-city-ny",
+   "kind": "firm",
+   "noOffice": true,
+   "note": "This is Villanova University's public copy of the posting, and you apply on Handshake. It gives no season, hours or pay.",
+   "pay": "",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-11-11",
+   "seasons": [],
+   "seen": "2026-12-31",
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "title": "Tax Support & File Room Intern",
+   "topic": "accounting",
+   "unsure": true,
+   "url": "https://connections.villanova.edu/jobs/sj-associates-nyc-llc-tax-support-file-room-intern-2/"
   },
   {
    "abroad": false,
@@ -12890,5 +13138,5 @@
    "wide": true
   }
  ],
- "parser": 11
+ "parser": 12
 }
