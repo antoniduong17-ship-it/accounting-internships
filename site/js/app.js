@@ -111,12 +111,24 @@ const mapArea = place => areaOf(place) === "ma" ? "boston" : areaOf(place);
 function drawMap() {
   if (!map) return;
   const firms = pick.view === "people", places = firms ? people.firmCounts() : counts().places;
+  follow(places);
   map.setMarkers([...places].map(([place, n]) => ({ place, area: areaOf(place) === "ma" ? (isMass(place) ? "mass" : "boston") : areaOf(place), n, on: pick.stop.includes(place) })));
   map.setHome(home() || null);
 }
+// When nothing that you look for lies in the area on the map, it goes to where most of it is, and comes back when there is something again.
+let strayed = "", counted = "";
+function follow(places) {
+  const n = { boston: 0, nyc: 0, chicago: 0 };
+  for (const [place, k] of places) n[mapArea(place)] += k;
+  const now = Object.values(n).join(), first = !counted;
+  if (current || pick.view === "mine" || pick.area.length || pick.stop.length || now === counted) return;
+  counted = now;
+  const from = strayed || area, goal = n[from] ? from : n[area] ? area : Object.keys(n).reduce((a, b) => n[b] > n[a] ? b : a);
+  if (n[goal] && goal !== area) { showArea(goal, !first); strayed = goal === from ? "" : from; }
+}
 const farTowns = new Set();
 const isMass = place => farTowns.has(place);
-function showArea(a, animate = true) { area = a; map?.show(a, { animate }); for (const b of $("map-areas").children) b.setAttribute("aria-pressed", String(b.dataset.area === a)); }
+function showArea(a, animate = true) { area = a; strayed = ""; map?.show(a, { animate }); for (const b of $("map-areas").children) b.setAttribute("aria-pressed", String(b.dataset.area === a)); }
 function showRoute(place) {
   const t = place && trip(place);
   if (!map) return;
