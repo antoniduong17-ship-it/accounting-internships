@@ -128,60 +128,6 @@
    "url": "https://evolvedtax.com/careers"
   },
   {
-   "board": "hand",
-   "by": "hand",
-   "company": "Parsons",
-   "deadline": "",
-   "does": [
-    "Review and improve the papers on financial controls",
-    "Prepare walkthroughs of key controls",
-    "Draw how a process and its controls work"
-   ],
-   "fields": [
-    "Audit"
-   ],
-   "firstSeen": "2026-12-31T12:00:00Z",
-   "gpa": "3.0 or higher",
-   "graduates": [],
-   "graduation": "",
-   "id": "hand/parsons-sox-intern-summer-2027-6-months-summer-2027-remote",
-   "kind": "company",
-   "length": "6 months",
-   "majors": [
-    "Accounting",
-    "Business",
-    "Information systems"
-   ],
-   "note": "It names no first day. Parsons says that most of its internships run from June to mid-August, but this one takes six months, so ask when it starts. A posting stays up for about 30 days, or until someone is chosen.",
-   "pay": "$19.86–34.76/hr",
-   "places": [
-    "Remote"
-   ],
-   "posted": "",
-   "seasons": [
-    "Summer 2027"
-   ],
-   "seen": "2026-12-31",
-   "setting": "Remote",
-   "spots": {},
-   "starts": [
-    "2027-05-01/2027-07-31"
-   ],
-   "title": "SOX Intern Summer 2027 (6 months)",
-   "tools": [
-    "Excel",
-    "Word"
-   ],
-   "topic": "accounting",
-   "topics": [
-    "SOX",
-    "Internal controls",
-    "Financial reporting"
-   ],
-   "url": "https://parsons.wd5.myworkdayjobs.com/Search/job/US---Remote-Any-Location/SOX-Intern-Summer-2027--6-months-_R189390",
-   "visa": "US citizens only"
-  },
-  {
    "abroad": false,
    "also": [],
    "board": "workday/hl.wd1/Campus",
@@ -3314,6 +3260,66 @@
     "Financial analysis"
    ],
    "url": "https://careers.amrize.com/Amrize/job/Chicago-Corporate-Financial-Planning-&-Analysis-Intern-%28Summer-2027%29-IL-60606/1453209500/"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "anywhere": true,
+   "board": "sitemap/jobs.parsons.com/sitemap.xml",
+   "company": "Parsons",
+   "deadline": "",
+   "does": [
+    "Review control documentation to learn about and assess compliance with stated guidelines",
+    "Prepare required SOX walkthrough documentation for key controls in the organization",
+    "Review, verify, and format information into templates for use within and outside the unit"
+   ],
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-31T12:00:00Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "sitemap/jobs.parsons.com/sitemap.xml:sox-intern-summer-2027-6-months-virtual-r-189390-jobs--internship-program--",
+   "kind": "company",
+   "length": "6 months",
+   "majors": [
+    "Accounting",
+    "Business",
+    "Information systems"
+   ],
+   "more": "https://jobs.parsons.com/jobs/sox-intern-summer-2027-6-months-virtual-r-189390-jobs--internship-program--",
+   "nationwide": "remote",
+   "note": "It names no first day. Parsons says that most of its internships run from June to mid-August, but this one takes six months, so ask when it starts. A posting stays up for about 30 days, or until someone is chosen.",
+   "pay": "$19.86–34.76/hr",
+   "picked": true,
+   "places": [
+    "Remote"
+   ],
+   "posted": "2026-12-22",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "setting": "Remote",
+   "spots": {},
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
+   "states": [],
+   "title": "SOX Intern Summer 2027 (6 months)",
+   "tools": [
+    "Excel",
+    "Word"
+   ],
+   "topic": "accounting",
+   "topics": [
+    "SOX",
+    "Internal controls",
+    "Financial reporting"
+   ],
+   "url": "https://jobs.parsons.com/jobs/sox-intern-summer-2027-6-months-virtual-r-189390-jobs--internship-program--",
+   "visa": "US citizens only"
   },
   {
    "abroad": false,
