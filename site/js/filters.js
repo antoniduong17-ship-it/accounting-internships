@@ -3,11 +3,11 @@ import { store, cityOf, daysFrom } from "./util.js?v=dev";
 import { db, me, marks, home, AREAS, isNew, stillOpen, stale, isRemote, closesSoon, postedOn, hourly, trip, miles, hasTrain, everything, inbox, shownAt, areaOf, namesOf } from "./data.js?v=dev";
 import { verdict, hasDetails } from "./match.js?v=dev";
 
-export const VIEWS = ["open", "mine", "people"];
+export const VIEWS = ["open", "mine", "people", "guide"];
 export const SORTS = { best: "Best for you", near: "Nearest first", train: "Shortest train trip", place: "By place", new: "Newest first", closing: "Closing soonest", pay: "Highest pay", employer: "By employer" };
 export const LISTS = ["area", "stop", "field", "season", "kind"];
 const NOTHING = () => ({ q: "", area: [], stop: [], field: [], season: [], kind: [], only: "", pay: 0, within: 0, train: false, remote: false, fit: false, inbox: false, offer: false, housing: false });
-export const pick = { ...NOTHING(), sort: "", view: "open" };
+export const pick = { ...NOTHING(), sort: "", view: "open", about: "", part: "" };      // about, part: the employer and the part that the guide shows
 export const NO_SEASON = "none";
 
 // Without a choice of your own, the order follows what the page knows about you.
@@ -26,6 +26,7 @@ export function readAddress() {
   pick.only = ["new", "soon"].includes(p.get("only")) ? p.get("only") : "";
   const view = p.get("view") || "";
   pick.view = OLD_VIEW[view] || (VIEWS.includes(view) ? view : "open");
+  pick.about = p.get("about") || ""; pick.part = p.get("part") || "";
   pick.sort = [p.get("sort"), old.sort].find(s => s in SORTS) || "";
   // These say something about you, so they are remembered but stay out of the address.
   for (const k of ["train", "remote", "fit", "inbox", "offer", "housing"]) pick[k] = kept[k] === true;
@@ -41,6 +42,7 @@ export function writeAddress(job) {
     const text = Array.isArray(pick[k]) ? pick[k].join("~") : pick[k];
     if (text && !(k === "view" && text === "open")) p.set(k, text);
   }
+  if (!job && pick.view === "guide" && pick.about) p.set("about", pick.about);
   const { area, stop, field, season, kind, sort, pay, within, train, remote, fit, inbox, offer, housing } = pick;
   store.set("filters", { area, stop, field, season, kind, sort, pay, within, train, remote, fit, inbox, offer, housing });
   return String(p) ? "#" + p : location.pathname + location.search;

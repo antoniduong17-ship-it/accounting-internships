@@ -5,9 +5,11 @@ looks after itself, but nobody would notice a link here that has died.
     python3 scraper/selfcheck.py             check, then write site/data/links.json and print the report
     python3 scraper/selfcheck.py --issue     and keep one GitHub issue up to date with it (needs gh)
 
-It opens every link in byhand.json, boards.json (employers without a list), employers.json
-and events.json, where the site's robots.txt allows that, and it says what runs out within a
-month: train times, notes with a last day, dated events, opening dates.
+It opens every link in byhand.json, boards.json (employers without a list), employers.json,
+events.json and guide.json, where the site's robots.txt allows that. It looks whether each email
+address still stands on the page it was taken from, and whether each employer's stock symbol still
+trades. It says what runs out within a month: train times, notes with a last day, dated events,
+opening dates.
 
 site/data/links.json names the links that are gone. The page then leaves them out, and a
 posting by hand that is gone leaves the list, until someone corrects the file it is in.
@@ -22,6 +24,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import OrderedDict, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -38,8 +41,9 @@ LINKS = os.path.join(SITE, "data", "links.json")
 LABEL = "weekly-check"
 SOON = 30                                # days of warning
 BEGUN = 45                               # days after which a round that a firm had announced is no news any more (JUST in site/js/data.js)
-LOOKED_UP = {"when firms usually open (opens in employers.json)": ("2026-12-30", 240), "addresses and contact pages (employers.json)": ("2026-12-30", 300)}      # when someone last went through these, and after how many days it's time again
+LOOKED_UP = {"when firms usually open (opens in employers.json)": ("2026-12-30", 240), "addresses and contact pages (employers.json)": ("2026-12-31", 300), "what comes after applying (guide.json)": ("2026-12-31", 300)}      # when someone last went through these, and after how many days it's time again
 TRAINS_UNTIL = "2027-04-03"              # the last day of the timetable in trains.json
+SYMBOLS = "https://www.nasdaqtrader.com/dynamic/SymDir/%slisted.txt"           # what trades in the United States: one list for Nasdaq, one for the other exchanges
 FEW_EVENTS = 8                           # in the next two months
 FAILING = timedelta(days=3)
 GIVE_UP = 3                              # a site that doesn't answer this often is left alone
@@ -59,7 +63,7 @@ def read(*path):
 
 # ---------- the links ----------
 
-def links(byhand, lists, employers, events, today):
+def links(byhand, lists, employers, events, today, guide={}):
     """{link: [where it is written]} for all that people wrote down. A posting comes first, because it needs a closer look."""
     out = OrderedDict()
 
@@ -76,19 +80,43 @@ def links(byhand, lists, employers, events, today):
         for key, url in [("site", e.get("site")), ("students", e.get("students")), ("page", e.get("page")), ("people", e.get("people", {}).get("url")), ("opens", e.get("opens", {}).get("from"))] + [
                 ("email", m["from"]) for m in e.get("email", [])] + [("ask", m["url"]) for m in e.get("ask", [])]:
             add(url, "employers.json: %s, %s" % (name, key))
+        add(e.get("form", {}).get("from"), "employers.json: %s, form" % name)
+    for name, g in guide.get("firms", {}).items():
+        for x in g["steps"] + g.get("tips", []):
+            add(x.get("from"), "guide.json: %s" % name)
+    for p in guide.get("parts", []):
+        for b in p["blocks"]:
+            for url in [x.get("from") for x in b.get("points", [])] + [x["url"] for x in b.get("links", [])]:
+                add(url, "guide.json: %s" % p["title"])
     for x in events:
         if (x.get("ends") or x.get("date") or "9999") >= today.isoformat():
             add(x["url"], "events.json: %s" % x["name"])
     return out
 
 
-def visit(url):
+def addresses(employers):
+    """{page: [address]} for the email addresses that a program can see on their page. "script" marks the others, which only a browser shows."""
+    out = defaultdict(list)
+    for e in employers.values():
+        for m in e.get("email", []):
+            if not m.get("script"):
+                out[m["from"]].append(m["to"])
+    return out
+
+
+def missing(text, wanted):
+    """The addresses that aren't on a page. Some are broken up with <wbr>, some are written the way links write them."""
+    shown = urllib.parse.unquote(html.unescape(re.sub(r"</?wbr\s*/?>|\u200b|&#8203;", "", text))).lower()
+    return [a for a in wanted if a.lower() not in shown]
+
+
+def visit(url, whole=False):
     """(status, final address, the page's text) of a link."""
     boards.take_turn(urlsplit(url).netloc)
     ask = urllib.request.Request(url, headers={"User-Agent": boards.HEADERS["User-Agent"], "Accept": "text/html,application/xhtml+xml,application/pdf,*/*"})
     try:
         with urllib.request.urlopen(ask, timeout=25) as r:
-            text = r.read(400000).decode("utf-8", "replace") if "html" in (r.headers.get("Content-Type") or "") else ""
+            text = r.read(4000000 if whole else 400000).decode("utf-8", "replace") if "html" in (r.headers.get("Content-Type") or "") else ""
             return r.status, r.geturl(), text
     except urllib.error.HTTPError as e:
         return e.code, url, ""
@@ -117,13 +145,16 @@ def verdict(url, status, final, text, posting=False):
     return "ok", ""
 
 
-def look(url, posting=False):
+def look(url, posting=False, wanted=()):
     if SKIP.search(urlsplit(url).netloc):
         return "skipped", ""
     try:
         if not boards.allowed(url):
             return "skipped", ""
-        return verdict(url, *visit(url), posting=posting)
+        status, final, text = visit(url, bool(wanted))
+        state, why = verdict(url, status, final, text, posting=posting)
+        lost = missing(text, wanted) if state == "ok" and text else []
+        return ("moved", "no longer shows " + ", ".join(lost)) if lost else (state, why)
     except boards.RateLimited as e:
         return "unclear", "no time left for it" if "time" in str(e) else "asked us to slow down"
     except (OSError, http.client.HTTPException, RuntimeError, ValueError) as e:
@@ -131,8 +162,8 @@ def look(url, posting=False):
         return "unclear", re.sub(r"\s+", " ", str(reason) or type(reason).__name__)[:80]
 
 
-def check_links(found, again=20):
-    """{link: (state, why)}. The links of one site are opened one after another, with a rest between them."""
+def check_links(found, again=20, wanted={}):
+    """{link: (state, why)}. The links of one site are opened one after another, with a rest between them. wanted: {page: [addresses that should be on it]}"""
     out = {}
 
     def look_at(urls, minutes):
@@ -149,13 +180,13 @@ def check_links(found, again=20):
                     continue
                 if i:
                     time.sleep(1)
-                out[url] = look(url, found[url][0].startswith("byhand"))
+                out[url] = look(url, found[url][0].startswith("byhand"), wanted.get(url, ()))
                 misses = misses + 1 if "timed out" in out[url][1] else 0
         with ThreadPoolExecutor(24) as pool:
             list(pool.map(one_site, sorted(sites.values(), key=len, reverse=True)))
     look_at(found, MINUTES)
     # Nothing is called gone after one look.
-    doubtful = [u for u, (state, _) in out.items() if state == "gone"]
+    doubtful = [u for u, (state, _) in out.items() if state in ("gone", "moved")]
     if doubtful:
         time.sleep(again)
         look_at(doubtful, MINUTES / 4)
@@ -219,9 +250,9 @@ def safe(text):
 
 def report(found, results, ending, broken, other, today):
     """The issue's text, or "" when everything is fine."""
-    gone, closed = ([(u, why) for u, (state, why) in results.items() if state == wanted] for wanted in ("gone", "closed"))
+    gone, closed, moved = ([(u, why) for u, (state, why) in results.items() if state == wanted] for wanted in ("gone", "closed", "moved"))
     unclear = [(u, why) for u, (state, why) in results.items() if state == "unclear"]
-    if not (gone or closed or ending or broken or other):
+    if not (gone or closed or moved or ending or broken or other):
         return ""
     row = lambda u, why: "- %s: <%s> %s" % ("; ".join(safe(w) for w in found[u]), u, why)
     out = ["Checked on %s %d, %d: %d links that people wrote down." % (today.strftime("%B"), today.day, today.year, len(found)), ""]
@@ -229,6 +260,8 @@ def report(found, results, ending, broken, other, today):
         out += ["## Needs a look", *("- " + x for x in other), ""]
     if gone:
         out += ["## Links that are gone", "The page leaves these out until someone corrects them.", "", *(row(u, why) for u, why in sorted(gone, key=lambda x: found[x[0]])), ""]
+    if moved:
+        out += ["## Email addresses that are no longer on their page", "The list still shows them. Look for the new one, or take it out of `site/employers.json`.", "", *(row(u, safe(why)) for u, why in sorted(moved, key=lambda x: found[x[0]])), ""]
     if closed:
         out += ["## Postings that may have closed", "They stay on the page. If one has closed, take it out of `scraper/byhand.json`.", "", *(row(u, why) for u, why in sorted(closed, key=lambda x: found[x[0]])), ""]
     if ending:
@@ -288,15 +321,31 @@ def page_problem(now):
     return "The page was last updated %d hours ago. Look at the runs under Actions." % hours if hours > 3 else ""
 
 
+def symbol_problem(refs):
+    """The employers whose stock symbol doesn't trade any more. Someone bought them, or they have a new name, and what the site says about them may be out of date."""
+    symbols = {name: x["stock"] for name, x in refs.items() if x.get("stock")}
+    if not symbols:
+        return ""
+    try:
+        lists = [boards.fetch(SYMBOLS % which, raw=True).splitlines() for which in ("nasdaq", "other") if boards.allowed(SYMBOLS % which)]
+    except (OSError, http.client.HTTPException, RuntimeError, ValueError, boards.Gone, boards.RateLimited):
+        return ""                            # it's there again next week
+    if len(lists) < 2 or min(map(len, lists)) < 1000:
+        return ""
+    trading = {line.partition("|")[0] for rows in lists for line in rows}
+    lost = sorted("%s (%s)" % (name, symbol) for name, symbol in symbols.items() if symbol not in trading)
+    return "These employers' stock symbols in `site/guide.json` no longer trade. Someone may have bought them, or they have a new name: %s." % ", ".join(lost) if lost else ""
+
+
 def main():
     ask = argparse.ArgumentParser(description="Looks after everything that people wrote down by hand.")
     ask.add_argument("--issue", action="store_true", help="keep one GitHub issue up to date with what it finds")
     asked = ask.parse_args()
     now = datetime.now(timezone.utc).replace(microsecond=0)
     today = now.astimezone(alerts.NEW_YORK).date()
-    byhand, lists, employers, events = read(HERE, "byhand.json"), read(HERE, "boards.json"), read(SITE, "employers.json"), read(SITE, "events.json")
-    found = links(byhand, lists, employers, events, today)
-    results = check_links(found)
+    byhand, lists, employers, events, guide = read(HERE, "byhand.json"), read(HERE, "boards.json"), read(SITE, "employers.json"), read(SITE, "events.json"), read(SITE, "guide.json")
+    found = links(byhand, lists, employers, events, today, guide)
+    results = check_links(found, wanted=addresses(employers))
     gone = {u: why for u, (state, why) in results.items() if state == "gone"}
     before = alerts.load(LINKS, {}).get("gone", {})
     # A link that was gone and didn't answer clearly this time is still gone.
@@ -306,10 +355,10 @@ def main():
     if kept != alerts.load(LINKS, {}):
         alerts.save(LINKS, kept)
     states = dict(alerts.load(os.path.join(HERE, "state", "quick.json"), {}), **alerts.load(os.path.join(HERE, "state", "workday.json"), {}))
-    other = [x for x in (page_problem(now), webhook_problem(os.environ.get("DISCORD_WEBHOOK", "").strip())) if x]
+    other = [x for x in (page_problem(now), webhook_problem(os.environ.get("DISCORD_WEBHOOK", "").strip()), symbol_problem(guide.get("refs", {}))) if x]
     body = report(found, results, running_out(byhand, lists, events, today, employers=employers), failing(states, lists, now), other, today)
     count = lambda state: sum(s == state for s, _ in results.values())
-    print("%d links: %d open, %d gone, %d maybe closed, %d unclear, %d not looked at" % (len(found), *map(count, ("ok", "gone", "closed", "unclear", "skipped"))))
+    print("%d links: %d open, %d gone, %d maybe closed, %d without the address, %d unclear, %d not looked at" % (len(found), *map(count, ("ok", "gone", "closed", "moved", "unclear", "skipped"))))
     if asked.issue:
         print("The issue: " + keep_issue(body, gone))
     else:

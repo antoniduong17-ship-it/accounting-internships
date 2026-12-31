@@ -1,18 +1,21 @@
 // Puts the page together: what is shown, what a click does, and when to look for new postings.
 import { $, el, fill, plural, toast, shortId, openDialog, closeDialog, ago, isLink, away, cityOf, isoDay, seen, byKey, onUndo } from "./util.js?v=dev";
 import { db, me, marks, keepMarks, home, saveMe, reread, load, loadMore, readings, forgetReadings, jobBy, inbox, shownAt, areaOf, trip, copyOf } from "./data.js?v=dev";
-import { pick, readAddress, writeAddress, matching, counts, clearFilters, toggle, placeName, forgetWords } from "./filters.js?v=dev";
+import { pick, VIEWS, readAddress, writeAddress, matching, counts, clearFilters, toggle, placeName, forgetWords } from "./filters.js?v=dev";
 import * as list from "./list.js?v=dev";
 import * as detail from "./detail.js?v=dev";
 import * as mine from "./mine.js?v=dev";
 import * as people from "./people.js?v=dev";
 import * as you from "./you.js?v=dev";
 import * as ask from "./ask.js?v=dev";
+import * as contacts from "./known.js?v=dev";
+import * as guide from "./guide.js?v=dev";
 import { onMark } from "./parts.js?v=dev";
 import { onWrote } from "./write.js?v=dev";
 
 const TITLE = "Accounting internships", narrow = matchMedia("(max-width: 60rem)");
 let map = null, current = "", area = "boston", timer, drawnOn = "";
+const flat = view => view === "mine" || view === "guide";            // the views without the map
 
 // Safari allows only so many address changes in a few seconds; missing one does no harm.
 // An entry that we add (a posting, the map on a phone) remembers the address under it, so that Back can tell closing it from going elsewhere.
@@ -64,9 +67,10 @@ function draw(whole = true) {
   if (current && !job()) { hide(); setAddress(writeAddress(), null); }         // it was only on your list, and you took it off
   setAddress(writeAddress(current));
   drawNav();
-  if (!db.ready && pick.view !== "mine") { if (pick.view === "people") fill($("people"), el("h1", { tabindex: "-1" }, "Meet people"), el("p", { class: "empty" }, "This didn't load. Check your connection.")); return; }
+  if (!db.ready && pick.view !== "mine") { if (pick.view !== "open") fill($(pick.view), el("h1", { tabindex: "-1" }, pick.view === "people" ? "Meet people" : "After you apply"), el("p", { class: "empty" }, "This didn't load. Check your connection.")); return; }
   if (pick.view === "open") { list.drawHero(); list.drawSoon(); list.drawBar(); list.drawList(); }
   else if (pick.view === "mine") mine.drawMine();
+  else if (pick.view === "guide") guide.drawGuide();
   else people.drawPeople();
   drawnOn = isoDay(new Date());
   list.drawFilters();
@@ -96,7 +100,7 @@ const startMap = () => making = making || mapParts().then(([{ makeMap }, geo]) =
   if (!map) fill($("map"), el("p", { class: "no-map" }, "The map didn't load. The list works without it."));
 });
 function choose(place) {
-  if (pick.view === "mine") return;
+  if (flat(pick.view)) return;
   people.show.tab = "firms";                                      // that is what the map counts there
   if (narrow.matches) pick.stop = pick.stop.includes(place) ? [] : [place];      // one at a time, as its openings lie at the foot of the map
   else toggle("stop", place);
@@ -121,7 +125,7 @@ function follow(places) {
   const n = { boston: 0, nyc: 0, chicago: 0 };
   for (const [place, k] of places) n[mapArea(place)] += k;
   const now = Object.values(n).join(), first = !counted;
-  if (current || pick.view === "mine" || pick.area.length || pick.stop.length || now === counted) return;
+  if (current || flat(pick.view) || pick.area.length || pick.stop.length || now === counted) return;
   counted = now;
   const from = strayed || area, goal = n[from] ? from : n[area] ? area : Object.keys(n).reduce((a, b) => n[b] > n[a] ? b : a);
   if (n[goal] && goal !== area) { showArea(goal, !first); strayed = goal === from ? "" : from; }
@@ -138,7 +142,7 @@ function showRoute(place) {
 }
 function layoutMap() {
   if (!map) return;
-  const small = narrow.matches, covered = small ? (mapping() ? $("map-foot").offsetHeight : 0) : current && pick.view !== "mine" ? $("side").clientHeight - 232 : 0;
+  const small = narrow.matches, covered = small ? (mapping() ? $("map-foot").offsetHeight : 0) : current && !flat(pick.view) ? $("side").clientHeight - 232 : 0;
   map.setPadding({ top: small ? 56 : current ? 0 : 68, right: 0, left: 0, bottom: covered });      // the buttons for the three areas lie over the top
 }
 
@@ -161,7 +165,7 @@ function drawFoot() {
 function guard() {
   const reading = narrow.matches && Boolean(current), covered = reading || narrow.matches && mapping();
   for (const n of [document.querySelector(".top-bar"), document.querySelector(".tab-bar"), $("map"), $("map-areas"), $("map-foot"), $("map-open")]) n.inert = reading;
-  for (const n of [$("hero"), $("feed"), $("mine"), $("people")]) n.inert = covered;
+  for (const n of [$("hero"), $("feed"), $("mine"), $("people"), $("guide")]) n.inert = covered;
 }
 
 // ---------- opening and closing a posting ----------
@@ -226,10 +230,20 @@ const actions = {
     if (!had) { pick.area.push(a); showArea(a === "ma" ? "boston" : a); }
     draw();
   },
-  view: v => { if (current) hide(); if (mapping() && v === "mine") { showMap(false); setAddress(writeAddress(), null); } pick.view = v; if (v !== "open") clearTimeout(timer); draw(); scrollTo(0, 0); layoutMap(); (v === "open" ? $("title") : $(v).querySelector("h1"))?.focus({ preventScroll: true }); },
+  view: v => { if (current) hide(); if (mapping() && flat(v)) { showMap(false); setAddress(writeAddress(), null); } pick.view = v; if (v !== "open") clearTimeout(timer); draw(); scrollTo(0, 0); layoutMap(); (v === "open" ? $("title") : $(v).querySelector("h1"))?.focus({ preventScroll: true }); },
+  top: () => { scrollTo(0, 0); $("firm-card-title")?.focus({ preventScroll: true }); },
+  // To the guide, for an employer or at one of its parts. Back leads to where you were, also to an open posting.
+  guide: (firm, part) => {
+    if (current) hide();
+    if (mapping()) showMap(false);
+    pick.view = "guide"; pick.part = part || ""; if (firm) pick.about = firm;
+    clearTimeout(timer); setAddress(writeAddress(), {}, true); draw();
+    if (!part) { scrollTo(0, 0); ($("firm-card-title") || heading())?.focus({ preventScroll: true }); }
+  },
+  people: (tab, more) => { people.show.tab = tab; Object.assign(people.show, more); actions.view("people"); },
   search: text => { pick.view = "open"; clearFilters(); pick.q = text; draw(); scrollTo(0, 0); layoutMap(); heading().focus({ preventScroll: true }); },
 };
-for (const part of [list, detail, mine, people, you, ask]) part.wire(actions);
+for (const part of [list, detail, mine, people, you, ask, contacts, guide]) part.wire(actions);
 onMark(() => draw()); onWrote(() => draw());
 
 for (const b of document.querySelectorAll("[data-nav] [data-view]")) b.addEventListener("click", () => actions.view(b.dataset.view));
@@ -263,8 +277,9 @@ function arrived() {
   const inside = Boolean(here && (here.job || here.map)) && location.hash === here.under, id = new URLSearchParams(location.hash.slice(1)).get("job");
   shownAddress = location.hash; here = history.state;
   if (!inside && !id) { const { keep } = readAddress(); if (keep) { mine.carry(keep); pick.view = "mine"; } }
+  else if (id && pick.view === "guide") { const under = new URLSearchParams((history.state?.under || "").slice(1)).get("view"); pick.view = VIEWS.includes(under) && under !== "guide" ? under : "open"; }      // back from the guide to the posting that led there
   $("q").value = pick.q;
-  showMap(Boolean(history.state?.map) && pick.view !== "mine");
+  showMap(Boolean(history.state?.map) && !flat(pick.view));
   if (id && jobBy(id)) { current = id; reveal(jobBy(id)); } else hide();
   draw();
 }
@@ -273,7 +288,7 @@ let told = "";
 addEventListener("popstate", () => { told = location.href; arrived(); });
 addEventListener("hashchange", e => { if (e.newURL !== told && location.hash !== shownAddress) arrived(); });
 // Another tab saved, applied or changed your details.
-addEventListener("storage", e => { if (/^ai:(my\.(saved|applied|hidden)|written|me)$/.test(e.key || "")) { reread(); people.forget(); if (db.ready) draw(document.activeElement?.tagName !== "TEXTAREA"); } });
+addEventListener("storage", e => { if (/^ai:(my\.(saved|applied|hidden)|written|people|me)$/.test(e.key || "")) { reread(); people.forget(); if (db.ready) draw(document.activeElement?.tagName !== "TEXTAREA"); } });
 
 const resized = () => { guard(); if (!narrow.matches && db.ready) startMap(); layoutMap(); };
 narrow.addEventListener ? narrow.addEventListener("change", resized) : narrow.addListener(resized);
@@ -340,8 +355,8 @@ async function begin() {
   const only = pick.area.length === 1 && !pick.stop.length ? pick.area[0] : pick.stop.length ? areaOf(pick.stop[0]) : "ma";
   area = only === "ma" ? "boston" : only;
   if (history.state?.map && !narrow.matches) setAddress(writeAddress(id), null);
-  if (!narrow.matches) startMap(); else if (history.state?.map && pick.view !== "mine") showMap(true);
-  if (id && jobBy(id)) { current = id; reveal(jobBy(id)); draw(); }
+  if (!narrow.matches) startMap(); else if (history.state?.map && !flat(pick.view)) showMap(true);
+  if (id && jobBy(id)) { if (pick.view === "guide") pick.view = "open"; current = id; reveal(jobBy(id)); draw(); }
   await loadMore();
   people.forget(); forgetWords(); draw();
 }

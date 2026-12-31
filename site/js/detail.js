@@ -1,13 +1,14 @@
 // Everything about one posting: the facts, what you'd do, how you match, how to get there and who to write to.
 import { $, el, fill, icon, sr, styled, away, isLink, plural, list, cityOf, daysFrom, shortDate, weekday, leftText, dayText, isoDay, localDay, shortId, copy, saveCalendar, capital, DAY } from "./util.js?v=dev";
-import { db, me, marks, home, miles, trip, hasTrain, byMiles, employer, inbox, boxesOf, shownAt, pageFor, stillOpen, stale, isRemote, anHour, opensText, postedOn } from "./data.js?v=dev";
-import { logo, bullet, tagsOf, closesText, opensLater, markButton, openLink, markOf, stageOf, setStage, setFacts, drop, peopleSearch, ownPeople, upFor, upText } from "./parts.js?v=dev";
+import { db, me, marks, home, miles, trip, hasTrain, byMiles, employer, inbox, boxesOf, shownAt, pageFor, stillOpen, stale, isRemote, anHour, opensText, postedOn, knownAt, stepsAt } from "./data.js?v=dev";
+import { logo, bullet, tagsOf, closesText, opensLater, markButton, openLink, markOf, stageOf, setStage, setFacts, drop, peopleSearch, ownPeople, upFor, upText, siteSearch, stepList } from "./parts.js?v=dev";
 import { form } from "./ask.js?v=dev";
 import { verdict, hasDetails, skills } from "./match.js?v=dev";
 import { payAmong } from "./pay.js?v=dev";
 import { compose, lastWrote } from "./write.js?v=dev";
 import { placeName } from "./filters.js?v=dev";
 import { STAGES, openOwn } from "./mine.js?v=dev";
+import { openPerson, writeFirst, stepOf } from "./known.js?v=dev";
 
 let act = {}, route = 0;
 export const wire = actions => { act = actions; };
@@ -54,19 +55,29 @@ export const routeOf = job => [...(job.near.ma || [])].sort(byMiles)[route] || (
 // ---------- people ----------
 const person = (glyph, title, text, ...more) => el("li", null, icon(glyph), el("div", null, el("b", null, title), text && el("span", null, text), more));
 export function whoToWrite(name, job) {
-  const e = employer(name), boxes = job ? inbox(job) : boxesOf(name), pages = shownAt(name), last = lastWrote(name), field = job && job.fields[0] !== "Accounting" ? job.fields[0].toLowerCase() : "accounting";
+  const e = employer(name), boxes = job ? inbox(job) : boxesOf(name), pages = shownAt(name), last = lastWrote(name), friends = knownAt(name), field = job && job.fields[0] !== "Accounting" ? job.fields[0].toLowerCase() : "accounting";
   return [
+    friends.length > 0 && el("ul", { class: "people" }, friends.slice(0, 5).map(p => person("user", el("button", { type: "button", class: "link", "data-key": "friend " + p.id, onclick: () => openPerson(p) }, p.name), [p.role, p.email].filter(Boolean).join(", "), stepOf(p) === "write" && el("button", { type: "button", class: "link quiet", "data-key": "write friend " + p.id, "aria-label": `Write to ${p.name}`, onclick: () => writeFirst(p) }, "Write")))),
     boxes.length + pages.length > 0 ? el("ul", { class: "people" }, boxes.map(b => person("mail", el("button", { type: "button", class: "link", onclick: () => copy(b.to, "Address copied.") }, b.to), b.for, el("a", { ...away(b.from), class: "quiet" }, "Where it's published"))), pages.map(a => person("mail", el("a", away(a.url), "See the address on its page"), a.for)))
       : el("p", null, ownPeople(name) ? "It has no shared address for applicants, but its own site helps:" : e.site ? "It doesn't publish an address for applicants that we could find." : "We haven't looked up this employer's contacts yet."),
     el("ul", { class: "people" },
       ownPeople(name) && person("people", el("a", away(e.people.url), e.people.what || "Its people"), ""),
       e.students && isLink(e.students) && person("list", el("a", away(e.students), "Its " + pageFor(e.students)), ""),
       e.phone && person("phone", el("a", { href: "tel:" + e.phone.replace(/[^\d+]/g, "") }, e.phone), "Main office"),
+      e.form && person("mail", `${e.form.like}@${e.form.at}`, "is how its people's addresses look", isLink(e.form.from) && el("a", { ...away(e.form.from), class: "quiet" }, "On its own page")),
+      siteSearch(name) && person("search", el("a", away(siteSearch(name)), "Search its site for addresses"), "They are often in articles and PDFs"),
       person("find", "Find people on LinkedIn", "", el("span", { class: "links" }, el("a", away(peopleSearch(name, "campus recruiter")), "Campus recruiters"), el("a", away(peopleSearch(name, field + " intern")), `${capital(field)} interns, past and present`),
         me.school ? el("a", away(peopleSearch(name, me.school)), `People from ${me.school}`) : el("button", { type: "button", class: "link", "data-key": "add school", onclick: act.me }, "People from your school"))),
-      !boxes.length && !pages.length && !e.people && person("search", el("a", away(`https://www.google.com/search?q=${encodeURIComponent(`${name.split(", ")[0]} campus recruiting contact`)}`), "Search the web for its recruiters"), "")),
-    el("p", { class: "row" }, el("button", { type: "button", class: "button", "data-key": "write from posting", onclick: () => compose({ job, firm: name }) }, icon("mail"), "Write a message"), last && el("span", { class: "hint" }, `You wrote ${dayText(isoDay(new Date(last.at)))}.`)),
+      !boxes.length && !pages.length && !e.people && !siteSearch(name) && person("search", el("a", away(`https://www.google.com/search?q=${encodeURIComponent(`${name.split(", ")[0]} campus recruiting contact`)}`), "Search the web for its recruiters"), "")),
+    el("p", { class: "row" }, el("button", { type: "button", class: "button", "data-key": "write from posting", onclick: () => compose({ job, firm: name }) }, icon("mail"), "Write a message"), el("button", { type: "button", class: "button", "data-key": "add friend", onclick: () => openPerson(null, { firm: name.split(", ")[0] }) }, icon("add"), "Add someone"), last && el("span", { class: "hint" }, `You wrote ${dayText(isoDay(new Date(last.at)))}.`)),
   ];
+}
+
+// ---------- after applying ----------
+function afterPart(job) {
+  const name = job.company.split(", ")[0], g = stepsAt(job.company);
+  return part("After you apply", g && g.steps.length ? stepList(g.steps, true) : el("p", null, "Look the employer up, find a person there and ask for a short call. The guide shows how."),
+    el("p", { class: "row" }, el("button", { type: "button", class: "button", "data-key": "guide", onclick: () => act.guide(name) }, icon("guide"), g && g.steps.length ? "Each step, and what to do" : "Open the guide")));
 }
 
 // ---------- match ----------
@@ -118,6 +129,7 @@ export function drawDetail(job, fresh) {
       left != null && left >= 0 && el("button", { type: "button", class: "round", title: "Add the closing date to a calendar", "aria-label": "Add the closing date to a calendar", "data-key": at + " calendar", onclick: () => saveCalendar([{ title: `Last day to apply: ${job.title}, ${job.company}`, day: job.deadline, url: job.url, warn: 2 }], "closing-date") }, icon("calendar")),
       !job.own && el("button", { type: "button", class: "round", title: "Copy a link to this", "aria-label": "Copy a link to this", "data-key": at + " link", onclick: () => copy(`${location.origin}${location.pathname}#job=${shortId(job.id)}`, "Link copied.") }, icon("link")), !job.own && markButton("hidden", job));
   const given = (text, none) => text || !job.own && none;                                  // of your own entries, only what you filled in
+  const sentIt = !["", "saved"].includes(stageOf(job.id));
   const kids = [
     el("div", { class: "head" },
       el("div", { class: "title" }, logo(job.company, "big"), el("div", null, el("h2", { id: "detail-title", tabindex: "-1" }, job.title), el("p", null, isLink(e.site) ? el("a", away(e.site), job.company) : el("b", null, job.company), e.about && el("span", { class: "about" }, e.about)))),
@@ -127,7 +139,7 @@ export function drawDetail(job, fresh) {
     !job.gone && !job.own && stale(job) && el("p", { class: "notice" }, `It has been up for ${upText(upFor(job))} and names no closing date and no season. Ask whether it's still meant before you spend time on it.`),
     opensLater(job) && el("p", { class: "notice" }, `You can apply from ${weekday(job.opens)}. Save it, and My list reminds you.`),
     job.note && el("p", { class: "notice" }, job.note),
-    minePart(job),
+    minePart(job), sentIt && afterPart(job),
     el("section", null, pairs([
       ["Pay", given(job.pay, "Not given"), anHour(job)], ["Starts", given(job.seasons.join(", "), "Not given"), job.dates], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
       ["Length", job.length], ["Hours", job.hours], ["Setting", job.setting], ["Graduating", job.graduation], ["Class", job.graduation ? "" : job.standing], ["GPA", job.gpa], ["Visa", job.visa === "No visa sponsorship" ? "No sponsorship" : job.visa],
@@ -139,7 +151,7 @@ export function drawDetail(job, fresh) {
     part("Who to write to", whoToWrite(job.company, job)),
     part("What to send", (job.send.length > 0 || job.write) && el("p", null, job.send.length ? capital(list(job.send.map(s => s.toLowerCase()))) + "." : "", job.write ? ` The posting gives ${job.write} for applications or questions.` : "")),
     part("Good to know", job.perks.length > 0 && el("ul", { class: "bullets" }, job.perks.map(t => el("li", null, t)))),
-    prepPart(job),
+    !sentIt && afterPart(job), prepPart(job),
     part("How the pay compares", payAmong(job)),
     same.length > 0 && part(`${job.own ? "On the list" : "More"} from ${job.company}`, el("ul", { class: "same" }, same.slice(0, 6).map(j => el("li", null, el("a", { href: "#job=" + shortId(j.id), "data-key": "same " + j.id, onclick: ev => act.open(j, ev) }, j.title), el("span", null, [...new Set(Object.values(j.near).flat().slice(0, 2).map(placeName))].join(", "), j.deadline ? ", " + closesText(j).toLowerCase() : ""))))),
     !job.own && el("p", { class: "fine" }, job.unsure ? `Someone noted this down on ${shortDate(job.seen)} without seeing the employer's own posting. ` : job.by === "hand" ? `Someone wrote this up by hand from the posting on ${shortDate(job.seen)}. ` : "The facts above are picked out of the posting automatically. ", "Check them on the posting before you apply. ",

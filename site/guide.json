@@ -1,0 +1,4254 @@
+{
+ "checked": "2026-12-31",
+ "usual": {
+  "big": [
+   {
+    "name": "A confirmation",
+    "when": "within minutes",
+    "text": "An email from the portal. If nothing comes within a day, look in spam, then sign in and check that it says submitted."
+   },
+   {
+    "name": "Someone reads it",
+    "when": "days to several weeks",
+    "text": "Some employers read applications as they come in, others only after the closing date. This is the time to look the employer up and talk to someone there."
+   },
+   {
+    "name": "A test or a recorded interview",
+    "when": "often the first answer you get",
+    "text": "A link by email with a few days to finish it. Not every employer has one."
+   },
+   {
+    "name": "A first interview",
+    "when": "about 30 minutes",
+    "text": "By phone or video, usually with a recruiter. Why this firm, why this work, and one or two stories from your own experience."
+   },
+   {
+    "name": "A longer round",
+    "when": "an hour to half a day",
+    "text": "Two or more talks with managers and partners, at the office or by video."
+   },
+   {
+    "name": "The answer",
+    "when": "a few days to two weeks later",
+    "text": "Good news usually comes by phone, a no by email. If the day they named has passed, ask."
+   }
+  ],
+  "small": [
+   {
+    "name": "A partner or the office manager reads it",
+    "when": "when they get to it",
+    "text": "There is often no portal and no confirmation. From February to April 15 it can take weeks."
+   },
+   {
+    "name": "You call",
+    "when": "two or three days later",
+    "text": "Say that you wrote, and ask who looks after interns. At a small firm this alone sets you apart."
+   },
+   {
+    "name": "A talk at the office",
+    "when": "30 to 60 minutes",
+    "text": "Often with the person you'd work for. Bring your resume and your class schedule, and know which hours you can work."
+   },
+   {
+    "name": "The answer",
+    "when": "often the same week",
+    "text": "Sometimes on the spot. Ask for the pay, the hours and the first day in writing."
+   }
+  ]
+ },
+ "lookup": [
+  {
+   "site": true,
+   "name": "Its own site",
+   "what": "Industries, services, offices, people and news"
+  },
+  {
+   "name": "News about it",
+   "what": "Mergers, new offices, new clients",
+   "url": "https://news.google.com/search?q=%22{name}%22"
+  },
+  {
+   "ref": "stock",
+   "name": "Its annual report at the SEC",
+   "what": "What it sells, what could go wrong and how the year went. Open the newest 10-K",
+   "url": "https://www.sec.gov/edgar/browse/?CIK={ref}"
+  },
+  {
+   "ref": "filer",
+   "name": "Who audits it",
+   "what": "The accounting firm and the partner, year by year",
+   "url": "https://pcaobus.org/resources/auditorsearch/search?keyword={ref}"
+  },
+  {
+   "ref": "audits",
+   "name": "The companies it audits",
+   "what": "The public ones, with the partner and the year",
+   "url": "https://pcaobus.org/resources/auditorsearch/search?keyword={ref}"
+  },
+  {
+   "ref": "audits",
+   "name": "Inspections of its audits",
+   "what": "What the regulator found. The weak audits are in Part I.A of each report",
+   "url": "https://pcaobus.org/oversight/inspections/firm-inspection-reports?keyword={ref}"
+  },
+  {
+   "ref": "tax",
+   "name": "Its tax return",
+   "what": "What it takes in, what it spends and on whom",
+   "url": "https://projects.propublica.org/nonprofits/organizations/{ref}"
+  }
+ ],
+ "refs": {
+  "AAR": {
+   "stock": "AIR",
+   "filer": "AAR"
+  },
+  "Amrize": {
+   "stock": "AMRZ",
+   "filer": "Amrize"
+  },
+  "Andersen": {
+   "stock": "ANDG",
+   "filer": "Andersen"
+  },
+  "Aon": {
+   "stock": "AON",
+   "filer": "Aon"
+  },
+  "BDO": {
+   "audits": "BDO USA"
+  },
+  "BMO": {
+   "stock": "BMO",
+   "filer": "Bank of Montreal"
+  },
+  "BP": {
+   "stock": "BP",
+   "filer": "BP"
+  },
+  "Baker Newman Noyes": {
+   "audits": "Baker Newman"
+  },
+  "Baker Tilly": {
+   "audits": "Baker Tilly US"
+  },
+  "Bank of America": {
+   "stock": "BAC",
+   "filer": "Bank of America"
+  },
+  "BerryDunn": {
+   "audits": "Berry"
+  },
+  "Biogen": {
+   "stock": "BIIB",
+   "filer": "Biogen"
+  },
+  "BlackRock": {
+   "stock": "BLK",
+   "filer": "BlackRock"
+  },
+  "Boston University": {
+   "tax": "42103547"
+  },
+  "Brookfield": {
+   "stock": "BN",
+   "filer": "Brookfield Corp"
+  },
+  "CBIZ": {
+   "audits": "CBIZ"
+  },
+  "CBRE": {
+   "stock": "CBRE",
+   "filer": "CBRE"
+  },
+  "CLA": {
+   "audits": "CliftonLarsonAllen"
+  },
+  "CRA (Charles River Associates)": {
+   "stock": "CRAI",
+   "filer": "CRA International"
+  },
+  "Casa Central": {
+   "tax": "362728618"
+  },
+  "Catholic Charities of Chicago": {
+   "tax": "362170821"
+  },
+  "Cherry Bekaert": {
+   "audits": "Cherry Bekaert"
+  },
+  "Citi": {
+   "stock": "C",
+   "filer": "Citigroup"
+  },
+  "Citrin Cooperman": {
+   "audits": "Citrin Cooperman"
+  },
+  "Cohen & Co": {
+   "audits": "Cohen"
+  },
+  "CohnReznick": {
+   "audits": "CohnReznick"
+  },
+  "Coinbase": {
+   "stock": "COIN",
+   "filer": "Coinbase"
+  },
+  "Crowe": {
+   "audits": "Crowe"
+  },
+  "Deloitte": {
+   "audits": "Deloitte"
+  },
+  "Dynatrace": {
+   "stock": "DT",
+   "filer": "Dynatrace"
+  },
+  "EY": {
+   "audits": "Ernst"
+  },
+  "EisnerAmper": {
+   "audits": "EisnerAmper"
+  },
+  "Entegris": {
+   "stock": "ENTG",
+   "filer": "Entegris"
+  },
+  "Evolv Technology": {
+   "stock": "EVLV",
+   "filer": "Evolv Technologies"
+  },
+  "Exelon (ComEd)": {
+   "stock": "EXC",
+   "filer": "Exelon"
+  },
+  "FOX": {
+   "stock": "FOXA",
+   "filer": "Fox Corp"
+  },
+  "FTI Consulting": {
+   "stock": "FCN",
+   "filer": "FTI Consulting"
+  },
+  "Forvis Mazars": {
+   "audits": "Forvis Mazars"
+  },
+  "Fox News Media": {
+   "stock": "FOXA",
+   "filer": "Fox Corp"
+  },
+  "Franklin Templeton": {
+   "stock": "BEN",
+   "filer": "Franklin Templeton"
+  },
+  "Frazier & Deeter": {
+   "audits": "Frazier"
+  },
+  "GE Aerospace": {
+   "stock": "GE",
+   "filer": "GE Aerospace"
+  },
+  "General Dynamics": {
+   "stock": "GD",
+   "filer": "General Dynamics"
+  },
+  "Global Partners": {
+   "stock": "GLP",
+   "filer": "Global Partners"
+  },
+  "Goldman Sachs": {
+   "stock": "GS",
+   "filer": "Goldman Sachs"
+  },
+  "Grant Thornton": {
+   "audits": "Grant Thornton"
+  },
+  "Haemonetics": {
+   "stock": "HAE",
+   "filer": "Haemonetics"
+  },
+  "Hasbro": {
+   "stock": "HAS",
+   "filer": "Hasbro"
+  },
+  "Healthfirst": {
+   "tax": "133714932"
+  },
+  "Houlihan Lokey": {
+   "stock": "HLI",
+   "filer": "Houlihan Lokey"
+  },
+  "JPMorganChase": {
+   "stock": "JPM",
+   "filer": "JPMorgan Chase"
+  },
+  "Jefferies": {
+   "stock": "JEF",
+   "filer": "Jefferies"
+  },
+  "KPMG": {
+   "audits": "KPMG"
+  },
+  "MACOM": {
+   "stock": "MTSI",
+   "filer": "MACOM Technology"
+  },
+  "MoMA": {
+   "tax": "131624100"
+  },
+  "MongoDB": {
+   "stock": "MDB",
+   "filer": "MongoDB"
+  },
+  "Morgan Stanley": {
+   "stock": "MS",
+   "filer": "Morgan Stanley"
+  },
+  "Motorola Solutions": {
+   "stock": "MSI",
+   "filer": "Motorola Solutions"
+  },
+  "NYU Langone Health": {
+   "tax": "133971298"
+  },
+  "National Basketball Players Association": {
+   "tax": "237038813"
+  },
+  "National Futures Association": {
+   "tax": "362960981"
+  },
+  "Needham Bank": {
+   "stock": "NBBK",
+   "filer": "NB Bancorp"
+  },
+  "Northern Trust": {
+   "stock": "NTRS",
+   "filer": "Northern Trust"
+  },
+  "Oil-Dri": {
+   "stock": "ODC",
+   "filer": "Oil-Dri"
+  },
+  "Old Colony YMCA": {
+   "tax": "42125014"
+  },
+  "Omnicom": {
+   "stock": "OMC",
+   "filer": "Omnicom"
+  },
+  "PKF O'Connor Davies": {
+   "audits": "PKF"
+  },
+  "PTC": {
+   "stock": "PTC",
+   "filer": "PTC"
+  },
+  "Parker Hannifin": {
+   "stock": "PH",
+   "filer": "Parker-Hannifin"
+  },
+  "Peabody Essex Museum": {
+   "tax": "43157815"
+  },
+  "Physicians for Human Rights": {
+   "tax": "222488437"
+  },
+  "Plante Moran": {
+   "audits": "Plante"
+  },
+  "PwC": {
+   "audits": "PricewaterhouseCoopers"
+  },
+  "RMR Group": {
+   "stock": "RMR",
+   "filer": "RMR Group"
+  },
+  "RSM": {
+   "audits": "RSM US"
+  },
+  "RTX (Raytheon)": {
+   "stock": "RTX",
+   "filer": "RTX Corp"
+  },
+  "Rincon Family Services": {
+   "tax": "362739477"
+  },
+  "Robinhood": {
+   "stock": "HOOD",
+   "filer": "Robinhood"
+  },
+  "Rockland Trust": {
+   "stock": "INDB",
+   "filer": "Independent Bank Corp"
+  },
+  "Safety Insurance": {
+   "stock": "SAFT",
+   "filer": "Safety Insurance"
+  },
+  "SharkNinja": {
+   "stock": "SN",
+   "filer": "SharkNinja"
+  },
+  "Sikich": {
+   "audits": "Sikich"
+  },
+  "Sony Music": {
+   "stock": "SONY",
+   "filer": "Sony Group"
+  },
+  "State Street": {
+   "stock": "STT",
+   "filer": "State Street"
+  },
+  "Statue of Liberty-Ellis Island Foundation": {
+   "tax": "133118415"
+  },
+  "Steve Madden": {
+   "stock": "SHOO",
+   "filer": "Steven Madden"
+  },
+  "TJX": {
+   "stock": "TJX",
+   "filer": "TJX"
+  },
+  "Take-Two Interactive": {
+   "stock": "TTWO",
+   "filer": "Take-Two Interactive"
+  },
+  "Tapestry": {
+   "stock": "TPR",
+   "filer": "Tapestry"
+  },
+  "The Hanover Insurance Group": {
+   "stock": "THG",
+   "filer": "Hanover Insurance"
+  },
+  "TransUnion": {
+   "stock": "TRU",
+   "filer": "TransUnion"
+  },
+  "UHY": {
+   "audits": "UHY"
+  },
+  "UL Solutions": {
+   "stock": "ULS",
+   "filer": "UL Solutions"
+  },
+  "Vertex Pharmaceuticals": {
+   "stock": "VRTX",
+   "filer": "Vertex Pharmaceuticals"
+  },
+  "Voya": {
+   "stock": "VOYA",
+   "filer": "Voya"
+  },
+  "Wabtec": {
+   "stock": "WAB",
+   "filer": "Westinghouse Air Brake"
+  },
+  "Waters": {
+   "stock": "WAT",
+   "filer": "Waters"
+  },
+  "Watts Water": {
+   "stock": "WTS",
+   "filer": "Watts Water"
+  },
+  "Wayfair": {
+   "stock": "W",
+   "filer": "Wayfair"
+  },
+  "Wipfli": {
+   "audits": "Wipfli"
+  },
+  "Withum": {
+   "audits": "Withum"
+  },
+  "Wolf & Company": {
+   "audits": "Wolf"
+  },
+  "iHeartMedia": {
+   "stock": "IHRT",
+   "filer": "iHeartMedia"
+  }
+ },
+ "parts": [
+  {
+   "id": "first",
+   "title": "The first days",
+   "lead": "Half an hour, once per application. It saves you from the usual mishaps later.",
+   "blocks": [
+    {
+     "points": [
+      {
+       "do": "Keep the posting.",
+       "how": "It often disappears once it closes, and you'll want it before the interview. Saving it here keeps the facts. For the full text, print the page and choose Save as PDF."
+      },
+      {
+       "do": "Keep what you sent.",
+       "how": "Put the resume and the letter from this application next to it, so that you know which version they have in front of them."
+      },
+      {
+       "do": "Check that it arrived.",
+       "how": "Look for the confirmation, in spam too. Then sign in to the portal once and see that it says submitted, not draft.",
+       "from": "https://careers.bankofamerica.com/en-us/students/application-process",
+       "by": "Bank of America"
+      },
+      {
+       "do": "Read your mail every day, spam included.",
+       "how": "Test links and invitations come by email and run out, some within a few days."
+      },
+      {
+       "do": "Mark it as applied in My list.",
+       "how": "You then get a reminder to follow up, and your notes stay with the posting."
+      },
+      {
+       "do": "Look for one person there.",
+       "how": "Do it in the same week. An application that someone inside has heard of gets a closer look."
+      }
+     ]
+    },
+    {
+     "go": [
+      "my list"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "title": "Look up the employer",
+   "lead": "Twenty minutes gives you a better first message, better questions, and an answer to \"why us?\" that isn't about being a leading firm.",
+   "blocks": [
+    {
+     "title": "What you want to know",
+     "items": [
+      "Whom it works for: which industries, and how big its clients are.",
+      "What your office does. A firm's Boston office can be all audit while its tax people sit elsewhere.",
+      "What has changed lately: a merger, a new office, a new head of the group you'd join.",
+      "What interns do there, how long they stay, and whether they come back as staff.",
+      "One thing its site doesn't answer. That's your question for the call."
+     ]
+    },
+    {
+     "title": "In twenty minutes",
+     "inOrder": true,
+     "points": [
+      {
+       "do": "Its site, eight minutes.",
+       "how": "Read the pages on industries, on the service line you applied to and on your office. Skip the page about values: everyone quotes it."
+      },
+      {
+       "do": "The news, four minutes.",
+       "how": "Search its name and sort by date. For accounting firms, look for mergers and new offices.",
+       "from": "https://www.orcpa.org/career_resources_interview",
+       "by": "Oregon Society of CPAs"
+      },
+      {
+       "do": "The records, four minutes.",
+       "how": "The links on the employer's card above lead to what others say about it: inspections of its audits, its annual report, its tax return if it's a nonprofit. If there are none, try the list below."
+      },
+      {
+       "do": "Its people, two minutes.",
+       "how": "Find two people one to four years ahead of you, and one manager in the group you'd join."
+      },
+      {
+       "do": "Three lines, two minutes.",
+       "how": "Write down what it does, what's new, and why that suits you. Keep them in the notes of the posting."
+      }
+     ]
+    },
+    {
+     "title": "Where the records are",
+     "links": [
+      {
+       "name": "SEC: annual reports",
+       "what": "A public company's business, its risks and its figures. Look for the newest 10-K",
+       "url": "https://www.sec.gov/edgar/search/"
+      },
+      {
+       "name": "PCAOB: AuditorSearch",
+       "what": "Which firm and which partner audit a public company, and which companies a firm audits",
+       "url": "https://pcaobus.org/resources/auditorsearch"
+      },
+      {
+       "name": "PCAOB: inspection reports",
+       "what": "What the regulator found in a firm's audits. It picks risky ones, so compare firms of the same size",
+       "url": "https://pcaobus.org/oversight/inspections/firm-inspection-reports"
+      },
+      {
+       "name": "AICPA: peer reviews",
+       "what": "How another CPA firm judged a smaller firm's audits. Many may keep the result private, so none shown isn't a bad sign",
+       "url": "https://peerreview.aicpa.org/public_file_search.html"
+      },
+      {
+       "name": "CPAverify",
+       "what": "Whether a CPA or a firm has a license, in all three states",
+       "url": "https://ald.nasba.org/search/firm"
+      },
+      {
+       "name": "ProPublica: nonprofits",
+       "what": "Tax returns of hospitals, colleges, museums and charities, with the pay at the top",
+       "url": "https://projects.propublica.org/nonprofits/"
+      },
+      {
+       "name": "Massachusetts: charities",
+       "what": "Audited figures, with the report of the CPA who audited them",
+       "url": "https://masscharities.my.site.com/FilingSearch/s/"
+      },
+      {
+       "name": "Form 5500",
+       "what": "Who audits the retirement plan of a private company",
+       "url": "https://www.efast.dol.gov/5500Search/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "address",
+   "title": "Find a person and their real address",
+   "lead": "A real person's answer helps more than any shared inbox. These are the places where real addresses are printed, the surest first.",
+   "blocks": [
+    {
+     "inOrder": true,
+     "points": [
+      {
+       "do": "People you've already met.",
+       "how": "A card, an email or a chat from a fair, a class visit or a society evening. They expect to hear from you, and nobody else has a better reason to write."
+      },
+      {
+       "do": "The employer's own site.",
+       "how": "Many accounting firms print each person's email and phone. Look under People, Team or Locations, and on the page for students, where some name the recruiter for each campus. Articles and webinar pages often end with the author's address."
+      },
+      {
+       "do": "A search of its site.",
+       "how": "Search engines find addresses that the menu doesn't show. Type site: and its domain, then \"@\" and its domain in quotation marks, then a word such as tax or recruiting. On an employer's card above, one click does it."
+      },
+      {
+       "do": "Your career office and your professors.",
+       "how": "The career office knows which recruiter comes to your campus. Your accounting professors know where last year's students went, and can introduce you.",
+       "from": "https://www.ey.com/en_us/careers/frequently-asked-questions",
+       "by": "EY"
+      },
+      {
+       "do": "The alumni directory, and CareerShift.",
+       "how": "The directory shows how graduates want to be reached. Some schools also pay for CareerShift, which finds people by employer and school and shows their addresses. Ask your career office for both.",
+       "from": "https://ocs.yale.edu/resources/how-to-find-email-addresses-for-networking/",
+       "by": "Yale career office"
+      },
+      {
+       "do": "Societies.",
+       "how": "Beta Alpha Psi, the state CPA societies, NABA, ALPFA and Ascend name their officers and committee members, and most of those work at firms. Many pages give an address."
+      },
+      {
+       "do": "The phone.",
+       "how": "Small firms answer it. Two sentences get you a name and an address, see below.",
+       "from": "https://careerdesign.dartmouth.edu/resources/networking-outreach-templates-sample-questions/",
+       "by": "Dartmouth career office"
+      },
+      {
+       "do": "LinkedIn.",
+       "how": "Once someone has accepted your invitation, look at Contact info on their profile. If there's no address, write to them there. A note that goes with an invitation can have 200 characters.",
+       "from": "https://career.berkeley.edu/prepare-for-success/networking/5-tips-for-reaching-out/",
+       "by": "UC Berkeley career office"
+      }
+     ]
+    },
+    {
+     "title": "Where societies name someone at a firm",
+     "links": [
+      {
+       "name": "Beta Alpha Psi: professional partners",
+       "what": "Who looks after campuses at 14 firms, from Andersen to Wipfli, most with an address",
+       "url": "https://www.bap.org/professional-partners"
+      },
+      {
+       "name": "New England Society of CPAs: firm ambassadors",
+       "what": "Seniors and managers at more than 40 firms, most of them around Boston",
+       "url": "https://www.necpas.org/firm-ambassadors"
+      },
+      {
+       "name": "Illinois CPA Society: young professional ambassadors",
+       "what": "One person early in their career at each of 21 firms. Opens a search",
+       "url": "https://www.google.com/search?q=Illinois+CPA+Society+young+professional+ambassadors"
+      },
+      {
+       "name": "New York State Society of CPAs: campus liaisons",
+       "what": "An accounting professor at each of 38 colleges, with an address",
+       "url": "https://nysscpa.org/nextgen/campus-liaisons"
+      },
+      {
+       "name": "New York State Society of CPAs: committees",
+       "what": "Names and addresses show once you've signed in. Membership is free for accounting students",
+       "url": "https://nysscpa.org/committees"
+      }
+     ]
+    },
+    {
+     "title": "On the phone",
+     "say": "Hello, my name is [your name]. I'm an accounting student at [your school], and I'd like to send my resume for an internship. Who looks after interns, and what's the best address for them?\n\n[If they give you one:] Thank you. Could you spell the name for me?\n\n[If they'd rather not:] No problem. Is there an address where it will reach the right person?"
+    },
+    {
+     "title": "Before you write to an address",
+     "points": [
+      {
+       "do": "See how its other addresses are built.",
+       "how": "When a firm prints dana.smith for one person, the others usually follow, above all at smaller firms. For employers that print theirs, this page shows the pattern and fills it in when you add someone. It's still a guess.",
+       "from": "https://careerdesign.dartmouth.edu/resources/networking-outreach-templates-sample-questions/",
+       "by": "Dartmouth career office"
+      },
+      {
+       "do": "Not sure? Call and ask.",
+       "how": "Whoever answers the main number can tell you whether an address is right. Reporters check theirs that way.",
+       "from": "https://businessjournalism.org/2020/03/how-to-track-down-almost-anyones-email/",
+       "by": "Reynolds Center for Business Journalism"
+      },
+      {
+       "do": "Try one, once.",
+       "how": "If it comes back as undeliverable, stop and use the phone or LinkedIn. Several tries in a row make your mail look like spam, and the second person may get it."
+      },
+      {
+       "do": "Be careful with address finders.",
+       "how": "Most of them guess from the same pattern and charge for it. Treat what they show as a guess too."
+      },
+      {
+       "do": "Use your school address.",
+       "how": "It shows who you are, and it's less likely to be filtered out."
+      },
+      {
+       "do": "Say where you found them.",
+       "how": "On the firm's page, in the alumni directory, through a professor. It's the first thing a stranger wonders about.",
+       "from": "https://alumni.stanford.edu/career-connections/cold-contacting-an-alum-here-s-what-you-should-do/",
+       "by": "Stanford Alumni Association"
+      },
+      {
+       "do": "One person at a time.",
+       "how": "Never put two people from one firm in the same email. The more names in the To line, the fewer answers.",
+       "from": "https://www.bc.edu/bc-web/offices/studentaffairs/sites/careers/connect/",
+       "by": "Boston College Career Center"
+      }
+     ]
+    },
+    {
+     "go": [
+      "search its site",
+      "add someone",
+      "firms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chats",
+   "title": "Coffee chats",
+   "lead": "Fifteen to thirty minutes by phone, by video or over coffee. You ask about someone's work. You don't ask for a job.",
+   "blocks": [
+    {
+     "title": "Whom to ask",
+     "points": [
+      {
+       "do": "Interns and people in their first three years.",
+       "how": "They remember the interviews and know what the days are like. They also answer most often.",
+       "from": "https://careerhub.students.duke.edu/blog/2022/10/01/the-best-ways-to-use-social-media-to-expand-your-network/",
+       "by": "LinkedIn, at Duke's career office"
+      },
+      {
+       "do": "Alumni of your school.",
+       "how": "The shared school is reason enough to write. Those in the alumni directory have usually said that students may.",
+       "from": "https://careerservices.fas.harvard.edu/resources/harvard-college-guide-to-making-connections-2/",
+       "by": "Harvard career office"
+      },
+      {
+       "do": "A recruiter.",
+       "how": "For questions on dates, steps and offices. Five minutes is plenty."
+      },
+      {
+       "do": "A manager or a partner.",
+       "how": "After you've talked with someone younger. At a small firm go straight to the partner, who does the hiring."
+      }
+     ]
+    },
+    {
+     "title": "How to ask",
+     "points": [
+      {
+       "do": "Write six lines, not sixteen.",
+       "how": "Under 150 words: who you are, how you found them, and what you'd like to know. The message here starts that way.",
+       "from": "https://careerhub.students.duke.edu/resources/informational-interviewing-guide/",
+       "by": "Duke career office"
+      },
+      {
+       "do": "Leave the resume out.",
+       "how": "One line on what you study is enough. Whoever wants the rest will ask for it.",
+       "from": "https://www.financialprofessionals.org/training-resources/resources/articles/Details/informational-interview-tips-for-finance-students",
+       "by": "Association for Financial Professionals"
+      },
+      {
+       "do": "Offer times.",
+       "how": "Two or three days with hours, and say that you'll call them. It turns the answer into one word.",
+       "from": "https://careerservices.uic.edu/wp-content/uploads/sites/26/2017/08/InformationalInterviewGuideStep-by-Step.pdf",
+       "by": "University of Illinois Chicago career office"
+      },
+      {
+       "do": "Two or three people per employer.",
+       "how": "They talk to each other. Ten messages into one office look like a mailing."
+      },
+      {
+       "do": "Once more after a week, then someone else.",
+       "how": "Silence is rarely about you. In audit and tax, January to April 15 is the worst time to ask and May the best.",
+       "from": "https://alumni.stanford.edu/career-connections/cold-contacting-an-alum-here-s-what-you-should-do/",
+       "by": "Stanford Alumni Association"
+      }
+     ]
+    },
+    {
+     "go": [
+      "ask for a call",
+      "write once more",
+      "add someone"
+     ]
+    },
+    {
+     "title": "Get ready",
+     "points": [
+      {
+       "do": "Read their profile and one page about their group.",
+       "how": "Note what you can't work out from it. That's what to ask.",
+       "from": "https://wagner.nyu.edu/files/careers/2025%20Networking%20and%20Info%20Interview%20Guide.pdf",
+       "by": "NYU Wagner career office"
+      },
+      {
+       "do": "Write down five questions, the best one first.",
+       "how": "You'll get to three. Questions that begin with what or how get more than a yes or a no.",
+       "from": "https://careerservices.fas.harvard.edu/resources/harvard-college-guide-to-making-connections-2/",
+       "by": "Harvard career office"
+      },
+      {
+       "do": "Have two sentences about yourself.",
+       "how": "Your year and major, what you've done, and what you're trying to decide."
+      },
+      {
+       "do": "Be there first.",
+       "how": "Call on the minute. For coffee, come ten minutes early and pay for your own. Offer to pay for theirs, and let them if they insist.",
+       "from": "https://careerservices.fas.harvard.edu/resources/harvard-college-guide-to-making-connections-2/",
+       "by": "Harvard career office"
+      }
+     ]
+    },
+    {
+     "title": "The call",
+     "inOrder": true,
+     "points": [
+      {
+       "do": "The first two minutes.",
+       "how": "Thank them, say why you wrote to them of all people, and ask how long they have."
+      },
+      {
+       "do": "Then your questions.",
+       "how": "Let them talk. Follow up on what they say before you go to the next one on your list."
+      },
+      {
+       "do": "Three minutes before the end.",
+       "how": "Say that you've applied, or that you will, and ask what helps. If they offer to pass your name on, say yes and send your resume the same day. Don't ask for it.",
+       "from": "https://careerservices.fas.harvard.edu/resources/harvard-college-guide-to-making-connections-2/",
+       "by": "Harvard career office"
+      },
+      {
+       "do": "The last question.",
+       "how": "\"Who else would you talk to in my place, and may I say that you sent me?\" One name leads to the next, and that person hears from you with a recommendation.",
+       "from": "https://www.umass.edu/humanities-arts/careers/career-guides/informational-interviewing",
+       "by": "UMass Amherst"
+      },
+      {
+       "do": "Stop on time.",
+       "how": "When the minutes you asked for are over, say so. If they want to go on, they'll tell you.",
+       "from": "https://careercenter.illinois.edu/informational_interviews",
+       "by": "University of Illinois Career Center"
+      }
+     ]
+    },
+    {
+     "title": "Questions worth asking",
+     "more": [
+      {
+       "title": "An intern or someone in their first years",
+       "items": [
+        "What did you do last week, day by day?",
+        "What surprised you about the interviews?",
+        "What did the interns who got an offer do differently?",
+        "How did you choose between tax and audit, and would you again?",
+        "How are busy season hours counted here, and what do people do about classes and the CPA exam?"
+       ]
+      },
+      {
+       "title": "A manager",
+       "items": [
+        "What does an intern on your team work on in the first month?",
+        "Which clients does this office serve most?",
+        "What do you wish new people knew when they start?",
+        "Which course would you take again before starting here?",
+        "How has the work changed since you began, and what do you hand to software now?"
+       ]
+      },
+      {
+       "title": "A partner or the owner of a small firm",
+       "items": [
+        "How did you build the firm, and where is it going?",
+        "What would an intern do in tax season, and what in summer?",
+        "Do you look for someone who stays through the CPA exam?",
+        "What do you wish more students knew about small firms?",
+        "What makes someone easy to work with in March?"
+       ]
+      },
+      {
+       "title": "A recruiter",
+       "items": [
+        "What are the steps after the application, and about when?",
+        "Can I name an office or a service line, and does the choice bind me?",
+        "Do you read applications as they come in or after the closing date?",
+        "Is there an event before then where I could meet the team?",
+        "If it doesn't work out this time, when should I try again?"
+       ]
+      },
+      {
+       "title": "Better left out",
+       "items": [
+        "What the firm does. It's on the site.",
+        "Pay, in a first call. The posting or the recruiter tells you.",
+        "\"Can you get me an interview?\"",
+        "What they think of a colleague or another firm."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Afterwards",
+     "points": [
+      {
+       "do": "The same day, say thank you.",
+       "how": "Two or three sentences with one thing that only you two talked about.",
+       "from": "https://capd.mit.edu/resources/conducting-informational-interviews/",
+       "by": "MIT career office"
+      },
+      {
+       "do": "Write down three things they said.",
+       "how": "Put them with the contact here. You'll want them in the interview and in the next message.",
+       "from": "https://www.northwestern.edu/careers/jobs-internships/networking/",
+       "by": "Northwestern career office"
+      },
+      {
+       "do": "Do one thing they advised, and tell them.",
+       "how": "It's the best reason to write again, and few people do it.",
+       "from": "https://careercenter.illinois.edu/informational_interviews",
+       "by": "University of Illinois Career Center"
+      },
+      {
+       "do": "Two or three months later, write again.",
+       "how": "News from you, a line about them, and at most one question.",
+       "from": "https://www.northwestern.edu/careers/jobs-internships/networking/",
+       "by": "Northwestern career office"
+      }
+     ]
+    },
+    {
+     "go": [
+      "say thank you",
+      "stay in touch",
+      "your contacts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "follow",
+   "title": "Follow up",
+   "lead": "One polite message can move an application. Three can sink it.",
+   "blocks": [
+    {
+     "points": [
+      {
+       "do": "Look at the portal first.",
+       "how": "The answer may already be there. If it still says received or under review, nobody has decided.",
+       "from": "https://careers.bankofamerica.com/en-us/students/application-process",
+       "by": "Bank of America"
+      },
+      {
+       "do": "If the posting says not to ask, don't.",
+       "how": "Then the person you talked to is the better way.",
+       "from": "https://hls.harvard.edu/bernard-koteen-office-of-public-interest-advising/opia-job-search-toolkit/application-procedures/",
+       "by": "Harvard Law School"
+      },
+      {
+       "do": "Wait a week or two.",
+       "how": "Career offices name anything from a week to two. If the posting has a closing date or says when you'll hear, count from that day.",
+       "from": "https://www.unlv.edu/career-services-workforce-dev/student-alumni-resources/following-up",
+       "by": "UNLV career office"
+      },
+      {
+       "do": "Write to one person.",
+       "how": "The recruiter if you know one, otherwise the shared address. Put the position and your name in the subject, then say when you applied and what's new since.",
+       "from": "https://career.du.edu/blog/2020/06/29/how-to-write-a-follow-up-e-mail-after-youve-submitted-an-application/",
+       "by": "University of Denver career office"
+      },
+      {
+       "do": "At a small firm, call.",
+       "how": "In the middle of the morning or the afternoon. The script for it is above, and \"I wrote on Tuesday\" is a good first line.",
+       "from": "https://www.roberthalf.com/us/en/insights/landing-job/should-you-follow-up-after-applying-for-a-job",
+       "by": "Robert Half"
+      },
+      {
+       "do": "Once is enough.",
+       "how": "If you try again, change something: call instead of writing, or write at another time of day. After that, put the time into other employers.",
+       "from": "https://www.unlv.edu/career-services-workforce-dev/student-alumni-resources/following-up",
+       "by": "UNLV career office"
+      },
+      {
+       "do": "After an interview, wait for the day they named.",
+       "how": "Give it one or two more working days, then ask. If they named no day, wait five to seven working days.",
+       "from": "https://www.yorku.ca/career-ready/2026/08/15/desperate-or-enthusiastic-breaking-down-the-post-interview-follow-up/",
+       "by": "York University career office"
+      },
+      {
+       "do": "Tell them about another offer.",
+       "how": "If you have to answer someone else by Friday, say so to the employer you'd rather have, with the date. It's normal, and it's often the one thing that speeds them up.",
+       "from": "https://www.roberthalf.com/us/en/insights/landing-job/should-you-follow-up-after-applying-for-a-job",
+       "by": "Robert Half"
+      }
+     ]
+    },
+    {
+     "go": [
+      "follow up",
+      "my list"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "Online tests and recorded interviews",
+   "lead": "Many bigger employers send one before a person talks to you. The format is no secret, and you can practice it.",
+   "blocks": [
+    {
+     "points": [
+      {
+       "do": "See when it runs out, then plan it.",
+       "how": "Do it at least a day before. A dead battery on the last evening is no excuse anyone can use."
+      },
+      {
+       "do": "Do the practice round.",
+       "how": "Most systems start with one that nobody sees. Use it for the sound, the light and the timer.",
+       "from": "https://www.hirevue.com/blog/candidates/candidate-tips-for-video-interviews",
+       "by": "HireVue"
+      },
+      {
+       "do": "Know how long it takes.",
+       "how": "A recorded interview on HireVue has five to eight questions and takes less than half an hour. Keep 45 minutes free.",
+       "from": "https://www.hirevue.com/candidates/faq",
+       "by": "HireVue"
+      },
+      {
+       "do": "Answer as if someone sat there.",
+       "how": "Look into the camera, one story per question, and stop when you're done. A few words on a card are fine. Reading out a script isn't.",
+       "from": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips/video-interview-tips.html",
+       "by": "Deloitte"
+      },
+      {
+       "do": "Prepare four stories, not fifty answers.",
+       "how": "A team that didn't work, a mistake, a deadline, and a time you learned something fast. They cover most questions, and group projects and part-time jobs count.",
+       "from": "https://www.orcpa.org/career_resources_interview",
+       "by": "Oregon Society of CPAs"
+      },
+      {
+       "do": "If the connection drops, stay calm.",
+       "how": "On HireVue the same link takes you back to where you stopped. If it doesn't, write to the recruiter right away.",
+       "from": "https://www.hirevue.com/candidates/faq",
+       "by": "HireVue"
+      },
+      {
+       "do": "In a timed test, keep moving.",
+       "how": "It's normal not to finish. Read first whether a wrong answer costs points: in some tests it does, in others a guess is free.",
+       "from": "https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment",
+       "by": "Aon"
+      },
+      {
+       "do": "For personality questions, sleep and be honest.",
+       "how": "No answer is right or wrong, and most of them have no time limit.",
+       "from": "https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment",
+       "by": "Aon"
+      },
+      {
+       "do": "No AI, unless they say so.",
+       "how": "Deloitte and PwC rule it out for interviews. For practice it's fine.",
+       "from": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips/using-ai-tools-in-recruitment-process.html",
+       "by": "Deloitte"
+      },
+      {
+       "do": "Need more time or a different format?",
+       "how": "Ask the recruiter for an accommodation before you start. Employers have to consider it.",
+       "from": "https://www.hirevue.com/candidates/faq",
+       "by": "HireVue"
+      }
+     ]
+    },
+    {
+     "title": "Practice for free",
+     "links": [
+      {
+       "name": "SHL",
+       "what": "Numbers, words, logic, work situations and a recorded interview",
+       "url": "https://www.shl.com/shldirect/en/practice-tests/"
+      },
+      {
+       "name": "Criteria",
+       "what": "Reasoning, personality, Excel and typing",
+       "url": "https://www.criteriacorp.com/candidates/practice-tests"
+      },
+      {
+       "name": "Aon",
+       "what": "Tasks with numbers and texts, at the end of its page",
+       "url": "https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment"
+      },
+      {
+       "name": "Talogy",
+       "what": "Words, numbers and patterns against the clock",
+       "url": "https://practicetests.cubiks.com/"
+      },
+      {
+       "name": "Pearson",
+       "what": "Critical thinking, without a score",
+       "url": "https://www.pearson.com/en-us/work/talent-solutions/talent-development/practice-tests"
+      },
+      {
+       "name": "Spark Hire",
+       "what": "How its recorded interviews work, in texts and videos",
+       "url": "https://www.sparkhire.com/candidates/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interview",
+   "title": "The interview",
+   "lead": "Most of it can be prepared: why this work, why this employer, and stories that show how you work.",
+   "blocks": [
+    {
+     "points": [
+      {
+       "do": "Answer the invitation within a day.",
+       "how": "Ask who you'll meet, how long it takes and whether it's about experience or technical questions. Recruiters answer that.",
+       "from": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips/tips-to-prepare-for-an-interview.html",
+       "by": "Deloitte"
+      },
+      {
+       "do": "Look up everyone you'll meet.",
+       "how": "Ten minutes in all. Find one thing to ask each of them.",
+       "from": "https://harbert.auburn.edu/blogs/school-of-accountancy/slp-interview-tips.html",
+       "by": "Auburn School of Accountancy"
+      },
+      {
+       "do": "Have your first answer ready.",
+       "how": "It's nearly always \"tell me about yourself\": what you study, what you've done, what you want next and why there. Take 30 to 45 seconds.",
+       "from": "https://belkcollege.charlotte.edu/2025/01/13/public-accounting-campus-recruiting-guide/",
+       "by": "UNC Charlotte School of Accountancy"
+      },
+      {
+       "do": "Tell stories in four steps.",
+       "how": "What was going on, what you had to do, what you did, and how it ended. Spend most of the time on what you did yourself.",
+       "from": "https://www.orcpa.org/career_resources_interview",
+       "by": "Oregon Society of CPAs"
+      },
+      {
+       "do": "Say why accounting without \"I like numbers\".",
+       "how": "Name a class, a job or a person that got you interested, and what you did about it.",
+       "from": "https://www.orcpa.org/career_resources_interview",
+       "by": "Oregon Society of CPAs"
+      },
+      {
+       "do": "Know your plan for the CPA exam.",
+       "how": "When you'd take it, and how you'd get to 150 credits.",
+       "from": "https://www.withum.com/careers/college-recruitment/",
+       "by": "Withum"
+      },
+      {
+       "do": "Bring questions.",
+       "how": "Two for each person. Ask one about something they said in the talk.",
+       "from": "https://studentaffairs.baruch.cuny.edu/wp-content/uploads/sites/6/2020/02/Interview-Guide.pdf",
+       "by": "Baruch College career office"
+      },
+      {
+       "do": "A dinner or a get-together the evening before? Go.",
+       "how": "Many firms hold one, and you meet your interviewers there.",
+       "from": "https://harbert.auburn.edu/blogs/school-of-accountancy/slp-interview-tips.html",
+       "by": "Auburn School of Accountancy"
+      },
+      {
+       "do": "On the day.",
+       "how": "Be there five to ten minutes early, for a video call too. Bring your resume on paper, something to write with, and the name of whom to ask for at the desk. Wear a suit unless the recruiter says otherwise.",
+       "from": "https://harbert.auburn.edu/blogs/school-of-accountancy/slp-interview-tips.html",
+       "by": "Auburn School of Accountancy"
+      },
+      {
+       "do": "At a lunch with staff.",
+       "how": "It's part of the interview. Order what you can eat with a fork, leave the alcohol out, and talk with everyone at the table.",
+       "from": "https://studentaffairs.baruch.cuny.edu/wp-content/uploads/sites/6/2020/02/Interview-Guide.pdf",
+       "by": "Baruch College career office"
+      },
+      {
+       "do": "Before you leave.",
+       "how": "Ask for the next step and the day, and for a card or an address. You need it for the thank-you. After a video call, look in the invitation: the addresses are often there.",
+       "from": "https://belkcollege.charlotte.edu/2025/01/13/public-accounting-campus-recruiting-guide/",
+       "by": "UNC Charlotte School of Accountancy"
+      },
+      {
+       "do": "The same day.",
+       "how": "Thank each person you talked with, with a different sentence for each. Write down the questions they asked: the next interview uses the same ones.",
+       "from": "https://cdn.success.isenberg.umass.edu/wp-content/uploads/sites/115/2025/08/Interview-Like-a-Pro.pdf",
+       "by": "UMass Amherst, Isenberg School"
+      }
+     ]
+    },
+    {
+     "title": "By the kind of work",
+     "prep": true
+    },
+    {
+     "go": [
+      "say thank you"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "title": "An offer, a no, or silence",
+   "lead": "None of the three is the end of it.",
+   "blocks": [
+    {
+     "title": "An offer",
+     "points": [
+      {
+       "do": "Say thank you, not yes.",
+       "how": "Ask for it in writing and for the day by which they need your answer. Then read it: pay, hours, office, service line, first and last day.",
+       "from": "https://careerservices.fas.harvard.edu/resources/harvard-college-evaluating-and-negotiating-job-and-internship-offers/",
+       "by": "Harvard career office"
+      },
+      {
+       "do": "Hold the dates against your classes.",
+       "how": "Above all for busy season, which starts in January. Ask before you say yes, not after.",
+       "from": "https://harbert.auburn.edu/blogs/school-of-accountancy/professionalism-responses-to-employment-offers.html",
+       "by": "Auburn School of Accountancy"
+      },
+      {
+       "do": "Know how long is normal.",
+       "how": "One to two weeks to decide is common. Many schools ask employers for two to four weeks, so look up your own school's rule.",
+       "from": "https://www.naceweb.org/career-development/organizational-structure/advisory-opinion-setting-reasonable-deadlines-for-job-offers",
+       "by": "NACE, the career offices' association"
+      },
+      {
+       "do": "Need more time? Ask early.",
+       "how": "Name a date and the reason. The best moment is the call itself, the worst is the last day.",
+       "from": "https://career.berkeley.edu/find-opportunities/negotiating-offers/guidelines/",
+       "by": "UC Berkeley career office"
+      },
+      {
+       "do": "Tell the others.",
+       "how": "Write to every employer you're still waiting for and would prefer, the same day. Say it as news, not as a threat.",
+       "from": "https://harbert.auburn.edu/blogs/school-of-accountancy/professionalism-responses-to-employment-offers.html",
+       "by": "Auburn School of Accountancy"
+      },
+      {
+       "do": "Once you've said yes, stop.",
+       "how": "Withdraw your other applications in two sentences each. Going back on a yes follows you: people in accounting know each other, and your school hears of it.",
+       "from": "https://cob.unt.edu/_files/acct/internships/accountinginternshipstudentrecruitingguide.pdf",
+       "by": "University of North Texas, accounting"
+      },
+      {
+       "do": "Tell everyone who helped.",
+       "how": "It's the message people like best, and it's how a coffee chat turns into someone you know."
+      }
+     ]
+    },
+    {
+     "title": "A no",
+     "points": [
+      {
+       "do": "Answer it.",
+       "how": "Two sentences: thank you, and that you'd like to try again. Hardly anyone does, and it keeps the door open when a place comes free.",
+       "from": "https://careertools.binghamton.edu/resources/requesting-feedback-after-a-job-internship-or-graduate-school-rejection/",
+       "by": "Binghamton career office"
+      },
+      {
+       "do": "Ask one question if you've had an interview.",
+       "how": "\"Is there one thing I should work on before I apply again?\" Ask within a week, while they remember you. Many can't answer. Some do.",
+       "from": "https://careerhub.students.duke.edu/blog/2024/11/01/how-to-ask-for-feedback-after-job-rejection-with-examples/",
+       "by": "The Muse, at Duke's career office"
+      },
+      {
+       "do": "Put the next round in your calendar.",
+       "how": "Firms hire interns every year, and many start with first- and second-year programs. The opening dates here come with a reminder. Some limit how often you may apply: EY takes two applications in six months.",
+       "from": "https://www.ey.com/en_us/careers/frequently-asked-questions",
+       "by": "EY"
+      },
+      {
+       "do": "Keep going through spring.",
+       "how": "Offers can still come in the months before summer.",
+       "from": "https://harbert.auburn.edu/blogs/school-of-accountancy/professionalism-responses-to-employment-offers.html",
+       "by": "Auburn School of Accountancy"
+      },
+      {
+       "do": "Ask small firms.",
+       "how": "Many take someone for tax season as late as January."
+      }
+     ]
+    },
+    {
+     "title": "Silence",
+     "points": [
+      {
+       "do": "After your follow-up, count it as a no.",
+       "how": "Mostly the place was filled, put on hold or given to someone else. Keep going elsewhere. If they do call, so much the better.",
+       "from": "https://career.rady.ucsd.edu/blog/2026/05/20/silence-in-the-inbox-what-to-do-when-a-recruiter-ghosts-you-and-how-to-move-on/",
+       "by": "UC San Diego, Rady School"
+      },
+      {
+       "do": "Ask the person you know there.",
+       "how": "\"Do you know whether they've filled it?\" is a fair question."
+      }
+     ]
+    },
+    {
+     "title": "Is it real?",
+     "points": [
+      {
+       "do": "Look at the sender.",
+       "how": "The part after the @ should be the employer's own domain. If you're not sure, call the number on its site, not the one in the message.",
+       "from": "https://studentaffairs.baruch.cuny.edu/wp-content/uploads/sites/6/2020/02/Interview-Guide.pdf",
+       "by": "Baruch College career office"
+      },
+      {
+       "do": "Nobody real asks for this.",
+       "how": "Money, a check to deposit, gift cards, your bank login or your Social Security number before there's a signed offer, or an interview by chat only.",
+       "from": "https://studentaffairs.baruch.cuny.edu/wp-content/uploads/sites/6/2020/02/Interview-Guide.pdf",
+       "by": "Baruch College career office"
+      }
+     ]
+    },
+    {
+     "go": [
+      "ask for an internship",
+      "events"
+     ]
+    }
+   ]
+  }
+ ],
+ "firms": {
+  "AAFCPAs": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "Students can leave their contact details in the firm's talent network. It sends news about open jobs, social events and career help.",
+     "from": "https://aafcpa.com/careers/talent-network-for-students-graduates/",
+     "by": "AAFCPAs"
+    }
+   ]
+  },
+  "ACT Commodities": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Screening interview",
+     "text": "If you make the shortlist, you talk with a recruiter.",
+     "from": "https://careers.actgroup.com/vacancies/accounting-summer-intern-new-york-8869233002",
+     "by": "ACT Commodities"
+    },
+    {
+     "name": "First interview",
+     "text": "You meet the team and learn more about the company and the job.",
+     "from": "https://careers.actgroup.com/vacancies/accounting-summer-intern-new-york-8869233002",
+     "by": "ACT Commodities"
+    },
+    {
+     "name": "Final interview",
+     "text": "People from the business ask about your industry knowledge, what you've achieved and your plans.",
+     "from": "https://careers.actgroup.com/vacancies/accounting-summer-intern-new-york-8869233002",
+     "by": "ACT Commodities"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Its general process also has a case: you get the task a couple of days ahead and present it, in the office if possible.",
+     "from": "https://careers.actgroup.com/interview-proces",
+     "by": "ACT Commodities"
+    },
+    {
+     "text": "Know its business and products, and prepare a short summary of yourself.",
+     "from": "https://careers.actgroup.com/faq",
+     "by": "ACT Commodities"
+    },
+    {
+     "text": "It aims to tell you how it went one to two weeks after an interview. This can differ by job.",
+     "from": "https://careers.actgroup.com/faq",
+     "by": "ACT Commodities"
+    }
+   ]
+  },
+  "Alvarez & Marsal Tax": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "People are looked at as they apply, until the job is filled, says an ad for tax interns.",
+     "from": "https://capd.mit.edu/jobs/alvarez-marsal-llc-intern-compensation-benefits-tax/",
+     "by": "MIT"
+    },
+    {
+     "text": "Apply for every role that fits and interests you, says the same ad.",
+     "from": "https://capd.mit.edu/jobs/alvarez-marsal-llc-intern-compensation-benefits-tax/",
+     "by": "Alvarez & Marsal Tax"
+    }
+   ]
+  },
+  "Andersen": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Applications go by email for now",
+     "when": "as of December 31, 2026",
+     "text": "Its online applications are down. To be considered right away, email your resume and contact details to AndersenTalentAcquisition@Andersen.com.",
+     "from": "https://andersen.com/careers",
+     "by": "Andersen"
+    },
+    {
+     "name": "Resume review",
+     "text": "The firm says it reads every application. If you fit the job, someone contacts you to set up a talk. This and the next steps are from its page for experienced hires.",
+     "from": "https://andersen.com/careers/experienced-professionals",
+     "by": "Andersen"
+    },
+    {
+     "name": "Interviews",
+     "when": "two or three rounds",
+     "text": "This can vary.",
+     "from": "https://andersen.com/careers/experienced-professionals",
+     "by": "Andersen"
+    },
+    {
+     "name": "Offer",
+     "text": "If you get one, someone from the team contacts you with the details.",
+     "from": "https://andersen.com/careers/experienced-professionals",
+     "by": "Andersen"
+    }
+   ],
+   "tips": [
+    {
+     "text": "You hear about the next steps whatever the outcome, says the page for experienced hires.",
+     "from": "https://andersen.com/careers/experienced-professionals",
+     "by": "Andersen"
+    },
+    {
+     "text": "AI may help with grammar, layout and clarity, but everything must be true. Use no AI in interviews and don't read out AI notes. If asked, say how you used it.",
+     "from": "https://andersen.com/careers/use-of-generative-ai",
+     "by": "Andersen"
+    },
+    {
+     "text": "Be ready to talk about everything in your resume, application and cover letter.",
+     "from": "https://andersen.com/careers/use-of-generative-ai",
+     "by": "Andersen"
+    },
+    {
+     "text": "Admit it when you don't know something. That is better than a wrong answer from AI.",
+     "from": "https://andersen.com/careers/use-of-generative-ai",
+     "by": "Andersen"
+    },
+    {
+     "text": "The early career page links to a video with interview tips from people at the firm.",
+     "from": "https://andersen.com/careers/early-career",
+     "by": "Andersen"
+    }
+   ]
+  },
+  "Aprio": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "If you are picked, the campus recruiting team gets in touch and sets up an interview.",
+     "from": "https://careers.aprio.com/students-and-interns/",
+     "by": "Aprio"
+    },
+    {
+     "text": "For experienced hires the plan is a recruiter's call in week 1, the hiring manager in week 2 and final interviews in weeks 3 to 4. It gives no times for interns.",
+     "from": "https://careers.aprio.com/experienced-hires/",
+     "by": "Aprio"
+    },
+    {
+     "text": "HeadStart, a one-day online program each spring for freshmen and sophomores, gives early access to interviews for the next year's internships.",
+     "from": "https://careers.aprio.com/students-and-interns/",
+     "by": "Aprio"
+    },
+    {
+     "text": "If Aprio doesn't recruit at your school, apply anyway. It says every application counts, wherever you study.",
+     "from": "https://careers.aprio.com/students-and-interns/",
+     "by": "Aprio"
+    },
+    {
+     "text": "Real mail about jobs comes only from an @aprio.com address.",
+     "from": "https://careers.aprio.com/students-and-interns/",
+     "by": "Aprio"
+    }
+   ]
+  },
+  "Ardian": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Recruiter interview",
+     "text": "You give a short talk about yourself, then questions on past work, how you acted in real situations and why you chose this team.",
+     "from": "https://www.ardian.com/news-insights/interview/7-tips-recruiter-join-privaty-equity-firm-intern",
+     "by": "Ardian"
+    },
+    {
+     "name": "Technical questions",
+     "text": "The team tests your technical skills. Preparing can take months, and its online Resource Center has material for it.",
+     "from": "https://www.ardian.com/news-insights/interview/7-tips-recruiter-join-privaty-equity-firm-intern",
+     "by": "Ardian"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Know the team's recent deals: who bought, who sold, the price and the reason.",
+     "from": "https://www.ardian.com/news-insights/interview/7-tips-recruiter-join-privaty-equity-firm-intern",
+     "by": "Ardian"
+    },
+    {
+     "text": "Come five minutes early and bring your own questions.",
+     "from": "https://www.ardian.com/news-insights/interview/7-tips-recruiter-join-privaty-equity-firm-intern",
+     "by": "Ardian"
+    },
+    {
+     "text": "In December 2026 Ardian warned of a cyberattack. Don't open links or files in unexpected mails that carry its name.",
+     "from": "https://www.ardian.com/news-insights/interview/7-tips-recruiter-join-privaty-equity-firm-intern",
+     "by": "Ardian"
+    }
+   ]
+  },
+  "Baker Tilly": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "A call from a recruiter",
+     "when": "about 15 minutes",
+     "text": "This is how an assurance intern in Phoenix described it in October 2026.",
+     "from": "https://eller.arizona.edu/news/miles-edwards-27-accounting-assurance-intern",
+     "by": "University of Arizona"
+    },
+    {
+     "name": "Two interviews",
+     "text": "The first with an associate, the next with a partner. Both were relaxed, with basic questions about past behavior.",
+     "from": "https://eller.arizona.edu/news/miles-edwards-27-accounting-assurance-intern",
+     "by": "University of Arizona"
+    },
+    {
+     "name": "The offer",
+     "when": "about 15 minutes after the last interview",
+     "text": "The firm called the intern.",
+     "from": "https://eller.arizona.edu/news/miles-edwards-27-accounting-assurance-intern",
+     "by": "University of Arizona"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Don't use AI during the interview, the firm told students at a campus talk in March 2026.",
+     "from": "https://docs.google.com/document/d/1yh_-JPQSNcIha5r1Q4jAZiEqTlJayIXZMea48oz-1E4/mobilebasic",
+     "by": "Baker Tilly"
+    },
+    {
+     "text": "Dress professionally, be on time and send a thank-you email afterwards.",
+     "from": "https://docs.google.com/document/d/1yh_-JPQSNcIha5r1Q4jAZiEqTlJayIXZMea48oz-1E4/mobilebasic",
+     "by": "Accounting society at San Diego State"
+    }
+   ]
+  },
+  "Bank of America": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They read applications",
+     "when": "as they come in",
+     "text": "Early is better.",
+     "from": "https://careers.bankofamerica.com/en-us/students/application-process",
+     "by": "Bank of America"
+    },
+    {
+     "name": "Recorded video interview",
+     "text": "You record a video interview, if the program asks for one.",
+     "from": "https://careers.bankofamerica.com/en-us/students/application-process",
+     "by": "Bank of America"
+    },
+    {
+     "name": "Interviews",
+     "text": "Online or in person, depending on the role and the place.",
+     "from": "https://careers.bankofamerica.com/en-us/students/application-process",
+     "by": "Bank of America"
+    },
+    {
+     "name": "Decision",
+     "when": "can take two to four weeks",
+     "text": "After the interview you hear by email or phone whether you go on to the next step.",
+     "from": "https://careers.bankofamerica.com/en-us/hiring-process/faqs",
+     "by": "Bank of America"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Log into your account to see your status. News comes by email or from a recruiter, so check your spam folder too.",
+     "from": "https://careers.bankofamerica.com/en-us/students/application-process",
+     "by": "Bank of America"
+    },
+    {
+     "text": "AI can help with a resume and with practice questions, says its job search guide. Stay truthful, and don't give it real interview or test questions.",
+     "from": "https://about.bankofamerica.com/content/dam/about/pdfs/education-and-career-development/AI_and_the_job_search_What_you_need_to_know_resource_guide.pdf",
+     "by": "Bank of America"
+    },
+    {
+     "text": "You can have three applications running at the same time at most.",
+     "from": "https://careers.bankofamerica.com/en-us/students/application-process",
+     "by": "Bank of America"
+    },
+    {
+     "text": "Some jobs ask for a test. If you don't pass, you can usually take the same one again after six months.",
+     "from": "https://careers.bankofamerica.com/en-us/hiring-process/faqs",
+     "by": "Bank of America"
+    },
+    {
+     "text": "Real mail ends in @bofa.com. Video interviews run only on HireVue, Teams, Webex or Zoom.",
+     "from": "https://careers.bankofamerica.com/en-us/job-recruitment-scams",
+     "by": "Bank of America"
+    },
+    {
+     "text": "Have a short answer ready to why this bank and why this role.",
+     "from": "https://careers.bankofamerica.com/en-us/students/application-process",
+     "by": "Bank of America"
+    }
+   ]
+  },
+  "BDO": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Pick a business line",
+     "when": "before the interviews",
+     "text": "BDO wants to know which one you like best, so that it can match you with the right people.",
+     "from": "https://www.bdo.com/careers/internship",
+     "by": "BDO"
+    },
+    {
+     "name": "An interview with the team",
+     "text": "Online or in person.",
+     "from": "https://www.bdo.com/bdo-ambassador",
+     "by": "BDO"
+    },
+    {
+     "name": "An answer",
+     "text": "BDO says that everyone who had an interview gets one.",
+     "from": "https://www.bdo.com/careers/internship",
+     "by": "BDO"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Heard nothing after an interview? Ask the campus recruiter. BDO says they have the latest news.",
+     "from": "https://www.bdo.com/careers/internship",
+     "by": "BDO"
+    },
+    {
+     "text": "The campus recruiter can put you in touch with a recent intern, if you'd like to know what the work is like.",
+     "from": "https://www.bdo.com/bdo-ambassador",
+     "by": "BDO"
+    },
+    {
+     "text": "Go to its events and meet as many people from the firm as you can. It shows that you're interested.",
+     "from": "https://www.bdo.com/bdo-ambassador",
+     "by": "BDO"
+    },
+    {
+     "text": "You may also have to apply through your career center or on Yello.",
+     "from": "https://www.bdo.com/bdo-ambassador",
+     "by": "BDO"
+    },
+    {
+     "text": "Read up on the firm and use what you find in your answers, says one of its recruiters.",
+     "from": "https://www.bdo.com/jessica-fitzpatrick",
+     "by": "BDO"
+    }
+   ]
+  },
+  "BerryDunn": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Applications go by email for now",
+     "when": "as of December 31, 2026",
+     "text": "Its careers site is offline. Until it is back you can write to careers@berrydunn.com.",
+     "from": "https://www.berrydunn.com/careers/internships",
+     "by": "BerryDunn"
+    },
+    {
+     "name": "Interviews",
+     "text": "If you are picked, you may get an invitation to interviews and talks with the team.",
+     "from": "https://www.berrydunn.com/careers/internships",
+     "by": "BerryDunn"
+    },
+    {
+     "name": "Offer",
+     "text": "If the firm chooses you, it sends the details and helps you get ready for the job.",
+     "from": "https://www.berrydunn.com/careers/internships",
+     "by": "BerryDunn"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Add your unofficial transcript. An ad for 2027 accounting interns says you are only considered with it.",
+     "from": "https://careers.suffolk.edu/jobs/berrydunn-spring-2027-outsourced-accounting-internship/",
+     "by": "Suffolk University"
+    }
+   ]
+  },
+  "Biogen": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They read applications",
+     "when": "December to early February",
+     "text": "They read them as they come in.",
+     "from": "https://www.biogen.com/careers/students-and-graduates.html",
+     "by": "Biogen"
+    },
+    {
+     "name": "Phone call",
+     "text": "If your experience fits, someone from recruiting contacts you for a first talk by phone.",
+     "from": "https://www.biogen.com/careers/how-we-hire.html",
+     "by": "Biogen"
+    },
+    {
+     "name": "Interviews",
+     "text": "You meet the hiring manager and several team members, online or in person, in one or more rounds. Sometimes you give a presentation.",
+     "from": "https://www.biogen.com/careers/how-we-hire.html",
+     "by": "Biogen"
+    },
+    {
+     "name": "Decision",
+     "when": "January to March",
+     "text": "Interviews and choices mostly happen from January to March. By the end of March the summer jobs are usually filled.",
+     "from": "https://www.biogen.com/careers/students-and-graduates.html",
+     "by": "Biogen"
+    },
+    {
+     "name": "Offer and checks",
+     "text": "After you accept, you go through a screening before you start. What it covers depends on the job and the place.",
+     "from": "https://www.biogen.com/careers/how-we-hire.html",
+     "by": "Biogen"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Look in your Workday profile. With many applications it can take a while until something changes.",
+     "from": "https://www.biogen.com/careers/how-we-hire.html",
+     "by": "Biogen"
+    },
+    {
+     "text": "You can apply for several jobs, but a few that fit you well are better. You're told when a job has been filled.",
+     "from": "https://www.biogen.com/careers/students-and-graduates.html",
+     "by": "Biogen"
+    },
+    {
+     "text": "Real mail comes from @biogen.com, automatic mail from biibhr@myworkday.com.",
+     "from": "https://www.biogen.com/careers/how-we-hire/faq.html",
+     "by": "Biogen"
+    }
+   ]
+  },
+  "BlackRock": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They read applications",
+     "when": "in spring",
+     "text": "For corporate and client jobs, reading and interviews are in April and May. For investment jobs they are in February and March.",
+     "from": "https://careers.blackrock.com/candidate-faqs-americas",
+     "by": "BlackRock"
+    },
+    {
+     "name": "Recorded questions",
+     "when": "within five days of applying",
+     "text": "A link by email asks for short video answers, up to three minutes each, under 15 minutes in all. You do it in one sitting and can't redo it.",
+     "from": "https://careers.blackrock.com/candidate-faqs-americas",
+     "by": "BlackRock"
+    },
+    {
+     "name": "Interviews",
+     "text": "With people from the function you chose, about your experience and skills. It can include a group exercise, a presentation or a case study.",
+     "from": "https://careers.blackrock.com/students-and-graduates-americas",
+     "by": "BlackRock"
+    }
+   ],
+   "tips": [
+    {
+     "text": "If you miss the five days for the recorded questions, your application is withdrawn and you can't apply for the same job again.",
+     "from": "https://careers.blackrock.com/candidate-faqs-americas",
+     "by": "BlackRock"
+    },
+    {
+     "text": "The application portal shows your latest status, and changes also come by email. It gives no individual feedback.",
+     "from": "https://careers.blackrock.com/candidate-faqs-americas",
+     "by": "BlackRock"
+    },
+    {
+     "text": "Fine for preparing and for polishing your resume. Not allowed in live interviews, tests or recorded answers, unless your recruiter says so.",
+     "from": "https://careers.blackrock.com/en/ai-interview-guidance",
+     "by": "BlackRock"
+    },
+    {
+     "text": "One program a year, with up to two applications and three functions. A withdrawn one still counts. After a no you can apply again next year.",
+     "from": "https://careers.blackrock.com/candidate-faqs-americas",
+     "by": "BlackRock"
+    }
+   ]
+  },
+  "BMO": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "Its Interview 101 sessions let you practice and give tips for online and in-person interviews.",
+     "from": "https://jobs.bmo.com/us/en/campus",
+     "by": "BMO"
+    },
+    {
+     "text": "In its Ask Us Anything sessions you can put questions about hiring to its recruiters.",
+     "from": "https://jobs.bmo.com/us/en/student-events-us",
+     "by": "BMO"
+    },
+    {
+     "text": "In intern office hours you can ask interns how they got their place.",
+     "from": "https://jobs.bmo.com/us/en/campus",
+     "by": "BMO"
+    },
+    {
+     "text": "One application to a general student posting counts for several student jobs in several places.",
+     "from": "https://jobs.bmo.com/us/en/job/BOMOGLOBALR260031550EXTERNALENUS/Analyst-Summer-2027-Internship-10-Weeks",
+     "by": "BMO"
+    }
+   ]
+  },
+  "Brattle Group": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Interview invitations",
+     "when": "in November at the earliest",
+     "text": "It starts to contact people for interviews then.",
+     "from": "https://job-boards.greenhouse.io/thebrattlegroup/jobs/4757511005",
+     "by": "Brattle Group"
+    },
+    {
+     "name": "Video call",
+     "text": "A first talk with someone from the firm, or with two people.",
+     "from": "https://www.brattle.com/careers/faqs/",
+     "by": "Brattle Group"
+    },
+    {
+     "name": "Final round",
+     "text": "Half a day in an office with people from several levels, including a case exercise.",
+     "from": "https://www.brattle.com/careers/faqs/",
+     "by": "Brattle Group"
+    },
+    {
+     "name": "Decision",
+     "when": "one to two weeks",
+     "text": "It usually decides within one to two weeks of your interview day.",
+     "from": "https://www.brattle.com/careers/faqs/",
+     "by": "Brattle Group"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Fine to help you prepare. Not allowed in interviews or tests, also not to record them, unless Brattle agrees.",
+     "from": "https://www.brattle.com/careers/faqs/",
+     "by": "Brattle Group"
+    },
+    {
+     "text": "In the case, think out loud and ask for anything that's missing.",
+     "from": "https://www.brattle.com/careers/faqs/",
+     "by": "Brattle Group"
+    },
+    {
+     "text": "Dress business casual. In person, come 10 minutes early with a photo ID.",
+     "from": "https://www.brattle.com/careers/faqs/",
+     "by": "Brattle Group"
+    },
+    {
+     "text": "Check your spam folder for mail from Greenhouse.",
+     "from": "https://www.brattle.com/careers/faqs/",
+     "by": "Brattle Group"
+    }
+   ]
+  },
+  "Brookfield": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "AI may score how well you fit the job. Brookfield looks at the score along with other things, and no decision is made by software alone.",
+     "from": "https://www.brookfield.com/applicant-privacy-notice",
+     "by": "Brookfield"
+    },
+    {
+     "text": "It asks for professional references once you've agreed to take the job.",
+     "from": "https://www.brookfield.com/applicant-privacy-notice",
+     "by": "Brookfield"
+    }
+   ]
+  },
+  "CBIZ": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They look at your form",
+     "when": "can take up to two weeks",
+     "text": "CBIZ looks at your background, your interests and whether you fit.",
+     "from": "https://www.cbiz.com/careers/students-recent-graduates",
+     "by": "CBIZ"
+    },
+    {
+     "name": "Contact from a recruiter",
+     "text": "If you fit an open job, CBIZ gets in touch and puts you together with the right recruiter, who handles the next steps.",
+     "from": "https://www.cbiz.com/careers/students-recent-graduates",
+     "by": "CBIZ"
+    }
+   ],
+   "hear": {
+    "days": 14,
+    "text": "CBIZ says that its review can take up to two weeks."
+   },
+   "tips": [
+    {
+     "text": "Grant Thornton bought CBIZ in November 2026, and it will take the Grant Thornton name in time. The steps may change.",
+     "from": "https://www.grantthornton.com/insights/press-releases/2026/november/grant-thornton-advisors-completes-acquisition-of-cbiz",
+     "by": "Grant Thornton"
+    }
+   ]
+  },
+  "Cherry Bekaert": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "First call",
+     "text": "The People & Culture team may call you first. This is from its page for experienced hires. The one for students names no steps.",
+     "from": "https://careers.cbh.com/experienced/",
+     "by": "Cherry Bekaert"
+    },
+    {
+     "name": "Interviews",
+     "text": "The hiring manager picks who is interviewed. How many interviews there are depends on the job.",
+     "from": "https://careers.cbh.com/experienced/",
+     "by": "Cherry Bekaert"
+    },
+    {
+     "name": "Background check",
+     "when": "After a conditional offer",
+     "text": "If the job calls for it, you may be asked to sign forms for a background check.",
+     "from": "https://careers.cbh.com/legal-disclosures/",
+     "by": "Cherry Bekaert"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Real messages come by phone or from an @cbh.com address. The firm takes no applications by email and never asks for money.",
+     "from": "https://careers.cbh.com/additional-resources/",
+     "by": "Cherry Bekaert"
+    },
+    {
+     "text": "Keep the thank-you note short and make it personal. A generic one counts against you.",
+     "from": "https://www.cbh.com/insights/articles/job-search-tips-for-job-seekers-6-key-steps-to-take-in-2026/",
+     "by": "Cherry Bekaert"
+    }
+   ]
+  },
+  "Citi": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "A test, for some programs",
+     "text": "Technology programs have a coding test. A skills survey is for programs in Europe, the Middle East and Africa and for global Services programs.",
+     "from": "https://jobs.citi.com/early-career-programs",
+     "by": "Citi"
+    },
+    {
+     "name": "First interview",
+     "text": "If you're picked, a one-on-one talk about your background and your goals.",
+     "from": "https://jobs.citi.com/early-career-programs",
+     "by": "Citi"
+    },
+    {
+     "name": "Final stage",
+     "text": "Several interviews, a test or a case study, depending on the program and the place.",
+     "from": "https://jobs.citi.com/early-career-programs",
+     "by": "Citi"
+    },
+    {
+     "name": "Offer",
+     "text": "Citi contacts you with an offer and your recruiter explains the details.",
+     "from": "https://jobs.citi.com/early-career-programs",
+     "by": "Citi"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Real mail ends in @citi.com or @talentintelligence.citi.com, or comes from citi@myworkday.com. Citi never asks you to pay for training or software.",
+     "from": "https://jobs.citi.com/scam-awareness",
+     "by": "Citi"
+    },
+    {
+     "text": "Citi doesn't hire through chat apps alone. Interviews are by phone, by video or in person.",
+     "from": "https://jobs.citi.com/scam-awareness",
+     "by": "Citi"
+    },
+    {
+     "text": "Citi uses AI to support hiring, but says no tool takes the place of people in the decision. It may ask you to check what AI produced about you.",
+     "from": "https://jobs.citi.com/privacy",
+     "by": "Citi"
+    }
+   ]
+  },
+  "City of New York": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Interview",
+     "text": "The agency reads the applications and sets up interviews. Only people considered for one are contacted.",
+     "from": "https://www.nyc.gov/jobs/faqs.page",
+     "by": "City of New York"
+    },
+    {
+     "name": "Background check",
+     "text": "If you're chosen, you give a history of your jobs, studies and homes. Everyone is fingerprinted.",
+     "from": "https://www.nyc.gov/jobs/faqs.page",
+     "by": "City of New York"
+    },
+    {
+     "name": "Fees",
+     "when": "when you're hired",
+     "text": "You pay for fingerprints, payroll processing, the oath or several of these. The amount depends on the job.",
+     "from": "https://www.nyc.gov/jobs/faqs.page",
+     "by": "City of New York"
+    }
+   ],
+   "tips": [
+    {
+     "text": "You only hear from the agency if it considers you for an interview. How long hiring takes differs by agency.",
+     "from": "https://www.nyc.gov/jobs/faqs.page",
+     "by": "City of New York"
+    },
+    {
+     "text": "For the summer program, apply to more than one job to raise your chances.",
+     "from": "https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-summer-internship-program-faq.page",
+     "by": "City of New York"
+    },
+    {
+     "text": "Many posted jobs need no civil service exam. Rules on where you must live differ by job, so ask at the interview.",
+     "from": "https://www.nyc.gov/jobs/faqs.page",
+     "by": "City of New York"
+    },
+    {
+     "text": "If there's a list of people who passed a job's exam, the city must hire from it. A list mostly takes 6 to 12 months to come out once the exam is over.",
+     "from": "https://www.nyc.gov/jobs/faqs.page",
+     "by": "City of New York"
+    },
+    {
+     "text": "An agency may ask about a criminal record only after a conditional offer.",
+     "from": "https://www.nyc.gov/site/dcas/employment/apply-for-a-city-job-things-to-know-before-you-apply.page",
+     "by": "City of New York"
+    }
+   ]
+  },
+  "City of New York, Department of Finance": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Interview",
+     "text": "The agency reads the applications and sets up interviews. Only people considered for one are contacted.",
+     "from": "https://www.nyc.gov/jobs/faqs.page",
+     "by": "City of New York"
+    },
+    {
+     "name": "Background check",
+     "text": "If you're chosen, you give a history of your jobs, studies and homes. Everyone is fingerprinted.",
+     "from": "https://www.nyc.gov/jobs/faqs.page",
+     "by": "City of New York"
+    }
+   ],
+   "tips": [
+    {
+     "text": "You generally have to live in the city within 90 days of starting. Ask at the interview whether this applies to you.",
+     "from": "https://cityjobs.nyc.gov/job/tax-audit-intern-in-manhattan-jid-50702",
+     "by": "City of New York"
+    }
+   ]
+  },
+  "City of New York, Office of Payroll Administration": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Interview",
+     "text": "All complete applications are considered. Only people picked for an interview are contacted.",
+     "from": "https://cityjobs.nyc.gov/job/w2-and-fica-unit-college-aide-in-manhattan-jid-50425",
+     "by": "City of New York"
+    },
+    {
+     "name": "Background check",
+     "text": "If you're chosen, you give a history of your jobs, studies and homes. Everyone is fingerprinted.",
+     "from": "https://www.nyc.gov/jobs/faqs.page",
+     "by": "City of New York"
+    }
+   ],
+   "tips": [
+    {
+     "text": "You must stay enrolled. You can work up to 17.5 hours in class weeks and up to 35 in breaks.",
+     "from": "https://cityjobs.nyc.gov/job/w2-and-fica-unit-college-aide-in-manhattan-jid-50425",
+     "by": "City of New York"
+    },
+    {
+     "text": "You generally have to live in the city within 90 days of starting. Ask at the interview whether this applies to you.",
+     "from": "https://cityjobs.nyc.gov/job/w2-and-fica-unit-college-aide-in-manhattan-jid-50425",
+     "by": "City of New York"
+    }
+   ]
+  },
+  "CLA": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "Getting to know people from CLA at a Meet the Firms event helped him get the interview, says an audit intern.",
+     "from": "https://eller.arizona.edu/news/peter-horton-27-accounting-mis-audit-assurance-intern",
+     "by": "University of Arizona"
+    },
+    {
+     "text": "It also interviews on campuses, such as 20 minutes each at an Interview Day in October 2026.",
+     "from": "https://www.mcdaniel.edu/news/accounting-students-make-career-connections-through-annual-interview-day",
+     "by": "McDaniel College"
+    }
+   ]
+  },
+  "CohnReznick": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They collect applications",
+     "when": "from January 11, 2027",
+     "text": "For summer 2028, for 30 days or more. The firm advises applying early in that time, and it may still move the dates.",
+     "from": "https://www.cohnreznick.com/careers/early-career-opportunities",
+     "by": "CohnReznick"
+    },
+    {
+     "name": "Virtual interviews",
+     "text": "If you are invited, the interviews are virtual from start to finish.",
+     "from": "https://www.cohnreznick.com/careers/campus-recruiting",
+     "by": "CohnReznick"
+    },
+    {
+     "name": "Decision",
+     "when": "By May 1",
+     "text": "Everyone who applies for summer 2028 gets a final answer.",
+     "from": "https://www.cohnreznick.com/careers/early-career-opportunities",
+     "by": "CohnReznick"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Everyone who interviews gets an answer, offer or not. Your campus recruiter can tell you where things stand.",
+     "from": "https://www.cohnreznick.com/careers/cohnreznick-internships",
+     "by": "CohnReznick"
+    },
+    {
+     "text": "Decide before you apply which service line interests you most. It helps the firm find the right team for you.",
+     "from": "https://www.cohnreznick.com/careers/cohnreznick-internships",
+     "by": "CohnReznick"
+    },
+    {
+     "text": "Read the website, the mission and the job ad. Bring several questions that a quick search can't answer.",
+     "from": "https://docs.google.com/document/d/1AAYis2w4pLyCrZi9Y9T0jMK8JoQzS1aODaEyCs2HYJA/mobilebasic",
+     "by": "Accounting society at San Diego State"
+    },
+    {
+     "text": "Afterwards, thank the interviewer and the recruiter by email.",
+     "from": "https://docs.google.com/document/d/1AAYis2w4pLyCrZi9Y9T0jMK8JoQzS1aODaEyCs2HYJA/mobilebasic",
+     "by": "Accounting society at San Diego State"
+    }
+   ]
+  },
+  "Commonwealth of Massachusetts, Department of Transportation": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "People who applied in the first 14 days are looked at first.",
+     "from": "https://massanf.taleo.net/careersection/ex/jobdetail.ftl?job=260007UM&lang=en",
+     "by": "Commonwealth of Massachusetts, Department of Transportation"
+    }
+   ]
+  },
+  "CRA (Charles River Associates)": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "It expects your own effort in learning about CRA, writing your documents and talking with interviewers.",
+     "from": "https://job-boards.greenhouse.io/charlesriverassociates/jobs/8160288",
+     "by": "CRA (Charles River Associates)"
+    },
+    {
+     "text": "Applications are read from October 15 until the jobs are filled.",
+     "from": "https://job-boards.greenhouse.io/charlesriverassociates/jobs/8160288",
+     "by": "CRA (Charles River Associates)"
+    }
+   ]
+  },
+  "Crowe": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "It invites students to events near them, where they can put questions to its team.",
+     "from": "https://careers.crowe.com/events",
+     "by": "Crowe"
+    }
+   ]
+  },
+  "Dataiku": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Call with recruiting",
+     "text": "30 minutes with someone from the recruiting team.",
+     "from": "https://job-boards.greenhouse.io/dataiku/jobs/6304228004",
+     "by": "Dataiku"
+    },
+    {
+     "name": "Hiring manager interview",
+     "text": "You talk with the manager of the job.",
+     "from": "https://job-boards.greenhouse.io/dataiku/jobs/6304228004",
+     "by": "Dataiku"
+    },
+    {
+     "name": "Practical test",
+     "text": "A short task with someone from the finance team.",
+     "from": "https://job-boards.greenhouse.io/dataiku/jobs/6304228004",
+     "by": "Dataiku"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Interviews run on Zoom. It never asks you to pay or to download other apps.",
+     "from": "https://job-boards.greenhouse.io/dataiku/jobs/6304228004",
+     "by": "Dataiku"
+    }
+   ]
+  },
+  "Deloitte": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They read your application",
+     "text": "If you're picked for an interview, you hear from them.",
+     "from": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips.html",
+     "by": "Deloitte"
+    },
+    {
+     "name": "A first interview",
+     "when": "often within one to two weeks",
+     "text": "A recruiter sets a time. You talk about your background, the firm and the job.",
+     "from": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips.html",
+     "by": "Deloitte"
+    },
+    {
+     "name": "Two or three rounds",
+     "text": "By phone, by video or in person, with several people. Expect questions about past behavior, technical ones or a case, depending on the job.",
+     "from": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips.html",
+     "by": "Deloitte"
+    },
+    {
+     "name": "For audit, live online interviews",
+     "text": "They ask about past behavior. Some jobs add one that's built on a work scenario. Your recruiter then tells you how to prepare.",
+     "from": "https://www.deloitte.com/us/en/careers/join-deloitte/audit-and-assurance-campus-opportunities.html",
+     "by": "Deloitte"
+    },
+    {
+     "name": "The answer",
+     "when": "an offer likely within a week of the last interview",
+     "text": "An offer will likely come in writing.",
+     "from": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips.html",
+     "by": "Deloitte"
+    }
+   ],
+   "tips": [
+    {
+     "text": "AI is fine for reading up, improving your resume and practice. In an interview or a test you work alone, unless Deloitte says otherwise.",
+     "from": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips/using-ai-tools-in-recruitment-process.html",
+     "by": "Deloitte"
+    },
+    {
+     "text": "Be there 10 to 15 minutes early, online too. Wear business casual or what people in the field wear to work.",
+     "from": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips/common-interview-mistakes.html",
+     "by": "Deloitte"
+    },
+    {
+     "text": "Not invited? Keep watching its openings and apply for another one later.",
+     "from": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips.html",
+     "by": "Deloitte"
+    },
+    {
+     "text": "For technical trouble, use its contact form with the topic Careers. Sending your resume through it only slows things down.",
+     "from": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips/questions-about-applying-for-a-job-at-deloitte.html",
+     "by": "Deloitte"
+    }
+   ]
+  },
+  "EisnerAmper": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "Your application may also be considered for other jobs there, or the firm may suggest some to you.",
+     "from": "https://careers.eisneramper.com/ccpa-cpra-notice-to-applicants",
+     "by": "EisnerAmper"
+    },
+    {
+     "text": "Each fall and spring the firm runs a three-day online series for students of every major and school.",
+     "from": "https://careers.eisneramper.com/early-professionals",
+     "by": "EisnerAmper"
+    },
+    {
+     "text": "The October 2026 series had an hour of interview tips, so watch for the next one.",
+     "from": "https://harbert.auburn.edu/blogs/school-of-accountancy/eisen-amper-slp.html",
+     "by": "Auburn University"
+    }
+   ]
+  },
+  "Entegris": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "First talk with a recruiter",
+     "text": "The recruiter reads your application first. If it could fit, you talk by phone or online.",
+     "from": "https://www.entegris.com/en/home/about-us/careers/our-hiring-process.html",
+     "by": "Entegris"
+    },
+    {
+     "name": "Interviews",
+     "text": "One or more with the hiring team, by phone, online or on site.",
+     "from": "https://www.entegris.com/en/home/about-us/careers/our-hiring-process.html",
+     "by": "Entegris"
+    },
+    {
+     "name": "Decision",
+     "when": "usually within a week",
+     "text": "You usually hear the result within a week of your interviews.",
+     "from": "https://www.entegris.com/en/home/about-us/careers/our-hiring-process.html",
+     "by": "Entegris"
+    },
+    {
+     "name": "Offer and checks",
+     "text": "The recruiter calls you with the offer, then sends it by email. You must pass a background check, a drug test and for some jobs a physical.",
+     "from": "https://www.entegris.com/en/home/about-us/careers/our-hiring-process.html",
+     "by": "Entegris"
+    }
+   ],
+   "tips": [
+    {
+     "text": "After the interviews, thank each person you met with a short note.",
+     "from": "https://www.entegris.com/en/home/about-us/careers/our-hiring-process.html",
+     "by": "Entegris"
+    }
+   ]
+  },
+  "EY": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "A confirmation",
+     "text": "By email. How long the review takes depends on the job and the place. A recruiter gets in touch if your background fits.",
+     "from": "https://www.ey.com/en_us/careers/frequently-asked-questions",
+     "by": "EY"
+    },
+    {
+     "name": "Perhaps a skills test",
+     "when": "within one business day, as of April 2026",
+     "text": "In April EY wrote that an application only counts once this test is done. Its current pages no longer mention it, so watch your inbox.",
+     "from": "https://web.archive.org/web/20260419182344/https://www.ey.com/en_us/careers/early-career-application-guidance-and-deadlines",
+     "by": "EY, saved copy of April 2026"
+    },
+    {
+     "name": "Perhaps a recorded interview",
+     "text": "You get the questions ahead, film your answers and send them in by a deadline. You don't have to use all the time.",
+     "from": "https://www.ey.com/en_us/careers/interview-tips",
+     "by": "EY"
+    },
+    {
+     "name": "Live interviews",
+     "when": "about 30 to 45 minutes each",
+     "text": "Usually by video. Questions about past behavior, a business case to read and talk through, or both.",
+     "from": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-us/careers/documents/ey-interview-tips.pdf",
+     "by": "EY"
+    },
+    {
+     "name": "The answer",
+     "text": "EY says that it lets you know as soon as it can, and that you're welcome to ask.",
+     "from": "https://www.ey.com/en_us/careers/frequently-asked-questions",
+     "by": "EY"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Apply for no more than two jobs within six months.",
+     "from": "https://www.ey.com/en_us/careers/frequently-asked-questions",
+     "by": "EY"
+    },
+    {
+     "text": "Have 10 to 15 examples from your own experience ready that you can fit to a question.",
+     "from": "https://www.ey.com/en_us/careers/interview-tips",
+     "by": "EY"
+    },
+    {
+     "text": "After the interview, send a short note of thanks. Don't ask for the decision before the day EY gave you.",
+     "from": "https://www.ey.com/en_us/careers/interview-tips",
+     "by": "EY"
+    },
+    {
+     "text": "If another firm makes you an offer, let EY know.",
+     "from": "https://www.ey.com/en_us/careers/frequently-asked-questions",
+     "by": "EY"
+    },
+    {
+     "text": "To find your EY recruiter, ask your career center. A separate team looks after schools that have none.",
+     "from": "https://www.ey.com/en_us/careers/frequently-asked-questions",
+     "by": "EY"
+    }
+   ]
+  },
+  "Federal Reserve Bank of Boston": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Interviews",
+     "text": "You can have one-on-one talks and panels, with the team and with leaders. You're told the format, time and people beforehand.",
+     "from": "https://www.bostonfed.org/careers/your-next-role",
+     "by": "Federal Reserve Bank of Boston"
+    },
+    {
+     "name": "Decision",
+     "text": "The recruiting team contacts you about the next step or an offer. If you're not chosen, they tell you too.",
+     "from": "https://www.bostonfed.org/careers/your-next-role",
+     "by": "Federal Reserve Bank of Boston"
+    }
+   ],
+   "tips": [
+    {
+     "text": "How long it takes differs by job.",
+     "from": "https://www.bostonfed.org/careers/your-next-role",
+     "by": "Federal Reserve Bank of Boston"
+    },
+    {
+     "text": "Staff, their spouses and minor children generally can't buy bank stocks. If you own some and wouldn't sell, tell the recruiters.",
+     "from": "https://www.bostonfed.org/careers/your-next-role",
+     "by": "Federal Reserve Bank of Boston"
+    }
+   ]
+  },
+  "Federal Reserve Bank of Chicago": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Interview",
+     "text": "If you're picked, a recruiter contacts you to set a time.",
+     "from": "https://www.chicagofed.org/careers/internship",
+     "by": "Federal Reserve Bank of Chicago"
+    },
+    {
+     "name": "Placement",
+     "when": "January to May",
+     "text": "You're assigned to one department and get ready to start.",
+     "from": "https://www.chicagofed.org/careers/internship",
+     "by": "Federal Reserve Bank of Chicago"
+    },
+    {
+     "name": "Start",
+     "when": "June",
+     "text": "All interns begin.",
+     "from": "https://www.chicagofed.org/careers/internship",
+     "by": "Federal Reserve Bank of Chicago"
+    }
+   ],
+   "tips": [
+    {
+     "text": "An email within 24 hours confirms that your profile arrived. You can see your status on its website.",
+     "from": "https://www.chicagofed.org/~/media/others/people/jobs/frequently-asked-questions-pdf.pdf",
+     "by": "Federal Reserve Bank of Chicago"
+    },
+    {
+     "text": "Apply to every opening you qualify for.",
+     "from": "https://www.chicagofed.org/careers/internship",
+     "by": "Federal Reserve Bank of Chicago"
+    }
+   ]
+  },
+  "Fidelity Investments": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "It leans more on tests and recorded interviews to choose, because many resumes now match the job well, it told students in June 2025.",
+     "from": "https://economics.virginia.edu/five-below-jpmorgan-fidelity-updates",
+     "by": "University of Virginia"
+    },
+    {
+     "text": "Be able to say why you want to work there, and give clear answers about how you acted in real situations.",
+     "from": "https://economics.virginia.edu/five-below-jpmorgan-fidelity-updates",
+     "by": "University of Virginia"
+    },
+    {
+     "text": "It said in June 2025 that it doesn't use AI in recruiting and that people look at the recordings and resumes.",
+     "from": "https://economics.virginia.edu/five-below-jpmorgan-fidelity-updates",
+     "by": "Fidelity Investments"
+    }
+   ]
+  },
+  "Forvis Mazars": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "Interviews can be online, a campus recruiter told visiting students in September 2026.",
+     "from": "https://www.commonwealthu.edu/news/accounting-students-gain-career-wisdom-and-experience-career-road-trip-forvis-mazars",
+     "by": "Commonwealth University of Pennsylvania"
+    },
+    {
+     "text": "After a visit to the firm, send a follow-up email and a thank-you message, then apply.",
+     "from": "https://www.commonwealthu.edu/news/accounting-students-gain-career-wisdom-and-experience-career-road-trip-forvis-mazars",
+     "by": "Commonwealth University of Pennsylvania"
+    }
+   ]
+  },
+  "FOX": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Selection",
+     "text": "Interns are picked as applications come in, by the campus team together with managers.",
+     "from": "https://www.foxcareers.com/Internships",
+     "by": "FOX"
+    },
+    {
+     "name": "Interview",
+     "text": "You must show that you know the company and the media industry.",
+     "from": "https://www.foxcareers.com/Search/JobDetail/R50034005/summer-2027-fox-corporation-internship-program-new-york-ny-fox-corporation",
+     "by": "FOX"
+    },
+    {
+     "name": "After a yes",
+     "text": "You send an unofficial transcript or a letter that proves your enrollment and GPA.",
+     "from": "https://www.foxcareers.com/Search/JobDetail/R50034005/summer-2027-fox-corporation-internship-program-new-york-ny-fox-corporation",
+     "by": "FOX"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Your cover letter, experience and interests decide where you're placed.",
+     "from": "https://www.foxcareers.com/Search/JobDetail/R50034005/summer-2027-fox-corporation-internship-program-new-york-ny-fox-corporation",
+     "by": "FOX"
+    }
+   ]
+  },
+  "Fox News Media": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Selection",
+     "text": "Interns are picked as applications come in, by the campus team together with managers.",
+     "from": "https://www.foxcareers.com/Internships",
+     "by": "FOX"
+    },
+    {
+     "name": "Interview",
+     "text": "You must show that you know current events, business news or both.",
+     "from": "https://www.foxcareers.com/Search/JobDetail/R50033989/summer-2027-fox-news-media-internship-program-new-york-fox-news-media",
+     "by": "Fox News Media"
+    },
+    {
+     "name": "After a yes",
+     "text": "You send an unofficial transcript or a letter that proves your enrollment.",
+     "from": "https://www.foxcareers.com/Search/JobDetail/R50033989/summer-2027-fox-news-media-internship-program-new-york-fox-news-media",
+     "by": "Fox News Media"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Your cover letter, experience and interests decide where you're placed.",
+     "from": "https://www.foxcareers.com/Search/JobDetail/R50033989/summer-2027-fox-news-media-internship-program-new-york-fox-news-media",
+     "by": "Fox News Media"
+    }
+   ]
+  },
+  "Franklin Templeton": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "If you're picked, interviews or other tests can follow. You can ask about the role and the team there.",
+     "from": "https://careers.franklintempleton.com/earlycareers/us/en/internships-description",
+     "by": "Franklin Templeton"
+    },
+    {
+     "text": "Be ready to say how AI tools have helped your work or how you would use them.",
+     "from": "https://careers.franklintempleton.com/earlycareers/us/en/home",
+     "by": "Franklin Templeton"
+    },
+    {
+     "text": "Arrive early, dress professionally, and keep your phone silent and out of sight.",
+     "from": "https://careers.franklintempleton.com/earlycareers/us/en/home",
+     "by": "Franklin Templeton"
+    },
+    {
+     "text": "Send a thank-you note afterwards.",
+     "from": "https://careers.franklintempleton.com/earlycareers/us/en/home",
+     "by": "Franklin Templeton"
+    }
+   ]
+  },
+  "Frazier & Deeter": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "The form for 2028 summer tax interns asks for your favorite offices and takes no more than two.",
+     "from": "https://job-boards.greenhouse.io/frazierdeeter/jobs/7978864003",
+     "by": "Frazier & Deeter"
+    }
+   ]
+  },
+  "GE Aerospace": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Talk with a recruiter",
+     "text": "If your resume stands out, a recruiter writes to the email you gave.",
+     "from": "https://careers.geaerospace.com/global/en/tips-for-applying",
+     "by": "GE Aerospace"
+    },
+    {
+     "name": "Talk with a hiring manager",
+     "text": "The talk after the recruiter's is with a hiring manager.",
+     "from": "https://careers.geaerospace.com/global/en/tips-for-applying",
+     "by": "GE Aerospace"
+    },
+    {
+     "name": "Panel",
+     "text": "An interview with a panel is the last step before you're hired.",
+     "from": "https://careers.geaerospace.com/global/en/tips-for-applying",
+     "by": "GE Aerospace"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Log into Candidate Home to see your status.",
+     "from": "https://careers.geaerospace.com/global/en/tips-for-applying",
+     "by": "GE Aerospace"
+    },
+    {
+     "text": "Not allowed for interview answers, also not as live help. It can end your application. Tools you need because of a disability are the exception.",
+     "from": "https://careers.geaerospace.com/global/en/ai-interview-policy",
+     "by": "GE Aerospace"
+    }
+   ]
+  },
+  "General Dynamics": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Confirmation",
+     "text": "An email confirms that your application arrived.",
+     "from": "https://www.gd.com/careers/faq/",
+     "by": "General Dynamics"
+    },
+    {
+     "name": "Recruiter review",
+     "text": "Recruiters look for the people whose experience fits the job best.",
+     "from": "https://www.gd.com/careers/faq/",
+     "by": "General Dynamics"
+    },
+    {
+     "name": "Recruiter contact",
+     "text": "If you're a candidate, a recruiter contacts you and explains the next steps. You may also hear about other openings.",
+     "from": "https://www.gd.com/careers/faq/",
+     "by": "General Dynamics"
+    }
+   ],
+   "tips": [
+    {
+     "text": "It can't answer everyone in person. Your profile stays on file for up to a year and you can update it at any time.",
+     "from": "https://www.gd.com/careers/faq/",
+     "by": "General Dynamics"
+    },
+    {
+     "text": "Each business unit keeps its own list of applicants, so send a profile to every one you're interested in.",
+     "from": "https://www.gd.com/careers/faq/",
+     "by": "General Dynamics"
+    },
+    {
+     "text": "It never hires by text, social media or email alone, doesn't use Telegram and never asks you to pay for anything.",
+     "from": "https://www.gd.com/careers/faq/",
+     "by": "General Dynamics"
+    }
+   ]
+  },
+  "Global Partners": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Application review",
+     "text": "The recruiting team reads it. If you're a strong match, it can put you in touch with the hiring manager.",
+     "from": "https://careers.globalp.com/credit-analyst-intern/job/P1-7956426-0",
+     "by": "Global Partners"
+    },
+    {
+     "name": "Interviews",
+     "text": "Some are online, some in person. It depends on the job, and you get the details if you move on.",
+     "from": "https://careers.globalp.com/credit-analyst-intern/job/P1-7956426-0",
+     "by": "Global Partners"
+    }
+   ]
+  },
+  "Goldman Sachs": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They read applications",
+     "when": "all season",
+     "text": "Answers for different jobs can come at different times.",
+     "from": "https://www.goldmansachs.com/careers/students/prepare",
+     "by": "Goldman Sachs"
+    },
+    {
+     "name": "Recorded video interview",
+     "text": "If your application is picked, you record a HireVue interview about your experience. Engineering applicants take a technical test first.",
+     "from": "https://www.goldmansachs.com/careers/students/prepare",
+     "by": "Goldman Sachs"
+    },
+    {
+     "name": "Superday",
+     "text": "More interviews with people from the business areas you are considered for. The recruiting team sets the time with you.",
+     "from": "https://www.goldmansachs.com/careers/students/prepare",
+     "by": "Goldman Sachs"
+    },
+    {
+     "name": "Decision",
+     "text": "There can be a wait after the interviews while the teams decide.",
+     "from": "https://www.goldmansachs.com/careers/students/prepare",
+     "by": "Goldman Sachs"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Log into the application portal at any time to see where you stand.",
+     "from": "https://www.goldmansachs.com/careers/students/prepare",
+     "by": "Goldman Sachs"
+    },
+    {
+     "text": "No word two weeks after an interview? Ask your recruiter. A guide on its site says it aims to be in touch by then.",
+     "from": "https://www.goldmansachs.com/careers/discover/virtual-interview-prep.pdf",
+     "by": "Goldman Sachs"
+    },
+    {
+     "text": "Interviews usually take 30 to 60 minutes, with one or two people at a time, says the same guide.",
+     "from": "https://www.goldmansachs.com/careers/discover/virtual-interview-prep.pdf",
+     "by": "Goldman Sachs"
+    },
+    {
+     "text": "Let them follow how you think. One recruiter says attitude and the ability to learn matter more to them than technical knowledge.",
+     "from": "https://www.goldmansachs.com/careers/materials/Interviews-Transcript.pdf",
+     "by": "Goldman Sachs"
+    },
+    {
+     "text": "You can have four applications at most, in any mix of business area and city.",
+     "from": "https://www.goldmansachs.com/careers/students/prepare",
+     "by": "Goldman Sachs"
+    },
+    {
+     "text": "Real video interviews run only on HireVue or a Goldman Sachs Zoom account, and it never asks for money.",
+     "from": "https://www.goldmansachs.com/careers/recruiting-scams",
+     "by": "Goldman Sachs"
+    }
+   ]
+  },
+  "Graham Capital Management": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "Interviews are with heads of department, senior team members or both. They choose by skills and by what each department needs.",
+     "from": "https://www.grahamcapital.com/careers/",
+     "by": "Graham Capital Management"
+    },
+    {
+     "text": "Places are filled as applications come in.",
+     "from": "https://www.grahamcapital.com/careers/",
+     "by": "Graham Capital Management"
+    },
+    {
+     "text": "The firm uses an AI tool, Talent Match, to compare your application with the job's requirements.",
+     "from": "https://boards.greenhouse.io/grahamcapitalmanagement/jobs/4721074005?gh_jid=4721074005",
+     "by": "Graham Capital Management"
+    }
+   ]
+  },
+  "Grant Thornton": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "If you're picked, someone contacts you to set a time to talk.",
+     "from": "https://ehzq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/116293",
+     "by": "Grant Thornton"
+    },
+    {
+     "text": "Get to know the recruiter for your area, who can help you find the openings that fit best.",
+     "from": "https://www.grantthornton.com/careers/students",
+     "by": "Grant Thornton"
+    },
+    {
+     "text": "It asks for financial details only after a formal job offer. Be careful if someone wants them earlier.",
+     "from": "https://www.grantthornton.com/insights/press-releases/2023/july/an-important-reminder-about-recruitment-scams",
+     "by": "Grant Thornton"
+    }
+   ]
+  },
+  "Hasbro": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They read applications",
+     "when": "October to March",
+     "text": "The early careers team reads them as projects are confirmed. One application counts for all finance teams.",
+     "from": "https://job-boards.greenhouse.io/hasbro/jobs/4470038009",
+     "by": "Hasbro"
+    },
+    {
+     "name": "Recruiter contact",
+     "text": "If you fit a project, a recruiter tells you the team, place, dates and pay.",
+     "from": "https://job-boards.greenhouse.io/hasbro/jobs/4470038009",
+     "by": "Hasbro"
+    },
+    {
+     "name": "Interview",
+     "text": "You talk with the team that is hiring. Timing differs by project.",
+     "from": "https://job-boards.greenhouse.io/hasbro/jobs/4470038009",
+     "by": "Hasbro"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Keep your contact details and your availability up to date.",
+     "from": "https://job-boards.greenhouse.io/hasbro/jobs/4470038009",
+     "by": "Hasbro"
+    },
+    {
+     "text": "A Greenhouse tool sorts applications into match groups. People read them and decide.",
+     "from": "https://job-boards.greenhouse.io/hasbro/jobs/4470038009",
+     "by": "Hasbro"
+    },
+    {
+     "text": "Don't apply twice. With your permission it can consider you for another function.",
+     "from": "https://job-boards.greenhouse.io/hasbro/jobs/4470038009",
+     "by": "Hasbro"
+    }
+   ]
+  },
+  "Houlihan Lokey": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "For investment banking jobs, an email brings a link to a Suited test after you apply. You have five days, and you're only considered if you do it.",
+     "from": "https://careers.kelley.iu.edu/jobs/houlihan-lokey-2028-investment-banking-summer-financial-analyst-class-of-2029-chicago-healthcare/",
+     "by": "Indiana University Kelley School of Business"
+    }
+   ]
+  },
+  "JPMorganChase": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They read applications",
+     "when": "as they come in",
+     "text": "Places are given out as applications come in. The bank says it looks at every one and answers as fast as it can.",
+     "from": "https://www.jpmorganchase.com/content/dam/jpmorganchase/documents/careers/jpmc-digital-handbook.pdf",
+     "by": "JPMorganChase"
+    },
+    {
+     "name": "Recorded video interview",
+     "text": "First round: you record your answers on HireVue. A HackerRank test is only for technology programs.",
+     "from": "https://www.jpmorganchase.com/content/dam/jpmorganchase/documents/careers/jpmc-digital-handbook.pdf",
+     "by": "JPMorganChase"
+    },
+    {
+     "name": "Interviews",
+     "text": "Second round. The program decides how many interviews there are and whether they're online or in person.",
+     "from": "https://www.jpmorganchase.com/content/dam/jpmorganchase/documents/careers/jpmc-digital-handbook.pdf",
+     "by": "JPMorganChase"
+    },
+    {
+     "name": "Decision",
+     "text": "Once it is decided, the hiring team tells you by email.",
+     "from": "https://www.jpmorganchase.com/content/dam/jpmorganchase/documents/careers/jpmc-digital-handbook.pdf",
+     "by": "JPMorganChase"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Do the HireVue interview within two days of the invitation. Your application isn't read further until it's done.",
+     "from": "https://careerengagement.tulane.edu/jobs/jpmorganchase-2027-trust-management-internship-emerging-talent-summer-experience-program/",
+     "by": "Tulane University"
+    },
+    {
+     "text": "Log in on the job search page and look under My Application. If a job has left the active list, it's usually closed, you're out of the running, or you applied with another email.",
+     "from": "https://www.jpmorganchase.com/careers/how-we-hire/faqs",
+     "by": "JPMorganChase"
+    },
+    {
+     "text": "Don't use software to come up with answers during an interview, unless they invite you to. For practice it suggests asking an AI model for sample questions.",
+     "from": "https://www.jpmorganchase.com/content/dam/jpmorganchase/documents/careers/jpmc-digital-handbook.pdf",
+     "by": "JPMorganChase"
+    },
+    {
+     "text": "It suggests no more than three applications to summer programs. After a no, you can apply to the same program again in a later year.",
+     "from": "https://www.jpmorganchase.com/careers/how-we-hire/faqs",
+     "by": "JPMorganChase"
+    },
+    {
+     "text": "Real people look at the recordings and resumes, the bank told the University of Virginia in June 2025.",
+     "from": "https://economics.virginia.edu/five-below-jpmorgan-fidelity-updates",
+     "by": "University of Virginia"
+    },
+    {
+     "text": "An offer from another company with a deadline won't make it decide faster.",
+     "from": "https://www.jpmorganchase.com/careers/how-we-hire/faqs",
+     "by": "JPMorganChase"
+    },
+    {
+     "text": "Sign up with an address you'll keep. One of its 2027 postings says updates can be late with a .edu address.",
+     "from": "https://careers.suffolk.edu/jobs/jpmorganchase-2027-quantitative-research-markets-summer-internship-analyst-united-states/",
+     "by": "Suffolk University"
+    }
+   ]
+  },
+  "KPMG": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Picked for an interview",
+     "when": "usually within two weeks of applying",
+     "text": "KPMG reads applications as they come in, until the job is filled.",
+     "from": "https://www.kpmguscareers.com/early-career/",
+     "by": "KPMG"
+    },
+    {
+     "name": "Two live video interviews",
+     "when": "one to two weeks after that",
+     "text": "Both are with business leaders of the firm.",
+     "from": "https://www.kpmguscareers.com/early-career/",
+     "by": "KPMG"
+    },
+    {
+     "name": "The answer",
+     "when": "mostly within two weeks of the interviews",
+     "text": "It's an offer, or an invitation to see an office. The details differ by office.",
+     "from": "https://www.kpmguscareers.com/early-career/",
+     "by": "KPMG"
+    },
+    {
+     "name": "An office visit, if you're invited",
+     "text": "You see the office and meet people you might work with.",
+     "from": "https://www.kpmguscareers.com/early-career/",
+     "by": "KPMG"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Log in to its Talent Community to see where your application stands.",
+     "from": "https://us-talentcommunity.kpmg.com/",
+     "by": "KPMG"
+    },
+    {
+     "text": "You can have two applications open at most. KPMG says to pick the one job you like best, in the place where you want to live.",
+     "from": "https://www.kpmguscareers.com/early-career/",
+     "by": "KPMG"
+    },
+    {
+     "text": "Use a laptop or a tablet, not a phone. Dress professionally and look into the camera.",
+     "from": "https://www.kpmguscareers.com/early-career/",
+     "by": "KPMG"
+    },
+    {
+     "text": "Practice stories about your hardest situation, a new idea, criticism you got and a goal you set.",
+     "from": "https://www.kpmguscareers.com/early-career/program/",
+     "by": "KPMG"
+    },
+    {
+     "text": "Send a short thank-you soon after the interview.",
+     "from": "https://www.kpmguscareers.com/early-career/program/",
+     "by": "KPMG"
+    }
+   ],
+   "hear": {
+    "days": 14,
+    "text": "KPMG says you usually hear within two weeks."
+   }
+  },
+  "Kroll": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "Read up on what Kroll does and stands for, and practice common interview questions.",
+     "from": "https://careers.kroll.com/en/students",
+     "by": "Kroll"
+    },
+    {
+     "text": "For a video interview, make sure your background looks tidy.",
+     "from": "https://careers.kroll.com/en/students",
+     "by": "Kroll"
+    },
+    {
+     "text": "Send a thank-you email within a day.",
+     "from": "https://careers.kroll.com/en/students",
+     "by": "Kroll"
+    }
+   ]
+  },
+  "Liberty Mutual": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They read applications",
+     "when": "from September",
+     "text": "They read them as they come in. You don't need to know insurance.",
+     "from": "https://jobs.libertymutualgroup.com/careers/early-talent/internships-coops-apprenticeships/",
+     "by": "Liberty Mutual"
+    },
+    {
+     "name": "Interview",
+     "when": "mostly late October to early spring",
+     "text": "If you're picked, you talk with the team about the role, the company and your goals.",
+     "from": "https://jobs.libertymutualgroup.com/careers/early-talent/internships-coops-apprenticeships/",
+     "by": "Liberty Mutual"
+    },
+    {
+     "name": "Offer",
+     "text": "Offers go out on an ongoing basis.",
+     "from": "https://jobs.libertymutualgroup.com/careers/early-talent/internships-coops-apprenticeships/",
+     "by": "Liberty Mutual"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Have numbers ready that show what you achieved, such as money, time saved or team size.",
+     "from": "https://jobs.libertymutualgroup.com/life-at-liberty/resources/",
+     "by": "Liberty Mutual"
+    },
+    {
+     "text": "It gives free access to practice tests from Cappfinity.",
+     "from": "https://jobs.libertymutualgroup.com/life-at-liberty/resources/",
+     "by": "Liberty Mutual"
+    }
+   ]
+  },
+  "Louis Vuitton": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "There are one or more interviews, depending on the house.",
+     "from": "https://www.insidelvmh.com/faq",
+     "by": "LVMH"
+    },
+    {
+     "text": "You can apply to any number of openings. Each house has its own recruiting team and process.",
+     "from": "https://www.insidelvmh.com/faq",
+     "by": "Louis Vuitton"
+    },
+    {
+     "text": "The group's INSIDE LVMH certificate isn't required, but the group recommends it.",
+     "from": "https://www.insidelvmh.com/faq",
+     "by": "LVMH"
+    }
+   ]
+  },
+  "Massachusetts Office of the Comptroller": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "Applications are read as they come in, so early is better, says its posting for summer 2026.",
+     "from": "https://www.macomptroller.org/announcement/job-opening-student-internship-program-summer-2026/",
+     "by": "Massachusetts Office of the Comptroller"
+    }
+   ]
+  },
+  "MassMutual": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Recruiter review",
+     "text": "A recruiter reads your application. This can take a while because many come in.",
+     "from": "https://careers.massmutual.com/en/job/boston/1l-clerk-summer-clerkship-program/724/102623008864",
+     "by": "MassMutual"
+    },
+    {
+     "name": "Talk with a recruiter",
+     "text": "If you meet the requirements, a recruiter contacts you for a first talk.",
+     "from": "https://careers.massmutual.com/en/job/boston/1l-clerk-summer-clerkship-program/724/102623008864",
+     "by": "MassMutual"
+    },
+    {
+     "name": "Interview",
+     "text": "You meet the hiring manager and the hiring team.",
+     "from": "https://careers.massmutual.com/en/job/boston/1l-clerk-summer-clerkship-program/724/102623008864",
+     "by": "MassMutual"
+    },
+    {
+     "name": "Offer",
+     "text": "Your start depends on passing a background check.",
+     "from": "https://careers.massmutual.com/en/job/boston/1l-clerk-summer-clerkship-program/724/102623008864",
+     "by": "MassMutual"
+    }
+   ],
+   "tips": [
+    {
+     "text": "It takes applications until someone has been offered the job or the posting closes.",
+     "from": "https://careers.massmutual.com/students",
+     "by": "MassMutual"
+    }
+   ]
+  },
+  "Meaden & Moore": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Application review",
+     "text": "After you apply, the talent team looks at your background.",
+     "from": "https://www.meadenmoore.com/about/frequently-asked-questions",
+     "by": "Meaden & Moore"
+    },
+    {
+     "name": "First talk",
+     "text": "The team may contact you for a first conversation.",
+     "from": "https://www.meadenmoore.com/about/frequently-asked-questions",
+     "by": "Meaden & Moore"
+    },
+    {
+     "name": "Interviews",
+     "text": "If you are picked, you interview with team members and leaders. They ask about your interests, your skills and how you would fit in.",
+     "from": "https://www.meadenmoore.com/about/frequently-asked-questions",
+     "by": "Meaden & Moore"
+    }
+   ],
+   "tips": [
+    {
+     "text": "The firm says it keeps you informed and decides in good time. It gives no number of days.",
+     "from": "https://www.meadenmoore.com/about/frequently-asked-questions",
+     "by": "Meaden & Moore"
+    }
+   ]
+  },
+  "MongoDB": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Talk with a recruiter",
+     "text": "About your experience and why you're interested.",
+     "from": "https://www.mongodb.com/company/careers/students-and-graduates",
+     "by": "MongoDB"
+    },
+    {
+     "name": "Interview with a team member",
+     "text": "You talk to someone on the team and learn more about the job.",
+     "from": "https://www.mongodb.com/company/careers/students-and-graduates",
+     "by": "MongoDB"
+    },
+    {
+     "name": "Final round",
+     "text": "Two to three interviews in a row, with a manager and people from the team.",
+     "from": "https://www.mongodb.com/company/careers/students-and-graduates",
+     "by": "MongoDB"
+    },
+    {
+     "name": "Decision and offer",
+     "text": "They decide who fits the job best and then make the offer.",
+     "from": "https://www.mongodb.com/company/careers/students-and-graduates",
+     "by": "MongoDB"
+    }
+   ]
+  },
+  "Morgan Stanley": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "The interview can be about your skills, your strengths, past experience or technical matters. They want to see how you work through a situation.",
+     "from": "https://www.morganstanley.com/people-opportunities/students-graduates/resources/interview-preparation",
+     "by": "Morgan Stanley"
+    },
+    {
+     "text": "Choose a part of the industry, or two, that you know well enough to discuss with confidence.",
+     "from": "https://www.morganstanley.com/people-opportunities/students-graduates/resources/interview-preparation",
+     "by": "Morgan Stanley"
+    },
+    {
+     "text": "Have answers ready for: tell me about yourself, why this firm, why this job.",
+     "from": "https://www.morganstanley.com/articles/10-biggest-interview-mistakes",
+     "by": "Morgan Stanley"
+    },
+    {
+     "text": "Know your resume well enough to talk through it without reading.",
+     "from": "https://www.morganstanley.com/people-opportunities/students-graduates/resources/interview-preparation",
+     "by": "Morgan Stanley"
+    },
+    {
+     "text": "Software with AI compares applications with jobs and gives scores, which staff look at before they decide.",
+     "from": "https://www.morganstanley.com/disclosures/applicant-privacy-notice",
+     "by": "Morgan Stanley"
+    },
+    {
+     "text": "Bring questions and send a short thank-you note afterwards.",
+     "from": "https://www.morganstanley.com/articles/10-biggest-interview-mistakes",
+     "by": "Morgan Stanley"
+    }
+   ]
+  },
+  "New York City Comptroller": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "If you graduate in spring or summer 2027, you must prove that you're enrolled in a graduate program for the fall.",
+     "from": "https://comptroller.nyc.gov/jobs/summer-internship-program/",
+     "by": "New York City Comptroller"
+    },
+    {
+     "text": "The program runs nine weeks in the Manhattan office, Monday to Thursday, from June 1 to July 29, 2027.",
+     "from": "https://comptroller.nyc.gov/wp-content/uploads/documents/Summer-Internship-Flyer-2.pdf",
+     "by": "New York City Comptroller"
+    }
+   ]
+  },
+  "New York State": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Interview",
+     "text": "Each agency reads the applications and contacts the people it wants to meet.",
+     "from": "https://nysinternships.cs.ny.gov/nnyl/faq.cfm",
+     "by": "New York State"
+    },
+    {
+     "name": "Decision",
+     "text": "The agency contacts the people it chose directly.",
+     "from": "https://nysinternships.cs.ny.gov/nnyl/faq.cfm",
+     "by": "New York State"
+    }
+   ],
+   "tips": [
+    {
+     "text": "There's no set time in which agencies answer.",
+     "from": "https://nysinternships.cs.ny.gov/nnyl/faq.cfm",
+     "by": "New York State"
+    },
+    {
+     "text": "No limit, but choose the ones that fit your studies and experience.",
+     "from": "https://nysinternships.cs.ny.gov/nnyl/faq.cfm",
+     "by": "New York State"
+    },
+    {
+     "text": "Regular state jobs usually need an exam, but it's waived for nearly all of them for now.",
+     "from": "https://statejobs.ny.gov/public/faq.cfm",
+     "by": "New York State"
+    }
+   ]
+  },
+  "New York State Attorney General": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Confirmation",
+     "text": "An email confirms each application you send.",
+     "from": "https://ag.ny.gov/job-postings/undergraduate-graduate-students",
+     "by": "New York State Attorney General"
+    },
+    {
+     "name": "Interview",
+     "text": "The bureau contacts you directly. Your references are asked only after the interview.",
+     "from": "https://ag.ny.gov/sites/default/files/2026-12/cha_acc_nyc_pugs_sum_2027-web.pdf",
+     "by": "New York State Attorney General"
+    },
+    {
+     "name": "Offer",
+     "text": "Offers go out as they decide. When you accept, you show that you study full time and are in good standing.",
+     "from": "https://ag.ny.gov/sites/default/files/2026-12/cha_acc_nyc_pugs_sum_2027-web.pdf",
+     "by": "New York State Attorney General"
+    }
+   ],
+   "tips": [
+    {
+     "text": "You can send three applications at most. Each bureau decides on its own.",
+     "from": "https://ag.ny.gov/sites/default/files/2026-12/cha_acc_nyc_pugs_sum_2027-web.pdf",
+     "by": "New York State Attorney General"
+    },
+    {
+     "text": "Don't use AI to write your documents. They must be your own words.",
+     "from": "https://ag.ny.gov/sites/default/files/2026-12/cha_acc_nyc_pugs_sum_2027-web.pdf",
+     "by": "New York State Attorney General"
+    },
+    {
+     "text": "You don't need to be a U.S. citizen or live in New York State, but you must be allowed to work in the U.S.",
+     "from": "https://ag.ny.gov/sites/default/files/2026-12/cha_acc_nyc_pugs_sum_2027-web.pdf",
+     "by": "New York State Attorney General"
+    }
+   ]
+  },
+  "New York State Comptroller": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "The program places you by openings and field of study, and tries to give you the track you asked for.",
+     "from": "https://www.osc.ny.gov/jobs/interns",
+     "by": "New York State Comptroller"
+    },
+    {
+     "text": "The auditing track runs in New York City and Albany, from May 20 to August 13, 2027.",
+     "from": "https://www.osc.ny.gov/jobs/interns",
+     "by": "New York State Comptroller"
+    }
+   ]
+  },
+  "New York State, Department of Financial Services": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Interview",
+     "text": "Not everyone who applies is contacted.",
+     "from": "https://statejobs.ny.gov/public/vacancyDetailsView.cfm?id=230388",
+     "by": "New York State, Department of Financial Services"
+    },
+    {
+     "name": "Background check",
+     "text": "Required before you start.",
+     "from": "https://statejobs.ny.gov/public/vacancyDetailsView.cfm?id=230388",
+     "by": "New York State, Department of Financial Services"
+    },
+    {
+     "name": "Credit or funding",
+     "text": "The internship is unpaid. You need class credit, or money from your school or work-study.",
+     "from": "https://statejobs.ny.gov/public/vacancyDetailsView.cfm?id=230388",
+     "by": "New York State, Department of Financial Services"
+    }
+   ]
+  },
+  "New York State, Department of Taxation and Finance": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Tax check",
+     "text": "The department looks at your own tax returns. You must be in line with local, state and federal tax law.",
+     "from": "https://statejobs.ny.gov/public/vacancyDetailsView.cfm?id=229890",
+     "by": "New York State, Department of Taxation and Finance"
+    },
+    {
+     "name": "Background check",
+     "text": "It includes fingerprints and a criminal record check.",
+     "from": "https://statejobs.ny.gov/public/vacancyDetailsView.cfm?id=229890",
+     "by": "New York State, Department of Taxation and Finance"
+    }
+   ],
+   "tips": [
+    {
+     "text": "You must stay enrolled to keep the job.",
+     "from": "https://statejobs.ny.gov/public/vacancyDetailsView.cfm?id=229890",
+     "by": "New York State, Department of Taxation and Finance"
+    }
+   ]
+  },
+  "Northern Trust": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "The interview is a formal one, online, about you, your skills and your goals.",
+     "from": "https://www.northerntrust.com/united-states/about-us/careers/students-and-graduates-navigating-nt-hiring-process",
+     "by": "Northern Trust"
+    },
+    {
+     "text": "Read up on your interviewers and log in 10 minutes early.",
+     "from": "https://www.northerntrust.com/united-states/about-us/careers/students-and-graduates-navigating-nt-hiring-process",
+     "by": "Northern Trust"
+    },
+    {
+     "text": "Practice out loud and time yourself. An answer shouldn't take more than three minutes.",
+     "from": "https://www.northerntrust.com/united-states/about-us/careers/students-and-graduates-navigating-nt-hiring-process",
+     "by": "Northern Trust"
+    },
+    {
+     "text": "Leave 15 minutes, better 30, after the interview in case it runs over.",
+     "from": "https://www.northerntrust.com/about-us/careers/life-at-northern-trust/how-to-prepare-for-your-interview-with-northern-trust",
+     "by": "Northern Trust"
+    }
+   ]
+  },
+  "ofi (Olam Food Ingredients)": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "You're on its list",
+     "text": "This isn't an open job. You join a list for summer 2027 and get a confirmation.",
+     "from": "https://www.oficareers.com/jobs/18272994-2027-summer-intern-finance-join-our-early-talent-community",
+     "by": "ofi (Olam Food Ingredients)"
+    },
+    {
+     "name": "Recruiter contact",
+     "text": "If a job is confirmed and you fit, a recruiter contacts you.",
+     "from": "https://www.oficareers.com/jobs/18272994-2027-summer-intern-finance-join-our-early-talent-community",
+     "by": "ofi (Olam Food Ingredients)"
+    }
+   ],
+   "tips": [
+    {
+     "text": "It gives no individual updates, and applying doesn't promise an interview.",
+     "from": "https://www.oficareers.com/jobs/18272994-2027-summer-intern-finance-join-our-early-talent-community",
+     "by": "ofi (Olam Food Ingredients)"
+    },
+    {
+     "text": "AI tools may help to read applications, but people decide.",
+     "from": "https://www.oficareers.com/jobs/18272994-2027-summer-intern-finance-join-our-early-talent-community",
+     "by": "ofi (Olam Food Ingredients)"
+    }
+   ]
+  },
+  "Physicians for Human Rights": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "Applications for spring 2027 are read from December 14, 2026 to January 15, 2027.",
+     "from": "https://phr.org/internships-at-phr/",
+     "by": "Physicians for Human Rights"
+    }
+   ]
+  },
+  "PKF O'Connor Davies": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "The firm never interviews by text message or Google Hangouts and never asks applicants to pay for job equipment.",
+     "from": "https://www.pkfod.com/careers/",
+     "by": "PKF O'Connor Davies"
+    }
+   ]
+  },
+  "Plante Moran": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Phone interview",
+     "text": "The first talk is a phone interview with a recruiter.",
+     "from": "https://careers.plantemoran.com/early-careers",
+     "by": "Plante Moran"
+    },
+    {
+     "name": "Team interview",
+     "text": "Next comes a behavioral interview with the team.",
+     "from": "https://careers.plantemoran.com/early-careers",
+     "by": "Plante Moran"
+    },
+    {
+     "name": "Offer",
+     "text": "The offer comes through the firm's Workday system, and a start date is chosen.",
+     "from": "https://careers.plantemoran.com/early-careers",
+     "by": "Plante Moran"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Because so many people apply, the firm only contacts those it picks for an interview.",
+     "from": "https://careers.plantemoran.com/2028-audit-or-tax-intern/job/9BC1F0627A2DAE8F84BCA43CA773E285",
+     "by": "Plante Moran"
+    },
+    {
+     "text": "In your first or second year? People who join the two-day Expo in May may be considered for later internship interviews. It's no promise.",
+     "from": "https://careers.plantemoran.com/2027-expo-summer-student-leadership-program/job/138588B3E66A9C97B8DCB59FD42BB3B1",
+     "by": "Plante Moran"
+    }
+   ]
+  },
+  "Point72": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "With one application you're considered for several teams.",
+     "from": "https://boards.greenhouse.io/point72/jobs/8811167002?gh_jid=8811167002",
+     "by": "Point72"
+    },
+    {
+     "text": "Bring a short summary of your experience and a good reason why Point72 and why this job.",
+     "from": "https://point72.com/blog/interview-tips-from-point72-recruiters/",
+     "by": "Point72"
+    },
+    {
+     "text": "Don't learn a script by heart. If you need half a minute to think, say so.",
+     "from": "https://point72.com/blog/interview-tips-from-point72-recruiters/",
+     "by": "Point72"
+    },
+    {
+     "text": "If you don't know, say so, then explain how you would find out.",
+     "from": "https://point72.com/blog/interview-tips-from-point72-recruiters/",
+     "by": "Point72"
+    },
+    {
+     "text": "Keep your resume exact. Overstating or leaving out a job ends it right away.",
+     "from": "https://point72.com/blog/interview-tips-from-point72-recruiters/",
+     "by": "Point72"
+    }
+   ]
+  },
+  "Port Authority of New York and New Jersey": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "If you move forward, the hiring team contacts you to set up one or two interviews. Timing differs by internship.",
+     "from": "https://jobs.jobvite.com/panynj/job/oj2gBfwW",
+     "by": "Port Authority of New York and New Jersey"
+    },
+    {
+     "text": "Only people under consideration are contacted.",
+     "from": "https://jobs.jobvite.com/panynj/job/oj2gBfwW",
+     "by": "Port Authority of New York and New Jersey"
+    },
+    {
+     "text": "AI tools may help to read applications, but people decide.",
+     "from": "https://jobs.jobvite.com/panynj/job/oj2gBfwW",
+     "by": "Port Authority of New York and New Jersey"
+    }
+   ]
+  },
+  "PTC": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Interview",
+     "text": "A formal interview by video, for example on Teams, or in person with PTC's recruiters.",
+     "from": "https://www.ptc.com/en/careers",
+     "by": "PTC"
+    },
+    {
+     "name": "Offer",
+     "text": "It comes in a video call with a recruiter.",
+     "from": "https://www.ptc.com/en/careers",
+     "by": "PTC"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Don't invent experience with AI, don't use it in tests unless they say so, and don't let it answer for you in interviews. PTC checks for this, and it can rule you out.",
+     "from": "https://www.ptc.com/en/careers",
+     "by": "PTC"
+    },
+    {
+     "text": "Real mail ends in @ptc.com.",
+     "from": "https://www.ptc.com/en/careers",
+     "by": "PTC"
+    }
+   ]
+  },
+  "PwC": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "An online assessment",
+     "when": "by email within a few hours",
+     "text": "Everyone who applies for a 2028 internship takes it, and the application only counts once it's done. Leave time before the deadline.",
+     "from": "https://jobs-us.pwc.com/us/en/destination-cpa",
+     "by": "PwC"
+    },
+    {
+     "name": "Two live online interviews",
+     "when": "one after the other",
+     "text": "For most jobs both are about past behavior. For consulting jobs one of them is a case.",
+     "from": "https://elevate.iit.edu/blog/2026/11/04/working-at-pwc-in-2026-careers-salaries-internships/",
+     "by": "Illinois Tech, from Forage"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Many jobs fill up as people accept offers, so apply as early as you can.",
+     "from": "https://jobs-us.pwc.com/us/en/destination-cpa",
+     "by": "PwC"
+    },
+    {
+     "text": "You can have two applications open at a time.",
+     "from": "https://elevate.iit.edu/blog/2026/11/04/working-at-pwc-in-2026-careers-salaries-internships/",
+     "by": "Illinois Tech, from Forage"
+    },
+    {
+     "text": "Its page for students links to its own guide to the steps and to advice on online interviews.",
+     "from": "https://jobs-us.pwc.com/us/en/entry-level",
+     "by": "PwC"
+    }
+   ]
+  },
+  "Robinhood": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They read applications",
+     "when": "as they come in",
+     "text": "Most hiring is done before the end of the year.",
+     "from": "https://robinhood.com/us/en/careers/early-talent/",
+     "by": "Robinhood"
+    },
+    {
+     "name": "First screen",
+     "text": "A coding test or a first talk with a recruiter, depending on the role.",
+     "from": "https://robinhood.com/us/en/careers/early-talent/",
+     "by": "Robinhood"
+    },
+    {
+     "name": "Hiring manager interview",
+     "text": "It can include a test for the role.",
+     "from": "https://robinhood.com/us/en/careers/early-talent/",
+     "by": "Robinhood"
+    },
+    {
+     "name": "Team interviews",
+     "text": "Online talks with members of the team.",
+     "from": "https://robinhood.com/us/en/careers/early-talent/",
+     "by": "Robinhood"
+    },
+    {
+     "name": "Decision",
+     "text": "They tell you if they've chosen you.",
+     "from": "https://robinhood.com/us/en/careers/early-talent/",
+     "by": "Robinhood"
+    }
+   ],
+   "tips": [
+    {
+     "text": "You can apply three times in 90 days at most, and for each role only once in that time.",
+     "from": "https://boards.greenhouse.io/robinhood/jobs/8430220?t=gh_src=&gh_jid=8430220",
+     "by": "Robinhood"
+    },
+    {
+     "text": "It uses AI tools to support recruiting, but people make the decisions.",
+     "from": "https://boards.greenhouse.io/robinhood/jobs/8430220?t=gh_src=&gh_jid=8430220",
+     "by": "Robinhood"
+    }
+   ]
+  },
+  "Rockland Trust": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Phone interview",
+     "text": "Usually the first step, about how your skills and interests fit the job.",
+     "from": "https://careers.rocklandtrust.com/our-hiring-process",
+     "by": "Rockland Trust"
+    },
+    {
+     "name": "In-person interview",
+     "text": "With HR, the manager of the job and maybe others. How long it all takes differs by job.",
+     "from": "https://careers.rocklandtrust.com/our-hiring-process",
+     "by": "Rockland Trust"
+    },
+    {
+     "name": "Offer",
+     "text": "You go through pay and benefits. It doesn't ask what you earned before.",
+     "from": "https://careers.rocklandtrust.com/our-hiring-process",
+     "by": "Rockland Trust"
+    },
+    {
+     "name": "Background check",
+     "text": "Everyone who accepts goes through a background check and a drug test.",
+     "from": "https://careers.rocklandtrust.com/our-hiring-process",
+     "by": "Rockland Trust"
+    }
+   ]
+  },
+  "RSM": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "The interview is in person or online and mostly starts with you telling about yourself. Then come why this job, your strengths and weaknesses, and where you see yourself in five years.",
+     "from": "https://www.rsmus.com/careers/starting-your-career/interview",
+     "by": "RSM"
+    },
+    {
+     "text": "In person, be there 10 to 15 minutes early and know the names of your interviewers.",
+     "from": "https://www.rsmus.com/careers/starting-your-career/interview",
+     "by": "RSM"
+    },
+    {
+     "text": "Ask things that you can't find online, such as what a typical week on the job is like.",
+     "from": "https://www.rsmus.com/careers/starting-your-career/interview",
+     "by": "RSM"
+    },
+    {
+     "text": "Ask how the interviewer would like you to follow up, and send a thank-you within 24 hours.",
+     "from": "https://www.rsmus.com/careers/starting-your-career/interview",
+     "by": "RSM"
+    }
+   ]
+  },
+  "RTX (Raytheon)": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Application check",
+     "text": "The recruiting team checks that you meet the basic requirements.",
+     "from": "https://careers.rtx.com/global/en/recruitment-fraud",
+     "by": "RTX (Raytheon)"
+    },
+    {
+     "name": "Phone screen",
+     "text": "A first talk by phone.",
+     "from": "https://careers.rtx.com/global/en/recruitment-fraud",
+     "by": "RTX (Raytheon)"
+    },
+    {
+     "name": "Interviews",
+     "text": "This stage usually has several steps. You can ask questions at any point.",
+     "from": "https://careers.rtx.com/global/en/recruitment-fraud",
+     "by": "RTX (Raytheon)"
+    },
+    {
+     "name": "Checks and offer",
+     "text": "References and a background check fitted to the job come before the offer.",
+     "from": "https://careers.rtx.com/global/en/recruitment-fraud",
+     "by": "RTX (Raytheon)"
+    }
+   ],
+   "tips": [
+    {
+     "text": "How long you wait depends on the job and the department.",
+     "from": "https://careers.rtx.com/global/en/recruitment-fraud",
+     "by": "RTX (Raytheon)"
+    },
+    {
+     "text": "If you know someone there, ask for a referral.",
+     "from": "https://careers.rtx.com/global/en/recruitment-fraud",
+     "by": "RTX (Raytheon)"
+    },
+    {
+     "text": "Real mail ends in @rtx.com, @collins.com or @prattwhitney.com. Invitations can also come from @hirevue.com, @workday.com or @yello.co.",
+     "from": "https://careers.rtx.com/global/en/recruitment-fraud",
+     "by": "RTX (Raytheon)"
+    }
+   ]
+  },
+  "Schonfeld": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "Come with short examples and walk through your reasoning. If you don't know an answer, say so and share how you'd go about it.",
+     "from": "https://www.schonfeld.com/insights/tips-on-making-your-internship-application-stand-out-from-jennifer-kaplan-schonfelds-head-of-campus-recruiting/",
+     "by": "Schonfeld"
+    },
+    {
+     "text": "Describe class projects by the task, the tools and the result.",
+     "from": "https://www.schonfeld.com/insights/tips-on-making-your-internship-application-stand-out-from-jennifer-kaplan-schonfelds-head-of-campus-recruiting/",
+     "by": "Schonfeld"
+    },
+    {
+     "text": "Common mistakes: typos, answers that sound rehearsed, not having read up on the firm.",
+     "from": "https://www.schonfeld.com/insights/tips-on-making-your-internship-application-stand-out-from-jennifer-kaplan-schonfelds-head-of-campus-recruiting/",
+     "by": "Schonfeld"
+    }
+   ]
+  },
+  "SharkNinja": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "Answers take longer or shorter by role, because many people apply.",
+     "from": "https://job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4727554006",
+     "by": "SharkNinja"
+    },
+    {
+     "text": "It asks you to look at all current openings that fit and apply to those too.",
+     "from": "https://job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4713888006",
+     "by": "SharkNinja"
+    },
+    {
+     "text": "AI tools may write down and sum up interview recordings, flag fake applications and rank applications. A recruiter always checks before a decision.",
+     "from": "https://job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4727554006",
+     "by": "SharkNinja"
+    }
+   ]
+  },
+  "State Street": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Interview invitation",
+     "text": "A confirmation email gives the date, time, place or link and who you'll meet. It can be by phone, online or in person.",
+     "from": "https://careers.statestreet.com/global/en/interview-preparation",
+     "by": "State Street"
+    },
+    {
+     "name": "Interview",
+     "text": "It often starts with you talking about yourself for one to two minutes. Then why you applied, real situations from your work, and your values.",
+     "from": "https://careers.statestreet.com/global/en/interview-preparation",
+     "by": "State Street"
+    }
+   ],
+   "tips": [
+    {
+     "text": "For a finance job, know the terms in the job description and be ready to show what you know.",
+     "from": "https://careers.statestreet.com/global/en/interview-preparation",
+     "by": "State Street"
+    },
+    {
+     "text": "Keep your resume, the job description and your notes at hand, and test your connection before a video interview.",
+     "from": "https://careers.statestreet.com/global/en/interview-preparation",
+     "by": "State Street"
+    }
+   ]
+  },
+  "Statue of Liberty-Ellis Island Foundation": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Review",
+     "when": "from January 18, 2027",
+     "text": "Reading starts on this date.",
+     "from": "https://www.statueofliberty.org/wp-content/uploads/2026/12/Accounting-and-Admin-Intern-2027.pdf",
+     "by": "Statue of Liberty-Ellis Island Foundation"
+    },
+    {
+     "name": "Decision",
+     "when": "by early March 2027",
+     "text": "It hopes to decide by early March.",
+     "from": "https://www.statueofliberty.org/wp-content/uploads/2026/12/Accounting-and-Admin-Intern-2027.pdf",
+     "by": "Statue of Liberty-Ellis Island Foundation"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Don't call.",
+     "from": "https://www.statueofliberty.org/wp-content/uploads/2026/12/Accounting-and-Admin-Intern-2027.pdf",
+     "by": "Statue of Liberty-Ellis Island Foundation"
+    }
+   ]
+  },
+  "Strongpoint Partners": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Someone reads it",
+     "text": "Someone on the recruiting team reads it.",
+     "from": "https://www.strongpointpartners.com/careers-at-strongpoint",
+     "by": "Strongpoint Partners"
+    },
+    {
+     "name": "First talk",
+     "text": "Twenty minutes with its own recruiting team about the job and what you're looking for.",
+     "from": "https://www.strongpointpartners.com/careers-at-strongpoint",
+     "by": "Strongpoint Partners"
+    },
+    {
+     "name": "Hiring manager",
+     "text": "You meet the person you'd report to and talk about the work.",
+     "from": "https://www.strongpointpartners.com/careers-at-strongpoint",
+     "by": "Strongpoint Partners"
+    },
+    {
+     "name": "Meet the team",
+     "text": "One or two talks with people you'd work with. Some technical jobs include a short exercise.",
+     "from": "https://www.strongpointpartners.com/careers-at-strongpoint",
+     "by": "Strongpoint Partners"
+    },
+    {
+     "name": "Offer",
+     "text": "It covers pay, benefits and which partner team you'd join.",
+     "from": "https://www.strongpointpartners.com/careers-at-strongpoint",
+     "by": "Strongpoint Partners"
+    }
+   ],
+   "tips": [
+    {
+     "text": "You hear back either way.",
+     "from": "https://www.strongpointpartners.com/careers-at-strongpoint",
+     "by": "Strongpoint Partners"
+    }
+   ]
+  },
+  "Take-Two Interactive": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Recorded video interview",
+     "text": "A short video session on HireFlix at your own pace, with questions about how you acted in real situations.",
+     "from": "https://careers.take2games.com/early-careers",
+     "by": "Take-Two Interactive"
+    },
+    {
+     "name": "Team interviews",
+     "text": "You meet people from the team, about how you work and about the job itself.",
+     "from": "https://careers.take2games.com/early-careers",
+     "by": "Take-Two Interactive"
+    },
+    {
+     "name": "Background check",
+     "text": "It runs a background check before you start.",
+     "from": "https://job-boards.greenhouse.io/t2earlycareers/jobs/8494573",
+     "by": "Take-Two Interactive"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Go over your coursework, projects and campus roles, and practice short examples.",
+     "from": "https://careers.take2games.com/early-careers",
+     "by": "Take-Two Interactive"
+    },
+    {
+     "text": "Real mail comes from take2games.com. It doesn't interview on WhatsApp or Telegram.",
+     "from": "https://job-boards.greenhouse.io/t2earlycareers/jobs/8494573",
+     "by": "Take-Two Interactive"
+    }
+   ]
+  },
+  "Tapestry": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Recorded video interview",
+     "text": "If you're picked, an email brings instructions and a link to a short HireVue interview.",
+     "from": "https://tapestry.wd108.myworkdayjobs.com/Tapestry_Careers/job/New-York-New-York-USA-Corporate-Headquarters/Summer-Finance-Internship_JR20962",
+     "by": "Tapestry"
+    },
+    {
+     "name": "Live interview",
+     "text": "You also talk with a recruiter or staff by video or phone.",
+     "from": "https://www.tapestry.com/careers/",
+     "by": "Tapestry"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Its careers site lets you keep track of your progress.",
+     "from": "https://tapestry.wd108.myworkdayjobs.com/Tapestry_Careers/job/New-York-New-York-USA-Corporate-Headquarters/Summer-Finance-Internship_JR20962",
+     "by": "Tapestry"
+    },
+    {
+     "text": "It only contacts people who applied on its own careers site.",
+     "from": "https://www.tapestry.com/careers/",
+     "by": "Tapestry"
+    }
+   ]
+  },
+  "TJX": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "One-way video interview",
+     "text": "On HireVue, so you answer without a live interviewer.",
+     "from": "https://jobs.tjx.com/global/en/studentsus",
+     "by": "TJX"
+    },
+    {
+     "name": "Case study",
+     "text": "You work on a case study.",
+     "from": "https://jobs.tjx.com/global/en/studentsus",
+     "by": "TJX"
+    },
+    {
+     "name": "Interviews",
+     "text": "Questions about how you acted in real situations.",
+     "from": "https://jobs.tjx.com/global/en/studentsus",
+     "by": "TJX"
+    }
+   ]
+  },
+  "Tower Research Capital": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "You talk to real people, not to an AI interviewer. They want to see how you get to an answer, so think out loud.",
+     "from": "https://tower-research.com/preparing-for-a-quant-internship-interview-how-to-stand-out-in-the-age-of-ai/",
+     "by": "Tower Research Capital"
+    },
+    {
+     "text": "Be ready to go deeper on anything that stands on your resume.",
+     "from": "https://tower-research.com/preparing-for-a-quant-internship-interview-how-to-stand-out-in-the-age-of-ai/",
+     "by": "Tower Research Capital"
+    },
+    {
+     "text": "Good for practice questions, for explaining an idea and for testing your own answer. Don't learn AI answers by heart or let it do the thinking, and check what it tells you.",
+     "from": "https://tower-research.com/preparing-for-a-quant-internship-interview-how-to-stand-out-in-the-age-of-ai/",
+     "by": "Tower Research Capital"
+    },
+    {
+     "text": "Read what the firm says about its work and the role, and bring questions that build on it.",
+     "from": "https://tower-research.com/preparing-for-a-quant-internship-interview-how-to-stand-out-in-the-age-of-ai/",
+     "by": "Tower Research Capital"
+    }
+   ]
+  },
+  "Turner Construction": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Events for interns",
+     "when": "winter and spring",
+     "text": "Campus events about internships start.",
+     "from": "https://www.turnerconstruction.com/careers/campus-recruits",
+     "by": "Turner Construction"
+    },
+    {
+     "name": "Interviews for internships",
+     "when": "winter and spring",
+     "text": "This is when it interviews for internships.",
+     "from": "https://www.turnerconstruction.com/careers/campus-recruits",
+     "by": "Turner Construction"
+    },
+    {
+     "name": "Start date and project",
+     "when": "winter and spring",
+     "text": "It confirms your start date and your project.",
+     "from": "https://www.turnerconstruction.com/careers/campus-recruits",
+     "by": "Turner Construction"
+    }
+   ]
+  },
+  "UHY": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Campus interviews",
+     "when": "Fall",
+     "text": "In fall there are networking events, information sessions and interviews on campus. You can be considered without them.",
+     "from": "https://uhy-us.com/careers/entry-level-professionals",
+     "by": "UHY"
+    },
+    {
+     "name": "Phone interview",
+     "text": "It may come first, about your skills and what you expect from your career. This and the next step are from its page for experienced hires.",
+     "from": "https://uhy-us.com/careers/experienced-professionals",
+     "by": "UHY"
+    },
+    {
+     "name": "In-person interview",
+     "text": "You may then meet the team you would join. Some jobs also come with an assessment.",
+     "from": "https://uhy-us.com/careers/experienced-professionals",
+     "by": "UHY"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Accounting can be taught, its recruiters say. Teamwork, adaptability and communication make you stand out.",
+     "from": "https://www.cmich.edu/news/details/building-careers-beyond-numbers-with-uhy",
+     "by": "Central Michigan University"
+    }
+   ]
+  },
+  "Vertex Pharmaceuticals": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They read applications",
+     "when": "as they come in",
+     "text": "The posting can close before its deadline.",
+     "from": "https://vrtx.wd501.myworkdayjobs.com/vertex_careers/job/Boston-MA/Summer-2027-Intern--Revenue-Accounting_REQ-31401-1",
+     "by": "Vertex Pharmaceuticals"
+    },
+    {
+     "name": "First news",
+     "when": "around the deadline",
+     "text": "You can expect to hear before the deadline or shortly after it.",
+     "from": "https://vrtx.wd501.myworkdayjobs.com/vertex_careers/job/Boston-MA/Summer-2027-Intern--Revenue-Accounting_REQ-31401-1",
+     "by": "Vertex Pharmaceuticals"
+    },
+    {
+     "name": "Interviews",
+     "when": "January to April",
+     "text": "Dates can differ by job and team.",
+     "from": "https://vrtx.wd501.myworkdayjobs.com/vertex_careers/job/Boston-MA/Summer-2027-Intern--Revenue-Accounting_REQ-31401-1",
+     "by": "Vertex Pharmaceuticals"
+    },
+    {
+     "name": "Offer",
+     "when": "January to April",
+     "text": "You'd be employed by an outside agency, which presents the pay and terms.",
+     "from": "https://vrtx.wd501.myworkdayjobs.com/vertex_careers/job/Boston-MA/Summer-2027-Intern--Revenue-Accounting_REQ-31401-1",
+     "by": "Vertex Pharmaceuticals"
+    }
+   ]
+  },
+  "Vialto Partners": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Interviews",
+     "text": "Questions about how you acted in real situations. You meet several people from the team and can ask what it's like to work there.",
+     "from": "https://vialtopartners.com/careers/early-careers/",
+     "by": "Vialto Partners"
+    },
+    {
+     "name": "Offer",
+     "text": "Its team guides you through the steps before your first day.",
+     "from": "https://vialtopartners.com/careers/early-careers/",
+     "by": "Vialto Partners"
+    }
+   ]
+  },
+  "Vizient": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "If you're picked, the recruiting team contacts you to set up interviews.",
+     "from": "https://www.vizient.com/company/careers/internships",
+     "by": "Vizient"
+    },
+    {
+     "text": "Hiring usually runs through January, with more in spring if places are left.",
+     "from": "https://www.vizient.com/company/careers/internships",
+     "by": "Vizient"
+    }
+   ]
+  },
+  "Wabtec": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "Resume review",
+     "text": "If it's a match, they contact you.",
+     "from": "https://careers.wabtec.com/blogs/2025-11/thinking-about-joining-wabtec-what-to-expect",
+     "by": "Wabtec"
+    },
+    {
+     "name": "Phone or video chat",
+     "text": "A short first talk. You pick the time yourself.",
+     "from": "https://careers.wabtec.com/blogs/2025-11/thinking-about-joining-wabtec-what-to-expect",
+     "by": "Wabtec"
+    },
+    {
+     "name": "Interviews",
+     "text": "You may meet the manager, teammates or people from other teams.",
+     "from": "https://careers.wabtec.com/blogs/2025-11/thinking-about-joining-wabtec-what-to-expect",
+     "by": "Wabtec"
+    },
+    {
+     "name": "Offer",
+     "text": "They go through the details with you.",
+     "from": "https://careers.wabtec.com/blogs/2025-11/thinking-about-joining-wabtec-what-to-expect",
+     "by": "Wabtec"
+    }
+   ],
+   "tips": [
+    {
+     "text": "If you haven't heard in a while, it's fine to check in.",
+     "from": "https://careers.wabtec.com/blogs/2025-11/thinking-about-joining-wabtec-what-to-expect",
+     "by": "Wabtec"
+    },
+    {
+     "text": "Skip general questions and ask about the work and the team.",
+     "from": "https://careers.wabtec.com/blogs/2025-11/interview-like-a-pro-five-tips-from-a-wabtec-recruiter",
+     "by": "Wabtec"
+    }
+   ]
+  },
+  "Withum": {
+   "checked": "2026-12-31",
+   "steps": [
+    {
+     "name": "They read resumes",
+     "when": "as they come in",
+     "text": "Late summer or early fall is the best time to apply.",
+     "from": "https://www.withum.com/careers/college-recruitment/",
+     "by": "Withum"
+    },
+    {
+     "name": "Recruiter screening",
+     "text": "If you qualify, a recruiter contacts you for a first screening.",
+     "from": "https://www.withum.com/careers/college-recruitment/",
+     "by": "Withum"
+    },
+    {
+     "name": "Team interview",
+     "text": "Next you interview with senior people from the office you applied to, online or in person.",
+     "from": "https://www.withum.com/careers/college-recruitment/",
+     "by": "Withum"
+    },
+    {
+     "name": "Offer",
+     "text": "A campus recruiter contacts you with the details. You can then ask to see the office or meet future teammates.",
+     "from": "https://www.withum.com/careers/college-recruitment/",
+     "by": "Withum"
+    }
+   ],
+   "tips": [
+    {
+     "text": "Be ready to explain your plans for the CPA exam and how you will reach 150 credits.",
+     "from": "https://www.withum.com/careers/college-recruitment/",
+     "by": "Withum"
+    },
+    {
+     "text": "Know how private and public accounting differ.",
+     "from": "https://www.withum.com/careers/college-recruitment/",
+     "by": "Withum"
+    },
+    {
+     "text": "Read up on the firm, its clients and the industry, and bring a list of questions.",
+     "from": "https://www.withum.com/careers/college-recruitment/",
+     "by": "Withum"
+    }
+   ]
+  },
+  "Wolf & Company": {
+   "checked": "2026-12-31",
+   "steps": [],
+   "tips": [
+    {
+     "text": "Real interviews run only through systems the firm has approved, and real mail comes only from wolfandco.com.",
+     "from": "https://www.wolfandco.com/wp-content/uploads/2026/08/Careers-Recruitment-Scam.pdf",
+     "by": "Wolf & Company"
+    },
+    {
+     "text": "When you apply, the firm never asks for your Social Security number, birth date, bank details or passport.",
+     "from": "https://www.wolfandco.com/wp-content/uploads/2026/08/Careers-Recruitment-Scam.pdf",
+     "by": "Wolf & Company"
+    }
+   ]
+  }
+ }
+}

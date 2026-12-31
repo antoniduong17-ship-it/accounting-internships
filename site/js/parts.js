@@ -114,4 +114,16 @@ export function peopleSearch(name, words) {
   return slug ? `https://www.linkedin.com/company/${encodeURIComponent(slug)}/people/?keywords=${q(words)}` : `https://www.linkedin.com/search/results/people/?keywords=${q(`${words} ${name.split(", ")[0]}`)}`;
 }
 
+// A web search for the addresses that an employer prints on its own pages, in articles and in PDFs.
+export function siteSearch(name) {
+  const e = employer(name), site = /^https?:\/\/(?:www\d?\.)?([^/:]+)/.exec(e.site || ""), box = (e.email || []).map(m => m.to.split("@")[1])[0], mail = (e.form || {}).at || box || site && site[1];
+  return site ? `https://www.google.com/search?q=${encodeURIComponent(`site:${site[1]} "@${mail}" recruiting OR campus OR tax OR audit`)}` : "";
+}
+
+// ---------- after applying ----------
+// Where something is from. An employer's own page (own: its name) needs no name beside it, only the way there.
+export const source = (x, own) => isLink(x.from) && (own && x.by === own ? el("a", { ...away(x.from), class: "quiet src own", title: `On ${own}'s own page`, "aria-label": `Source: ${own}'s own page` }, icon("out")) : el("a", { ...away(x.from), class: "quiet src" }, x.by || "Source"));
+// The steps from applying to an answer, like stops on a line. brief: only what they are and when. own: the employer whose steps they are.
+export const stepList = (steps, brief, own) => el("ol", { class: "way" + (brief ? " brief" : "") }, steps.map(s => el("li", null, el("b", null, s.name), s.when && el("span", { class: "when" }, s.when), !brief && el("p", null, s.text, " ", source(s, own)))));
+
 export const openLink = (job, wide) => isLink(job.url) && el("a", { ...away(job.url), class: wide ? "button main" : "round", title: wide ? null : "Open the posting", "aria-label": wide ? null : `Open the posting: ${job.title}, ${job.company}`, onclick: e => e.stopPropagation() }, wide && "Open the posting", icon("out"));

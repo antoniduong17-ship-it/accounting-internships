@@ -37,7 +37,9 @@
 <link rel="modulepreload" href="js/detail.js?v=dev">
 <link rel="modulepreload" href="js/write.js?v=dev">
 <link rel="modulepreload" href="js/mine.js?v=dev">
+<link rel="modulepreload" href="js/known.js?v=dev">
 <link rel="modulepreload" href="js/people.js?v=dev">
+<link rel="modulepreload" href="js/guide.js?v=dev">
 <link rel="modulepreload" href="js/ask.js?v=dev">
 <link rel="modulepreload" href="js/you.js?v=dev">
 <script type="module" src="js/app.js?v=dev"></script>
@@ -73,6 +75,8 @@
   <symbol id="i-get" viewBox="0 0 20 20"><path d="M10 3.5v9M6.3 9l3.7 3.7L13.7 9M4 16.5h12"/></symbol>
   <symbol id="i-put" viewBox="0 0 20 20"><path d="M10 13V4M6.3 7.5 10 3.8l3.7 3.7M4 16.5h12"/></symbol>
   <symbol id="i-list" viewBox="0 0 20 20"><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h9M3.7 5.5h.1M3.7 10h.1M3.7 14.5h.1"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 20 20"><path d="M10 2.8v14.4M10 4.3h5.2l1.9 2-1.9 2H10M10 9.8H4.8l-1.9 2 1.9 2H10M7.5 17.2h5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 20 20"><path d="m4 16 .8-3.6 8.5-8.5a1.6 1.6 0 0 1 2.3 0l.5.5a1.6 1.6 0 0 1 0 2.3l-8.5 8.5zM12 5.3 14.7 8"/></symbol>
   <symbol id="i-w-tax" viewBox="0 0 20 20"><path d="M5 3h7.5L15.5 6v11H5zM12.3 8.3l-4.3 5.4"/><circle cx="8.2" cy="9" r=".9"/><circle cx="12.1" cy="13" r=".9"/></symbol>
   <symbol id="i-w-audit" viewBox="0 0 20 20"><path d="M7 4.5H5v12.5h10V4.5h-2M7.5 3h5v3h-5zM7.5 11.5l1.8 1.8 3.4-3.8"/></symbol>
   <symbol id="i-w-accounting" viewBox="0 0 20 20"><rect x="4.5" y="3" width="11" height="14" rx="1.5"/><path d="M7.5 6.5h5M7.5 10.2h.1M10 10.2h.1M12.5 10.2h.1M7.5 13.5h.1M10 13.5h.1M12.5 13.5h.1"/></symbol>
@@ -90,6 +94,7 @@
     <button type="button" data-view="open" data-key="nav open">Openings</button>
     <button type="button" data-view="mine" data-key="nav mine">My list <span class="n"></span></button>
     <button type="button" data-view="people" data-key="nav people">Meet people</button>
+    <button type="button" data-view="guide" data-key="nav guide">Guide</button>
   </nav>
   <div class="yours-bar">
     <button id="updates-open" class="button plain" type="button" data-key="updates" aria-label="Get updates"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Get updates</span></button>
@@ -135,13 +140,14 @@
         <p>Internships in tax, audit and accounting. Finance internships and general programs are listed when they ask for accounting students or are mostly accounting work. New York City's college aides and federal student trainees count too. Boston area means a Massachusetts town within 30 miles of downtown Boston in a straight line. Work done from home is listed when the employer's office is in one of the three areas. A posting that is only in a suburb of New York City or Chicago isn't.</p>
         <p>A posting that has been up for more than six months without naming a closing date or a season goes under "Probably stale" at the end of the list.</p>
         <p>Pay, dates, duties and requirements are picked out of each posting automatically. Check them on the posting before you apply. A closing date is the last day to apply.</p>
-        <p>Your details, your list and your filters are kept in this browser only. When you click a link to your mail, LinkedIn or Google Maps, it carries what it needs: your message, your school or your town.</p>
+        <p>Your details, your list, your contacts and your filters are kept in this browser only. When you click a link to your mail, LinkedIn or Google Maps, it carries what it needs: your message, your school or your town.</p>
       </section>
       <section>
         <h2>Where it comes from</h2>
         <p>Employers' own job boards, most of them checked every 10 minutes to an hour, and small firms' own careers pages every three hours. Those on Workday are read slowly, a batch at a time, so a new posting there can take several hours to appear.</p>
         <p>When a firm usually opens comes from its own pages or a university's career office, with a link to the page that says so.</p>
         <p>Addresses to write to are ones that employers publish for applicants, or a small firm's general address, each with a link to the page it's on. When an employer names its recruiters, you get the link to that page.</p>
+        <p>What comes after applying comes from the employer's own pages, or from a university's career office where it says nothing itself. Each step links to its source.</p>
         <details id="sources"><summary>Employers checked</summary><ul class="sources"></ul></details>
         <details id="maybe" hidden><summary>Might also be open here</summary><p>These postings name an office somewhere else, or only the country. Either their text also mentions an office near here, or the employer's site doesn't show whether there are more.</p><ul class="sources"></ul></details>
         <p id="credits">Federal postings come from USAJOBS. Boston train times and tracks come from the MBTA's January 2027 timetable, with data provided by MassDOT. The map uses data from the US Census Bureau, the US Geological Survey and Natural Earth. Its New York and Chicago train lines are simplified from the National Transit Map of the US Department of Transportation, Bureau of Transportation Statistics (<a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>). Logos belong to the employers they stand for. <a href="https://github.com/antoniduong17-ship-it/accounting-internships">How it works</a></p>
@@ -153,6 +159,7 @@
 
   <section id="mine" class="mine"></section>
   <section id="people" class="people-page"></section>
+  <section id="guide" class="guide-page"></section>
 </main>
 
 <button id="map-open" class="map-open button main" type="button"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Map</button>
@@ -160,6 +167,7 @@
   <button type="button" data-view="open"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Openings</button>
   <button type="button" data-view="mine"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>My list <span class="n"></span></span></button>
   <button type="button" data-view="people"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>Meet people</button>
+  <button type="button" data-view="guide"><svg class="icon" aria-hidden="true"><use href="#i-guide"/></svg>Guide</button>
 </nav>
 
 <dialog id="filters" aria-labelledby="filters-title">
@@ -188,6 +196,20 @@
     <header><h2 id="own-title">Add an application</h2><button class="round" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-hide"/></svg></button></header>
     <div id="own-body" class="body"></div>
     <footer><button class="button plain" type="button" data-close>Cancel</button><button id="own-save" class="button main" type="button">Save</button></footer>
+  </div>
+</dialog>
+<dialog id="person" aria-labelledby="person-title">
+  <div class="sheet">
+    <header><h2 id="person-title">Add someone</h2><button class="round" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-hide"/></svg></button></header>
+    <div id="person-body" class="body"></div>
+    <footer><button id="person-drop" class="button plain" type="button" hidden>Remove</button><button id="person-save" class="button main" type="button">Save</button></footer>
+  </div>
+</dialog>
+<dialog id="paste" aria-labelledby="paste-title">
+  <div class="sheet">
+    <header><h2 id="paste-title">Bring in a list</h2><button class="round" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-hide"/></svg></button></header>
+    <div id="paste-body" class="body"></div>
+    <footer><button class="button plain" type="button" data-close>Cancel</button><button id="paste-save" class="button main" type="button" disabled>Add them</button></footer>
   </div>
 </dialog>
 <dialog id="updates" aria-labelledby="updates-title">

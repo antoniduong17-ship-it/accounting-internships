@@ -11,7 +11,7 @@ export const AREAS = {
 export const FIELDS = ["Tax", "Audit", "Accounting", "Finance", "Advisory"];
 export const KINDS = { firm: "Accounting firms", company: "Other employers" };
 
-export const db = { jobs: [], status: {}, towns: {}, trains: null, employers: {}, logos: {}, events: [], prep: {}, gone: {}, readings: null, ready: false };
+export const db = { jobs: [], status: {}, towns: {}, trains: null, employers: {}, logos: {}, events: [], prep: {}, guide: {}, gone: {}, readings: null, ready: false };
 
 // ---------- you ----------
 const BLANK = { name: "", school: "", major: "", grad: "", year: "", yearIn: 0, gpa: "", visa: false, cpa: false, from: "", resume: "" };
@@ -27,8 +27,7 @@ export const saveMe = () => store.set("me", me);
 // What another tab has changed since: called when it says so, and before this one writes.
 export function reread() {
   for (const k in marks) marks[k] = readMarks(k);
-  for (const k in written) delete written[k];
-  Object.assign(written, store.get("written", {}));
+  for (const [kept, key] of [[written, "written"], [known, "people"]]) { for (const k in kept) delete kept[k]; Object.assign(kept, store.get(key, {})); }
   Object.assign(me, BLANK, stored());
 }
 export const forgetMe = () => { const old = { ...me }; Object.assign(me, BLANK); saveMe(); return old; };
@@ -46,6 +45,10 @@ function readMarks(name) {
 export const keepMarks = name => store.set("my." + name, marks[name]);
 for (const k in marks) marks[k] = readMarks(k);
 export const written = store.get("written", {});     // employer: when you last wrote to it
+// People whom you wrote down yourself, each with what happened between you: { id, name, firm, role, email, phone, met, link, note, added, wrote, again, day, thanked, touched }.
+export const known = store.get("people", {});
+export const keepKnown = () => store.set("people", known);
+export const knownAt = name => Object.values(known).filter(p => p.firm && [name, name.split(", ")[0]].includes(p.firm)).sort((a, b) => Boolean(b.email) - Boolean(a.email) || a.name.localeCompare(b.name));
 
 const COPIED = ("id title company url places spots fields kind seasons pay graduation graduates gpa standing visa hours setting short deadline posted firstSeen " +
   "does send length dates tools topics majors cpa perks write zip note unsure noOffice by seen opens only needs own where").split(" ");
@@ -139,6 +142,8 @@ export function boxesOf(name) {
 }
 // Some employers hide their address from robots. Then we link to the page that shows it instead of copying it.
 export const shownAt = name => (employer(name).ask || []).filter(a => isLink(a.url));
+// What an employer says about the way from applying to an answer, step by step (guide.json).
+export const stepsAt = name => { const all = db.guide.firms || {}; return all[name] || all[name.split(", ")[0]] || null; };
 export const pageFor = url => /student|intern(?!a)|campus|early|universit|college|graduat/i.test(url) ? "page for students" : "careers page";
 
 // ---------- loading ----------
@@ -168,7 +173,7 @@ export const forgetReadings = () => { lists = null; };
 // What can come a moment later, after the list is on the screen.
 export async function loadMore() {
   let links;
-  [db.employers, db.logos, db.events, db.prep, links] = await Promise.all([quiet("employers.json", {}), quiet("logos/logos.json", {}), quiet("events.json", []), quiet("prep.json", {}), quiet("data/links.json", {})]);
+  [db.employers, db.logos, db.events, db.prep, db.guide, links] = await Promise.all([quiet("employers.json", {}), quiet("logos/logos.json", {}), quiet("events.json", []), quiet("prep.json", {}), quiet("guide.json", {}), quiet("data/links.json", {})]);
   db.gone = links.gone || {}; leaveOut(); moveOn();
 }
 // A first day that a firm had announced and that is long past was its latest round. What we say about that round is over then.
@@ -187,4 +192,6 @@ function leaveOut() {
     if (e.ask) e.ask = e.ask.filter(a => !gone(a.url));
   }
   db.events = db.events.filter(x => !gone(x.url));
+  for (const g of Object.values(db.guide.firms || {})) for (const s of [...g.steps, ...(g.tips || [])]) if (gone(s.from)) delete s.from;
+  for (const b of (db.guide.parts || []).flatMap(p => p.blocks)) { for (const p of b.points || []) if (gone(p.from)) delete p.from; if (b.links) b.links = b.links.filter(l => !gone(l.url)); }
 }

@@ -50,14 +50,18 @@ class WrittenByHand(unittest.TestCase):
         everyone = json.loads(read("employers.json"))
         for name, e in everyone.items():
             with self.subTest(name):
-                self.assertLessEqual(set(e), {"about", "site", "students", "email", "people", "linkedin", "phone", "offices", "takes", "note", "page", "ask", "also", "was", "opens"})
+                self.assertLessEqual(set(e), {"about", "site", "students", "email", "people", "linkedin", "phone", "offices", "takes", "note", "page", "ask", "also", "was", "opens", "form"})
                 self.assertLessEqual(len(e.get("about", "")), 95)
                 self.assertLessEqual(len(e.get("note", "")), 200)
                 for url in [e.get("site"), e.get("students"), e.get("page"), e.get("people", {}).get("url")] + [m["from"] for m in e.get("email", [])] + [m["url"] for m in e.get("ask", [])]:
                     self.assertTrue(url is None or url.startswith(("https://", "http://")), url)
                 for m in e.get("email", []):
                     self.assertRegex(m["to"], r"^[\w.+-]+@[\w-]+(\.[\w-]+)+$")
-                    self.assertTrue(m["for"])
+                    self.assertTrue(m["for"] and m.get("script") in (None, True))                  # script: only a browser shows it there
+                # How its people's addresses are built, and the page of its own that shows several of them.
+                if "form" in e:
+                    self.assertIn(e["form"]["like"], re.search(r'const how = [^{]*\{(.*?)\}\[form\.like\]', read("js", "known.js")).group(1))
+                    self.assertTrue(re.fullmatch(r"[\w-]+(\.[\w-]+)+", e["form"]["at"]) and e["form"]["from"].startswith(("https://", "http://")), e["form"])
                 if "phone" in e:
                     self.assertRegex(e["phone"], r"^\d{3}-\d{3}-\d{4}$")
                 self.assertTrue(all(near.spots([o]) for o in e.get("offices", [])), e.get("offices"))
@@ -84,6 +88,37 @@ class WrittenByHand(unittest.TestCase):
                 self.assertRegex(o.get("last", {}).get("month", "2026-09"), r"^20\d\d-(0[1-9]|1[0-2])$")
                 self.assertTrue(not o.get("next") or day(o["next"]))
                 self.assertTrue(len(o.get("note", "")) <= 130 and not o.get("note", "").endswith("."))      # the page puts the stop
+
+    def test_the_guide(self):
+        guide, everyone, script = json.loads(read("guide.json")), json.loads(read("employers.json")), read("js", "guide.js")
+        buttons = set(re.findall(r'"([a-z ]+)": (?:writing\(|\(\) =>)', script))
+        said = lambda x: self.assertTrue(("from" in x) == ("by" in x) and x.get("from", "https://").startswith(("https://", "http://")), x)      # a source has a name and an address, or there is none
+        for p in guide["parts"]:
+            with self.subTest(p["title"]):
+                self.assertRegex(p["id"], r"^[a-z]+$")
+                for b in p["blocks"]:
+                    self.assertLessEqual(set(b), {"title", "points", "inOrder", "items", "links", "say", "more", "prep", "go"})
+                    self.assertLessEqual(set(b.get("go", [])), buttons)
+                    for x in b.get("points", []):
+                        said(x)
+                        self.assertTrue(x["how"].endswith((".", "?", '"', ")")) and len(x["how"]) <= 330, x)
+                    self.assertTrue(all(x["url"].startswith("https://") for x in b.get("links", [])))
+        for name, g in guide["firms"].items():
+            with self.subTest(name):
+                self.assertIn(name, everyone)
+                self.assertLessEqual(set(g), {"checked", "steps", "tips", "hear"})
+                self.assertTrue(day(g["checked"]) and (2 <= len(g["steps"]) <= 9 or not g["steps"] and g["tips"]))         # all of its steps, or only what it says about them
+                if "hear" in g:
+                    self.assertTrue(5 <= g["hear"]["days"] <= 60 and g["hear"]["text"].endswith("."), g["hear"])
+                for s in g["steps"] + g.get("tips", []):
+                    said(s)
+                    self.assertTrue("from" in s and 0 < len(s["text"]) <= 330 and len(s.get("name", "")) <= 60 and len(s.get("when", "")) <= 60, s)
+                    self.assertTrue(s["text"].endswith((".", "?", '"', ")")), s["text"])
+        for s in guide["usual"]["big"] + guide["usual"]["small"]:
+            self.assertTrue(s["name"] and s["text"] and s["when"])
+        self.assertLessEqual(set(guide["refs"]), set(everyone))
+        for l in guide["lookup"]:
+            self.assertTrue(l["name"] and l["what"] and (l.get("site") or l["url"].startswith("https://")), l)
 
     def test_logos(self):
         for name, l in json.loads(read("logos", "logos.json")).items():

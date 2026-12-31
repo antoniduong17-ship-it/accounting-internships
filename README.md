@@ -13,10 +13,12 @@ GitHub Actions checks for new postings about every 10 minutes and republishes th
 - **A match check.** Enter your graduation date and GPA, and paste your resume if you like. The page then shows which postings you fit and which of the skills they name your resume lacks.
 - **Your list:** saved and applied postings, stages, notes, and a reminder to follow up. It downloads as a spreadsheet or a calendar, and a link carries it to another browser.
 - **People to write to:** addresses that employers publish for applicants, links to their recruiters' pages, small firms to ask, student events, and messages to start from.
+- **A guide for after you apply:** what comes next at each employer, with a link to where it says so, where to look an employer up, how to find a person and their real address, how a coffee chat goes, and what to do about an offer, a no or silence.
+- **Your contacts:** the people you met or wrote to. My list reminds you to write once more, to say thank you and to stay in touch.
 - **An answer when nothing is open.** Search for a firm that has no internship posted, and the page says when it usually starts taking applications, with a reminder for your calendar and the address to write to. All the dates are under "Meet people", "Opening dates".
 - **Updates** as feeds and as calendars of closing dates, and [every new posting on Discord](#alerts-on-discord) for whoever runs the site.
 
-Your details, your list and your resume stay in your browser. The page sends them nowhere, and there is nothing to sign up for.
+Your details, your list, your contacts and your resume stay in your browser. The page sends them nowhere, and there is nothing to sign up for.
 
 ## What it covers
 
@@ -98,7 +100,7 @@ A message can only be taken down by the webhook that posted it, and only by the 
 
 ## The weekly check
 
-The list looks after itself, but nobody would notice that a link someone wrote down has died. So on Mondays `scraper/selfcheck.py` opens every link in the files under [Written by hand](#written-by-hand), as far as each site's `robots.txt` allows, and looks at what runs out within a month: the train timetable, notes with a last day, dated events, opening dates. It also checks that the page is up to date and that Discord still knows the webhook.
+The list looks after itself, but nobody would notice that a link someone wrote down has died. So on Mondays `scraper/selfcheck.py` opens every link in the files under [Written by hand](#written-by-hand), as far as each site's `robots.txt` allows, and looks at what runs out within a month: the train timetable, notes with a last day, dated events, opening dates. It sees whether each email address still stands on the page it was taken from, and whether each employer's stock symbol still trades. When one doesn't, someone has usually bought the company. It also checks that the page is up to date and that Discord still knows the webhook.
 
 What it finds goes into one issue with the label `weekly-check`. The issue is rewritten each week, gets a comment when something new breaks, and is closed when all is well. Links that are gone are also noted in `site/data/links.json`, and the page leaves them out until someone corrects them. To correct one, change it in the file it is in.
 
@@ -110,6 +112,8 @@ There is one exception. The `robots.txt` of [USAJOBS](https://www.usajobs.gov)'s
 
 Job exchanges such as the National Labor Exchange have many of these postings too, but their terms don't allow showing them elsewhere, so they aren't used.
 
+The Illinois CPA Society's terms ask other sites not to link to it without permission. Its events and programs are listed with a link to a web search instead.
+
 ## Whom to write to
 
 `site/employers.json` says for each employer what it is, where students should look, and how to reach it. Two rules keep it fair to the people on the other end:
@@ -120,10 +124,14 @@ Job exchanges such as the National Labor Exchange have many of these postings to
 ```json
 "Example Co": {"about": "Accounting firm with 40 people", "site": "https://…", "students": "https://…",
   "email": [{"to": "careers@example.com", "for": "Resumes from students", "from": "https://…"}],
-  "people": {"url": "https://…", "what": "Campus recruiters by office"}, "linkedin": "example-co", "phone": "617-555-0100", "offices": ["Braintree, MA"]}
+  "people": {"url": "https://…", "what": "Campus recruiters by office"}, "linkedin": "example-co", "phone": "617-555-0100", "offices": ["Worcester, MA"]}
 ```
 
+An `email` with `"script": true` is one that its page only shows in a browser, so the weekly check doesn't look for it there.
+
 Small firms can also have `"takes": true` if they take interns, a `note` on what their own site says about it, and the `page` that says so.
+
+`form` says how an employer's addresses are built, such as `{"like": "first.last", "at": "example.com", "from": "https://…"}`. It is only noted when the employer prints several people's addresses on its own pages and they follow one pattern. The page shows the pattern and doesn't name anyone. When you add someone to your contacts, it offers what the pattern would give, and says that it's a guess.
 
 Two more keys help the search. `also` has other names people use, such as `"also": ["Ernst & Young", "Big Four"]`, and `was` has firms that have become part of this one, such as `"was": ["Marcum"]`. Whoever searches for those then finds this employer, and is told why.
 
@@ -138,6 +146,21 @@ Two more keys help the search. `also` has other names people use, such as `"also
 
 An address that is out of date, or shouldn't be here? [Tell us](https://github.com/antoniduong17-ship-it/accounting-internships/issues/new/choose).
 
+## What comes after applying
+
+`site/guide.json` holds the guide. `parts` is its text, and `firms` says for each employer what happens between the application and the answer:
+
+```json
+"Example Co": {"checked": "2026-12-31",
+  "steps": [{"name": "A recorded interview", "when": "within five days", "text": "Three questions, two tries each.", "from": "https://…", "by": "Example Co"}],
+  "tips": [{"text": "You can apply to two offices at once.", "from": "https://…", "by": "Example Co"}],
+  "hear": {"days": 14, "text": "Example Co says that it answers within two weeks."}}
+```
+
+Every step has the page that says so in `from` and whose page it is in `by`. That is the employer's own page wherever it says anything, and otherwise a university's. What nobody says is left out, so a step can be missing. An employer that only says something worth knowing has `tips` and no steps, and the page then shows the usual way next to them. `hear` is there when an employer says itself how long an answer takes. My list then waits that long before it reminds you to follow up, instead of ten days.
+
+`refs` has what the links under "Look it up" need: a company's `stock` symbol, which leads to its reports at the SEC, and its name in those reports (`filer`), which leads to its auditor. For an accounting firm `audits` is a word that finds it at the audit regulator, for a nonprofit `tax` is its tax number. `lookup` has the links themselves.
+
 ## Written by hand
 
 | File | What it holds |
@@ -146,6 +169,7 @@ An address that is out of date, or shouldn't be here? [Tell us](https://github.c
 | `site/employers.json` | Employers, how to reach them, and when they usually open |
 | `site/events.json` | Student events, programs and groups. Past ones disappear by themselves |
 | `site/prep.json` | Interview questions for each kind of work |
+| `site/guide.json` | The guide, and each employer's steps after an application |
 | `site/trains.json` | One weekday morning of the MBTA's timetable, made by `tools/trains.py`. This edition ends on April 3, 2027. After that, run the script again with a later date, and put the new last day into `TRAINS_UNTIL` in `scraper/selfcheck.py` |
 | `site/logos/` | Employers' logos, with `logos.json` saying whose is whose. They belong to the employers and only show who is hiring |
 

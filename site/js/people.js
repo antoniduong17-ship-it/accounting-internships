@@ -1,13 +1,14 @@
 // People to meet: firms to write to, events, programs, groups, and messages that work.
 import { $, el, fill, icon, sr, away, isLink, plural, daysFrom, shortDate, monthYear, localDay, isoDay, dayText, saveCalendar } from "./util.js?v=dev";
-import { db, home, AREAS, employer, namesOf, shownAt, stillOpen, stale, opensText, areaOf, near, tidy } from "./data.js?v=dev";
+import { db, home, AREAS, employer, namesOf, shownAt, stillOpen, stale, opensText, areaOf, near, tidy, known } from "./data.js?v=dev";
 import { pick, toggle, placeName } from "./filters.js?v=dev";
 import { logo, bullet, tag, placesText, contactBits } from "./parts.js?v=dev";
 import { TEMPLATES, compose, lastWrote } from "./write.js?v=dev";
 import { classYear, CLASSES } from "./match.js?v=dev";
 import { opensPart, openAbout, nextOpening, remind, suggestLink } from "./ask.js?v=dev";
+import { knownTab } from "./known.js?v=dev";
 
-export const TABS = { firms: "Firms", opens: "Opening dates", events: "Events", programs: "Programs", messages: "Messages" };
+export const TABS = { firms: "Firms", known: "Your contacts", opens: "Opening dates", events: "Events", programs: "Programs", messages: "Messages" };
 export const show = { tab: "firms", q: "", inbox: false, takes: false, small: false, all: false };
 let act = {};
 export const wire = actions => { act = actions; };
@@ -96,10 +97,11 @@ const coming = x => !(x.ends || x.date) || daysFrom(x.ends || x.date) >= 0;
 export const eventsShown = kind => (db.events || []).filter(x => (kind ? x.kind === kind : true) && isLink(x.url) && inPlace(x) && coming(x) && (!x.apply_by || x.date || daysFrom(x.apply_by) >= 0));
 // "online" also stands for programs and groups that belong to no city, so only an event without a place is really online.
 const placeOf = x => x.place || (x.area === "online" && x.kind === "event" ? "Online" : "");
+const bySearch = x => /^https:\/\/www\.google\.com\/search/.test(x.url) && "Opens a search";                // its site doesn't want to be linked to
 function eventRow(x) {
   const d = localDay(x.date), late = x.apply_by && daysFrom(x.apply_by) >= 0;
   return el("li", { class: "event" }, el("div", { class: "date" }, el("span", null, d.toLocaleDateString("en-US", { month: "short" })), el("b", null, String(d.getDate())), el("span", null, d.toLocaleDateString("en-US", { weekday: "short" }))),
-    el("div", { class: "about" }, el("h3", null, el("a", away(x.url), x.name)), el("p", { class: "who" }, [x.by, placeOf(x), x.time, x.cost].filter(Boolean).map(t => el("span", null, t))), x.note && el("p", { class: "does" }, x.note), late && el("p", { class: "facts" }, tag(`Sign up by ${shortDate(x.apply_by)}`, daysFrom(x.apply_by) <= 7 ? "warn" : ""))),
+    el("div", { class: "about" }, el("h3", null, el("a", away(x.url), x.name)), el("p", { class: "who" }, [x.by, placeOf(x), x.time, x.cost, bySearch(x)].filter(Boolean).map(t => el("span", null, t))), x.note && el("p", { class: "does" }, x.note), late && el("p", { class: "facts" }, tag(`Sign up by ${shortDate(x.apply_by)}`, daysFrom(x.apply_by) <= 7 ? "warn" : ""))),
     el("button", { type: "button", class: "round", title: "Add to a calendar", "aria-label": `Add ${x.name} to a calendar`, onclick: () => saveCalendar([{ title: `${x.name}, ${x.by}`, day: x.date, url: x.url, text: [x.time, placeOf(x), x.cost].filter(Boolean).join(", "), warn: 1 }], "event") }, icon("calendar")));
 }
 function eventsTab() {
@@ -122,22 +124,22 @@ function forYou(x) {
   const mine = classYear(), who = mine && x.who ? classesFor(x.who) : [];
   return !who.length ? 1 : who.includes(mine) ? 0 : 2;
 }
-const thing = x => el("li", { class: "thing" }, el("div", { class: "about" }, el("h3", null, el("a", away(x.url), x.name), forYou(x) === 0 && tag("For your class", "good"), x.apply_by && tag(`Apply by ${shortDate(x.apply_by)}`, daysFrom(x.apply_by) <= 14 ? "warn" : "")), el("p", { class: "who" }, [x.by, placeOf(x), x.date && (x.ends ? `${shortDate(x.date)} to ${shortDate(x.ends)}` : shortDate(x.date)), x.cost, x.who].filter(Boolean).map(t => el("span", null, t))), x.note && el("p", { class: "does" }, x.note)),
+const thing = x => el("li", { class: "thing" }, el("div", { class: "about" }, el("h3", null, el("a", away(x.url), x.name), forYou(x) === 0 && tag("For your class", "good"), x.apply_by && tag(`Apply by ${shortDate(x.apply_by)}`, daysFrom(x.apply_by) <= 14 ? "warn" : "")), el("p", { class: "who" }, [x.by, placeOf(x), x.date && (x.ends ? `${shortDate(x.date)} to ${shortDate(x.ends)}` : shortDate(x.date)), x.cost, x.who, bySearch(x)].filter(Boolean).map(t => el("span", null, t))), x.note && el("p", { class: "does" }, x.note)),
   x.apply_by && el("button", { type: "button", class: "round", title: "Add the last day to apply to a calendar", "aria-label": `Add the last day to apply for ${x.name} to a calendar`, onclick: () => saveCalendar([{ title: `Last day to apply: ${x.name}`, day: x.apply_by, url: x.url, warn: 3 }], "program") }, icon("calendar")));
 function programsTab() {
   const programs = eventsShown("program").sort((a, b) => forYou(a) - forYou(b) || (a.apply_by || "9999").localeCompare(b.apply_by || "9999")), groups = eventsShown("group");
   return [programs.length > 0 && el("section", null, el("h2", null, "Programs and scholarships"), el("p", { class: "lead" }, "Early programs run by firms, and scholarships for accounting students."), el("ul", { class: "rows" }, programs.map(thing))),
     groups.length > 0 && el("section", null, el("h2", null, "Groups to join"), el("ul", { class: "rows" }, groups.map(thing))), !programs.length && !groups.length && el("div", { class: "empty" }, el("p", null, "Nothing here right now."))];
 }
-const messagesTab = () => [el("p", { class: "lead" }, "Six messages for different moments. Each fills in from your details, marks what's left for you to write, and opens in your own mail."),
+const messagesTab = () => [el("p", { class: "lead" }, "Eight messages for different moments. Each fills in from your details, marks what's left for you to write, and opens in your own mail."),
   el("ul", { class: "messages" }, Object.entries(TEMPLATES).map(([k, t]) => el("li", null, el("h3", null, t.name), el("p", null, t.when), el("ul", { class: "bullets" }, t.tips.slice(0, 2).map(x => el("li", null, x))), el("button", { type: "button", class: "button", "data-key": "message " + k, onclick: () => compose({ kind: k }), "aria-label": `Write: ${t.name}` }, "Write it"))))];
 
 export function drawPeople() {
-  const body = { firms: firmsTab, opens: opensTab, events: eventsTab, programs: programsTab, messages: messagesTab }[show.tab]();
-  const n = { firms: firms().filter(inArea).length, opens: withDates().length, events: eventsShown("event").length, programs: eventsShown("program").length + eventsShown("group").length };
+  const body = { firms: firmsTab, opens: opensTab, events: eventsTab, programs: programsTab, known: knownTab, messages: messagesTab }[show.tab](), ours = show.tab === "messages" || show.tab === "known";
+  const n = { firms: firms().filter(inArea).length, opens: withDates().length, events: eventsShown("event").length, programs: eventsShown("program").length + eventsShown("group").length, known: Object.keys(known).length };
   fill($("people"), el("h1", { tabindex: "-1" }, "Meet people"),
     el("div", { class: "tabs-in", role: "group", "aria-label": "Show" }, Object.entries(TABS).map(([k, text]) => el("button", { type: "button", "data-key": "tab " + k, "aria-pressed": String(show.tab === k), onclick: () => { show.tab = k; act.draw(); } }, text, n[k] > 0 && el("span", { class: "n" }, String(n[k]))))),
-    show.tab !== "messages" && el("div", { class: "chips areas-in", role: "group", "aria-label": "Area" }, Object.entries(AREAS).map(([a, { name, brief }]) => el("button", { type: "button", class: "chip", "data-key": "people " + a, "aria-pressed": String(pick.area.includes(a)), onclick: () => act.area(a) }, bullet(a), brief || name)),
+    !ours && el("div", { class: "chips areas-in", role: "group", "aria-label": "Area" }, Object.entries(AREAS).map(([a, { name, brief }]) => el("button", { type: "button", class: "chip", "data-key": "people " + a, "aria-pressed": String(pick.area.includes(a)), onclick: () => act.area(a) }, bullet(a), brief || name)),
       show.tab === "firms" && pick.stop.map(s => el("button", { type: "button", class: "chip", "data-key": "people stop " + s, "aria-pressed": "true", onclick: () => { toggle("stop", s); act.draw(); } }, placeName(s)))),
     ...body.filter(Boolean));
 }
