@@ -5092,6 +5092,7 @@
    "also": [],
    "board": "workday/biibhr.wd3/external",
    "company": "Biogen",
+   "dates": "Mid May – December",
    "deadline": "",
    "does": [
     "Assist in preparing audit status updates, findings, and reports for various levels of management",
@@ -5130,6 +5131,9 @@
      "Cambridge, MA"
     ]
    },
+   "starts": [
+    "2027-05-10/2027-05-20"
+   ],
    "states": [
     "MA"
    ],
