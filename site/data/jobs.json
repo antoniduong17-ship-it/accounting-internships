@@ -3,6 +3,62 @@
   {
    "abroad": false,
    "also": [],
+   "board": "page/evolvedtax.com/careers",
+   "company": "Evolved",
+   "deadline": "",
+   "does": [
+    "Prepare computations, workpapers and schedules for tax returns",
+    "Research the questions behind a return",
+    "Write to tax agencies to sort out notices"
+   ],
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-31T01:40:32Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "page/evolvedtax.com/careers:tax-intern",
+   "kind": "firm",
+   "majors": [
+    "Accounting"
+   ],
+   "more": "https://evolvedtax.com/careers",
+   "note": "It gives no season, pay or last day, and the job description is from November 2025. You apply with the form on its careers page.",
+   "pay": "",
+   "picked": true,
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "title": "Tax Intern",
+   "tools": [
+    "Excel",
+    "Word",
+    "PowerPoint",
+    "Outlook"
+   ],
+   "topic": "accounting",
+   "topics": [
+    "Tax returns",
+    "Tax research",
+    "Tax planning"
+   ],
+   "url": "https://evolvedtax.com/careers"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "workday/hl.wd1/Campus",
    "company": "Houlihan Lokey",
    "deadline": "2026-12-31",
@@ -11808,6 +11864,64 @@
     "Financial planning"
    ],
    "url": "https://jobs.smartrecruiters.com/Wabtec/3743990014653567-summer-2027-finance-internship",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "board": "hand",
+   "by": "hand",
+   "company": "Alvarez & Marsal Tax",
+   "deadline": "",
+   "does": [
+    "Work out fair prices for deals between the branches of one company",
+    "Value intellectual property for tax purposes",
+    "Prepare the documents that transfer pricing rules ask for"
+   ],
+   "fields": [
+    "Tax"
+   ],
+   "firstSeen": "2026-12-30T12:00:00Z",
+   "gpa": "",
+   "graduates": [
+    "2027-12",
+    "2028-06"
+   ],
+   "graduation": "Dec 2027 – Jun 2028",
+   "id": "hand/alvarez-marsal-tax-intern-transfer-pricing-nyc-summer-2027-summer-2027-new-york-city-ny",
+   "kind": "firm",
+   "majors": [
+    "Accounting",
+    "Economics",
+    "Finance",
+    "Mathematics",
+    "Statistics"
+   ],
+   "note": "This is the University of Maryland's copy from August, and its Apply button is for Maryland students. Look for it on your own school's Handshake, and check that it's still open.",
+   "pay": "$40/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-08-18",
+   "seasons": [
+    "Summer 2027"
+   ],
+   "seen": "2026-12-30",
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "title": "Intern, Transfer Pricing – NYC Summer 2027",
+   "tools": [
+    "Excel"
+   ],
+   "topic": "accounting",
+   "topics": [
+    "Transfer pricing",
+    "International tax",
+    "Due diligence"
+   ],
+   "unsure": true,
+   "url": "https://careers.rhsmith.umd.edu/jobs/alvarez-marsal-llc-intern-transfer-pricing-nyc-summer-2027/",
    "visa": "No visa sponsorship"
   },
   {
