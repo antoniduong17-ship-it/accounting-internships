@@ -204,10 +204,11 @@ def firm_fits(name, employers, pick):
 # ---------- words ----------
 
 def day_name(text, today, brief=False):
+    """'tomorrow', 'Friday, January 1' or, in brief, 'Friday', 'January 15', and 'November 14, 2025' where leaving the year out would mislead."""
     day = date.fromisoformat(text)
     left = (day - today).days
     return {0: "today", 1: "tomorrow", -1: "yesterday"}.get(left) or (
-        day.strftime("%A") if brief and 0 < left < 7 else "%s %d" % (day.strftime("%A, %B" if 0 < left < 7 else "%B"), day.day))
+        day.strftime("%A") if brief and 0 < left < 7 else "%s %d%s" % (day.strftime("%A, %B" if 0 < left < 7 else "%B"), day.day, ", %d" % day.year if abs(left) > 300 else ""))
 
 
 def plain(text):

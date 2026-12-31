@@ -68,11 +68,11 @@ GitHub starts scheduled runs when it has room and often skips them. So each run 
 
 ## Alerts on Discord
 
-`scraper/alerts.py` can tell a Discord channel about every new posting that fits one filter. Each has a message of its own, sent right after the update that found it, with the employer, the place, the kind of work, the season and the pay, whom it is for, and buttons to the posting and to its details on the page. Three more kinds of message are reminders:
+`scraper/alerts.py` can tell a Discord channel about every new posting that fits one filter. Each has a message of its own, sent right after the update that found it, with the employer, the place, the kind of work, the season and the pay, whom it is for, and buttons to the posting and to its details on the page. A posting that takes applications only from a later day gets a second message on that day. In the evening come reminders:
 
-- A posting closes within three days, or its first day to apply has come.
-- A firm that announced its opening day opens tomorrow.
-- At the start of a month, one message names the firms that usually open then.
+- one for each posting that closes within three days,
+- one for each firm that has announced its opening day, the evening before,
+- and at the start of a month, one that names the firms that usually open then.
 
 Three settings steer it. They are in the repository's Settings, under Secrets and variables, Actions:
 

@@ -98,6 +98,7 @@ class Told(unittest.TestCase):
         message, = look([job(1, posted="2026-10-08")], self.seen)[0]
         self.assertTrue(message["content"].startswith("Found at Firm 1"))
         self.assertIn("Posted October 8", text_of(message))
+        self.assertIn("Posted November 14, 2025", text_of(look([job(1, posted="2025-11-14", seasons=["Summer 2027"])], self.seen)[0][0]))
 
     def test_without_a_memory(self):
         fresh = (NOW - timedelta(minutes=5)).isoformat()
