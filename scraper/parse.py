@@ -447,6 +447,9 @@ def offices(text):
                          clean(text), re.I):
         several = places_in(m[1])
         found += [p for p in several if len(several) > 1 and p not in found]
+    # "Primary Location of Employment: Houston, TX, Princeton, NJ, Lehi UT, Boston MA"
+    for m in re.finditer(r"\b(?i:locations?(?: of employment)?|offices) ?: ?((?:[A-Z][\w.'-]*(?: [A-Z][\w.'-]*){0,2},? [A-Z]{2}\b[\s,;|/]*){2,})", clean(text)):
+        found += [p for p in places_in(m[1].strip(" ,;|/")) if p not in found]
     return found
 
 

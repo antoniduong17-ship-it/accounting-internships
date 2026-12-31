@@ -327,6 +327,8 @@ class Places(unittest.TestCase):
                 ("Ability to commute to our North Bethesda, MD; Waltham, MA; or Lexington, KY office at least 3 days a week", ["North Bethesda, MD", "Waltham, MA", "Lexington, KY"]),
                 ("This role is based in one of our Boston, Chicago or Dallas offices.", ["Boston", "Chicago", "Dallas"]),
                 ("This role is based in our Menlo Park, CA office", []),                    # the list already says so
+                ("Primary Location of Employment : Houston, TX, Princeton, NJ, Lehi UT, Boston MA Based on placement, the schedule is hybrid", ["Houston, TX", "Princeton, NJ", "Lehi, UT", "Boston, MA"]),
+                ("Location: Houston, TX, US, 77010 Company: Example", []), ("Location: Boston, MA (Hybrid)", []),
                 ("We have offices in Boston, New York and Chicago. Work with our Tax office.", []),
                 ("We serve clients through our offices in Boston and Chicago.", [])):
             self.assertEqual(parse.offices(text), want, text)
