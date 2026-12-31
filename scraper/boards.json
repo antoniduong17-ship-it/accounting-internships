@@ -1870,5 +1870,10 @@
   {"ats": "none", "kind": "firm", "name": "Rizzo & Restuccia", "places": ["Peabody, MA", "Haverhill, MA"], "url": "https://rizzorestuccia.com/contact-us/"},
   {"ats": "none", "kind": "firm", "name": "Burgess, Robb & Grassetti", "places": ["East Longmeadow, MA"], "url": "https://brgcpa.com/contact/"},
   {"ats": "none", "kind": "firm", "name": "Scanlon & Associates", "places": ["Deerfield, MA"], "url": "https://scanlon-cpa.com/contact"},
+  {"ats": "none", "kind": "firm", "name": "Mamacos, Bysiewicz & Associates", "places": ["Newton, MA"], "url": "https://www.mb-acpa.com/contact/"},
+  {"ats": "none", "kind": "firm", "name": "M. Stanley Metz & Co.", "places": ["Melrose, MA"], "url": "https://msmetzco.com/"},
+  {"ats": "none", "kind": "firm", "name": "Barrett & Scibelli", "places": ["Winchester, MA"], "url": "https://barrettandscibelli.com/contact-us/"},
+  {"ats": "none", "kind": "firm", "name": "A. Wisialko and Company", "places": ["Westwood, MA"], "url": "https://www.wisialkotax.com/contact.html"},
+  {"ats": "none", "kind": "firm", "name": "Maria C. Levin, P.C.", "places": ["Norwood, MA"], "url": "https://www.levincpas.com/contact"},
   {"ats": "none", "kind": "firm", "name": "Alvarez & Marsal Tax", "places": ["Boston, MA", "New York City, NY", "Chicago, IL"], "url": "https://capd.mit.edu/jobs/alvarez-marsal-llc-intern-compensation-benefits-tax/", "takes": true, "until": "2027-03-02", "note": "Its tax internships ($35 to $45/hr) are on university job pages. One for summer 2027 is in New York, the others name no office.", "later": {"url": "https://alvarezandmarsaltax.com/careers/", "note": "Has taken tax interns for the summer."}}
 ]
