@@ -3963,6 +3963,64 @@
   {
    "abroad": false,
    "also": [],
+   "anywhere": true,
+   "board": "workday/godirect.wd5/voya_jobs",
+   "company": "Voya",
+   "deadline": "",
+   "does": [
+    "Support finance and accounting operational work, including account reconciliations and journal entries",
+    "Work collaboratively with the team to prepare analysis and reports for internal management"
+   ],
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-30T04:23:53Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/godirect.wd5/voya_jobs:JR0033183",
+   "kind": "company",
+   "label": "United States-Remote",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Economics"
+   ],
+   "more": "/job/United-States-Remote/Summer-2027-Finance-Intern_JR0033183",
+   "pay": "$23–27/hr",
+   "places": [
+    "Remote"
+   ],
+   "posted": "2026-12-16",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "setting": "Remote",
+   "spots": {},
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
+   "states": [],
+   "suits": true,
+   "title": "Summer 2027 Finance Intern",
+   "tools": [
+    "Power BI",
+    "Tableau",
+    "Microsoft Office"
+   ],
+   "topic": "finance",
+   "topics": [
+    "Reconciliations",
+    "Journal entries",
+    "Consolidation",
+    "Data analysis"
+   ],
+   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/United-States-Remote/Summer-2027-Finance-Intern_JR0033183"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "workable/evolv-technology",
    "company": "Evolv Technology",
    "deadline": "",
