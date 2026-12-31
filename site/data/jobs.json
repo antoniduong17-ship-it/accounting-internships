@@ -2,6 +2,41 @@
  "jobs": [
   {
    "abroad": false,
+   "board": "workday/biibhr.wd3/external",
+   "company": "Biogen",
+   "deadline": "",
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-31T10:07:53Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/biibhr.wd3/external:REQ24679",
+   "kind": "company",
+   "label": "Cambridge, MA",
+   "more": "/job/Cambridge-MA/Co-op--Internal-Audit_REQ24679",
+   "partial": true,
+   "pay": "",
+   "places": [
+    "Cambridge, MA"
+   ],
+   "posted": "",
+   "seasons": [],
+   "spots": {
+    "boston": [
+     "Cambridge, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Co op, Internal Audit",
+   "topic": "accounting",
+   "url": "https://biibhr.wd3.myworkdayjobs.com/external/job/Cambridge-MA/Co-op--Internal-Audit_REQ24679"
+  },
+  {
+   "abroad": false,
    "also": [],
    "board": "page/www.simon-cpas.com/careers.htm",
    "company": "Simon CPAs",
@@ -4795,6 +4830,62 @@
    "board": "workday/biibhr.wd3/external",
    "company": "Biogen",
    "deadline": "",
+   "does": [
+    "Assist in preparing audit status updates, findings, and reports for various levels of management",
+    "Assist with audit planning and the execution of test plans for operational IT audits"
+   ],
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2026-12-31T10:07:53Z",
+   "gpa": "3.2 preferred",
+   "graduates": [],
+   "graduation": "",
+   "hours": "40 hours a week",
+   "id": "workday/biibhr.wd3/external:REQ24681",
+   "kind": "company",
+   "label": "Cambridge, MA",
+   "length": "7 months",
+   "majors": [
+    "Accounting",
+    "Information systems"
+   ],
+   "more": "/job/Cambridge-MA/Co-op--IT-SOX-and-Audit_REQ24681",
+   "partial": true,
+   "pay": "$23–29/hr",
+   "places": [
+    "Cambridge, MA"
+   ],
+   "posted": "2026-12-09",
+   "read": true,
+   "seasons": [],
+   "send": [
+    "Resume"
+   ],
+   "spots": {
+    "boston": [
+     "Cambridge, MA"
+    ]
+   },
+   "states": [
+    "MA"
+   ],
+   "title": "Co-op, IT SOX and Audit",
+   "topic": "accounting",
+   "topics": [
+    "SOX",
+    "Internal audit",
+    "Audit testing",
+    "Financial reporting"
+   ],
+   "url": "https://biibhr.wd3.myworkdayjobs.com/external/job/Cambridge-MA/Co-op--IT-SOX-and-Audit_REQ24681"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "workday/biibhr.wd3/external",
+   "company": "Biogen",
+   "deadline": "",
    "fields": [
     "Audit"
    ],
@@ -4840,7 +4931,8 @@
    "does": [
     "Prepare reconciliations schedules for different accounts of the financial statements",
     "Assist with bank reconciliations",
-    "Assist with interim and year-end Audits preparations"
+    "Assist with interim and year-end",
+    "Audit preparations"
    ],
    "fields": [
     "Accounting",
@@ -4885,8 +4977,7 @@
    "topic": "finance",
    "topics": [
     "Reconciliations",
-    "Financial statements",
-    "Audit support"
+    "Financial statements"
    ],
    "url": "https://ardian.wd103.myworkdayjobs.com/ArdianCareers/job/New-York/Corporate-Finance-Intern_JR1002367",
    "work": [
@@ -10828,7 +10919,7 @@
    "also": [],
    "board": "sitemap/foxcareers.com/sitemap.xml",
    "company": "FOX",
-   "dates": "June 7 to July 30, or June 21 to August 13",
+   "dates": "Jun 7 – Jul 30 or Jun 21 – Aug 13",
    "deadline": "2027-01-10",
    "fields": [
     "Accounting",
