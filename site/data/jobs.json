@@ -7078,6 +7078,7 @@
    "gpa": "",
    "graduates": [],
    "graduation": "",
+   "hours": "Full-time",
    "id": "workday/vizient.wd1/Vizient_Careers:36051R-1",
    "kind": "company",
    "label": "Chicago, IL 60607",
@@ -9892,6 +9893,75 @@
     "State and local tax"
    ],
    "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/Princeton/Tax-Spring-Internship-2027_JR-100354",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "workday/plantemoran.wd1/pmexternalcareers",
+   "company": "Plante Moran",
+   "deadline": "",
+   "does": [
+    "Enter historical financial information, forecasting future periods",
+    "Develop sound assumptions after checking the model for validity and correctness"
+   ],
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-31T00:59:40Z",
+   "gpa": "3.0 preferred",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/plantemoran.wd1/pmexternalcareers:JR-03424",
+   "kind": "firm",
+   "label": "4 Locations",
+   "majors": [
+    "Accounting",
+    "Finance"
+   ],
+   "more": "/job/Southfield/XMLNAME-2028-PMCF-Investment-Summer-Analyst_JR-03424",
+   "pay": "$36/hr",
+   "places": [
+    "Chicago, IL",
+    "Southfield, MI",
+    "Grand Rapids, MI",
+    "Denver, CO"
+   ],
+   "posted": "2026-10-08",
+   "read": true,
+   "seasons": [
+    "Summer 2028"
+   ],
+   "send": [
+    "Resume"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "CO",
+    "IL",
+    "MI"
+   ],
+   "suits": true,
+   "title": "2028 PMCF Investment Banking Summer Analyst",
+   "tools": [
+    "Excel",
+    "PowerPoint",
+    "Word"
+   ],
+   "topic": "finance",
+   "topics": [
+    "Forecasting",
+    "Financial modeling",
+    "Due diligence",
+    "Data analysis",
+    "Financial statements",
+    "Financial analysis"
+   ],
+   "url": "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/job/Southfield/XMLNAME-2028-PMCF-Investment-Summer-Analyst_JR-03424",
    "visa": "No visa sponsorship"
   },
   {
