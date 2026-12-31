@@ -3,6 +3,201 @@
   {
    "abroad": false,
    "also": [],
+   "board": "workday/hl.wd1/Campus",
+   "company": "Houlihan Lokey",
+   "deadline": "2026-12-31",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-31T00:02:36Z",
+   "gpa": "",
+   "graduates": [
+    "2028-12",
+    "2029-06"
+   ],
+   "graduation": "Dec 2028 – Jun 2029",
+   "id": "workday/hl.wd1/Campus:R3853",
+   "kind": "company",
+   "label": "New York, NY",
+   "majors": [
+    "Accounting",
+    "Finance"
+   ],
+   "more": "/job/New-York-NY-USA/XMLNAME-2028-Summer-Financial-Analyst---Power--Utilities---Renewables--Class-of-2029----New-York_R3853",
+   "pay": "$110k/yr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2026-12-30",
+   "read": true,
+   "seasons": [
+    "Summer 2028"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "NY"
+   ],
+   "suits": true,
+   "title": "2028 Summer Financial Analyst - Power, Utilities & Renewables (Class of 2029) - New York",
+   "tools": [
+    "Excel"
+   ],
+   "topic": "finance",
+   "topics": [
+    "Valuation"
+   ],
+   "url": "https://hl.wd1.myworkdayjobs.com/Campus/job/New-York-NY-USA/XMLNAME-2028-Summer-Financial-Analyst---Power--Utilities---Renewables--Class-of-2029----New-York_R3853"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "workday/hl.wd1/Campus",
+   "company": "Houlihan Lokey",
+   "cpa": true,
+   "deadline": "",
+   "does": [
+    "Participate in buy-side and sell-side M&A due diligence engagements",
+    "Analyze company financial information and other data to identify items"
+   ],
+   "fields": [
+    "Accounting",
+    "Advisory"
+   ],
+   "firstSeen": "2026-12-31T00:02:36Z",
+   "gpa": "",
+   "graduates": [
+    "2028-12",
+    "2029-06"
+   ],
+   "graduation": "Dec 2028 – Jun 2029",
+   "id": "workday/hl.wd1/Campus:R3804",
+   "kind": "company",
+   "label": "Dallas, TX",
+   "majors": [
+    "Accounting",
+    "Finance"
+   ],
+   "more": "/job/Dallas-TX-USA/Summer-2028-Financial-Analyst--Class-of-2029----Transaction-Advisory-Services---Financial-and-Accounting-Due-Diligence-Reporting---Multiple-Locations_R3804",
+   "pay": "$80–86k/yr",
+   "places": [
+    "New York City, NY",
+    "Chicago, IL",
+    "Dallas, TX",
+    "Atlanta, GA",
+    "Houston, TX"
+   ],
+   "posted": "2026-12-30",
+   "read": true,
+   "seasons": [
+    "Summer 2028"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "GA",
+    "IL",
+    "NY",
+    "TX"
+   ],
+   "title": "Summer 2028 Financial Analyst (Class of 2029) - Transaction Advisory Services – Financial and Accounting Due Diligence Reporting - Multiple Locations",
+   "tools": [
+    "Excel",
+    "PowerPoint"
+   ],
+   "topic": "accounting",
+   "topics": [
+    "Due diligence",
+    "Valuation",
+    "Forecasting",
+    "Cash flow",
+    "Financial reporting",
+    "GAAP"
+   ],
+   "url": "https://hl.wd1.myworkdayjobs.com/Campus/job/Dallas-TX-USA/Summer-2028-Financial-Analyst--Class-of-2029----Transaction-Advisory-Services---Financial-and-Accounting-Due-Diligence-Reporting---Multiple-Locations_R3804",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "workday/hl.wd1/Campus",
+   "company": "Houlihan Lokey",
+   "deadline": "",
+   "does": [
+    "Analyze and explain historical and projected financial information",
+    "Perform business and financial due diligence",
+    "Perform complex valuation projects utilizing methods including comparable company analysis",
+    "Build complex financial models in excel to assess cash flows of a company and/or value specific securities"
+   ],
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-31T00:02:36Z",
+   "gpa": "",
+   "graduates": [
+    "2028-12",
+    "2029-06"
+   ],
+   "graduation": "Dec 2028 – Jun 2029",
+   "id": "workday/hl.wd1/Campus:R3801",
+   "kind": "company",
+   "label": "New York, NY",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Economics",
+    "Business"
+   ],
+   "more": "/job/New-York-NY-USA/Summer-2028-Financial-Analyst--Class-of-2029---Fund-Opinions---Multiple-Locations_R3801",
+   "pay": "",
+   "places": [
+    "New York City, NY",
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-30",
+   "read": true,
+   "seasons": [
+    "Summer 2028"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "states": [
+    "IL",
+    "NY"
+   ],
+   "suits": true,
+   "title": "Summer 2028 Financial Analyst (Class of 2029), Fund Opinions - Multiple Locations",
+   "tools": [
+    "PowerPoint"
+   ],
+   "topic": "finance",
+   "topics": [
+    "Valuation",
+    "Financial modeling",
+    "Cash flow",
+    "Due diligence"
+   ],
+   "url": "https://hl.wd1.myworkdayjobs.com/Campus/job/New-York-NY-USA/Summer-2028-Financial-Analyst--Class-of-2029---Fund-Opinions---Multiple-Locations_R3801",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "workday/haemonetics.wd5/HAE",
    "company": "Haemonetics",
    "dates": "From May 31",
@@ -4089,8 +4284,7 @@
    "more": "https://careers.chiesi.com/job/Boston%2C-MA-Intern%2C-Business-Analyst-Summer-2027-MA-02108/1379950557/",
    "pay": "$23–32/hr",
    "places": [
-    "Boston, MA",
-    "Massachusetts"
+    "Boston, MA"
    ],
    "posted": "2026-12-11",
    "read": true,
@@ -4101,9 +4295,6 @@
    "spots": {
     "boston": [
      "Boston, MA"
-    ],
-    "mass": [
-     "Massachusetts"
     ]
    },
    "states": [
