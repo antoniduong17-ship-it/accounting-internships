@@ -6195,6 +6195,47 @@
    "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=21b5e71b-5e64-4d33-b8de-26ea145e664a&ccId=19000101_000001&lang=en_US&locale=en_US&jobId=624271"
   },
   {
+   "board": "hand",
+   "by": "hand",
+   "company": "OpenSesame",
+   "dates": "Jun 17 – Aug 28",
+   "deadline": "2027-02-14",
+   "fields": [
+    "Accounting",
+    "Finance"
+   ],
+   "firstSeen": "2026-12-31T12:00:00Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "hours": "40 hours a week",
+   "id": "hand/opensesame-accounting-finance-internship-summer-2027-summer-2027-remote",
+   "kind": "company",
+   "note": "The application needs a short creative project of your own, such as a video or slides, that shows something you built with AI. Without it, nobody reads the application. If school starts before August 28, you can begin up to two weeks earlier.",
+   "pay": "$20/hr",
+   "places": [
+    "Remote"
+   ],
+   "posted": "2026-11-25",
+   "seasons": [
+    "Summer 2027"
+   ],
+   "seen": "2026-12-31",
+   "send": [
+    "Resume",
+    "Creative project"
+   ],
+   "setting": "Remote",
+   "spots": {},
+   "standing": "Current students, or graduates of the past 12 months",
+   "starts": [
+    "2027-06-17"
+   ],
+   "title": "Accounting & Finance Internship - Summer 2027",
+   "topic": "accounting",
+   "url": "https://job-boards.greenhouse.io/opensesame/jobs/8418223"
+  },
+  {
    "abroad": false,
    "also": [],
    "board": "oracle/hcxs.fa.us2.oraclecloud.com/CX_1",
@@ -12678,5 +12719,5 @@
    "wide": true
   }
  ],
- "parser": 9
+ "parser": 10
 }
