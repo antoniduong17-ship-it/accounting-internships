@@ -275,15 +275,16 @@ def headline(job, pick, today, why="new"):
 
 
 def about(job, pick, today):
-    """What the headline has no room for: all the towns, the dates, whom it is for and how one works there."""
+    """What the headline has no room for: all the towns, the dates, whom it is for and how one works there. Where a posting says little of that, what one would do."""
     names = [] if is_remote(job) or job.get("noOffice") else towns(job, pick)
-    return "\n".join(x for x in (
+    rows = [x for x in (
         len(names) > 3 and plain(", ".join(names)),
         job.get("opens", "") > today.isoformat() and "**You can apply from %s**" % day_name(job["opens"], today),
         job.get("deadline") and "**Closes %s**" % day_name(job["deadline"], today),
         plain(dots(job.get("graduation") and "Graduating " + job["graduation"] or job.get("standing"), job.get("gpa") and "GPA " + job["gpa"], job.get("visa"), job.get("only"))),
         plain(dots(job.get("dates"), job.get("length"), job.get("hours"), not is_remote(job) and job.get("setting"))),
-        plain(cut(job.get("note") or "", NOTE))) if x)
+        plain(cut(job.get("note") or "", NOTE))) if x]
+    return "\n".join(rows + ["• " + plain(x) for x in (job.get("does") or [])[:2] if len(rows) < 2])
 
 
 def picture(name, logos):
@@ -298,7 +299,7 @@ def card(job, pick, logos, today, why="new", silent=False):
     box = dict(picture(job["company"], logos), title=cut(plain(job["title"]), TITLE), url=safe(job["url"]), color=color, description=about(job, pick, today))
     if job.get("posted"):
         box["footer"] = {"text": "Posted " + day_name(min(job["posted"], today.isoformat()), today)}
-    return letter(headline(job, pick, today, why), [box], silent, [("Open the posting", box["url"]), ("Details", feeds.home() + "#job=" + feeds.short_id(job["id"]))])
+    return letter(headline(job, pick, today, why), [{k: v for k, v in box.items() if v}], silent, [("Open the posting", box["url"]), ("Details", feeds.home() + "#job=" + feeds.short_id(job["id"]))])
 
 
 def firm_card(name, employer, logos, day):

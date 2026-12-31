@@ -21,7 +21,7 @@ def job(n=1, **more):
 
 
 def text_of(message):
-    return "\n".join([message["content"]] + [x for e in message["embeds"] for x in (e.get("title", ""), e["description"], e.get("footer", {}).get("text", ""))])
+    return "\n".join([message["content"]] + [x for e in message["embeds"] for x in (e.get("title", ""), e.get("description", ""), e.get("footer", {}).get("text", ""))])
 
 
 def look(jobs, seen=None, text="sort=new", employers=None, now=NOW, hour=17, **more):
@@ -185,6 +185,12 @@ class Message(unittest.TestCase):
         self.assertEqual([(b["label"], b["url"]) for b in message["components"][0]["components"]], [("Open the posting", "https://a.example.com/x%20%281%29"), ("Details", alerts.feeds.home() + "#job=" + alerts.feeds.short_id("x:1"))])
         self.assertEqual(message["allowed_mentions"], {"parse": []})
         self.assertNotIn("flags", message)
+
+    def test_a_posting_that_says_little(self):
+        self.assertNotIn("description", self.card()["embeds"][0])
+        does = ["Prepare tax returns", "Research questions", "Help the team"]
+        self.assertEqual(self.card(gpa="3.0 or higher", does=does)["embeds"][0]["description"], "GPA 3.0 or higher\n• Prepare tax returns\n• Research questions")
+        self.assertEqual(self.card(gpa="3.0 or higher", hours="Full-time", does=does)["embeds"][0]["description"], "GPA 3.0 or higher\nFull-time")
 
     def test_where_it_is(self):
         def where(text="", **more):
