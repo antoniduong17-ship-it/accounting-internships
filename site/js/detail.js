@@ -1,6 +1,6 @@
 // Everything about one posting: the facts, what you'd do, how you match, how to get there and who to write to.
 import { $, el, fill, icon, sr, styled, away, isLink, plural, list, cityOf, daysFrom, shortDate, weekday, leftText, dayText, isoDay, localDay, shortId, copy, saveCalendar, capital, DAY } from "./util.js?v=dev";
-import { db, me, marks, home, miles, trip, hasTrain, byMiles, employer, inbox, boxesOf, shownAt, pageFor, stillOpen, stale, isRemote, anHour, opensText, postedOn, knownAt, stepsAt } from "./data.js?v=dev";
+import { db, me, marks, home, miles, trip, hasTrain, byMiles, employer, inbox, boxesOf, shownAt, pageFor, stillOpen, stale, isRemote, anHour, opensText, postedOn, rightAway, knownAt, stepsAt } from "./data.js?v=dev";
 import { logo, bullet, tagsOf, closesText, opensLater, markButton, openLink, markOf, stageOf, setStage, setFacts, drop, peopleSearch, ownPeople, upFor, upText, siteSearch, stepList } from "./parts.js?v=dev";
 import { form } from "./ask.js?v=dev";
 import { verdict, hasDetails, skills } from "./match.js?v=dev";
@@ -141,7 +141,7 @@ export function drawDetail(job, fresh) {
     job.note && el("p", { class: "notice" }, job.note),
     minePart(job), sentIt && afterPart(job),
     el("section", null, pairs([
-      ["Pay", given(job.pay, "Not given"), anHour(job)], ["Starts", given(job.seasons.join(", "), "Not given"), job.dates], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
+      ["Pay", given(job.pay, "Not given"), anHour(job)], ["Starts", given(job.seasons.join(", ") || rightAway(job) && job.dates, "Not given"), !rightAway(job) && job.dates], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
       ["Length", job.length], ["Hours", job.hours], ["Setting", job.setting], ["Graduating", job.graduation], ["Class", job.graduation ? "" : job.standing], ["GPA", job.gpa], ["Visa", job.visa === "No visa sponsorship" ? "No sponsorship" : job.visa],
       ["Who can apply", job.only], ["You need", job.needs.length > 0 && capital(list(job.needs.map(s => s.charAt(0).toLowerCase() + s.slice(1))))],
       ["Work", !job.own && job.fields.join(", ")], [job.posted ? "Posted" : "First seen", !job.own && capital(dayText(postedOn(job)))]])),

@@ -379,7 +379,7 @@ def about(job, pick, today):
         job.get("opens", "") > today.isoformat() and "**You can apply from %s**" % day_name(job["opens"], today),
         job.get("deadline") and "**Closes %s**" % day_name(job["deadline"], today),
         plain(dots(job.get("graduation") and "Graduating " + job["graduation"] or job.get("standing"), job.get("gpa") and "GPA " + job["gpa"], job.get("visa"), job.get("only"))),
-        plain(dots(job.get("dates"), job.get("length"), job.get("hours"), not is_remote(job) and job.get("setting"))),
+        plain(dots(re.sub("^Right away$", "Starts right away", job.get("dates") or ""), job.get("length"), job.get("hours"), not is_remote(job) and job.get("setting"))),
         plain(cut(job.get("note") or "", NOTE))) if x]
     return "\n".join(rows + ["• " + plain(x) for x in (job.get("does") or [])[:2] if len(rows) < 2])
 

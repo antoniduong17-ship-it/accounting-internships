@@ -6,6 +6,7 @@ fact is worse than a missing one. Like parse.py, this is all pure functions, tes
 import calendar
 import html
 import re
+from datetime import date, timedelta
 
 import parse
 
@@ -387,6 +388,10 @@ NOT_RUNS = re.compile(
     r"\bappl(?:y|ied|ying|ications?)\b|\bdeadline|\breview|\binterview|\boffers?\b|\bgraduat|\bdegrees?\b|\bposted\b|\bpublish|\baccept|\brecruit|\bselection\b|\btimeline\b|\bfiscal\b|\bholiday|\benrol|\bmatriculat|\bdue\b|\bas of\b", re.I)
 
 
+NOW = "Right away"
+AT_ONCE = re.compile(r"\bimmediate start\b|\bstart(?:s|ing)?(?: date)?(?: is)?[ |:–-]{1,4}(?:immediate(?:ly)?|asap|right away|as soon as possible)\b", re.I)
+
+
 def _day(found, end=False):
     """("mid", "May", None, None) is "mid May"; with a second date, "late May or early June"."""
     part, month, day = found[0] or "", next(m for m in MONTHS if m[:3].lower() == found[1][:3].lower()), int(found[2] or 0)
@@ -434,6 +439,8 @@ def dates(told):
         found = " or ".join(both)
     if not found and len(starts) == 1:
         found = "%s – %s" % (list(starts)[0], list(ends)[0]) if len(ends) == 1 and not spans else "From " + list(starts)[0]
+    if not spans and not starts and any(AT_ONCE.search(head[-90:] + " | " + said) for head, said in told):
+        found = NOW
     return found[:1].upper() + found[1:]
 
 
@@ -445,7 +452,9 @@ SAID = re.compile(r"(?:\b(early|mid|late)[ -])?\b(%s)(?: (\d{1,2})(?!\d))?(?:,? 
 def starts(said, seasons, seen, title=""):
     """When it can start, by its dates ("Jun 7 – Jul 30 or Jun 21 – Aug 13"), its title ("May 2027 Leadership Program") or its seasons: ["2027-06-07", "2027-06-21"].
     What it leaves open is the first and the last day that it can be: "early June" is "2027-06-01/2027-06-09", and "Summer 2027" without
-    any dates "2027-05-01/2027-07-31". seen is a day when the posting was up, for one that names no year."""
+    any dates "2027-05-01/2027-07-31". seen is a day when the posting was up, for one that names no year or wants someone right away."""
+    if said == NOW:
+        return [seen + "/" + (date.fromisoformat(seen) + timedelta(60)).isoformat()]
     out, parts, named = [], [[]], [(m[1] or "").lower() and (m[1].lower(), int(m[2])) or ("", int(m[2])) for m in (re.fullmatch(r"(?:([A-Z][a-z]+) )?(20\d\d)", s) for s in seasons) if m]
     said = said or "".join(m[0] for m in re.finditer(r"\b%s 20\d\d\b" % MONTH, title)) * (not re.search(r"\bgrad|\bappl|\bdeadline|\bclass of", title, re.I))
     for part, month, day, year, other, to in SAID.findall(said):

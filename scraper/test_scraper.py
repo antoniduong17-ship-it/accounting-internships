@@ -1609,6 +1609,15 @@ class WholeRun(unittest.TestCase):
         self.assertEqual({j["title"]: j.get("starts") for j in jobs}, {"Tax Intern Summer 2099": ["2099-06-08"], "Accounting Intern": ["2099-07-01/2099-10-31"], "Audit Intern": ["2099-07-06", "2099-09-08"], "Tax Intern": None})
         self.assertEqual(self.go()[0], jobs)
 
+    def test_right_away_counts_only_without_a_season(self):
+        self.text = "Summer 2099 internship. To start as soon as possible, full time."
+        row = {"employer": "Broken Co", "title": "Tax Intern", "url": "https://x.test/h", "places": ["Quincy, MA"], "dates": "Right away", "seen": "2026-12-30", "until": "2099-01-01"}
+        scrape.save(self.at("byhand.json"), [row])
+        jobs = {j["title"]: j for j in self.go()[0]}
+        summer, now = jobs["Tax Intern Summer 2099"], jobs["Tax Intern"]
+        self.assertEqual((summer.get("dates"), summer["starts"], now["dates"]), (None, ["2099-05-01/2099-07-31"], "Right away"))
+        self.assertRegex(now["starts"][0], r"^20\d\d-\d\d-\d\d/20\d\d-\d\d-\d\d$")
+
     def test_a_second_look_at_a_posting_by_hand_does_not_make_it_new(self):
         row = {"employer": "Broken Co", "title": "Accounting Intern", "url": "https://x.test/h", "places": ["Quincy, MA"], "seen": "2026-12-30", "until": "2099-01-01"}
         scrape.save(self.at("byhand.json"), [row])

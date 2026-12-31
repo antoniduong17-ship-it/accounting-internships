@@ -1,6 +1,6 @@
 // The list of openings, the ones closing next, and the bar above them.
 import { $, el, fill, icon, plural, list as words, daysFrom, shortId, weekday, ago, isLink, HOUR } from "./util.js?v=dev";
-import { db, me, home, employer, AREAS, FIELDS, KINDS, isNew, closesSoon, hourly, anHour, isRemote, startsFrom, startText } from "./data.js?v=dev";
+import { db, me, home, employer, AREAS, FIELDS, KINDS, isNew, closesSoon, hourly, anHour, isRemote, startsFrom, startText, rightAway } from "./data.js?v=dev";
 import { pick, SORTS, NO_SEASON, isDay, sortNow, matching, staleOnes, sorted, groupOf, shownIn, toggle, counts, filterCount, moreCount, seasonsInUse, openNow, hiddenJobs, placeName } from "./filters.js?v=dev";
 import { logo, bullet, tag, placesText, tagsOf, closesText, postedText, markButton, openLink, setMark } from "./parts.js?v=dev";
 import { verdict, hasDetails, fitText } from "./match.js?v=dev";
@@ -76,7 +76,7 @@ export function drawBar() {
 // ---------- the list ----------
 function facts(job) {
   const v = hasDetails() ? verdict(job) : null, bits = [];
-  bits.push(job.seasons.length ? [job.seasons.map(s => /^\d+$/.test(s) ? "In " + s : s).join(", "), job.seasons.length < 2 && startText(job, pick.start)].filter(Boolean).join(" ") : null);
+  bits.push(job.seasons.length ? [job.seasons.map(s => /^\d+$/.test(s) ? "In " + s : s).join(", "), job.seasons.length < 2 && startText(job, pick.start)].filter(Boolean).join(" ") : rightAway(job) && "Starts right away");
   if (!v) bits.push(job.graduation ? "Graduating " + job.graduation : job.standing, job.gpa && "GPA " + job.gpa);
   const more = [job.length, !/^(full-time|40 hours a week|3[5-9][\d.]* hours a week)/i.test(job.hours) && job.hours, !isRemote(job) && job.setting, !v && job.visa, !v && job.only];                      // on a phone these wait until the posting is open
   return [...bits.filter(Boolean).map(t => el("span", null, t)), ...more.filter(Boolean).map(t => el("span", { class: "minor" }, t))];

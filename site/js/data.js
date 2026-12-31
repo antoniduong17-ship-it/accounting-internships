@@ -86,6 +86,7 @@ export const stale = j => Boolean(j.posted) && !j.deadline && !j.seasons.length 
 // With a day of your own, the groups that start before it don't count.
 export const startsFrom = (j, day = "") => j.starts.map(s => [s.slice(0, 10), s.slice(-10)]).filter(([, last]) => last >= day).sort((a, b) => a[1].localeCompare(b[1]));
 export const dayKnown = ([first, last]) => first.slice(0, 7) === last.slice(0, 7);
+export const rightAway = j => j.dates === "Right away";
 // "from Jun 7 or 21", "from early June", or nothing when only the season is known.
 export function startText(j, day = "") {
   const all = startsFrom(j, day), month = (s, how) => localDay(s).toLocaleDateString("en-US", { month: how }), about = { 1: "early ", 10: "mid ", 21: "late " };

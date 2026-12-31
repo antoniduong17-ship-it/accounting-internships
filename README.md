@@ -180,7 +180,7 @@ A line in `byhand.json` needs `employer`, `title`, `url`, `places`, `seen` (the 
 
 - `opens` is the first day to apply.
 - `only` says who alone may apply, such as "Students of the City University of New York", and `needs` what else an applicant must have.
-- `dates` says when it runs, such as `Jun 1 – Aug 7` or `Late May – mid August`, and `May 18 – Jul 24 or Jul 6 – Aug 28` for two groups. The page and the alerts read the first day from it.
+- `dates` says when it runs, such as `Jun 1 – Aug 7` or `Late May – mid August`, `May 18 – Jul 24 or Jul 6 – Aug 28` for two groups, or `Right away`. The page and the alerts read the first day from it.
 - `write` is the address for applications, when the posting asks for them by email.
 - `note` is anything else worth saying.
 - `unsure` marks a posting that was seen on a job board or a university's page, but not on the employer's own. The page says so, and Discord hears of it only once someone has seen it on the employer's own page.

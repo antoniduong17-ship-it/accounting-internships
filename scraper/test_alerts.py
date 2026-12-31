@@ -83,6 +83,7 @@ class Filter(unittest.TestCase):
         self.assertFalse(left(["2027-05-01/2027-05-31"]))
         self.assertTrue(alerts.fits(job(), alerts.chosen("start=2027-07-01"), {}, TODAY))
         self.assertTrue(left(["2026-01-05"], ""))
+        self.assertFalse(left(["2027-03-02/2027-05-01"]))                         # "immediate start", up since March 2
 
     def test_reads_what_you_say_about_yourself(self):
         self.assertEqual(alerts.chosen("https://example.com/#field=Tax&grad=2028-12&gpa=3.2&visa=1")["me"], {"grad": "2028-12", "gpa": "3.2", "visa": "1"})

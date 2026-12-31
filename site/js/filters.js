@@ -1,6 +1,6 @@
 // What you're looking for: the choices, which postings they leave, and in what order.
 import { store, cityOf, daysFrom, monthYear } from "./util.js?v=dev";
-import { db, me, marks, home, AREAS, isNew, stillOpen, stale, isRemote, closesSoon, postedOn, hourly, startsFrom, dayKnown, trip, miles, hasTrain, everything, inbox, shownAt, areaOf, namesOf } from "./data.js?v=dev";
+import { db, me, marks, home, AREAS, isNew, stillOpen, stale, isRemote, closesSoon, postedOn, hourly, startsFrom, dayKnown, rightAway, trip, miles, hasTrain, everything, inbox, shownAt, areaOf, namesOf } from "./data.js?v=dev";
 import { verdict, hasDetails } from "./match.js?v=dev";
 
 export const VIEWS = ["open", "mine", "people", "guide"];
@@ -120,7 +120,7 @@ const firstArea = j => { if (isRemote(j)) return 9; const a = shownIn(j)[0] || O
 const LEVELS = ["Fits you", "Nothing rules you out", "Check what they ask for", "Asks for something else"];
 const level = j => { const v = verdict(j); return v.state === "no" ? 3 : v.check.length ? 2 : v.state === "yes" ? 0 : 1; };
 // By the first day that counts. "Early June" comes after the days in June, and "Summer 2027" without a day after its last month.
-const startOrder = j => { const s = startsFrom(j, pick.start)[0]; return !s ? "9999" : dayKnown(s) ? (s[0] === s[1] ? s[1] : s[1].slice(0, 7) + "-32") : s[1].slice(0, 7) + "-99"; };
+const startOrder = j => { const s = startsFrom(j, pick.start)[0]; return !s ? "9999" : rightAway(j) ? "0" : dayKnown(s) ? (s[0] === s[1] ? s[1] : s[1].slice(0, 7) + "-32") : s[1].slice(0, 7) + "-99"; };
 const cached = f => { const m = new Map(); return j => { if (!m.has(j)) m.set(j, f(j)); return m.get(j); }; };
 export function sorted(jobs) {
   const sort = sortNow(), far = cached(near), lvl = cached(level), min = cached(quickest), area = cached(firstArea), when = cached(startOrder);
@@ -144,7 +144,7 @@ export function groupOf(j) {
   if (sort === "employer") return j.company;
   if (sort === "start") {
     const s = startsFrom(j, pick.start)[0];
-    return !s ? "No date given" : dayKnown(s) ? monthYear(s[0].slice(0, 7)) : `${j.seasons.find(x => s[0].startsWith(x.slice(-4))) || s[0].slice(0, 4)}, ${/^\d+$/.test(j.seasons[0]) ? "season" : "day"} not given`;
+    return !s ? "No date given" : rightAway(j) ? "Right away" : dayKnown(s) ? monthYear(s[0].slice(0, 7)) : `${j.seasons.find(x => s[0].startsWith(x.slice(-4))) || s[0].slice(0, 4)}, ${/^\d+$/.test(j.seasons[0]) ? "season" : "day"} not given`;
   }
   if (sort === "pay") return j.pay ? "Pay listed" : "Pay not listed";
   if (sort === "best") return LEVELS[level(j)] + (me.visa && level(j) < 2 ? ", visa aside" : "");

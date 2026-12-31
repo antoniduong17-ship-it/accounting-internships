@@ -116,6 +116,8 @@ class Facts(unittest.TestCase):
                    ("Join us for the summer internship (June - August). Program dates: June 7, 2027 to August 13, 2027.", "Jun 7 – Aug 13"),
                    ("Our internships run from January to April and from June to August.", None),
                    ("Applications for the internship are accepted from November 13, 2026, through January 1, 2027.", None),
+                   ("This role is for an immediate start.", "Right away"), ("Paid internship, starting immediately.", "Right away"), ([under("Start date", "ASAP")], "Right away"), ("Our tax interns start as soon as possible.", "Right away"),
+                   ("The internship starts June 7, 2027, or immediately for students who are free.", "From Jun 7"), ("Send your resume as soon as possible.", None), ("A great place to start. Immediate feedback on your work.", None), ("Interns make an immediate impact.", None),
                    ("Interns graduating between December 2027 and June 2028", None), ("Interview period: October 1 to November 15", None))
 
     def test_starts(self):
@@ -131,6 +133,7 @@ class Facts(unittest.TestCase):
                 ("June – August", [], ["2027-06-01/2027-06-30"]), ("From November", [], ["2026-11-01/2026-11-30"]),              # the next one after the day it was up
                 ("", ["Summer 2027"], ["2027-05-01/2027-07-31"]), ("", ["Fall 2027"], ["2027-07-01/2027-10-31"]), ("", ["2028"], ["2028-01-01/2028-12-31"]), ("", [], []), (None, [], [])):
             self.assertEqual(first(said, *seasons), days, (said, seasons))
+        self.assertEqual(first("Right away", seen="2027-02-10"), ["2027-02-10/2027-04-11"])
         self.assertEqual(first("", "Summer 2027", title="May 2027 College Leadership Program"), ["2027-05-01/2027-05-31"])
         self.assertEqual(first("", "Summer 2027", title="Tax Intern (Class of May 2028)"), ["2027-05-01/2027-07-31"])
 
