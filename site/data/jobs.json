@@ -11932,6 +11932,65 @@
   {
    "abroad": false,
    "also": [],
+   "board": "avature/apply.deloitte.com/en_US/careers",
+   "company": "Deloitte",
+   "deadline": "2027-01-31",
+   "does": [
+    "Work side by side with experienced and execution-focused investment bankers",
+    "Participate in each phase of the transaction process"
+   ],
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2026-12-31T01:33:02Z",
+   "gpa": "3.0 or higher",
+   "graduates": [],
+   "graduation": "",
+   "id": "avature/apply.deloitte.com/en_US/careers:364072",
+   "kind": "firm",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Economics"
+   ],
+   "more": "https://apply.deloitte.com/en_US/careers/JobDetail/Consultative-Offerings-Investment-Banking-Summer-Analyst-Corporate-Finance/364072",
+   "pay": "$25/hr",
+   "places": [
+    "Chicago, IL",
+    "Charlotte, NC",
+    "Dallas, TX"
+   ],
+   "posted": "2026-07-20",
+   "read": true,
+   "seasons": [],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "states": [
+    "IL",
+    "NC",
+    "TX"
+   ],
+   "suits": true,
+   "title": "Consultative Offerings - Investment Banking Summer Analyst - Corporate Finance",
+   "tools": [
+    "Excel",
+    "PowerPoint",
+    "Word"
+   ],
+   "topic": "finance",
+   "topics": [
+    "Financial modeling",
+    "Valuation"
+   ],
+   "url": "https://apply.deloitte.com/en_US/careers/JobDetail/Consultative-Offerings-Investment-Banking-Summer-Analyst-Corporate-Finance/364072",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "avature/forvis.avature.net/campuscareers",
    "company": "Forvis Mazars",
    "cpa": true,
