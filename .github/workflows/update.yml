@@ -8,10 +8,14 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
-      alert:
-        description: Post the newest postings on Discord once more, to see that it works
-        type: boolean
-        default: false
+      discord:
+        description: Post on Discord, to see that it works
+        type: choice
+        default: nothing
+        options:
+          - nothing
+          - the newest postings once more
+          - a message that is taken down again
 
 permissions:
   contents: write
@@ -107,24 +111,26 @@ jobs:
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
-      # Every new posting goes to Discord in a message of its own, and in the evening come
-      # reminders (see scraper/alerts.py). What has been told is noted before anything goes
-      # out: when that note can't be kept, nothing is sent, instead of the same messages
-      # every ten minutes. None of this can stop an update.
+      # Every new posting goes to Discord in a message of its own, in the evening come
+      # reminders, and what has closed is taken down (see scraper/alerts.py). What has been
+      # told is noted before anything goes out: when that note can't be kept, nothing is
+      # sent, instead of the same messages every ten minutes. Afterwards it is noted once
+      # more, with the numbers that Discord gave the messages: a message can only be taken
+      # down by its number. None of this can stop an update.
       - uses: actions/cache/restore@v6
         continue-on-error: true
         with:
           path: scraper/state/alerts.json
           key: alerts-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: alerts-
-      - name: See whether there is something to tell
+      - name: See what has changed for the Discord channel
         id: alert
         continue-on-error: true
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           ALERT_FILTER: ${{ secrets.ALERT_FILTER }}
           ALERT_HOUR: ${{ vars.ALERT_HOUR }}
-        run: python3 scraper/alerts.py ${{ inputs.alert && '--again' || '' }}
+        run: python3 scraper/alerts.py ${{ inputs.discord == 'the newest postings once more' && '--again' || '' }}
       - if: steps.alert.outputs.note == 'true'
         continue-on-error: true
         uses: actions/cache/save@v6
@@ -132,27 +138,32 @@ jobs:
           path: scraper/state/alerts.json
           key: alerts-${{ github.run_id }}-${{ github.run_attempt }}
       - id: noted
-        if: steps.alert.outputs.send == 'true'
+        if: steps.alert.outputs.note == 'true'
         continue-on-error: true
         uses: actions/cache/restore@v6
         with:
           path: scraper/state/alerts.json
           key: alerts-${{ github.run_id }}-${{ github.run_attempt }}
           lookup-only: true
-      - name: Send it
+      - name: Bring the channel up to date
         id: send
         if: steps.noted.outputs.cache-hit == 'true'
         continue-on-error: true
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: python3 scraper/alerts.py --send
-      # Something didn't arrive, so its note is taken back and the next update tries again.
-      - if: steps.send.outcome == 'failure'
+      - if: steps.send.outcome == 'success' || steps.send.outcome == 'failure'
         continue-on-error: true
         uses: actions/cache/save@v6
         with:
           path: scraper/state/alerts.json
-          key: alerts-${{ github.run_id }}-${{ github.run_attempt }}-again
+          key: alerts-${{ github.run_id }}-${{ github.run_attempt }}-sent
+      - name: Post a message and take it down again
+        if: inputs.discord == 'a message that is taken down again'
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 scraper/alerts.py --check
 
   # Workday hosts many of the employers and has to be read slowly: a few dozen
   # calls over several minutes, with rests when it asks. What this finds goes on

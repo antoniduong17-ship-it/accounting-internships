@@ -27,6 +27,13 @@ export function classesIn(text) {
 // The month in which a job starts at the earliest, as far as its season tells.
 const STARTS = { winter: "01", spring: "01", summer: "06", fall: "09" };
 const startOf = season => { const m = /^(?:(\w+) )?(\d{4})$/.exec(season); return m ? `${m[2]}-${STARTS[(m[1] || "").toLowerCase()] || "01"}` : ""; };
+// The classes that you'll be in by then: a sophomore of this winter is a junior in the next one. Of a job that names only its year, nobody knows the month.
+// A summer lies between two of them, and "after" takes in the later one.
+function classesThen(job, after, now = new Date()) {
+  const at = CLASSES.indexOf(classYear(now)), starts = job.seasons.flatMap(s => /^\d{4}$/.test(s) ? [s + "-01", s + "-09"] : [startOf(s)]).filter(Boolean);
+  const then = starts.flatMap(s => { const i = at + schoolYear(now) - schoolYear(new Date(+s.slice(0, 4), s.slice(5) - 1)); return after && /-06$/.test(s) ? [i, i - 1] : [i]; });
+  return at < 1 ? [] : then.filter(i => i > 0).map(i => CLASSES[i]);
+}
 export function startsAfterYou(job) {
   const starts = job.seasons.map(startOf);
   return Boolean(me.grad && starts.length) && starts.every(s => s && s >= me.grad);
@@ -37,16 +44,20 @@ const short = gpa => gpa.toFixed(2).replace(/0$/, "");              // 3.5 and 3
 // { state: "yes" | "no" | "check", text, brief } for each thing that the posting asks for. "what" names the ones that decide whether it fits.
 export function compare(job) {
   const out = [], add = (state, text, brief, what) => out.push({ state, text, brief, what });
-  const grads = job.graduates || [], inTime = me.grad && grads[0] && me.grad >= grads[0] && (!grads[1] || me.grad <= grads[1]);
+  const grads = job.graduates || [], inTime = me.grad && grads.length > 0 && (!grads[0] || me.grad >= grads[0]) && (!grads[1] || me.grad <= grads[1]);      // "Jun 2029 or earlier" has no first month
   if (job.graduation) {
     if (!me.grad || !grads.length) add("check", `Wants people graduating ${job.graduation}`, "Graduation date");
     else if (inTime) add("yes", `You graduate in ${monthYear(me.grad)}. It wants ${job.graduation}`, "", "class");
     else add("no", `Wants people graduating ${job.graduation}. You graduate in ${monthYear(me.grad)}`, `Wants ${job.graduation} graduates`);
   }
   if (job.standing && !(job.graduation && me.grad && grads.length)) {
-    const mine = classYear(), fits = classesIn(job.standing), asks = `Asks for: ${job.standing.toLowerCase()}`, you = `You're a ${mine.toLowerCase()} this year`;
+    // "Rising" means when the job starts. Without that word it can mean today or then, so if only the class you'll be in then is right, ask.
+    const rises = /rising/i.test(job.standing), then = classesThen(job, !rises), rising = rises && then.length > 0;
+    const mine = classYear(), fits = classesIn(job.standing), other = then.find(c => c !== mine && fits && fits.has(c));
+    const asks = `Asks for: ${job.standing.toLowerCase()}`, you = `You're a ${mine.toLowerCase()} this year${other ? ` and a ${other.toLowerCase()} by then` : ""}`;
     if (!mine || !fits) add("check", asks, job.standing);
-    else if (fits.has(mine)) add("yes", `${asks}. ${you}`, "", "class");
+    else if (rising ? then.some(c => fits.has(c)) : fits.has(mine)) add("yes", `${asks}. ${you}`, "", "class");
+    else if (other) add("check", `${asks}. ${you}. Ask which it means`, job.standing);
     else add("no", `${asks}. ${you}`, `For: ${job.standing.toLowerCase()}`);
   }
   if (!inTime && startsAfterYou(job) && !/graduate/i.test(job.standing || "")) add("check", `Starts after you graduate in ${monthYear(me.grad)}. Ask whether it takes graduates`, "Starts after you graduate");

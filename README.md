@@ -74,6 +74,8 @@ GitHub starts scheduled runs when it has room and often skips them. So each run 
 - one for each firm that has announced its opening day, the evening before,
 - and at the start of a month, one that names the firms that usually open then.
 
+Once a posting has closed, the messages about it are taken down, so what is left in the channel is open. It has to be off the list for two hours first, because now and then an employer's list loses one for an hour. One that comes back gets a new message, without a sound. The message about a firm's opening day goes a week after that day, and the one about a month when the month is over.
+
 Three settings steer it. They are in the repository's Settings, under Secrets and variables, Actions:
 
 | Name | Kind | What it is |
@@ -84,11 +86,15 @@ Three settings steer it. They are in the repository's Settings, under Secrets an
 
 To change the filter, choose on the page what you want, copy the address and save it as `ALERT_FILTER`. Places, kinds of work, seasons, kinds of employers and search words count. The filters for pay, train time and what fits you aren't in the address, because they say something about you.
 
+To hear only of postings that you can apply to, add to the address when you graduate and your GPA, such as `&grad=2028-12&gpa=3.2`, and `&visa=1` if you need a visa. A posting that rules you out in its own words then stays away. One that is unclear comes in, for example when it only prefers a higher GPA, or asks for a junior and you will be one by the time it starts. The page's match check goes by the same rules.
+
 Between 11 pm and 7 am messages arrive without a sound. After one update there are ten new postings at most, and the rest follow ten minutes later. A posting that was up for more than two weeks before the site found it says "Found at" instead of "New at". One that an employer takes down and puts up again within two weeks isn't told twice.
 
-To see that it works, open the Actions tab, choose **Update postings**, then **Run workflow**, and tick the box: the three newest postings come once more. To see what the messages would say, run `python3 scraper/alerts.py --show`.
+To see that it works, open the Actions tab, choose **Update postings**, then **Run workflow**, and pick what to post: the three newest postings once more, or a message that is taken down again a second later. To see what the messages would say, run `python3 scraper/alerts.py --show`.
 
-Anyone can read the logs of a public repository. So they say how many postings there were and nothing about the filter. What was sent is noted before the messages go out. If that note can't be kept, there are none, instead of the same ones every ten minutes.
+Anyone can read the logs of a public repository. So they say only whether the channel is up to date, and nothing about how many postings fit. What was sent is noted before the messages go out. If that note can't be kept, there are none, instead of the same ones every ten minutes.
+
+A message can only be taken down by the webhook that posted it, and only by the number that Discord gave it. Those numbers are kept with the note, in the Actions cache, locked with the webhook's address. If the cache is lost or the webhook changes, older messages stay until someone deletes them by hand.
 
 ## The weekly check
 

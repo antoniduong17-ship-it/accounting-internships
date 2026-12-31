@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Tells a Discord channel about every new posting that fits one saved filter: each in a message
 of its own, right after the update that found it. In the evening come reminders, one for each
-posting that closes within three days and for each firm that opens the next day.
+posting that closes within three days and for each firm that opens the next day. Once a posting
+has closed, the messages about it are taken down again.
 
-    python3 scraper/alerts.py           write down the messages that are due
+    python3 scraper/alerts.py           write down what is due
     python3 scraper/alerts.py --again   the same, and without anything new the newest postings once more
-    python3 scraper/alerts.py --send    send what was written down
+    python3 scraper/alerts.py --send    send what was written down, and take down what has closed
+    python3 scraper/alerts.py --check   post a message and take it down again, to see that both work
     python3 scraper/alerts.py --show    print what --again would write down
 
 They are written first and sent afterwards, so that the workflow can note in between what has
@@ -16,14 +18,19 @@ Three settings, all under Settings, Secrets and variables, Actions:
 
   DISCORD_WEBHOOK   secret     the channel's webhook. Without it nothing happens.
   ALERT_FILTER      secret     a link to the page with your filters chosen. Without it: tax,
-                               audit and accounting in all three places.
+                               audit and accounting in all three places. Three things can be added
+                               to it, and then postings that rule you out stay away: when you
+                               graduate, your GPA, and that you need a visa: &grad=2028-12&gpa=3.2&visa=1
   ALERT_HOUR        variable   from what hour in New York the reminders go out; 17 without it, and 24 for none.
 
-Anyone can read the log of a public repository, and a cache isn't quite private either.
-So the log says only how many postings there were, and the memory (scraper/state/alerts.json)
-holds what was on the whole list, not what fitted your filter.
+Anyone can read the log of a public repository, and a cache isn't quite private either. So the
+log gives no numbers, and the memory (scraper/state/alerts.json) holds what was on the whole
+list. What it has to know about the messages themselves is locked with the webhook's address.
 """
 import argparse
+import base64
+import calendar
+import hmac
 import http.client
 import json
 import os
@@ -57,9 +64,12 @@ USUAL_HOUR = 17
 JUST_NOW = timedelta(minutes=20)                # without a memory, only what came in since then is new
 REST = timedelta(hours=1)                       # after Discord said that there is no such webhook: it asks not to be tried over and over
 REMEMBER = timedelta(days=90)                   # how long a posting that has left the list is remembered
+GONE = timedelta(hours=2)                       # how long it has to be off the list before its messages go: now and then an employer's list loses one for an hour
+SWEEP = 25                                      # messages taken down after one update, the rest follow after the next one
 A_WHILE = 14                                    # days after which a posting is found rather than new
 CLOSING = 3                                     # days before a closing date is worth a word
 OPENED = 3                                      # days after the first day to apply in which that is still news
+OUTDATED = 7                                    # days after a firm's first day in which the message about it stays
 TITLE, BUTTON, NOTE = 256, 512, 300             # letters in a card's title and in a button's link, which are Discord's limits, and in a note
 
 # Like AREAS in data.js, with the page's own colors.
@@ -98,6 +108,8 @@ def chosen(text):
     pick["area"] = [a for a in AREAS if a in {OLD_AREA.get(x, x) for x in pick["area"]}]
     pick["stop"] = [re.sub(r"^[a-z]+/", "", s) for s in pick["stop"]]
     pick["q"] = asked.get("q", [""])[0].strip()
+    about = {k: asked.get(k, [""])[0].strip().replace(",", ".") for k in ("grad", "gpa", "visa")}
+    pick["me"] = {k: v for k, v in about.items() if re.fullmatch({"grad": r"20\d\d-(0[1-9]|1[0-2])", "gpa": r"[0-4](\.\d+)?", "visa": "1|yes"}[k], v)}
     return pick
 
 
@@ -143,8 +155,55 @@ def says(text, word):
     return word in text if len(word) > 3 else bool(re.search(r"(?:^|[^a-z0-9])" + re.escape(word) + ("(?![a-z0-9])" if word in ("ma", "ny", "il") else ""), text))
 
 
-def fits(job, pick, employers):
-    return (placed(job, pick) and (not pick["field"] or any(f in pick["field"] for f in job.get("fields") or ["Accounting"]))
+# Whether a posting rules someone out, by the same rules as compare() in match.js: only what it says itself counts, and what is unclear doesn't.
+CLASSES = ("graduate student", "senior", "junior", "sophomore", "first-year")
+NAMED = (r"graduate student|master|\bgraduates?\b", r"senior|close to graduating", r"junior", r"sophomore", r"first-year|freshman|freshmen")
+STARTS = {"winter": (1,), "spring": (1,), "summer": (6,), "fall": (9,), "": (1, 9)}
+
+
+def school_year(year, month):
+    """It runs from August to July, and goes by the year in which it ends."""
+    return year + (month > 7)
+
+
+def classes_in(text):
+    """The classes that a phrase such as "Rising junior or senior" lets in, by their place in CLASSES, or None when it names none."""
+    text = text.lower().replace("undergraduate", "")
+    named = {i for i, name in enumerate(NAMED) if re.search(name, text)}
+    if not named or "credit" in text:
+        return None
+    if re.search("or above|or higher|and above", text):
+        named = set(range(max(named) + 1))
+    return {i + ("rising" in text) for i in named} & set(range(len(CLASSES)))       # a rising senior is a junior today
+
+
+def classes_then(job, last, after):
+    """The classes that someone whose last school year this is will be in when the job starts, as far as its seasons tell. A summer lies between two of them, and "after" takes in the later one."""
+    out = set()
+    for season in job.get("seasons") or []:
+        m = re.fullmatch(r"(?:(\w+) )?(\d{4})", season)
+        for month in STARTS.get((m[1] or "").lower(), ()) if m else ():
+            then = last - school_year(int(m[2]), month) + 1
+            out |= {then, then - 1} if after and month == 6 else {then}
+    return out & set(range(1, len(CLASSES)))
+
+
+def rules_out(job, me, today):
+    grad, window = me.get("grad"), job.get("graduates")
+    if grad and job.get("graduation") and window:
+        if window[0] and grad < window[0] or window[1] and grad > window[1]:
+            return True
+    elif grad and job.get("standing"):
+        last, rising = school_year(*map(int, grad.split("-"))), "rising" in job["standing"].lower()
+        now, then, wanted = last - school_year(today.year, today.month) + 1, classes_then(job, last, not rising), classes_in(job["standing"])
+        if 0 < now < len(CLASSES) and wanted is not None and not wanted & (then if then and rising else then | {now}):
+            return True
+    gpa = re.match(r"\d(\.\d+)?", job.get("gpa") or "")
+    return bool(gpa and me.get("gpa") and "prefer" not in job["gpa"] and float(me["gpa"]) < float(gpa[0]) or me.get("visa") and job.get("visa"))
+
+
+def fits(job, pick, employers, today):
+    return (placed(job, pick) and not rules_out(job, pick["me"], today) and (not pick["field"] or any(f in pick["field"] for f in job.get("fields") or ["Accounting"]))
             and (not pick["season"] or any(s in pick["season"] for s in job.get("seasons") or ["none"]))
             and (not pick["kind"] or job.get("kind") in pick["kind"])
             and (not pick["q"] or all(says(words_of(job, employers), w) for w in pick["q"].lower().split())))
@@ -168,6 +227,25 @@ def came_in(jobs, seen, now):
 
 def newest(jobs):
     return sorted(jobs, key=lambda j: (j.get("posted") or j["firstSeen"][:10], j["firstSeen"], j["id"]), reverse=True)
+
+
+def is_over(job, today):
+    return parse.stale(job, today) or bool(job.get("deadline")) and job["deadline"] < today.isoformat()
+
+
+def look_through(sent, everything, now):
+    """(the messages to take down, all of them with the time since when their posting is missing). A firm's go once their day has passed."""
+    today = now.astimezone(NEW_YORK).date()
+    there, over, kept = {feeds.short_id(j["id"]) for j in everything if not is_over(j, today)}, [], []
+    for m in sent:
+        if "until" in m or m["job"] in there:
+            m = {k: v for k, v in m.items() if k != "gone"}
+        elif everything:                                    # a list without anything on it is a mistake
+            m = dict(m, gone=m.get("gone") or now.isoformat())
+        if m["until"] < today.isoformat() if "until" in m else "gone" in m and now - when(m["gone"]) >= GONE:
+            over.append(m)
+        kept.append(m)
+    return over[:SWEEP], kept
 
 
 def ending_soon(jobs, today):
@@ -267,7 +345,7 @@ def letter(words, boxes, silent=False, buttons=()):
 def headline(job, pick, today, why="new"):
     """'New at Withum (Braintree): tax, Winter 2028, $30/hr'"""
     up = (today - date.fromisoformat(job["posted"])).days if job.get("posted") else 0
-    lead = {"new": "New at" if up <= A_WHILE else "Found at", "opened": "Open now at"}.get(why) or "Closes %s at" % day_name(job["deadline"], today, brief=True)
+    lead = {"new": "New at" if up <= A_WHILE else "Found at", "opened": "Open now at", "again": "Open again at"}.get(why) or "Closes %s at" % day_name(job["deadline"], today, brief=True)
     closes = why != "closing" and job.get("deadline") and (date.fromisoformat(job["deadline"]) - today).days < 7 and "closes " + day_name(job["deadline"], today, brief=True)
     opens = job.get("opens", "") > today.isoformat() and "opens " + day_name(job["opens"], today, brief=True)
     facts = [series([f.lower() for f in job.get("fields") or ["Accounting"]]), job.get("short") and "short program", series(job.get("seasons") or [], "or"), re.sub("^Up", "up", job.get("pay") or ""), opens, closes]
@@ -294,7 +372,7 @@ def picture(name, logos):
 
 
 def card(job, pick, logos, today, why="new", silent=False):
-    """The message about one posting: it is "new", it can be applied to from today ("opened"), or it is "closing"."""
+    """The message about one posting: it is "new", it can be applied to from today ("opened"), it is "closing", or it is back on the list ("again")."""
     color = AMBER if why == "closing" else REMOTE if is_remote(job) else AREAS[areas_of(job, pick)[0]][2]
     box = dict(picture(job["company"], logos), title=cut(plain(job["title"]), TITLE), url=safe(job["url"]), color=color, description=about(job, pick, today))
     if job.get("posted"):
@@ -315,50 +393,86 @@ def month_card(names, employers, today):
     return letter(plain("Usually open their applications in %s: %s" % (today.strftime("%B"), series(names if len(names) < 6 else names[:4] + ["%d more" % (len(names) - 4)]))), [{"color": GREEN, "description": "\n".join(rows)[:4000]}])
 
 
-def prepare(everything, employers, logos, text, seen, hour, now, again=False):
-    """([{message, keys}] in the order to send them, what is known once they are sent, how many of them are new postings, how many of those wait)."""
-    here, pick = now.astimezone(NEW_YORK), chosen(text)
+def prepare(everything, employers, logos, text, memory, hour, now, again=False):
+    """(the letters in the order to send them, the messages to take down, what is known once that is done).
+    A letter is {message, keys: what is told with it, about: what decides how long it stays}."""
+    here, pick, seen = now.astimezone(NEW_YORK), chosen(text), memory.get("seen", {})
     today, day, awake, evening = here.date(), here.date().isoformat(), MORNING <= here.hour < NIGHT, hour <= here.hour < NIGHT
     # What nobody has seen on the employer's own page waits until someone has.
     sure = newest(j for j in everything if not j.get("unsure"))
-    ours = [j for j in sure if not parse.stale(j, today) and not (j.get("deadline") and j["deadline"] < day) and fits(j, pick, employers)]
+    ours = [j for j in sure if not is_over(j, today) and fits(j, pick, employers, today)]
     mine, soon, opened = {j["id"] for j in ours}, ending_soon(sure, today), just_opened(sure, today)
-    letters, known, waiting = [], {k: d for k, d in seen.items() if d >= (today - REMEMBER).isoformat()}, set()
+    recent = lambda days: {k: d for k, d in days.items() if d >= (today - REMEMBER).isoformat()}
+    letters, known, removed, waiting = [], recent(seen), recent(memory.get("removed", {})), set()
+    over, sent = look_through(memory.get("sent", []), everything, now)
 
     def reminder(job, why):
         return "%s %s" % (why, feeds.short_id(job["id"]))
 
-    for j in came_in(sure, seen, now):
+    def letter_about(job, keys, why="new", silent=False):
+        return {"keys": keys, "about": dict(zip(("job", "look"), marks(job))), "message": card(job, pick, logos, today, why, silent)}
+
+    fresh = came_in(sure, seen, now)
+    # Its message was taken down, and now it is here again, or another one that looks like it still is.
+    shown = {m.get("job") for m in sent}
+    back = [j for j in ours if j not in fresh and marks(j)[0] not in shown and any(k in removed for k in marks(j))]
+    for j in fresh + back:
         keys = [*marks(j)] + [reminder(j, why) for why, jobs in (("opened", opened), ("closing", soon)) if j in jobs]      # the card says so too
         if j["id"] in mine:
             if len(letters) == MOST:
                 waiting.add(j["id"])
                 continue
-            letters.insert(0, {"keys": keys, "message": card(j, pick, logos, today, silent=not awake)})      # the newest comes last, where one looks first
+            letters.insert(0, letter_about(j, keys, "again", True) if j in back else letter_about(j, keys, silent=not awake))      # the newest comes last, where one looks first
+            for k in marks(j):
+                removed.pop(k, None)
         known.update((k, day) for k in keys)
     if again and not letters:
-        letters = [{"keys": [], "message": card(j, pick, logos, today, silent=not awake)} for j in reversed(ours[:SAMPLES])]
-    new = len(letters)
+        letters = [letter_about(j, [], silent=not awake) for j in reversed(ours[:SAMPLES])]
 
     for why, jobs in (("opened", opened if awake else ()), ("closing", soon if evening else ())):
         for j in jobs:
             if j["id"] in waiting:
                 continue
             if j["id"] in mine and reminder(j, why) not in known:
-                letters.append({"keys": [reminder(j, why)], "message": card(j, pick, logos, today, why)})
+                letters.append(letter_about(j, [reminder(j, why)], why))
             known[reminder(j, why)] = day
     listed, usual = {j["company"].split(", ")[0] for j in everything}, []
     for key, name, first in opening(employers, today) if evening else ():
         if key not in known and firm_fits(name, employers, pick):
             if first:
-                letters.append({"keys": [key], "message": firm_card(name, employers[name], logos, first)})
+                letters.append({"keys": [key], "about": {"until": (date.fromisoformat(employers[name]["opens"]["next"]) + timedelta(OUTDATED)).isoformat()}, "message": firm_card(name, employers[name], logos, first)})
             elif name not in listed:                        # no word about a firm that has something on the list already
                 usual.append((key, name))
         known[key] = day
     if usual:
-        letters.append({"keys": [key for key, _ in usual], "message": month_card([name for _, name in usual], employers, today)})
+        letters.append({"keys": [key for key, _ in usual], "about": {"until": today.replace(day=calendar.monthrange(today.year, today.month)[1]).isoformat()}, "message": month_card([name for _, name in usual], employers, today)})
     known.update((k, day) for j in sure if j["id"] not in waiting for k in marks(j))
-    return letters, known, new, len(waiting)
+    return letters, over, {"seen": known, "sent": sent, "removed": removed}
+
+
+# ---------- the memory ----------
+
+def mixed(data, secret, salt):
+    """The bytes mixed with a stream that only someone with the secret can work out. Mixed once more, they are what they were."""
+    stream = b"".join(hmac.new(secret.encode(), salt + n.to_bytes(4, "big"), "sha256").digest() for n in range(len(data) // 32 + 1))
+    return bytes(a ^ b for a, b in zip(data, stream))
+
+
+def recall(webhook):
+    """What earlier updates told. What was locked with another webhook is lost, but so are its messages: this one can't take them down."""
+    memory, own = load(MEMORY, {}), {}
+    try:
+        locked = base64.b64decode(memory.pop("own", ""))
+        own = json.loads(mixed(locked[16:], webhook, locked[:16]))
+    except (AttributeError, TypeError, ValueError):
+        pass
+    memory = memory if isinstance(memory, dict) and isinstance(memory.get("seen"), dict) else {}
+    return dict({"seen": {}, "sent": [], "removed": {}}, **memory, **(own if isinstance(own, dict) else {}))
+
+
+def remember(memory, webhook):
+    salt, own = os.urandom(16), {k: memory[k] for k in ("sent", "removed")}
+    save(MEMORY, dict({k: v for k, v in memory.items() if k not in own}, own=base64.b64encode(salt + mixed(json.dumps(own).encode(), webhook, salt)).decode()))
 
 
 # ---------- sending them ----------
@@ -373,52 +487,74 @@ def seconds(text, otherwise):
         return otherwise
 
 
-def post(url, message, wait=time.sleep):
-    """"" once Discord has the message, or in a few words why not. The address is a secret, so no error may repeat it."""
-    if not WEBHOOK.fullmatch(url):
-        return "The webhook doesn't look like one from Discord"
-    data = json.dumps(message).encode()
+def call(webhook, method, rest, message=None, wait=time.sleep):
+    """(what Discord answers, "") or ({}, in a few words why not). The address is a secret, so no error may repeat it."""
+    if not WEBHOOK.fullmatch(webhook):
+        return {}, "The webhook doesn't look like one from Discord"
+    request = urllib.request.Request(webhook + rest, message and json.dumps(message).encode(), dict({"User-Agent": AGENT}, **({"Content-Type": "application/json"} if message else {})), method=method)
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url + "?wait=true&with_components=true", data, {"Content-Type": "application/json", "User-Agent": AGENT}), timeout=20) as answer:
-                taken = json.loads(answer.read() or b"{}")
-                if "components" in message and not taken.get("components"):
-                    print("::notice::Discord took the message without its buttons.")
+            with urllib.request.urlopen(request, timeout=20) as answer:
+                said = answer.read()
                 if answer.headers.get("X-RateLimit-Remaining") == "0":
                     wait(min(seconds(answer.headers.get("X-RateLimit-Reset-After"), 2), 20))
-                return ""
+                return json.loads(said or b"{}"), ""
         except urllib.error.HTTPError as e:
             if e.code == 429 or e.code >= 500:
                 rest = seconds(e.headers.get("Retry-After"), 3)
                 if attempt < 2 and rest <= 20:
                     wait(rest)
                     continue
-                return "Discord is busy (%d)" % e.code
+                return {}, "Discord is busy (%d)" % e.code
+            said = e.read(2000).decode("utf-8", "replace")
+            if method == "DELETE" and re.search(r'"code": ?10008\b', said):
+                return {}, ""                                   # someone took it down already
             if e.code in (401, 403, 404):
-                return "%s (%d)" % (UNKNOWN, e.code)
-            return "%s (%d): %s" % (REFUSED, e.code, e.read(300).decode("utf-8", "replace"))
+                return {}, "%s (%d)" % (UNKNOWN, e.code)
+            return {}, "%s (%d): %s" % (REFUSED, e.code, said[:300])
         except socket.timeout:
-            return ""                                       # it may well have arrived, and twice is worse than not at all
+            return {}, "" if method == "POST" else "Discord didn't answer"       # a message may well have arrived, and twice is worse than not at all
         except ValueError:
-            return ""                                       # it was taken, whatever the answer says
+            return {}, ""                                       # it was taken, whatever the answer says
         except (OSError, http.client.HTTPException) as e:
-            return "Discord couldn't be reached (%s)" % type(getattr(e, "reason", e)).__name__
-    return ""
+            return {}, "Discord couldn't be reached (%s)" % type(getattr(e, "reason", e)).__name__
 
 
-def send(url, letters, wait=time.sleep):
-    """(how many went out, what stopped the rest)"""
-    for n, one in enumerate(letters):
-        if n:
+def post(webhook, message, wait=time.sleep):
+    """(the number Discord gives the message, or "" when it doesn't say, and what went wrong, if anything)"""
+    taken, problem = call(webhook, "POST", "?wait=true&with_components=true", message, wait)
+    if taken and "components" in message and not taken.get("components"):
+        print("::notice::Discord took the message without its buttons.")
+    return str(taken.get("id") or ""), problem
+
+
+def send(webhook, letters, wait=time.sleep):
+    """(the numbers of the messages that went out, what stopped the rest)"""
+    numbers = []
+    for one in letters:
+        if numbers:
             wait(PAUSE)
         message = one["message"]
-        problem = post(url, message, wait)
+        number, problem = post(webhook, message, wait)
         if problem.startswith(REFUSED):                     # something in the card, so without it: one odd posting mustn't hold up the others
             print("::warning::%s." % problem)
-            problem = post(url, dict({k: v for k, v in message.items() if k not in ("embeds", "components")}, content="\n".join([message["content"]] + [b["url"] for b in message["embeds"] if "url" in b])), wait)
+            number, problem = post(webhook, dict({k: v for k, v in message.items() if k not in ("embeds", "components")}, content="\n".join([message["content"]] + [b["url"] for b in message["embeds"] if "url" in b])), wait)
         if problem and not problem.startswith(REFUSED):
-            return n, problem
-    return len(letters), ""
+            return numbers, problem
+        numbers.append(number)
+    return numbers, ""
+
+
+def take_down(webhook, numbers, wait=time.sleep):
+    """(the ones that are gone, what stopped the rest)"""
+    down = []
+    for number in numbers:
+        wait(PAUSE)
+        problem = call(webhook, "DELETE", "/messages/" + number, wait=wait)[1]
+        if problem and not problem.startswith(REFUSED):     # one that Discord won't hear of mustn't hold up the others
+            return down, problem
+        down.append(number)
+    return down, ""
 
 
 def tell(name, value):
@@ -431,24 +567,33 @@ def tell(name, value):
 def main():
     ask = argparse.ArgumentParser(description="Tells a Discord channel about new postings for one saved filter.")
     ask.add_argument("--again", action="store_true", help="without anything new, the newest postings once more")
-    ask.add_argument("--send", action="store_true", help="send what was written down")
+    ask.add_argument("--send", action="store_true", help="send what was written down, and take down what has closed")
+    ask.add_argument("--check", action="store_true", help="post a message and take it down again")
     ask.add_argument("--show", action="store_true", help="print what --again would write down")
     asked, webhook = ask.parse_args(), os.environ.get("DISCORD_WEBHOOK", "").strip()
-    memory, now = load(MEMORY, {}), datetime.now(timezone.utc).replace(microsecond=0)
-    seen = memory["seen"] if isinstance(memory.get("seen"), dict) else {}
-    if asked.send:
-        letters = load(MESSAGES, [])
-        done, problem = send(webhook, letters)
-        if problem:                                         # the rest counts as not told, so that the next update tries again
-            left = {k for one in letters[done:] for k in one["keys"]}
-            save(MEMORY, dict({"seen": {k: d for k, d in seen.items() if k not in left}}, **({"unknown": now.isoformat()} if problem.startswith(UNKNOWN) else {})))
-            print("::warning::%d of %d messages went out. %s." % (done, len(letters), problem))
-            return 1
-        print("%d sent." % done)
-        return 0
     if not webhook and not asked.show:
         print("No webhook, so nobody to tell.")
         return 0
+    memory, now = recall(webhook), datetime.now(timezone.utc).replace(microsecond=0)
+    if asked.check:
+        number, problem = post(webhook, letter("A test, to see that messages can be taken down again. This one goes in a moment.", [], silent=True))
+        problem = problem or not number and "Discord gave the message no number" or take_down(webhook, [number])[1]
+        print("::warning::%s." % problem if problem else "Posted a message and took it down again.")
+        return 1 if problem else 0
+    if asked.send:
+        plan, day = load(MESSAGES, {"letters": [], "over": []}), now.astimezone(NEW_YORK).date().isoformat()
+        letters, over = plan["letters"], {m["id"]: m for m in plan["over"]}
+        numbers, problem = send(webhook, letters)
+        down, problem = ([], problem) if problem else take_down(webhook, list(over))
+        untold = {k for one in letters[len(numbers):] for k in one["keys"]}             # so the next update tries again
+        memory["seen"] = {k: d for k, d in memory["seen"].items() if k not in untold}
+        memory["sent"] = [m for m in memory["sent"] if m["id"] not in down] + [dict(one["about"], id=n) for one, n in zip(letters, numbers) if n]
+        memory["removed"].update((over[n][k], day) for n in down for k in ("job", "look") if k in over[n])
+        if problem.startswith(UNKNOWN):
+            memory["unknown"] = now.isoformat()
+        remember(memory, webhook)
+        print("::warning::Not everything went through, so the next update tries again. %s." % problem if problem else "The channel is up to date.")
+        return 1 if problem else 0
     if memory.get("unknown") and now - when(memory["unknown"]) < REST and not (asked.again or asked.show):
         print("Discord didn't know the webhook, so the next try is an hour after the last one.")
         return 0
@@ -456,17 +601,15 @@ def main():
         hour = int(os.environ.get("ALERT_HOUR") or USUAL_HOUR)
     except ValueError:
         hour = USUAL_HOUR
-    letters, known, new, left = prepare(load(JOBS, {}).get("jobs", []), load(EMPLOYERS, {}), load(LOGOS, {}), os.environ.get("ALERT_FILTER"), seen, hour, now, asked.again or asked.show)
+    letters, over, known = prepare(load(JOBS, {}).get("jobs", []), load(EMPLOYERS, {}), load(LOGOS, {}), os.environ.get("ALERT_FILTER"), memory, hour, now, asked.again or asked.show)
     if asked.show:
         print(json.dumps([one["message"] for one in letters], ensure_ascii=False, indent=1))
         return 0
-    print("%d new, %d reminders.%s" % (new, len(letters) - new, " %d more after the next update." % left if left else ""))
-    if letters or set(known) - set(seen) or max(known.values(), default="") > max(seen.values(), default=""):      # something came in, or it's another day
-        save(MEMORY, {"seen": known})
+    if letters or over or known != memory:                  # something came in or left, or it's another day
+        remember(known, webhook)
+        save(MESSAGES, {"letters": letters, "over": over})
         tell("note", "true")
-    if letters:
-        save(MESSAGES, letters)
-        tell("send", "true")
+    print("Looked through the list.")
     return 0
 
 
