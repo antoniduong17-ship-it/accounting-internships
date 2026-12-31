@@ -939,6 +939,14 @@ class Readers(unittest.TestCase):
             with mock.patch.object(boards, "fetch", lambda *_, **__: page), mock.patch.object(boards, "allowed", lambda _: True):
                 self.assertEqual(boards.sitemap_detail({}, "https://jobs.co.test/job/tax-intern/12345")["places"], places, page)
 
+    def test_a_posting_that_names_its_town_only_behind_apply(self):
+        page = """<script>var postedDate = "Dec 16, 2026"; var addressLocality = "Virtual";</script><h1>Tax Intern - Summer 2027</h1><p>Help with returns.</p>
+            <a href="https://co.wd5.myworkdayjobs.com/Search/job/%s/Tax-Intern---Summer-2027_R189145/apply">Apply</a>"""
+        for place, want in (("US---NY-New-York", ["New York, NY"]), ("US---Remote-Any-Location", ["US - Remote Any Location"])):
+            with mock.patch.object(boards, "fetch", lambda *_, **__: page % place), mock.patch.object(boards, "allowed", lambda _: True):
+                fact = boards.sitemap_detail({}, "https://jobs.co.test/jobs/tax-intern-summer-2027-r-189145-jobs")
+            self.assertEqual((fact["title"], fact["places"], fact["posted"]), ("Tax Intern - Summer 2027", want, "2026-12-16"))
+
     def test_successfactors_reads_the_town_from_the_link(self):
         links = ["https://jobs.co.test/Co/job/" + x for x in ("Chicago-GL-Accounting-Intern%2C-Summer-2027-IL-60654-4704/11/", "North-Reading-Tax-&amp;-Audit-Co-Op-MA/12/",
                                                               "New-York-Tax-Intern-NY-10001/13/", "Jubei-City-Accounts-Payable-Intern/14/", "Austin-Tax-Intern-TX-78702/15/")]
@@ -1070,6 +1078,33 @@ class Workday(unittest.TestCase):
         board["rules"]["read"] = "2026-01-01"    # until a month has passed
         self.use(lambda url: "<loc>https://x/Site/job/A/Tax-Intern_1</loc>")
         self.assertEqual(len(list(boards.workday(board))), 1)
+
+    def test_finds_the_text_for_a_careers_site_that_shows_its_pages_to_people_only(self):
+        listed, asked = [{"externalPath": "/job/Austin-TX/Tax-Intern_R-1002345"}, {"externalPath": "/job/Boston-MA/2028-Tax-Intern_R-100234-1"}], []
+        def search(body):
+            asked.append(body)
+            return {"jobPostings": listed} if body else {"jobPostingInfo": {"title": "2028 Tax Intern", "location": "Boston, MA", "jobDescription": "Help with returns.", "startDate": "2026-12-16"}}
+        for address in ("en/jobs/r-100234/2028-tax-intern/", "jobs/tax-intern-summer-2027-boston-r-100234/", "careers/job/details/req-100234-tax-intern-2027"):
+            self.use(None, search)
+            board = {"kind": "company", "board": "jobs.co.test/sitemap.xml", "workday": "co.wd1/Site"}
+            fact = boards.sitemap_detail(board, "https://jobs.co.test/" + address) if "req-" not in address else None
+            if fact:
+                self.assertEqual((fact["title"], fact["places"], fact["text"], fact["posted"]), ("2028 Tax Intern", ["Boston, MA"], "Help with returns.", "2026-12-16"))
+                self.assertEqual([u.split("myworkdayjobs.com")[1] for u in self.asked], ["/robots.txt", "/wday/cxs/co/Site/jobs", "/wday/cxs/co/Site/job/Boston-MA/2028-Tax-Intern_R-100234-1"])
+                self.assertTrue(board["rules"]["open"])                 # kept, so that it isn't asked again for a month
+            else:
+                self.assertRaisesRegex(RuntimeError, "REQ-100234", boards.sitemap_detail, board, "https://jobs.co.test/" + address)
+        self.assertEqual({b["searchText"] for b in asked if b}, {"R-100234", "REQ-100234"})
+        self.assertEqual([boards.NUMBER.findall(x)[-1] for x in ("en/jobs/2137146/tax-intern-may-2027/", "jobs/jr15532/tax-intern-2028/", "jobs-details/R-124521/tax-intern")], ["2137146", "jr15532", "R-124521"])
+
+    def test_waits_with_such_a_text_while_workday_turns_us_away(self):
+        board = {"kind": "company", "board": "jobs.co.test/sitemap.xml", "workday": "co.wd1/Site"}
+        self.use(None)                                                  # the search says no
+        self.assertRaises(boards.RateLimited, boards.sitemap_detail, board, "https://jobs.co.test/jobs/r-100234/tax-intern/")
+        boards.workday_calls.refusal("https://co.wd1.myworkdayjobs.com/x")
+        asked = len(self.asked)
+        self.assertRaises(boards.RateLimited, boards.sitemap_detail, board, "https://jobs.co.test/jobs/r-100234/tax-intern/")
+        self.assertEqual(len(self.asked), asked)                        # and a data center that rests isn't asked at all
 
     def test_the_other_kind_of_address(self):
         page = "<loc>https://wd5.myworkdaysite.com/recruiting/firm/Site/job/Boston-MA/Tax-Intern_R1</loc>"

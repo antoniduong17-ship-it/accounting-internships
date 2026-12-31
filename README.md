@@ -237,6 +237,8 @@ If a board gives town names without states, add them: `"cities": {"Wakefield": "
 
 An `avature` board needs `search`, a list of words to look for there, or `lists`. Those are lists of the employer's own, such as all its student jobs, which are then read to the end. Each is written as the part of its address after the question mark.
 
+Some careers sites list their openings for programs but show the job pages to people only. If the employer has the same postings on Workday, `"workday": "HOST/SITE"` on a `sitemap` line says where, and the text comes from there. Workday finds a posting by the number in its address. Such a list is read about once an hour, and Workday is asked only about internships in accounting, finance and the like.
+
 Two values of `ats` stand for something other than a job system:
 
 - `page` is a small firm's own careers page. `board` is its address without `https://`, and `places` lists its offices. The reader looks for a short line that names an internship and a year or a kind of accounting work. `skip` lists lines to ignore because they are always there.

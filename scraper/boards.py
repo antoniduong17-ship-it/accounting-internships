@@ -1266,7 +1266,33 @@ def links_in(text):
     return [quote(html.unescape(link), safe="%/:=&?~#+!$,;'@()*[]") for link in re.findall(r"<loc>\s*(?:<!\[CDATA\[)?\s*([^<\s\]]+)", text)]
 
 
+# Some careers sites list their openings for programs but show the job pages to people only. Where the
+# employer has the same postings on Workday, board["workday"] names that job site, HOST/SITE.
+NUMBER = re.compile(r"(?<![a-z0-9])(?:[a-z]{1,4}\d{4,}|(?:[a-z]{1,4}-)?\d{5,})(?![a-z0-9])", re.I)
+
+
+def _on_workday(board, url):
+    """The posting's text from Workday, which finds it by the number in its address."""
+    site = dict(board, board=board["workday"])
+    api, public = _workday_base(site)
+    if workday_calls.rest(api) > 0:                           # the other sites don't wait for it
+        raise RateLimited("Workday is being left alone for now")
+    _workday_rules(site, public)
+    board["rules"] = site["rules"]
+    number = NUMBER.findall(unquote(url.split("/", 3)[-1]))[-1].upper()
+    found = _workday_search(api + "/jobs", {"appliedFacets": {}, "limit": 5, "offset": 0, "searchText": number})
+    if found is None:
+        raise RateLimited("Workday's search turned us away")
+    paths = [j.get("externalPath") or "" for j in found.get("jobPostings") or []]
+    path = next((p for p in paths if re.search(r"_%s(-\d+)?$" % re.escape(number), p, re.I)), None)
+    if not path:
+        raise RuntimeError("Workday doesn't know %s" % number)
+    return workday_detail(site, path)
+
+
 def sitemap_detail(board, url):
+    if board.get("workday"):
+        return _on_workday(board, url)
     if not allowed(url):
         return None
     page = fetch(url, raw=True)
@@ -1282,7 +1308,9 @@ def sitemap_detail(board, url):
         detail = shown_facts(page, url)
     if len(offices) > 1:
         detail.update(places=offices, abroad=False)           # the standard facts may name only the first
-    if not any(detail["places"]):                             # they may name none, and the line under the title says "Remote - United States"
+    if not any(detail["places"]):                             # they may name none, and then the address behind "Apply" may
+        detail["places"] = [place_from_path(m) for m in re.findall(r"\.myworkday(?:jobs|site)\.com/[^\s\"'<>]*?/job/([^/\s\"'<>]+)/[^/\s\"'<>]+_[\w-]+", page)[:1]]
+    if not any(detail["places"]):                             # or the line under the title says "Remote - United States"
         detail["places"] = [text for text, _ in lines_of(page.partition("</h1>")[2][:3000]) if parse.nationwide(text) and parse.REMOTE.search(text)][:1]
     detail["posted"] = day(job.get("postedDate")) or detail["posted"]                 # the standard facts may have a later one
     ends = (day_before if ".myworkday" in str(job.get("applyUrl")) else last_day)(job.get("postingEndDate") or job.get("endDate"))
@@ -1303,7 +1331,7 @@ def shown_facts(page, url):
             rest = page_text(page[heading.end():])
             named = [re.sub(r"^Locations?:? ", "", squash(m[2])) for m in
                      re.finditer(r'<(\w+)\b[^>]*class="[^"]*location[^"]*"[^>]*>(.*?)</\1>', rest[:8000], re.S | re.I)]
-            posted = re.search(r"\bposted:?(?:<[^>]*>|\s)*(\w{3,9}\.? \d+, \d{4}|\d+/\d+/\d{4})", rest[:8000], re.I)
+            posted = re.search(r"\bposted:?(?:<[^>]*>|\s)*(\w{3,9}\.? \d+, \d{4}|\d+/\d+/\d{4})", rest[:8000], re.I) or re.search(r'\bpostedDate\s*=\s*"(\w{3} \d+, \d{4})"', page)
             return {"title": title, "posted": day(posted[1].replace(".", "")) if posted else "", "text": rest,
                     "places": list(dict.fromkeys(p for p in named if re.match(r"(?!City, State)[A-Z][\w .'-]+, *[A-Z]", p)))}
     raise NothingShown("No longer a posting")
