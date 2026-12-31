@@ -94,6 +94,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2028-05-01/2028-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -159,6 +162,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2028-05-01/2028-07-31"
+   ],
    "states": [
     "GA",
     "IL",
@@ -232,6 +238,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2028-05-01/2028-07-31"
+   ],
    "states": [
     "IL",
     "NY"
@@ -296,6 +305,9 @@
     ]
    },
    "standing": "Rising senior",
+   "starts": [
+    "2027-05-31"
+   ],
    "states": [
     "MA"
    ],
@@ -353,6 +365,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-01-31"
+   ],
    "states": [
     "IL"
    ],
@@ -398,6 +413,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-05-31"
+   ],
    "states": [
     "IL"
    ],
@@ -439,6 +457,9 @@
     ]
    },
    "standing": "Rising junior or senior",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "title": "Intern, Tax (Summer 2027)",
    "topic": "accounting",
    "unsure": true,
@@ -532,6 +553,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-07"
+   ],
    "title": "Proskauer PIN Internship - Summer 2027",
    "tools": [
     "Excel",
@@ -586,6 +610,10 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-01-21/2027-01-31",
+    "2027-02-01/2027-02-09"
+   ],
    "title": "Finance Intern",
    "tools": [
     "Excel",
@@ -639,6 +667,9 @@
     ]
    },
    "standing": "Sophomore or above",
+   "starts": [
+    "2027-05-20"
+   ],
    "title": "Future Forward Internship Academy",
    "topic": "accounting",
    "url": "https://www.osc.ny.gov/jobs/interns"
@@ -692,6 +723,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-17"
+   ],
    "title": "Student Assistant for Accounting",
    "tools": [
     "Excel"
@@ -749,6 +783,9 @@
     ]
    },
    "standing": "Sophomore or above",
+   "starts": [
+    "2027-01-20"
+   ],
    "title": "Student Assistant for Accounting",
    "tools": [
     "Excel"
@@ -798,6 +835,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-01"
+   ],
    "title": "Summer Internship Program",
    "topic": "accounting",
    "url": "https://comptroller.nyc.gov/jobs/summer-internship-program/",
@@ -1089,6 +1129,9 @@
     ]
    },
    "standing": "Sophomore or above",
+   "starts": [
+    "2028-01-03"
+   ],
    "states": [
     "IL"
    ],
@@ -1143,6 +1186,9 @@
     ]
    },
    "standing": "Sophomore or above",
+   "starts": [
+    "2027-08-16"
+   ],
    "states": [
     "IL"
    ],
@@ -1197,6 +1243,9 @@
     ]
    },
    "standing": "Sophomore or above",
+   "starts": [
+    "2027-08-16"
+   ],
    "states": [
     "NY"
    ],
@@ -1251,6 +1300,9 @@
     ]
    },
    "standing": "Sophomore or above",
+   "starts": [
+    "2027-08-16"
+   ],
    "states": [
     "MA"
    ],
@@ -1305,6 +1357,9 @@
     ]
    },
    "standing": "Sophomore or above",
+   "starts": [
+    "2028-01-03"
+   ],
    "states": [
     "NY"
    ],
@@ -1359,6 +1414,9 @@
     ]
    },
    "standing": "Sophomore or above",
+   "starts": [
+    "2028-01-03"
+   ],
    "states": [
     "MA"
    ],
@@ -1417,6 +1475,9 @@
     ]
    },
    "standing": "Rising senior",
+   "starts": [
+    "2027-06-01"
+   ],
    "states": [
     "NY"
    ],
@@ -1484,6 +1545,9 @@
     ]
    },
    "standing": "Rising senior",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -1552,6 +1616,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-06-07"
+   ],
    "states": [
     "IL"
    ],
@@ -1603,6 +1670,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-06-07"
+   ],
    "states": [
     "IL"
    ],
@@ -1768,6 +1838,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -1825,6 +1898,9 @@
     ]
    },
    "standing": "90 credits or more",
+   "starts": [
+    "2028-06-05"
+   ],
    "states": [
     "MA"
    ],
@@ -1894,6 +1970,9 @@
     ]
    },
    "standing": "90 credits or more",
+   "starts": [
+    "2028-01-03"
+   ],
    "states": [
     "MA"
    ],
@@ -1963,6 +2042,9 @@
     ]
    },
    "standing": "90 credits or more",
+   "starts": [
+    "2027-09-01"
+   ],
    "states": [
     "MA"
    ],
@@ -2029,6 +2111,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-07-05"
+   ],
    "states": [
     "MA"
    ],
@@ -2094,6 +2179,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-05-31"
+   ],
    "states": [
     "MA"
    ],
@@ -2163,6 +2251,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-05-31"
+   ],
    "states": [
     "MA"
    ],
@@ -2224,6 +2315,9 @@
     ]
    },
    "standing": "Junior or senior",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -2336,6 +2430,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "IL"
    ],
@@ -2431,6 +2528,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "IL"
    ],
@@ -2492,6 +2592,9 @@
     ]
    },
    "standing": "Sophomore or above",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "IL"
    ],
@@ -2555,6 +2658,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "NY"
    ],
@@ -2610,6 +2716,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "NY"
    ],
@@ -2672,6 +2781,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-01-01/2027-12-31"
+   ],
    "states": [
     "IL"
    ],
@@ -2723,6 +2835,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -2836,6 +2951,9 @@
     ]
    },
    "standing": "Rising junior",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "IL"
    ],
@@ -2890,6 +3008,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-03"
+   ],
    "states": [
     "NY"
    ],
@@ -2956,6 +3077,9 @@
     ]
    },
    "standing": "Junior or above",
+   "starts": [
+    "2027-01-18"
+   ],
    "states": [
     "NY"
    ],
@@ -3031,6 +3155,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-06-01"
+   ],
    "states": [
     "IL"
    ],
@@ -3096,6 +3223,9 @@
     ]
    },
    "standing": "Junior or senior",
+   "starts": [
+    "2027-05-10/2027-05-20"
+   ],
    "states": [
     "IL"
    ],
@@ -3161,6 +3291,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-05-31"
+   ],
    "states": [
     "MA"
    ],
@@ -3223,6 +3356,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -3288,6 +3424,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-05-31"
+   ],
    "states": [
     "MA"
    ],
@@ -3354,6 +3493,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -3459,6 +3601,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-06-07"
+   ],
    "title": "Accounting Intern",
    "topic": "accounting",
    "url": "https://careerservices.fas.harvard.edu/jobs/whoop-accounting-intern/"
@@ -3507,6 +3652,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -3574,6 +3722,10 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-05-31",
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "IL"
    ],
@@ -3642,6 +3794,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-21/2027-05-31"
+   ],
    "states": [
     "IL"
    ],
@@ -3705,6 +3860,9 @@
      "Waltham, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -3778,6 +3936,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "title": "Intern, Tax Technology Enablement – Summer 2027",
    "tools": [
     "Excel",
@@ -3843,6 +4004,9 @@
     ]
    },
    "standing": "Graduate student",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "title": "Intern, Corporate Transaction Tax & Advisory – Summer 2027",
    "tools": [
     "Excel",
@@ -4042,6 +4206,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "title": "2027 Investment Accounting & Reporting Internship - Summer (Multiple Locations)",
    "topic": "accounting",
    "url": "https://careers.cbre.com/en_US/careers/SearchJobs"
@@ -4091,6 +4258,10 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-21/2027-05-31",
+    "2027-06-01/2027-06-09"
+   ],
    "states": [
     "IL"
    ],
@@ -4151,6 +4322,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "IL"
    ],
@@ -4217,6 +4391,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-06-07"
+   ],
    "states": [
     "IL",
     "NJ",
@@ -4272,7 +4449,8 @@
    "more": "https://careers.chiesi.com/job/Boston%2C-MA-Intern%2C-Business-Analyst-Summer-2027-MA-02108/1379950557/",
    "pay": "$23–32/hr",
    "places": [
-    "Boston, MA"
+    "Boston, MA",
+    "Massachusetts"
    ],
    "posted": "2026-12-11",
    "read": true,
@@ -4283,8 +4461,14 @@
    "spots": {
     "boston": [
      "Boston, MA"
+    ],
+    "mass": [
+     "Massachusetts"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -4355,6 +4539,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-01-01/2027-12-31"
+   ],
    "states": [
     "NY"
    ],
@@ -4404,6 +4591,9 @@
      "Devens, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "title": "Accounting Internship Program Summer 2027",
    "topic": "accounting",
    "unsure": true,
@@ -4498,6 +4688,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "title": "FP&A and Treasury Intern",
    "tools": [
     "Excel"
@@ -4537,6 +4730,9 @@
      "Cambridge, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -4587,6 +4783,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-01-01/2027-01-31"
+   ],
    "states": [
     "NY"
    ],
@@ -4653,6 +4852,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -4709,6 +4911,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-01-01/2027-04-30"
+   ],
    "states": [
     "NY"
    ],
@@ -4776,6 +4981,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-07"
+   ],
    "states": [
     "NY"
    ],
@@ -4837,6 +5045,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-01-01/2027-01-31"
+   ],
    "title": "Internal Control Intern - 2027",
    "tools": [
     "Excel"
@@ -4888,6 +5099,9 @@
     ]
    },
    "standing": "Junior",
+   "starts": [
+    "2027-01-01/2027-12-31"
+   ],
    "title": "Intern – Valuation – 2027 (Hybrid)",
    "topic": "accounting",
    "url": "https://connections.villanova.edu/jobs/andersen-intern-valuation-2027-hybrid-2/",
@@ -4898,6 +5112,7 @@
    "also": [],
    "board": "greenhouse/mongodb",
    "company": "MongoDB",
+   "dates": "May – August or June – September",
    "deadline": "",
    "does": [
     "Prepare information for audits",
@@ -4943,6 +5158,10 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-05-31",
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "NY"
    ],
@@ -5003,6 +5222,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-03"
+   ],
    "states": [
     "NY"
    ],
@@ -5125,6 +5347,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-01"
+   ],
    "title": "Intern, Finance",
    "tools": [
     "Excel",
@@ -5175,6 +5400,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-01-11"
+   ],
    "title": "Financial Planning & Analysis (FP&A) Intern - 2027",
    "tools": [
     "Excel"
@@ -5228,6 +5456,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "IL"
    ],
@@ -5295,6 +5526,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-05-31"
+   ],
    "states": [
     "MA"
    ],
@@ -5357,6 +5591,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-01-11"
+   ],
    "title": "Sales Audit Intern - 2027",
    "tools": [
     "Excel",
@@ -5412,6 +5649,9 @@
     ]
    },
    "standing": "Rising junior or senior",
+   "starts": [
+    "2027-06-07"
+   ],
    "states": [
     "MA"
    ],
@@ -5472,6 +5712,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-08"
+   ],
    "states": [
     "NY"
    ],
@@ -5541,6 +5784,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-06-07"
+   ],
    "states": [
     "IL"
    ],
@@ -5613,6 +5859,9 @@
      "Queens, NY"
     ]
    },
+   "starts": [
+    "2027-01-01/2027-04-30"
+   ],
    "states": [
     "NY"
    ],
@@ -5692,6 +5941,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2028-05-01/2028-07-31"
+   ],
    "states": [
     "CA",
     "GA",
@@ -5763,6 +6015,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -5834,6 +6089,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "CA",
     "IL"
@@ -5903,6 +6161,9 @@
     ]
    },
    "standing": "Rising senior",
+   "starts": [
+    "2027-06-01"
+   ],
    "states": [
     "NY"
    ],
@@ -6022,6 +6283,9 @@
     ]
    },
    "standing": "Junior",
+   "starts": [
+    "2027-06-01/2027-06-09"
+   ],
    "states": [
     "IL"
    ],
@@ -6132,6 +6396,9 @@
     ]
    },
    "standing": "Rising senior",
+   "starts": [
+    "2027-06-02"
+   ],
    "title": "Finance Internship",
    "tools": [
     "Excel",
@@ -6181,6 +6448,9 @@
     ]
    },
    "standing": "Junior or senior",
+   "starts": [
+    "2027-06-02"
+   ],
    "title": "Accounting Internship",
    "tools": [
     "Excel"
@@ -6237,6 +6507,9 @@
     ]
    },
    "standing": "Sophomore or junior",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -6305,6 +6578,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "IL"
    ],
@@ -6414,6 +6690,9 @@
     ]
    },
    "standing": "Rising junior or senior",
+   "starts": [
+    "2027-06-09"
+   ],
    "states": [
     "NY"
    ],
@@ -6484,6 +6763,9 @@
     ]
    },
    "standing": "Junior or above",
+   "starts": [
+    "2027-06-07"
+   ],
    "states": [
     "NY"
    ],
@@ -6549,6 +6831,9 @@
     ]
    },
    "standing": "Junior or above",
+   "starts": [
+    "2027-05-17"
+   ],
    "states": [
     "NY"
    ],
@@ -6640,6 +6925,9 @@
     ]
    },
    "standing": "Junior or senior",
+   "starts": [
+    "2027-01-01/2027-01-31"
+   ],
    "states": [
     "CA",
     "FL",
@@ -6705,6 +6993,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "NY"
    ],
@@ -6774,6 +7065,10 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-24",
+    "2027-06-14"
+   ],
    "states": [
     "IL"
    ],
@@ -6836,6 +7131,9 @@
     ]
    },
    "standing": "Rising junior or senior",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -6893,6 +7191,9 @@
     ]
    },
    "standing": "Recent graduate or close to graduating",
+   "starts": [
+    "2027-06-07"
+   ],
    "title": "Publicis Media Summer 2027 Internship - Remote",
    "topic": "accounting",
    "url": "https://careers.publicisgroupe.com/usmspmcareerpage/jobs/182838?lang=en-us"
@@ -6939,6 +7240,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -6997,6 +7301,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-07"
+   ],
    "states": [
     "NY"
    ],
@@ -7064,6 +7371,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-06-01"
+   ],
    "states": [
     "IL"
    ],
@@ -7128,6 +7438,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-01"
+   ],
    "states": [
     "NY"
    ],
@@ -7200,6 +7513,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -7266,6 +7582,9 @@
     ]
    },
    "standing": "Junior",
+   "starts": [
+    "2027-06-07"
+   ],
    "states": [
     "NY"
    ],
@@ -7327,6 +7646,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -7385,6 +7707,9 @@
     ]
    },
    "standing": "Rising senior",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -7451,6 +7776,9 @@
     ]
    },
    "standing": "Rising senior",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -7513,6 +7841,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "IL"
    ],
@@ -7581,6 +7912,9 @@
      "Billerica, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -7641,6 +7975,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-01-01/2027-04-30"
+   ],
    "states": [
     "MA"
    ],
@@ -7754,6 +8091,9 @@
      "Needham, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-05-31"
+   ],
    "states": [
     "MA"
    ],
@@ -7866,6 +8206,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "IL",
     "MD",
@@ -7932,6 +8275,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -7996,6 +8342,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "NY"
    ],
@@ -8055,6 +8404,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "NY"
    ],
@@ -8174,6 +8526,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-07"
+   ],
    "states": [
     "NY"
    ],
@@ -8293,6 +8648,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-01-10/2027-01-20"
+   ],
    "states": [
     "IL"
    ],
@@ -8354,6 +8712,9 @@
     ]
    },
    "standing": "Rising junior or senior",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -8416,6 +8777,9 @@
     ]
    },
    "standing": "Rising junior or senior",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -8478,6 +8842,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "NY"
    ],
@@ -8606,6 +8973,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "MA",
     "WA"
@@ -8677,6 +9047,9 @@
     ]
    },
    "standing": "First-year or sophomore",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "CO",
     "IL",
@@ -8753,6 +9126,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-12-31"
+   ],
    "states": [
     "CO",
     "IL",
@@ -8834,6 +9210,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-12-31"
+   ],
    "states": [
     "CO",
     "IL",
@@ -8919,6 +9298,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-12-31"
+   ],
    "states": [
     "CO",
     "IL",
@@ -9003,6 +9385,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-12-31"
+   ],
    "states": [
     "CO",
     "IL",
@@ -9093,6 +9478,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-12-31"
+   ],
    "states": [
     "CO",
     "IL",
@@ -9165,6 +9553,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-01-01/2027-12-31"
+   ],
    "states": [
     "IL",
     "MI",
@@ -9242,6 +9633,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-12-31"
+   ],
    "states": [
     "CO",
     "IL",
@@ -9318,6 +9712,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-12-31"
+   ],
    "states": [
     "CO",
     "IL",
@@ -9388,6 +9785,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-12-31"
+   ],
    "states": [
     "IL",
     "MI",
@@ -9445,6 +9845,9 @@
      "Beverly, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -9609,6 +10012,9 @@
     ]
    },
    "standing": "Junior or senior",
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "CA",
     "FL",
@@ -9716,6 +10122,9 @@
     ]
    },
    "standing": "Junior or senior",
+   "starts": [
+    "2027-06-01/2027-06-30"
+   ],
    "states": [
     "CA",
     "FL",
@@ -9823,6 +10232,9 @@
     ]
    },
    "standing": "Junior or senior",
+   "starts": [
+    "2027-01-01/2027-01-31"
+   ],
    "states": [
     "CA",
     "FL",
@@ -9893,6 +10305,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-05-01/2028-07-31"
+   ],
    "states": [
     "CO",
     "IL",
@@ -9981,6 +10396,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-01-01/2027-12-31"
+   ],
    "states": [
     "CO",
     "IL",
@@ -10037,6 +10455,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -10103,6 +10524,9 @@
      "Andover, MA"
     ]
    },
+   "starts": [
+    "2027-01-01/2027-01-31"
+   ],
    "states": [
     "MA"
    ],
@@ -10165,6 +10589,10 @@
     ]
    },
    "standing": "Sophomore or above",
+   "starts": [
+    "2027-06-07",
+    "2027-06-21"
+   ],
    "title": "Summer 2027 FOX News Media Internship Program - New York",
    "tools": [
     "Excel"
@@ -10219,6 +10647,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -10286,6 +10717,10 @@
     ]
    },
    "standing": "Sophomore or above",
+   "starts": [
+    "2027-06-07",
+    "2027-06-21"
+   ],
    "states": [
     "NY"
    ],
@@ -10331,6 +10766,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-06-07"
+   ],
    "title": "Corporate Accounting Summer Intern",
    "topic": "accounting",
    "url": "https://vaneck.rec.pro.ukg.net/VAN1502VEAC/JobBoard/9158c56d-61c9-447f-98b1-4ba0b04ca31d"
@@ -10377,6 +10815,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -10448,6 +10889,9 @@
     ]
    },
    "standing": "Rising senior",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "IL"
    ],
@@ -10510,6 +10954,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "CT",
     "NY"
@@ -10570,6 +11017,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "IL"
    ],
@@ -10764,6 +11214,9 @@
     ]
    },
    "standing": "Sophomore or above",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "IL"
    ],
@@ -10819,6 +11272,9 @@
     ]
    },
    "standing": "At least two years of college done",
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "CT",
     "NY"
@@ -10900,6 +11356,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-01-01/2027-12-31"
+   ],
    "states": [
     "CA",
     "FL",
@@ -11026,6 +11485,10 @@
      "Waltham, MA"
     ]
    },
+   "starts": [
+    "2027-01-05",
+    "2027-05-25"
+   ],
    "title": "Spring 2027 Outsourced Accounting Internship",
    "tools": [
     "QuickBooks",
@@ -11081,6 +11544,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -11143,6 +11609,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "NY"
    ],
@@ -11264,6 +11733,10 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-05-17",
+    "2027-05-24"
+   ],
    "title": "Summer 2027 Insurance Intern",
    "tools": [
     "Excel",
@@ -11324,6 +11797,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2028-05-01/2028-07-31"
+   ],
    "title": "Tax Services Intern – Summer 2028",
    "topic": "accounting",
    "topics": [
@@ -11389,6 +11865,9 @@
      "Boston, MA"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "MA"
    ],
@@ -11450,6 +11929,9 @@
      "Canton, MA"
     ]
    },
+   "starts": [
+    "2028-05-01/2028-07-31"
+   ],
    "states": [
     "AL",
     "FL",
@@ -11502,6 +11984,9 @@
      "Canton, MA"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-04-30"
+   ],
    "states": [
     "AL",
     "FL",
@@ -11558,6 +12043,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "states": [
     "IL"
    ],
@@ -11615,6 +12103,9 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
    "title": "Intern, Transfer Pricing – NYC Summer 2027",
    "tools": [
     "Excel"
@@ -11670,6 +12161,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-06-01/2028-06-09"
+   ],
    "states": [
     "IL"
    ],
@@ -11728,6 +12222,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-06-01/2028-06-09"
+   ],
    "states": [
     "IL"
    ],
@@ -11848,6 +12345,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-01-09"
+   ],
    "states": [
     "IL"
    ],
@@ -11906,6 +12406,9 @@
      "Chicago, IL"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-01-09"
+   ],
    "states": [
     "IL"
    ],
@@ -12029,6 +12532,10 @@
      "New York City, NY"
     ]
    },
+   "starts": [
+    "2028-01-01/2028-01-31",
+    "2028-06-01/2028-06-30"
+   ],
    "title": "Aprio 2028 Internship Application - Tax/Audit - New York City, NY",
    "tools": [
     "Excel"
@@ -12142,5 +12649,5 @@
    "wide": true
   }
  ],
- "parser": 7
+ "parser": 8
 }
