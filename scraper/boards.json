@@ -286,7 +286,7 @@
   {"ats": "workday", "kind": "company", "name": "Lendlease", "board": "lendlease.wd3/LendleaseCareers"},
   {"ats": "workday", "kind": "company", "name": "Light & Wonder", "board": "lnw.wd5/lightwonderexternalcareers"},
   {"ats": "workday", "kind": "company", "name": "Live Nation Entertainment", "board": "livenation.wd503/LNExternalSite"},
-  {"ats": "workday", "kind": "company", "name": "LiveRamp", "board": "liveramp.wd5/LiveRampCareers"},
+  {"ats": "ashby", "kind": "company", "name": "LiveRamp", "board": "liveramp-inc"},
   {"ats": "workday", "kind": "company", "name": "LPL Financial", "board": "lplfinancial.wd1/External"},
   {"ats": "workday", "kind": "company", "name": "LSEG", "board": "lseg.wd3/Careers"},
   {"ats": "workday", "kind": "company", "name": "LSEG", "board": "lseg.wd3/Graduate_Careers"},
@@ -1407,6 +1407,8 @@
   {"ats": "page", "kind": "firm", "name": "DFP Partners", "board": "dfppartners.com/about/careers/", "places": ["New York City, NY"]},
   {"ats": "page", "kind": "firm", "name": "Accounting & Compliance International", "board": "www.acisecure.com/careers/", "places": ["New York City, NY"]},
   {"ats": "page", "kind": "firm", "name": "Evolved", "board": "evolvedtax.com/careers", "places": ["New York City, NY"], "note": "Its careers page lists a tax intern role without a date. You apply with the form on that page."},
+  {"ats": "page", "kind": "firm", "name": "Gomes, DaCruz & Tracy", "board": "gdtcpa.com/employment/", "places": ["Ludlow, MA"], "takes": true, "note": "Its team page lists four tax season interns for 2026/2027. Its jobs page asks for a CPA and seasonal tax preparers."},
+  {"ats": "page", "kind": "firm", "name": "Aaron Smith, P.C.", "board": "www.aaron-smith-cpa.com/careers/", "places": ["East Longmeadow, MA"]},
   {"ats": "paylocity", "kind": "company", "name": "Cabot Properties", "board": "7186761b-1318-47f2-b709-d7e7995cd3f3"},
   {"ats": "paylocity", "kind": "company", "name": "Construction Management & Builders", "board": "9081e476-2050-4074-82a6-a592149019aa"},
   {"ats": "paylocity", "kind": "company", "name": "Leyton", "board": "6ed5c3db-571d-4faa-beb2-40fce9cdab0e"},
@@ -1864,5 +1866,9 @@
   {"ats": "none", "kind": "firm", "name": "REW CPA", "places": ["Brooklyn, NY"], "takes": true, "url": "https://www.rewcpa.com/employment_opportunities.php", "note": "Its site has described a paid part-time CPA internship. It gives no date and refuses programs, so check it by hand."},
   {"ats": "none", "kind": "firm", "name": "CPA Advisory Group", "places": ["Staten Island, NY"], "takes": true, "url": "https://www.tax1394.com/employment_opportunities.php", "note": "Its site has said that it looks for tax interns and office assistants. It gives no date and refuses programs, so check it by hand."},
   {"ats": "none", "kind": "firm", "name": "Zhen Zhong Accounting", "places": ["New York City, NY"], "url": "https://zhenzhongaccounting.com/"},
+  {"ats": "none", "kind": "firm", "name": "Shaheen, Pallone & Associates", "places": ["North Andover, MA"], "url": "https://www.sp-cpa.com/"},
+  {"ats": "none", "kind": "firm", "name": "Rizzo & Restuccia", "places": ["Peabody, MA", "Haverhill, MA"], "url": "https://rizzorestuccia.com/contact-us/"},
+  {"ats": "none", "kind": "firm", "name": "Burgess, Robb & Grassetti", "places": ["East Longmeadow, MA"], "url": "https://brgcpa.com/contact/"},
+  {"ats": "none", "kind": "firm", "name": "Scanlon & Associates", "places": ["Deerfield, MA"], "url": "https://scanlon-cpa.com/contact"},
   {"ats": "none", "kind": "firm", "name": "Alvarez & Marsal Tax", "places": ["Boston, MA", "New York City, NY", "Chicago, IL"], "url": "https://capd.mit.edu/jobs/alvarez-marsal-llc-intern-compensation-benefits-tax/", "takes": true, "until": "2027-03-02", "note": "Its tax internships ($35 to $45/hr) are on university job pages. One for summer 2027 is in New York, the others name no office.", "later": {"url": "https://alvarezandmarsaltax.com/careers/", "note": "Has taken tax interns for the summer."}}
 ]
