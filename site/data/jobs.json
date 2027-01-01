@@ -3,6 +3,66 @@
   {
    "abroad": false,
    "also": [],
+   "board": "sitemap/careers.truist.com/us/en/sitemap_index.xml",
+   "company": "Truist",
+   "deadline": "",
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2027-01-01T02:38:08Z",
+   "gpa": "",
+   "graduates": [
+    "2028-12",
+    "2028-12"
+   ],
+   "graduation": "Dec 2028",
+   "hours": "Full-time or part-time",
+   "id": "sitemap/careers.truist.com/us/en/sitemap_index.xml:TBJTBFUSR0123165EXTERNALENUS",
+   "kind": "company",
+   "length": "10 weeks",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Economics",
+    "Business",
+    "Statistics"
+   ],
+   "more": "https://careers.truist.com/us/en/job/TBJTBFUSR0123165EXTERNALENUS/2028-Public-Finance-Summer-Analyst-Internship",
+   "pay": "$48/hr",
+   "places": [
+    "New York City, NY"
+   ],
+   "posted": "2027-01-01",
+   "read": true,
+   "seasons": [
+    "Summer 2028"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "starts": [
+    "2028-05-01/2028-07-31"
+   ],
+   "states": [
+    "NY"
+   ],
+   "suits": true,
+   "title": "2028 Public Finance Summer Analyst (Internship)",
+   "tools": [
+    "Microsoft Office"
+   ],
+   "topic": "finance",
+   "topics": [
+    "Financial analysis"
+   ],
+   "url": "https://careers.truist.com/us/en/job/TBJTBFUSR0123165EXTERNALENUS/2028-Public-Finance-Summer-Analyst-Internship",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "talnet/bankcampuscareers.tal.net/vx/mobile-0/candidate/jobboard/vacancy/1/feed",
    "company": "Bank of America",
    "deadline": "2027-02-28",
