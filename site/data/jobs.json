@@ -3,6 +3,159 @@
   {
    "abroad": false,
    "also": [],
+   "board": "talnet/bankcampuscareers.tal.net/vx/mobile-0/candidate/jobboard/vacancy/1/feed",
+   "company": "Bank of America",
+   "deadline": "2027-02-28",
+   "does": [
+    "Perform financial, credit, collateral, company, and industry analysis in support of financing opportunities",
+    "Develop and maintain financial, transaction, and collateral models",
+    "Prepare client presentations, transaction materials, credit approval memos, and other internal analyses",
+    "Conduct market, industry, and comparable transaction research"
+   ],
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2027-01-01T00:26:37Z",
+   "gpa": "3.2 preferred",
+   "graduates": [
+    "2028-11",
+    "2029-08"
+   ],
+   "graduation": "Nov 2028 – Aug 2029",
+   "id": "talnet/bankcampuscareers.tal.net/vx/mobile-0/candidate/jobboard/vacancy/1/feed:15374",
+   "kind": "company",
+   "length": "10 weeks",
+   "listed": "2027-02-28",
+   "majors": [
+    "Accounting",
+    "Finance",
+    "Economics",
+    "Mathematics",
+    "Real estate"
+   ],
+   "more": "https://bankcampuscareers.tal.net/vx/mobile-0/brand-4/candidate/so/pm/1/pl/1/opp/15374-Structured-Finance-Banking-Summer-Analyst-Program-2028/en-GB",
+   "pay": "",
+   "places": [
+    "New York City, NY",
+    "Charlotte, NC",
+    "North Carolina",
+    "New York"
+   ],
+   "posted": "2026-12-31",
+   "read": true,
+   "seasons": [
+    "Summer 2028"
+   ],
+   "spots": {
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "starts": [
+    "2028-05-01/2028-07-31"
+   ],
+   "states": [
+    "NC",
+    "NY"
+   ],
+   "suits": true,
+   "title": "Structured Finance Banking Summer Analyst Program – 2028",
+   "tools": [
+    "Excel"
+   ],
+   "topic": "finance",
+   "topics": [
+    "Financial modeling",
+    "Due diligence",
+    "Cash flow"
+   ],
+   "url": "https://bankcampuscareers.tal.net/vx/mobile-0/brand-4/candidate/so/pm/1/pl/1/opp/15374-Structured-Finance-Banking-Summer-Analyst-Program-2028/en-GB",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "abroad": false,
+   "also": [
+    "Chicago, IL",
+    "New York City, NY"
+   ],
+   "board": "talnet/bankcampuscareers.tal.net/vx/mobile-0/candidate/jobboard/vacancy/1/feed",
+   "company": "Bank of America",
+   "deadline": "2027-02-28",
+   "does": [
+    "Participate in the underwriting of different credit transactions",
+    "Support various financial analyses, including loan structuring",
+    "Prepare presentations and other materials for clients"
+   ],
+   "fields": [
+    "Finance"
+   ],
+   "firstSeen": "2027-01-01T00:26:37Z",
+   "gpa": "3.2 preferred",
+   "graduates": [
+    "2028-11",
+    "2029-08"
+   ],
+   "graduation": "Nov 2028 – Aug 2029",
+   "id": "talnet/bankcampuscareers.tal.net/vx/mobile-0/candidate/jobboard/vacancy/1/feed:15361",
+   "kind": "company",
+   "listed": "2027-02-28",
+   "majors": [
+    "Accounting",
+    "Finance"
+   ],
+   "more": "https://bankcampuscareers.tal.net/vx/mobile-0/brand-4/candidate/so/pm/1/pl/1/opp/15361-Global-Markets-Public-Sector-Banking-Summer-Credit-Analyst-Program-2028/en-GB",
+   "office": "New York City, NY",
+   "pay": "",
+   "places": [
+    "New York City, NY",
+    "Chicago, IL",
+    "Charlotte, NC",
+    "North Carolina",
+    "Illinois",
+    "Los Angeles, CA",
+    "California",
+    "San Francisco, CA"
+   ],
+   "posted": "2026-12-31",
+   "read": true,
+   "seasons": [
+    "Summer 2028"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ],
+    "nyc": [
+     "New York City, NY"
+    ]
+   },
+   "starts": [
+    "2028-05-01/2028-07-31"
+   ],
+   "states": [
+    "CA",
+    "IL",
+    "NC",
+    "NY"
+   ],
+   "suits": true,
+   "title": "Global Markets Public Sector Banking Summer Credit Analyst Program -2028",
+   "tools": [
+    "Excel",
+    "PowerPoint",
+    "Word"
+   ],
+   "topic": "finance",
+   "topics": [
+    "Treasury",
+    "Financial analysis"
+   ],
+   "url": "https://bankcampuscareers.tal.net/vx/mobile-0/brand-4/candidate/so/pm/1/pl/1/opp/15361-Global-Markets-Public-Sector-Banking-Summer-Credit-Analyst-Program-2028/en-GB",
+   "visa": "No visa sponsorship"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "page/www.simon-cpas.com/careers.htm",
    "company": "Simon CPAs",
    "cpa": true,
