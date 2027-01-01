@@ -2,7 +2,8 @@
 """Tells a Discord channel about every new posting that fits one saved filter: each in a message
 of its own, right after the update that found it. In the evening come reminders, one for each
 posting that closes within three days and for each firm that opens the next day. Once a posting
-has closed, the messages about it are taken down again.
+has closed, the messages about it are taken down again, and so are those about one that turns
+out to start before the first day in the filter.
 
     python3 scraper/alerts.py           write down what is due
     python3 scraper/alerts.py --again   the same, and without anything new the newest postings once more
@@ -245,16 +246,18 @@ def is_over(job, today):
     return parse.stale(job, today) or bool(job.get("deadline")) and job["deadline"] < today.isoformat()
 
 
-def look_through(sent, everything, now):
-    """(the messages to take down, all of them with the time since when their posting is missing). A firm's go once their day has passed."""
+def look_through(sent, everything, now, first=""):
+    """(the messages to take down, all of them with the time since when their posting is missing). A firm's go once their day has passed.
+    first is the first day in the filter. Messages can be older than that choice, or than the text that says when it starts."""
     today = now.astimezone(NEW_YORK).date()
     there, over, kept = {feeds.short_id(j["id"]) for j in everything if not is_over(j, today)}, [], []
+    early = {feeds.short_id(j["id"]) for j in everything if too_early(j, first)}
     for m in sent:
         if "until" in m or m["job"] in there:
             m = {k: v for k, v in m.items() if k != "gone"}
         elif everything:                                    # a list without anything on it is a mistake
             m = dict(m, gone=m.get("gone") or now.isoformat())
-        if m["until"] < today.isoformat() if "until" in m else "gone" in m and now - when(m["gone"]) >= GONE:
+        if m["until"] < today.isoformat() if "until" in m else m["job"] in early or "gone" in m and now - when(m["gone"]) >= GONE:
             over.append(m)
         kept.append(m)
     return over[:SWEEP], kept
@@ -429,7 +432,7 @@ def prepare(everything, employers, logos, text, memory, hour, now, again=False):
     mine, soon, opened = {j["id"] for j in ours}, ending_soon(sure, today), just_opened(sure, today)
     recent = lambda days: {k: d for k, d in days.items() if d >= (today - REMEMBER).isoformat()}
     letters, known, removed, waiting = [], recent(seen), recent(memory.get("removed", {})), set()
-    over, sent = look_through(memory.get("sent", []), everything, now)
+    over, sent = look_through(memory.get("sent", []), everything, now, pick["start"])
 
     def reminder(job, why):
         return "%s %s" % (why, feeds.short_id(job["id"]))

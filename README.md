@@ -78,7 +78,7 @@ GitHub starts scheduled runs when it has room and often skips them. So each run 
 - one for each firm that has announced its opening day, the evening before,
 - and at the start of a month, one that names the firms that usually open then.
 
-Once a posting has closed, the messages about it are taken down, so what is left in the channel is open. It has to be off the list for two hours first, because now and then an employer's list loses one for an hour. One that comes back gets a new message, without a sound. The message about a firm's opening day goes a week after that day, and the one about a month when the month is over.
+Once a posting has closed, the messages about it are taken down, so what is left in the channel is open. It has to be off the list for two hours first, because now and then an employer's list loses one for an hour. One that comes back gets a new message, without a sound. The message about a firm's opening day goes a week after that day, and the one about a month when the month is over. With a first day of your own in the filter, messages about what surely starts earlier are taken down too, also those that were sent before you chose it.
 
 Three settings steer it. They are in the repository's Settings, under Secrets and variables, Actions:
 

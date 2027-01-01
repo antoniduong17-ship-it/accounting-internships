@@ -247,6 +247,17 @@ class TakenDown(unittest.TestCase):
         self.assertEqual(self.after(24, [row, job(2)], memory)[2], [])                                              # the last day itself
         self.assertEqual(self.after(38, [job(2)], self.after(35, [row, job(2)], memory)[1])[2], ["1", "7"])
 
+    def test_when_it_starts_before_your_first_day(self):
+        rows = [job(1, starts=["2027-06-28"]), job(2, starts=["2027-07-01"]), job(3, starts=["2027-06-01/2027-08-31"]), job(4, starts=["2027-05-24", "2027-07-12"]), job(5), job(6, starts=["2027-05-01/2027-05-31"])]
+        memory = up(*rows)
+        memory["sent"].append(dict(memory["sent"][0], id="7"))                                                       # its reminder
+        gone = lambda text: [m["id"] for m in look(rows, memory, text)[2]]
+        self.assertEqual(gone("start=2027-07-01"), ["1", "6", "7"])
+        self.assertEqual(gone("sort=new"), [])                                                                       # nobody gave a first day
+        after = look(rows, dict(memory, sent=[m for m in memory["sent"] if m["id"] not in "167"], removed={k: "2026-12-30" for r in (rows[0], rows[5]) for k in alerts.marks(r)}), "start=2027-07-01")
+        self.assertEqual((after[0], after[2]), ([], []))                                                             # and they don't come back
+        self.assertEqual(look([job(1, starts=["2027-07-06"])] + rows[1:], after[1], "start=2027-07-01")[0][0]["content"], "Open again at Firm 1 (Boston): tax")      # unless the employer moves the day
+
     def test_it_comes_back_when_the_posting_does(self):
         memory = up(job(1), job(2))
         memory.update(sent=memory["sent"][1:], removed={k: "2026-12-30" for k in alerts.marks(job(1))})
