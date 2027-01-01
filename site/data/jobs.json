@@ -38,8 +38,7 @@
    "places": [
     "New York City, NY",
     "Charlotte, NC",
-    "North Carolina",
-    "New York"
+    "North Carolina"
    ],
    "posted": "2026-12-31",
    "read": true,
@@ -114,7 +113,6 @@
     "Illinois",
     "Los Angeles, CA",
     "California",
-    "New York",
     "San Francisco, CA"
    ],
    "posted": "2026-12-31",
@@ -500,61 +498,6 @@
    "topic": "accounting",
    "url": "https://statejobs.ny.gov/public/vacancyDetailsView.cfm?id=231663",
    "visa": "No visa sponsorship"
-  },
-  {
-   "abroad": false,
-   "also": [],
-   "board": "workday/hl.wd1/Campus",
-   "company": "Houlihan Lokey",
-   "deadline": "2026-12-31",
-   "fields": [
-    "Finance"
-   ],
-   "firstSeen": "2026-12-31T00:02:36Z",
-   "gpa": "",
-   "graduates": [
-    "2028-12",
-    "2029-06"
-   ],
-   "graduation": "Dec 2028 – Jun 2029",
-   "id": "workday/hl.wd1/Campus:R3853",
-   "kind": "company",
-   "label": "New York, NY",
-   "majors": [
-    "Accounting",
-    "Finance"
-   ],
-   "more": "/job/New-York-NY-USA/XMLNAME-2028-Summer-Financial-Analyst---Power--Utilities---Renewables--Class-of-2029----New-York_R3853",
-   "pay": "$110k/yr",
-   "places": [
-    "New York City, NY"
-   ],
-   "posted": "2026-12-30",
-   "read": true,
-   "seasons": [
-    "Summer 2028"
-   ],
-   "spots": {
-    "nyc": [
-     "New York City, NY"
-    ]
-   },
-   "starts": [
-    "2028-05-01/2028-07-31"
-   ],
-   "states": [
-    "NY"
-   ],
-   "suits": true,
-   "title": "2028 Summer Financial Analyst - Power, Utilities & Renewables (Class of 2029) - New York",
-   "tools": [
-    "Excel"
-   ],
-   "topic": "finance",
-   "topics": [
-    "Valuation"
-   ],
-   "url": "https://hl.wd1.myworkdayjobs.com/Campus/job/New-York-NY-USA/XMLNAME-2028-Summer-Financial-Analyst---Power--Utilities---Renewables--Class-of-2029----New-York_R3853"
   },
   {
    "abroad": false,
