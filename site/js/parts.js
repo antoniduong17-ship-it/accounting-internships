@@ -1,6 +1,6 @@
 // Pieces that several views share: logos, tags, places and the buttons for your marks.
 import { el, fill, icon, cityOf, plural, daysFrom, shortDate, leftText, dayText, away, isLink, store, toast } from "./util.js?v=dev";
-import { db, marks, keepMarks, home, AREAS, miles, trip, hasTrain, byMiles, isNew, postedOn, employer, boxesOf, shownAt, copyOf, areaOf, isRemote } from "./data.js?v=dev";
+import { db, marks, keepMarks, home, AREAS, miles, trip, hasTrain, byMiles, isNew, postedOn, employer, boxesOf, shownAt, copyOf, areaOf, isRemote, look } from "./data.js?v=dev";
 import { placeName } from "./filters.js?v=dev";
 
 const LITTLE = /^(the|of|and|for|a|an|de|llp|llc|inc|co|company|cpas?|pc|group|&)$/i;
@@ -61,7 +61,7 @@ export const postedText = job => (job.posted ? "Posted " : "First seen ") + dayT
 
 // ---------- your marks ----------
 let changed = () => {};
-export const onMark = f => { changed = f; };
+export const onMark = f => { changed = f; };                // called with what was marked, the posting, and whether it is now
 export const stageOf = id => marks.applied[id] ? marks.applied[id].stage || "applied" : marks.saved[id] ? "saved" : "";
 const keep = keepMarks;
 export const markOf = job => marks.applied[job.id] || marks.saved[job.id];
@@ -69,8 +69,8 @@ export function setMark(name, job) {
   const was = marks[name][job.id], note = !was && name === "applied" && (marks.saved[job.id] || {}).note;
   if (was) delete marks[name][job.id]; else marks[name][job.id] = { at: Date.now(), job: copyOf(job), ...(note ? { note } : {}) };
   if (was && was.note && name === "applied" && marks.saved[job.id]) { marks.saved[job.id].note = was.note; keep("saved"); }
-  keep(name); changed();
-  const undo = () => { if (was) marks[name][job.id] = was; else delete marks[name][job.id]; keep(name); changed(); };
+  keep(name); changed(name, job, !was);
+  const undo = () => { if (was) marks[name][job.id] = was; else delete marks[name][job.id]; keep(name); changed(name, job, Boolean(was)); };
   if (!store.set("test", 1)) toast("This browser doesn't let the page remember anything, so your list is gone once you close it.");
   else toast(name === "hidden" ? (was ? "Back in the list." : "Hidden from the list.") : name === "saved" ? (was ? "Removed from your list." : "Saved to your list.") : was ? "Marked as not applied." : "Marked as applied.", "Undo", undo, `${name} ${job.id}`);
 }
@@ -126,4 +126,4 @@ export const source = (x, own) => isLink(x.from) && (own && x.by === own ? el("a
 // The steps from applying to an answer, like stops on a line. brief: only what they are and when. own: the employer whose steps they are.
 export const stepList = (steps, brief, own) => el("ol", { class: "way" + (brief ? " brief" : "") }, steps.map(s => el("li", null, el("b", null, s.name), s.when && el("span", { class: "when" }, s.when), !brief && el("p", null, s.text, " ", source(s, own)))));
 
-export const openLink = (job, wide) => isLink(job.url) && el("a", { ...away(job.url), class: wide ? "button main" : "round", title: wide ? null : "Open the posting", "aria-label": wide ? null : `Open the posting: ${job.title}, ${job.company}`, onclick: e => e.stopPropagation() }, wide && "Open the posting", icon("out"));
+export const openLink = (job, wide) => isLink(job.url) && el("a", { ...away(job.url), class: wide ? "button main" : "round", title: wide ? null : "Open the posting", "aria-label": wide ? null : `Open the posting: ${job.title}, ${job.company}`, onclick: e => { e.stopPropagation(); look(job); } }, wide && "Open the posting", icon("out"));

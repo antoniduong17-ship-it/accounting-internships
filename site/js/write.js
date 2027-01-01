@@ -1,6 +1,6 @@
 // Messages to recruiters, alumni and small firms: templates, filled in from your details, that you send from your own mail.
-import { $, el, fill, icon, away, isLink, copy, toast, store, openDialog, closeDialog, monthYear, isoDay, dayText, cityOf, capital, list } from "./util.js?v=dev";
-import { me, marks, keepMarks, written, boxesOf, shownAt, pageFor, inbox, home, employer, byMiles, isRemote, knownAt } from "./data.js?v=dev";
+import { $, el, fill, icon, away, isLink, copy, toast, store, openDialog, closeDialog, monthYear, isoDay, localDay, dayText, cityOf, capital, list } from "./util.js?v=dev";
+import { me, marks, keepMarks, written, boxesOf, shownAt, pageFor, inbox, home, employer, byMiles, isRemote, knownAt, startsFrom, dayKnown } from "./data.js?v=dev";
 import { pick, shownIn, placesIn, placeName } from "./filters.js?v=dev";
 import { classYear } from "./match.js?v=dev";
 import { ownPeople, peopleSearch } from "./parts.js?v=dev";
@@ -19,6 +19,15 @@ function spoken(job) {
   const kind = /co-?op/i.test(job.title) ? "co-op" : /intern/i.test(job.title) ? "internship" : "", season = job.seasons.length === 1 && /^[A-Z]/.test(job.seasons[0]) ? job.seasons[0].toLowerCase() + " " : "";
   return kind ? `${season}${job.fields.length < 3 ? job.fields[0].toLowerCase() : "accounting"} ${kind}` : `${job.title} position`;
 }
+// What the posting says about its first day, and the question about it. Your own first day is the one under "Filters".
+function firstDay(job) {
+  const write = (s, how) => localDay(s).toLocaleDateString("en-US", how), day = s => write(s, { month: "long", day: "numeric" }), part = { 1: "early ", 10: "mid-", 21: "late " };
+  const known = job ? startsFrom(job).filter(dayKnown) : [], exact = ([first, last]) => first === last, mine = `I can start on ${pick.start ? day(pick.start) : "[the first day you can work]"} or later.`;
+  const text = ([first, last]) => exact([first, last]) ? day(first) : (first.endsWith("-01") && +last.slice(8) > 9 ? "" : part[+first.slice(8)] || "") + write(first, { month: "long" });
+  const given = known.every(exact) ? "on " + list(known.map(text), "or") : list(known.map(x => (exact(x) ? "on " : "in ") + text(x)), "or");
+  return !known.length ? `The posting doesn't give a first day. Could you tell me when it starts? ${mine}`
+    : `The posting says that it starts ${given}. ${mine} ${pick.start && known.every(([, last]) => last < pick.start) ? "Could I start then, or is there a later group?" : "Is the day fixed, or is there a later group?"}`;
+}
 // "Dana" of "Dana Smith, CPA", and the whole name where it starts with an initial.
 const firstName = name => /^[A-Z]\.?\s/.test(name) ? name.replace(/,.*$/, "") : name.split(/[\s,]/)[0];
 // Your details where they are known, and a [blank] where they aren't.
@@ -30,7 +39,7 @@ function facts(job, firm, person) {
     student: year ? an(year === "first-year" ? "first-year student" : year) : "a student", grad: me.grad ? `, graduating in ${monthYear(me.grad)}` : "",
     first: person ? firstName(person.name) : "[first name]", hello: person ? firstName(person.name) : "",
     firm: firm || "[employer]", team: firm ? firm.replace(/,? (LLP|LLC|Inc\.?|P\.?C\.?|CPAs?)$/i, "") : "[employer]", role: job ? job.title : "[position]", thing: job ? spoken(job) : "", where: place ? " in " + place : "",
-    season: season ? season.replace(/^[A-Z]/, c => c.toLowerCase()) : next, link: job && job.url ? job.url : "", applied: Boolean(applied), on: applied ? new Date(applied.at).toLocaleDateString("en-US", { month: "long", day: "numeric" }) : "[date]", town: home(),
+    season: season ? season.replace(/^[A-Z]/, c => c.toLowerCase()) : next, link: job && job.url ? job.url : "", applied: Boolean(applied), on: applied ? new Date(applied.at).toLocaleDateString("en-US", { month: "long", day: "numeric" }) : "[date]", town: home(), day: firstDay(job),
   };
 }
 const sign = f => `\n\nThank you,\n${f.me}`;
@@ -39,6 +48,10 @@ export const TEMPLATES = {
     subject: f => `Question about ${f.role}`,
     body: f => `Hello ${f.hello || f.team + " recruiting team"},\n\nI'm ${f.me}, ${f.student} at ${f.school} studying ${f.major}${f.grad}. I plan to apply for this position${f.where}: ${f.role}.\n\n[One sentence on why this employer: its clients, its office, or something a person there told you.]\n\nI have one question: [something the posting doesn't answer, for example whether interns can try both tax and audit].${sign(f)}${f.link ? "\n\nThe posting: " + f.link : ""}`,
     tips: ["Read the posting twice first. A question it already answers works against you.", "Ask one thing, and keep it short enough to read on a phone.", "Don't wait for the answer to apply. Postings can close early."] },
+  start: { name: "Ask about the first day", when: "When the posting gives no first day, or one that is too early for you.", inbox: true,
+    subject: f => `First day: ${f.role}`,
+    body: f => `Hello ${f.hello || f.team + " recruiting team"},\n\nI'm ${f.me}, ${f.student} at ${f.school} studying ${f.major}${f.grad}. I'd like to apply for this position${f.where}: ${f.role}.\n\n${f.day}${sign(f)}${f.link ? "\n\nThe posting: " + f.link : ""}`,
+    tips: ["Some employers have a second group that starts later in June.", "A reason helps, such as exams or another job that ends then.", "If it closes soon, apply first and ask right after."] },
   alumni: { name: "Ask someone for a 15-minute call", when: "To a person who works there, best one who went to your school.", find: true,
     subject: f => `${f.school === "[your school]" ? "Student" : f.school + " student"} with a question about ${f.team}`,
     body: f => `Hi ${f.first},\n\nI'm ${f.me}, ${f.student} at ${f.school} studying ${f.major}. I found you through [our alumni page, LinkedIn or a professor], and ${f.applied ? `I've applied for the ${f.thing}` : `I'm thinking about applying${f.thing ? ` for the ${f.thing}` : ""}`} at ${f.team}.\n\nWould you have 15 minutes for a call in the next two weeks? I'd like to hear what your work is like and what you'd do in my place. I'm free [two or three days and times], and I can work around your schedule.${sign(f)}`,
@@ -70,7 +83,7 @@ export const TEMPLATES = {
     tips: ["Start with what you did with their advice. It's what people like to hear most.", "Good moments: the start of a term, after April 15, and the day you accept an offer."] },
 };
 // What a message changes for the person it goes to.
-export const DONE = { alumni: "wrote", question: "wrote", firm: "wrote", again: "again", thanks: "thanked", later: "touched", referral: "touched", followup: "touched" };
+export const DONE = { alumni: "wrote", question: "wrote", start: "wrote", firm: "wrote", again: "again", thanks: "thanked", later: "touched", referral: "touched", followup: "touched" };
 
 let now = {};
 const NOTE = 200;                                           // LinkedIn cuts a note on an invitation at this many characters

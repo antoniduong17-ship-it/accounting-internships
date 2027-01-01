@@ -10,7 +10,8 @@ GitHub Actions checks for new postings about every 10 minutes and republishes th
 
 - **A map** of Greater Boston, New York City and Chicago with the openings on it. Pick your Massachusetts town, and it draws the train trip to each office and says how long it takes.
 - **Every posting opened up:** pay next to similar jobs, dates, duties, what to send, and questions to expect in the interview.
-- **A first day of your own.** Under "Filters", say from when you can work. What surely starts earlier then leaves the list, and the rest comes in the order of its first day, with what doesn't give one marked as such.
+- **One opening after the other.** Open one and go on with the arrows, or with J and K on a keyboard: S saves it, A marks it as applied, H hides it, O opens the posting. The page remembers which ones you have opened, so next time you can go through the others only.
+- **A first day of your own.** Under "Filters", say from when you can work. What surely starts earlier then leaves the list, and the rest comes in the order of its first day, with what doesn't give one marked as such. For those there is a message that asks for it.
 - **A match check.** Enter your graduation date and GPA, and paste your resume if you like. The page then shows which postings you fit and which of the skills they name your resume lacks.
 - **Your list:** saved and applied postings, stages, notes, and a reminder to follow up. It downloads as a spreadsheet or a calendar, and a link carries it to another browser.
 - **People to write to:** addresses that employers publish for applicants, links to their recruiters' pages, small firms to ask, student events, and messages to start from.
@@ -19,7 +20,7 @@ GitHub Actions checks for new postings about every 10 minutes and republishes th
 - **An answer when nothing is open.** Search for a firm that has no internship posted, and the page says when it usually starts taking applications, with a reminder for your calendar and the address to write to. All the dates are under "Meet people", "Opening dates".
 - **Updates** as feeds and as calendars of closing dates, and [every new posting on Discord](#alerts-on-discord) for whoever runs the site.
 
-Your details, your list, your contacts and your resume stay in your browser. The page sends them nowhere, and there is nothing to sign up for.
+Your details, your list, your contacts, your resume and which openings you have opened stay in your browser. The page sends them nowhere, and there is nothing to sign up for.
 
 ## What it covers
 

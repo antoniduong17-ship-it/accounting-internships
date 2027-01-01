@@ -1,6 +1,6 @@
 // The list of openings, the ones closing next, and the bar above them.
-import { $, el, fill, icon, plural, list as words, daysFrom, shortId, weekday, ago, isLink, HOUR } from "./util.js?v=dev";
-import { db, me, home, employer, AREAS, FIELDS, KINDS, isNew, closesSoon, hourly, anHour, isRemote, startsFrom, startText, startAlone, rightAway } from "./data.js?v=dev";
+import { $, el, fill, icon, sr, plural, list as words, daysFrom, shortId, weekday, ago, isLink, HOUR } from "./util.js?v=dev";
+import { db, me, home, employer, AREAS, FIELDS, KINDS, isNew, closesSoon, hourly, anHour, isRemote, startsFrom, startText, startAlone, rightAway, isLooked } from "./data.js?v=dev";
 import { pick, SORTS, NO_SEASON, isDay, sortNow, matching, staleOnes, sorted, groupOf, shownIn, toggle, counts, filterCount, moreCount, seasonsInUse, openNow, hiddenJobs, placeName } from "./filters.js?v=dev";
 import { logo, bullet, tag, placesText, tagsOf, closesText, postedText, markButton, openLink, setMark } from "./parts.js?v=dev";
 import { verdict, hasDetails, fitText } from "./match.js?v=dev";
@@ -37,7 +37,7 @@ export function drawSoon() {
   if ($("soon").hidden) return;
   fill($("soon-list"), ...show.map(j => {
     const n = daysFrom(j.deadline);
-    return el("li", null, el("a", { class: "due" + (n <= 1 ? " hot" : ""), href: "#job=" + shortId(j.id), "data-key": "due " + j.id, onclick: e => act.open(j, e) },
+    return el("li", null, el("a", { class: "due" + (n <= 1 ? " hot" : ""), href: "#job=" + shortId(j.id), "data-key": "due " + j.id, onclick: e => act.open(j, e, show) },
       el("span", { class: "when" }, el("b", null, n === 0 ? "Today" : n === 1 ? "Tomorrow" : `${n} days`), el("span", null, n > 1 && weekday(j.deadline))),
       logo(j.company), el("span", { class: "what" }, el("b", null, j.title), el("span", null, j.company))));
   }));
@@ -46,7 +46,7 @@ export function drawSoon() {
 export function drawCards(some) {
   const jobs = some ? sorted(matching()).slice(0, 20) : [];
   $("map-cards").hidden = !jobs.length;
-  fill($("map-cards"), ...jobs.map(j => el("li", null, el("a", { class: "due", href: "#job=" + shortId(j.id), "data-key": "card " + j.id, onclick: e => act.open(j, e) },
+  fill($("map-cards"), ...jobs.map(j => el("li", null, el("a", { class: "due", href: "#job=" + shortId(j.id), "data-key": "card " + j.id, onclick: e => act.open(j, e, jobs) },
     logo(j.company), el("span", { class: "what" }, el("b", null, j.title), el("span", null, [j.company, j.pay].filter(Boolean).join(", ")), j.deadline && daysFrom(j.deadline) <= 21 && el("span", null, closesText(j)))))));
 }
 
@@ -96,11 +96,11 @@ export function fitTag(job) {
 let opened = "";
 function row(job, area) {
   const key = shortId(job.id);
-  return el("li", { class: "job" + (job.id === opened ? " on" : ""), "data-id": job.id, onclick: e => { if (!e.target.closest("a, button, summary")) act.open(job, e); },
+  return el("li", { class: "job" + (job.id === opened ? " on" : "") + (isLooked(job) ? " opened" : ""), "data-id": job.id, onclick: e => { if (!e.target.closest("a, button, summary")) act.open(job, e); },
     onmouseenter: () => act.hover(job), onmouseleave: () => act.hover(null) },
     logo(job.company),
     el("div", { class: "about" },
-      el("h3", null, el("a", { href: "#job=" + key, "data-key": "job " + job.id, onclick: e => act.open(job, e) }, job.title), tagsOf(job)),
+      el("h3", null, el("a", { href: "#job=" + key, "data-key": "job " + job.id, onclick: e => act.open(job, e) }, job.title), tagsOf(job), isLooked(job) && sr("Opened before")),
       el("p", { class: "who" }, el("b", null, job.company), placesText(job, area || shownIn(job)[0])),
       job.does && job.does.length > 0 && el("p", { class: "does" }, job.does[0]),
       el("p", { class: "facts" }, fitTag(job), facts(job), reach(job))),
@@ -108,11 +108,20 @@ function row(job, area) {
       el("span", { class: job.deadline && daysFrom(job.deadline) <= 7 ? "soon" : "" }, job.deadline ? closesText(job) : postedText(job))),
     el("div", { class: "acts" }, markButton("saved", job), markButton("applied", job), markButton("hidden", job), openLink(job)));
 }
-let unfolded = false;
+let unfolded = false, order = [], oldOrder = [];
+// The ids of the openings as they stand in the list, from top to bottom: those that a posting is among. An open one goes on to the next this way.
+export const among = id => order.includes(id) ? order : oldOrder.includes(id) ? oldOrder : null;
+export const inOrder = () => order;
+// Shows a posting's row when it is folded under "Show 3 more".
+export function unfold(j) {
+  if (!order.includes(j.id) || document.querySelector(`.job[data-id="${CSS.escape(j.id)}"]`)) return;
+  expanded.add(groupOf(j) + "|" + j.company); drawList();
+}
 export function drawList() {
   const found = sorted(matching()), old = sorted(staleOnes()), sort = sortNow(), groups = new Map(), out = [];
   opened = act.current();
   for (const j of found) { const g = groupOf(j); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(j); }
+  order = [...groups.values()].flat().map(j => j.id); oldOrder = old.map(j => j.id);
   if (sort === "pay" && found.filter(hourly).length > 5) out.push(el("section", { class: "chart" }, el("h2", null, "What they pay"), payChart(found, act.open)));
   for (const [name, jobs] of groups) {
     const area = Object.entries(AREAS).find(([, a]) => a.name === name)?.[0] || (/Boston area|Massachusetts/.test(name) ? "ma" : name === "Remote" ? "remote" : "");
@@ -138,6 +147,7 @@ export function drawList() {
     el("p", { class: "hint" }, "Up for more than six months, with no closing date and no season. Ask whether they're still meant before you spend time on them."), el("ul", null, old.map(j => row(j)))));
   const active = filterCount() > 0 || pick.q, far = found.filter(isRemote).length;
   if (me.visa && found.length) out.unshift(el("p", { class: "notice visa" }, `${plural(found.filter(j => j.visa).length, "of these postings says", "of these postings say")} that ${found.filter(j => j.visa).length === 1 ? "it doesn't" : "they don't"} sponsor a visa. The others don't mention it, so ask before you apply.`));
+  drawGo(found);
   fill($("found"), ...(active ? [el("span", { role: "status" }, (pick.area.length && !pick.remote && far < found.length && far ? `${plural(found.length - far, "opening")} and ${far} to do from home` : plural(found.length, "opening")) + (pick.stop.length ? ` in ${words(pick.stop.map(placeName))}` : "") + (pick.q ? ` for “${pick.q}”` : "")), el("button", { type: "button", class: "link", "data-key": "clear", onclick: act.clear }, "Clear all")] : []));
   $("found").hidden = !active;
   // Someone who looks for an employer gets an answer, also when it has nothing here.
@@ -153,6 +163,13 @@ export function drawList() {
   const hidden = hiddenJobs();
   if (hidden.length) out.push(el("details", { class: "hidden-jobs" }, el("summary", null, `${plural(hidden.length, "posting")} you've hidden`), el("ul", null, hidden.map(j => el("li", null, el("span", null, el("b", null, j.title), ", " + j.company), el("button", { type: "button", class: "link", "data-key": "back " + j.id, onclick: () => setMark("hidden", j) }, "Put it back"))))));
   fill($("list"), ...out);
+}
+
+// The way through them one by one: all of them at first, later those that you haven't opened yet.
+export function drawGo(found = matching()) {
+  const at = new Map(order.map((id, i) => [id, i])), jobs = found.filter(j => !isLooked(j)).sort((a, b) => at.get(a.id) - at.get(b.id)), n = found.length > 1 ? jobs.length : 0;
+  $("go").hidden = !n;
+  fill($("go"), n > 0 && el("button", { type: "button", class: "button", "data-key": "go", onclick: e => { const before = new Set(db.jobs.filter(isLooked).map(j => j.id)); act.open(jobs[0], e, id => !before.has(id)); } }, n === found.length ? "Go through them one by one" : n === 1 ? "Open the one you haven't opened" : `Go through the ${n.toLocaleString("en-US")} you haven't opened`, icon("right")));
 }
 
 // ---------- more filters ----------

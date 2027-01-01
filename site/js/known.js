@@ -1,5 +1,5 @@
 // People you know at an employer, or would like to: whom you wrote to, when you talk, and when to write again. Only this browser has them.
-import { $, el, fill, icon, plural, list, daysFrom, weekday, dayText, leftText, isoDay, localDay, copy, toast, saveCalendar, openDialog, closeDialog, isLink, away, DAY } from "./util.js?v=dev";
+import { $, el, fill, icon, plural, list, daysFrom, weekday, dayText, leftText, isoDay, localDay, copy, toast, saveCalendar, openDialog, closeDialog, isLink, away } from "./util.js?v=dev";
 import { db, marks, known, keepKnown, namesOf, employer } from "./data.js?v=dev";
 import { logo, tag } from "./parts.js?v=dev";
 import { compose, onSent } from "./write.js?v=dev";
@@ -7,7 +7,7 @@ import { compose, onSent } from "./write.js?v=dev";
 let act = {};
 export const wire = actions => { act = actions; };
 const WAIT = 7, QUIET = 75, FEW = 30;                       // days until it's time to write once more, and to say hello again; rows shown at first
-const since = t => Math.floor((Date.now() - t) / DAY), dayOf = t => dayText(isoDay(new Date(t)));
+const since = t => -daysFrom(isoDay(new Date(t))), dayOf = t => dayText(isoDay(new Date(t)));
 
 // ---------- where things stand with someone ----------
 const GROUPS = { thank: "Say thank you", talk: "A day is set", wait: "Waiting for an answer", write: "Still to write to", touch: "Stay in touch", quiet: "No answer so far" };

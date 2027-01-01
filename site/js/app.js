@@ -1,7 +1,7 @@
 // Puts the page together: what is shown, what a click does, and when to look for new postings.
 import { $, el, fill, plural, toast, shortId, openDialog, closeDialog, ago, isLink, away, cityOf, isoDay, seen, byKey, onUndo } from "./util.js?v=dev";
-import { db, me, marks, keepMarks, home, saveMe, reread, load, loadMore, readings, forgetReadings, jobBy, inbox, shownAt, areaOf, trip, copyOf } from "./data.js?v=dev";
-import { pick, VIEWS, readAddress, writeAddress, matching, counts, clearFilters, toggle, placeName, forgetWords } from "./filters.js?v=dev";
+import { db, me, marks, keepMarks, moveMarks, look, everything, home, saveMe, reread, load, loadMore, readings, forgetReadings, jobBy, inbox, shownAt, areaOf, trip, copyOf } from "./data.js?v=dev";
+import { pick, VIEWS, readAddress, writeAddress, matching, counts, clearFilters, toggle, forgetWords } from "./filters.js?v=dev";
 import * as list from "./list.js?v=dev";
 import * as detail from "./detail.js?v=dev";
 import * as mine from "./mine.js?v=dev";
@@ -10,7 +10,7 @@ import * as you from "./you.js?v=dev";
 import * as ask from "./ask.js?v=dev";
 import * as contacts from "./known.js?v=dev";
 import * as guide from "./guide.js?v=dev";
-import { onMark } from "./parts.js?v=dev";
+import { onMark, setMark } from "./parts.js?v=dev";
 import { onWrote } from "./write.js?v=dev";
 
 const TITLE = "Accounting internships", narrow = matchMedia("(max-width: 60rem)");
@@ -61,14 +61,14 @@ function settle(was) {
   if (same && was.at != null && same.setSelectionRange && /^(text|search|textarea)$/.test(same.type)) same.setSelectionRange(was.at, was.at);
 }
 // After Undo, the button that was pressed first; or else whatever is there to read.
-onUndo(key => { const goal = byKey(key) || current && $("detail-title") || heading(); goal?.focus({ preventScroll: true }); });
+onUndo(key => { const mine = current && key && key.endsWith(" " + job()?.id), goal = mine && (byKey("foot " + key.split(" ")[0]) || byKey("d " + key) || $("detail-title")) || byKey(key) || current && $("detail-title") || heading(); goal?.focus({ preventScroll: true }); });
 function draw(whole = true) {
   const was = spot();
   if (current && !job()) { hide(); setAddress(writeAddress(), null); }         // it was only on your list, and you took it off
   setAddress(writeAddress(current));
   drawNav();
   if (!db.ready && pick.view !== "mine") { if (pick.view !== "open") fill($(pick.view), el("h1", { tabindex: "-1" }, pick.view === "people" ? "Meet people" : "After you apply"), el("p", { class: "empty" }, "This didn't load. Check your connection.")); return; }
-  if (pick.view === "open") { list.drawHero(); list.drawSoon(); list.drawBar(); list.drawList(); }
+  if (pick.view === "open") { list.drawHero(); list.drawSoon(); list.drawBar(); list.drawList(); keepUp(); }
   else if (pick.view === "mine") mine.drawMine();
   else if (pick.view === "guide") guide.drawGuide();
   else people.drawPeople();
@@ -168,28 +168,89 @@ function guard() {
   for (const n of [$("hero"), $("feed"), $("mine"), $("people"), $("guide")]) n.inert = covered;
 }
 
+// ---------- from one posting to the next ----------
+// The ids that "next" and "previous" lead through. They follow the list, also when you filter or sort it while you read: all of it,
+// or those that "which" takes. Where you started from a list of its own (a column of My list, what closes next), they stay what they were.
+let trail = [], which = null;
+function setTrail(j, e, from) {
+  const inside = e && $("detail").contains(e.currentTarget), listed = pick.view === "open" && !inside && list.among(j.id);
+  if (typeof from === "function") { which = from; trail = list.inOrder().filter(from); }
+  else if (from) { which = null; trail = from.map(x => x.id); }
+  else if (listed) { which = () => true; trail = listed; }
+  else if (!current) { which = null; trail = [j.id]; }
+  else if (!trail.includes(j.id)) { which = null; trail = [...trail]; trail.splice(trail.indexOf(job()?.id) + 1, 0, j.id); }      // another one of the same employer comes right after this one
+}
+// The list was drawn again. What you read may have left it, by a filter or because you hid it: then it stays in front of the one that came after it.
+function keepUp() {
+  const id = current && job()?.id;
+  if (!id || !which) return;
+  const now = (list.among(id) || list.inOrder()).filter(x => x === id || which(x));
+  if (!now.includes(id)) { const after = trail.slice(trail.indexOf(id) + 1).find(x => now.includes(x)); now.splice(after ? now.indexOf(after) : now.length, 0, id); }
+  trail = now;
+}
+function way() {
+  const here = job();
+  if (!here) return null;
+  const all = new Map(everything().map(j => [j.id, j])), ids = trail.filter(id => id === here.id || all.has(id) && !(pick.view === "open" && marks.hidden[id])), at = ids.indexOf(here.id);
+  return ids.length > 1 && at >= 0 ? { at, of: ids.length, back: all.get(ids[at - 1]), next: all.get(ids[at + 1]) } : null;
+}
+function step(by, stay) {
+  const w = way(), j = w && (by > 0 ? w.next : w.back);
+  if (j) go(j, stay && document.activeElement?.dataset.key);
+  else if (w) toast(by > 0 ? "That was the last one." : "That's the first one.");
+}
+// stay: the button that keeps the focus, so that it can be pressed again. What has opened is then said instead.
+function go(j, stay) {
+  current = shortId(j.id);
+  setAddress(writeAddress(current), history.state);
+  if (pick.view === "open") list.unfold(j);
+  reveal(j, stay);
+  const row = rowOf(j), w = way();
+  row?.scrollIntoView({ block: "nearest" });
+  backTo = [`${(backTo || "").split(" ")[0]} ${j.id}`, "job " + j.id].find(k => document.querySelector(`[data-key="${CSS.escape(k)}"]`)) || backTo;
+  if (w) $("said").textContent = stay ? `${w.at + 1} of ${w.of}: ${j.title}, ${j.company}` : "";
+}
+const rowOf = j => document.querySelector(`${pick.view === "mine" ? ".card" : ".job"}[data-id="${CSS.escape(j.id)}"]`);
+// Hiding the one you read goes on to the next. Undo leads back to it.
+let passed = "";
+function marked(name, j, on) {
+  if (name === "hidden" && current && pick.view === "open") {
+    const id = shortId(j.id);
+    if (on && id === current) { const next = way()?.next; passed = id; if (next) go(next); else close(); }
+    else if (!on && id === passed) { passed = ""; go(j); }
+  }
+  draw();
+}
+
 // ---------- opening and closing a posting ----------
 let backTo = null;
-function open(j, e) {
+function open(j, e, from) {
   if (e && (e.metaKey || e.ctrlKey || e.shiftKey)) return;                     // a new tab, as asked
   e?.preventDefault();
   const id = shortId(j.id), was = current;
   if (was === id) return close();
-  if (!was) backTo = document.activeElement?.dataset?.key || null;
+  setTrail(j, e, from);
+  const pressed = e?.currentTarget?.dataset || {};
+  if (!was) {
+    backTo = pressed.key === "go" ? "job " + j.id : pressed.key || pressed.id && "job " + pressed.id || document.activeElement?.dataset?.key || null;
+    history.scrollRestoration = "manual";                                       // closing it leads back in the history, and the list should stay where you are by then
+  }
   current = id;
   setAddress(writeAddress(id), was ? history.state : { job: true, map: mapping() }, !was);
   reveal(j);
 }
-function reveal(j) {
+function reveal(j, stay) {
   document.body.classList.add("reading");
   for (const n of document.querySelectorAll(".job.on")) n.classList.remove("on");
-  document.querySelector(`.job[data-id="${CSS.escape(j.id)}"]`)?.classList.add("on");
+  look(j); rowOf(j)?.classList.add("on", "opened");
+  if (pick.view === "open") list.drawGo();
   $("detail").hidden = false;
   detail.drawDetail(j, true);
   guard();
   document.title = `${j.title}, ${j.company}`;
   layoutMap(); lookAt(j);
-  $("detail-title")?.focus({ preventScroll: true });
+  const button = stay && byKey(stay);
+  (button && !button.disabled ? button : $("detail-title"))?.focus({ preventScroll: true });
 }
 function lookAt(j) {
   if (!map || narrow.matches) return;
@@ -210,6 +271,7 @@ function hide() {
   document.title = TITLE;
   layoutMap(); if (!narrow.matches) showRoute(null);
   (byKey(backTo) || heading())?.focus({ preventScroll: true });
+  setTimeout(() => { if (!current) history.scrollRestoration = "auto"; }, 500);      // for reloading the page
 }
 function close() {
   if (!current) return;
@@ -219,7 +281,7 @@ function close() {
 
 // ---------- what a click does ----------
 const actions = {
-  draw: () => draw(), beside: () => draw(false), soon: later, open, close, current: () => job()?.id, hasInbox: j => inbox(j).length > 0 || shownAt(j.company).length > 0,
+  draw: () => draw(), beside: () => draw(false), soon: later, open, close, way, step, current: () => job()?.id, hasInbox: j => inbox(j).length > 0 || shownAt(j.company).length > 0,
   me: () => you.openMe(), home: () => { people.forget(); map?.setHome(home() || null); if (current) showRoute(detail.routeOf(job())); },
   hover: j => { if (!current && !narrow.matches) map?.point?.(j ? Object.values(j.near).flat() : null); },
   route: place => showRoute(place),
@@ -237,14 +299,14 @@ const actions = {
     if (current) hide();
     if (mapping()) showMap(false);
     pick.view = "guide"; pick.part = part || ""; if (firm) pick.about = firm;
-    clearTimeout(timer); setAddress(writeAddress(), {}, true); draw();
+    clearTimeout(timer); history.scrollRestoration = "auto"; setAddress(writeAddress(), {}, true); draw();
     if (!part) { scrollTo(0, 0); ($("firm-card-title") || heading())?.focus({ preventScroll: true }); }
   },
   people: (tab, more) => { people.show.tab = tab; Object.assign(people.show, more); actions.view("people"); },
   search: text => { pick.view = "open"; clearFilters(); pick.q = text; draw(); scrollTo(0, 0); layoutMap(); heading().focus({ preventScroll: true }); },
 };
 for (const part of [list, detail, mine, people, you, ask, contacts, guide]) part.wire(actions);
-onMark(() => draw()); onWrote(() => draw());
+onMark(marked); onWrote(() => draw());
 
 for (const b of document.querySelectorAll("[data-nav] [data-view]")) b.addEventListener("click", () => actions.view(b.dataset.view));
 $("me-open").addEventListener("click", actions.me);
@@ -263,7 +325,14 @@ addEventListener("keydown", e => {
   const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
   if (e.key === "Escape" && !document.querySelector("dialog[open]")) { if (current) { e.preventDefault(); close(); } else if (narrow.matches && mapping()) $("map-done").click(); }
   if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); if (pick.view !== "open") actions.view("open"); $("q").focus(); }
-  if ((e.key === "j" || e.key === "k") && !typing && !e.metaKey && !e.ctrlKey && pick.view === "open") {      // to the next or previous posting
+  const plain = !typing && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey && !document.querySelector("dialog[open]");
+  // While you read a posting: to the next one, back, and what to do with this one.
+  if (plain && current && (document.activeElement === document.body || $("detail").contains(document.activeElement))) {
+    const pressed = e.key.length === 1 ? e.key.toLowerCase() : e.key, by = { j: 1, ArrowRight: 1, k: -1, ArrowLeft: -1 }[pressed], name = { s: "saved", a: "applied", h: "hidden" }[pressed], j = job();
+    if (by) { e.preventDefault(); step(by); }
+    else if (name && !j.own) setMark(name, j);
+    else if (pressed === "o") $("detail").querySelector(".actions .main")?.click();
+  } else if ((e.key === "j" || e.key === "k") && plain && pick.view === "open") {      // in the list: to the next or previous row
     const rows = [...document.querySelectorAll(".job h3 a")].filter(seen), at = rows.indexOf(document.activeElement.closest?.(".job")?.querySelector("h3 a")), next = rows[at + (e.key === "j" ? 1 : -1)];
     if (next) { next.focus(); next.scrollIntoView({ block: "nearest" }); }
   }
@@ -280,7 +349,7 @@ function arrived() {
   else if (id && pick.view === "guide") { const under = new URLSearchParams((history.state?.under || "").slice(1)).get("view"); pick.view = VIEWS.includes(under) && under !== "guide" ? under : "open"; }      // back from the guide to the posting that led there
   $("q").value = pick.q;
   showMap(Boolean(history.state?.map) && !flat(pick.view));
-  if (id && jobBy(id)) { current = id; reveal(jobBy(id)); } else hide();
+  if (id && jobBy(id)) { const j = jobBy(id); if (!trail.includes(j.id)) setTrail(j); current = id; reveal(j); } else hide();
   draw();
 }
 // Browsers tell of one change twice. Safari can be late with the second, and that must not undo what you clicked in between.
@@ -311,6 +380,17 @@ function drawMaybe() {
   fill($("maybe").querySelector("ul"), ...maybe.map(m => el("li", null, el("span", null, el("a", away(m.url), m.title), ", " + m.company), el("span", null, m.places.map(cityOf).join(", ")))));
 }
 
+// ---------- your place on the page ----------
+// After a reload the browser goes back to where you were before the list has come, so the page does it once the list is there.
+const notePlace = () => { try { sessionStorage.setItem("ai:at", String(Math.round(scrollY))); } catch { /* some browsers let it remember nothing */ } };
+addEventListener("pagehide", notePlace);
+document.addEventListener("visibilitychange", () => { if (document.hidden) notePlace(); });
+function findPlace() {
+  let at = 0;
+  try { at = Number(sessionStorage.getItem("ai:at")) || 0; } catch { /* the same */ }
+  if (at > 0 && /^(reload|back_forward)$/.test(performance.getEntriesByType("navigation")[0]?.type)) scrollTo(0, at);
+}
+
 // ---------- data ----------
 let lastLoad = 0, known = new Set(), unseen = 0, again;
 async function refresh() {
@@ -325,7 +405,7 @@ async function refresh() {
   forgetReadings();
   if (begun && !map && !narrow.matches) startMap();
   if (!changed) { if (drawnOn !== isoDay(new Date())) draw(); else list.drawChecked(); return; }
-  reread();
+  reread(); moveMarks();
   for (const j of db.jobs) for (const p of j.spots.mass || []) farTowns.add(p);
   for (const f of db.status.ask || []) for (const p of (f.spots || {}).mass || []) farTowns.add(p);
   // Keep the copies of saved and applied postings up to date while the postings are still listed.
@@ -356,9 +436,12 @@ async function begin() {
   area = only === "ma" ? "boston" : only;
   if (history.state?.map && !narrow.matches) setAddress(writeAddress(id), null);
   if (!narrow.matches) startMap(); else if (history.state?.map && !flat(pick.view)) showMap(true);
-  if (id && jobBy(id)) { if (pick.view === "guide") pick.view = "open"; current = id; reveal(jobBy(id)); draw(); }
+  if (id && jobBy(id)) { if (pick.view === "guide") pick.view = "open"; setTrail(jobBy(id)); current = id; reveal(jobBy(id)); draw(); }
+  const late = pick.view !== "open";                             // the other views need what comes next
+  if (!late) findPlace();
   await loadMore();
   people.forget(); forgetWords(); draw();
+  if (late) findPlace();
 }
 start();
 // A page that comes back from the browser's memory missed what other tabs did.

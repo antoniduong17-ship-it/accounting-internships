@@ -1,12 +1,12 @@
 // Everything about one posting: the facts, what you'd do, how you match, how to get there and who to write to.
 import { $, el, fill, icon, sr, styled, away, isLink, plural, list, cityOf, daysFrom, shortDate, weekday, leftText, dayText, isoDay, localDay, shortId, copy, saveCalendar, capital, DAY } from "./util.js?v=dev";
-import { db, me, marks, home, miles, trip, hasTrain, byMiles, employer, inbox, boxesOf, shownAt, pageFor, stillOpen, stale, isRemote, anHour, opensText, postedOn, rightAway, runOf, knownAt, stepsAt } from "./data.js?v=dev";
-import { logo, bullet, tagsOf, closesText, opensLater, markButton, openLink, markOf, stageOf, setStage, setFacts, drop, peopleSearch, ownPeople, upFor, upText, siteSearch, stepList } from "./parts.js?v=dev";
+import { db, me, marks, home, miles, trip, hasTrain, byMiles, employer, inbox, boxesOf, shownAt, pageFor, stillOpen, stale, isRemote, anHour, opensText, postedOn, rightAway, runOf, startsFrom, dayKnown, knownAt, stepsAt } from "./data.js?v=dev";
+import { logo, bullet, tagsOf, closesText, opensLater, markButton, openLink, setMark, markOf, stageOf, setStage, setFacts, drop, peopleSearch, ownPeople, upFor, upText, siteSearch, stepList } from "./parts.js?v=dev";
 import { form } from "./ask.js?v=dev";
 import { verdict, hasDetails, skills } from "./match.js?v=dev";
 import { payAmong } from "./pay.js?v=dev";
 import { compose, lastWrote } from "./write.js?v=dev";
-import { placeName } from "./filters.js?v=dev";
+import { pick, placeName } from "./filters.js?v=dev";
 import { STAGES, openOwn } from "./mine.js?v=dev";
 import { openPerson, writeFirst, stepOf } from "./known.js?v=dev";
 
@@ -119,6 +119,18 @@ function minePart(job) {
     el("p", { class: "hint" }, stage === "saved" ? `Saved ${dayText(isoDay(new Date(m.at)))}. ` : "", job.own && [el("button", { type: "button", class: "link", "data-key": "own change", onclick: () => openOwn(job) }, "Change it"), " or "], el("button", { type: "button", class: "link", "data-key": "drop", onclick: () => drop(job) }, job.own ? "remove it" : "Remove from your list")));
 }
 
+// ---------- from one posting to the next ----------
+// way: { at, of, back, next }, the place of this posting among those that you go through. On a phone the buttons are at the foot, near your thumb.
+const turn = (way, by, kind) => el("button", { type: "button", class: kind || "round", "data-key": by > 0 ? "next" : "before", title: by > 0 ? "Next (J)" : "Previous (K)", "aria-label": by > 0 ? "Next opening" : "Previous opening", disabled: !(by > 0 ? way.next : way.back), onclick: () => act.step(by, true) }, kind && "Next", icon(by > 0 ? "right" : "left"));
+const KEYS = [["J", "next"], ["K", "back"], ["S", "save"], ["A", "applied"], ["H", "hide"], ["O", "open"]];
+const steps = way => el("span", { class: "steps" }, turn(way, -1), el("span", { class: "n" }, `${(way.at + 1).toLocaleString("en-US")} of ${way.of.toLocaleString("en-US")}`), turn(way, 1),
+  el("span", { class: "keys", "aria-hidden": "true" }, KEYS.map(([k, what]) => el("span", null, el("kbd", null, k), " " + what))));
+function foot(job, way) {
+  const mark = (name, glyph, text, yes) => { const on = Boolean(marks[name][job.id]); return el("button", { type: "button", class: "button" + (on ? " on" : ""), "data-key": "foot " + name, "data-mark": name, "aria-pressed": String(on), onclick: () => setMark(name, job) }, icon(glyph), on ? yes : text); };
+  return el("div", { class: "foot" }, turn(way, -1), document.body.dataset.view !== "mine" && [mark("hidden", "eye", "Hide", "Hidden"), mark("saved", "save", "Save", "Saved")],
+    way.next ? turn(way, 1, "button main") : el("button", { type: "button", class: "button main", "data-key": "next", onclick: act.close }, "Done"));
+}
+
 export function drawDetail(job, fresh) {
   const box = $("detail");
   if (!job) { fill(box); return; }
@@ -136,6 +148,10 @@ export function drawDetail(job, fresh) {
       : [job.dates && before ? `${job.dates}. ` : job.dates, before && [`In ${run.season.slice(-4)} it was ${run.dates.replace(/^(Early|Mid|Late|From)\b/, w => w.toLowerCase())}, `, says(run)]];
     return said.some(Boolean) ? [...said, run && run.note && `. ${run.note}`] : null;
   };
+  // Whether it can start on a day that suits you is worth asking when the posting leaves it open, or starts before your own first day.
+  const starts = startsFrom(job, pick.start), suits = pick.start ? starts.some(([first]) => first >= pick.start) : starts.some(dayKnown);
+  const askDay = !job.own && !job.gone && !rightAway(job) && !suits && el("button", { type: "button", class: "link", "data-key": "ask day", onclick: () => compose({ job, firm: job.company, kind: "start" }) }, pick.start && job.starts.length && !starts.length ? "Ask for a later start" : "Ask for the first day");
+  const when = [job.seasons.length > 0 && days(), askDay].filter(Boolean);
   const given = (text, none) => text || !job.own && none;                                  // of your own entries, only what you filled in
   const sentIt = !["", "saved"].includes(stageOf(job.id));
   const kids = [
@@ -149,7 +165,7 @@ export function drawDetail(job, fresh) {
     job.note && el("p", { class: "notice" }, job.note),
     minePart(job), sentIt && afterPart(job),
     el("section", null, pairs([
-      ["Pay", given(job.pay, "Not given"), anHour(job)], ["Starts", given(job.seasons.join(", ") || job.dates, "Not given"), job.seasons.length > 0 && days()], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
+      ["Pay", given(job.pay, "Not given"), anHour(job)], ["Starts", given(job.seasons.join(", ") || job.dates, "Not given"), when.length > 0 && when.map(x => el("span", null, x))], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
       ["Length", job.length], ["Hours", job.hours], ["Setting", job.setting], ["Graduating", job.graduation], ["Class", job.graduation ? "" : job.standing], ["GPA", job.gpa], ["Visa", job.visa === "No visa sponsorship" ? "No sponsorship" : job.visa],
       ["Who can apply", job.only], ["You need", job.needs.length > 0 && capital(list(job.needs.map(s => s.charAt(0).toLowerCase() + s.slice(1))))],
       ["Work", !job.own && job.fields.join(", ")], [job.posted ? "Posted" : "First seen", !job.own && capital(dayText(postedOn(job)))]])),
@@ -165,7 +181,8 @@ export function drawDetail(job, fresh) {
     !job.own && el("p", { class: "fine" }, job.unsure ? `Someone noted this down on ${shortDate(job.seen)} without seeing the employer's own posting. ` : job.by === "hand" ? `Someone wrote this up by hand from the posting on ${shortDate(job.seen)}. ` : "The facts above are picked out of the posting automatically. ", "Check them on the posting before you apply. ",
       el("a", { ...away(form("something-is-wrong", { title: `Wrong: ${job.title}, ${job.company}`.slice(0, 200), posting: `${job.title}, ${job.company}`, link: job.url })), "data-key": "wrong" }, "Something wrong?")),
   ];
-  const at = box.scrollTop;
-  fill(box, el("div", { class: "bar" }, el("button", { type: "button", class: "back", "data-key": "close detail", onclick: act.close }, icon("left"), document.body.dataset.view === "mine" ? "My list" : "All openings"), small("bar"), el("button", { type: "button", class: "round x", "aria-label": "Close", "data-key": "x detail", onclick: act.close }, icon("hide"))), el("div", { class: "inside" }, kids.filter(Boolean)));
+  const at = box.scrollTop, way = act.way();
+  fill(box, el("div", { class: "bar" + (way ? " going" : "") }, el("button", { type: "button", class: "back", "data-key": "close detail", onclick: act.close }, icon("left"), document.body.dataset.view === "mine" ? "My list" : "All openings"), way && steps(way), small("bar"), el("button", { type: "button", class: "round x", "aria-label": "Close", "data-key": "x detail", onclick: act.close }, icon("hide"))),
+    el("div", { class: "inside" }, kids.filter(Boolean)), way && foot(job, way));
   box.scrollTop = fresh ? 0 : at;
 }

@@ -1,5 +1,5 @@
 // Everything the page knows: postings, employers, towns and trains, and what this browser remembers about you.
-import { store, isLink, HOUR, daysFrom, isoDay, localDay, cityOf, shortId, weekday, shortDate, list } from "./util.js?v=dev";
+import { store, isLink, HOUR, DAY, daysFrom, isoDay, localDay, cityOf, shortId, weekday, shortDate, list } from "./util.js?v=dev";
 import { makeTrains } from "./trains.js?v=dev";
 
 // The three places the page covers. The scraper splits Massachusetts in two; here it is one.
@@ -53,6 +53,29 @@ export const knownAt = name => Object.values(known).filter(p => p.firm && [name,
 const COPIED = ("id title company url places spots fields kind seasons pay graduation graduates gpa standing visa hours setting short deadline posted firstSeen " +
   "does send length dates datesFrom starts tools topics majors cpa perks write zip note unsure noOffice by seen opens only needs own where").split(" ");
 export const copyOf = job => Object.fromEntries(COPIED.filter(k => job[k] && job[k].length !== 0).map(k => [k, job[k]]));
+
+// A posting can come back under another id, for example once we read the employer's own site instead of a note that someone wrote.
+// What you marked moves along when only one on the list can be meant: same employer, title, season and town, and you marked it not long ago.
+export function moveMarks() {
+  const here = new Set(db.jobs.map(j => j.id)), key = j => JSON.stringify([j.company, j.title, j.seasons || []]), towns = j => Object.values(j.spots || {}).flat();
+  const same = (j, m) => key(j) === key(m.job) && towns(j).some(t => towns(m.job).includes(t)) && Date.now() - (m.changed || m.at) < 120 * DAY;
+  for (const name in marks) {
+    let moved = false;
+    for (const [id, m] of Object.entries(marks[name])) {
+      const next = here.has(id) || !m.job || m.job.own ? [] : db.jobs.filter(j => !marks[name][j.id] && same(j, m));
+      if (next.length !== 1) continue;
+      marks[name][next[0].id] = m; delete marks[name][id]; moved = true;
+    }
+    if (moved) keepMarks(name);
+  }
+}
+
+// The postings that you have opened, each with the day, for half a year. Another tab may have added some, so they are read again before one is added.
+const looked = {}, dayNow = () => Math.floor(Date.now() / DAY);
+const readLooked = () => { for (const [k, day] of Object.entries(store.get("looked", {}))) if (dayNow() - day < 183) looked[k] = day; };
+readLooked();
+export const look = j => { readLooked(); looked[shortId(j.id)] = dayNow(); store.set("looked", looked); };
+export const isLooked = j => shortId(j.id) in looked || Boolean(marks.saved[j.id] || marks.applied[j.id]);
 
 // "New" means it arrived after your last visit. Reloads within half an hour are the same visit.
 const visit = { ...store.get("visit", {}) };
@@ -173,7 +196,15 @@ export const stepsAt = name => { const all = db.guide.firms || {}; return all[na
 export const pageFor = url => /student|intern(?!a)|campus|early|universit|college|graduat/i.test(url) ? "page for students" : "careers page";
 
 // ---------- loading ----------
-const get = async path => { const r = await fetch(path, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return r.json(); };
+// early.js has asked for the first files already, while the scripts were still on their way.
+const early = globalThis.early || {};
+const get = async path => {
+  const asked = early[path];
+  delete early[path];
+  const r = asked && await asked || await fetch(path, { cache: "no-cache" });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+};
 const quiet = (path, fallback) => get(path).catch(() => fallback);
 let last = "";
 // The first call brings everything; later ones only what changes. Says whether the postings changed.

@@ -19,6 +19,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1315" media="(prefers-color-scheme: dark)">
+<script src="js/early.js?v=dev"></script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -54,6 +55,7 @@
   <symbol id="i-out" viewBox="0 0 20 20"><path d="M7.5 4.5h8v8M15.5 4.5l-11 11"/></symbol>
   <symbol id="i-down" viewBox="0 0 20 20"><path d="m5 7.5 5 5 5-5"/></symbol>
   <symbol id="i-left" viewBox="0 0 20 20"><path d="m12 4.5-5.5 5.5 5.5 5.5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 20 20"><path d="m8 4.5 5.5 5.5L8 15.5"/></symbol>
   <symbol id="i-filter" viewBox="0 0 20 20"><path d="M3 6h7.5M15.5 6H17M3 14h1.5M9.5 14H17"/><circle cx="13" cy="6" r="2.3"/><circle cx="7" cy="14" r="2.3"/></symbol>
   <symbol id="i-dot" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.5" class="full"/></symbol>
   <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.2l2.7 1.8"/></symbol>
@@ -131,7 +133,7 @@
       <label class="pick"><span class="sr">Sort by</span><select id="sort" data-key="sort"></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></label>
       <div id="work" class="chips" role="group" aria-label="Kind of work"></div>
     </div>
-    <div id="found" class="found" hidden></div>
+    <div class="above"><div id="found" class="found" hidden></div><div id="go" hidden></div></div>
     <div id="list" class="list"></div>
     <noscript><p class="notice">This page needs JavaScript to show the postings.</p></noscript>
     <footer class="about-page">
@@ -140,7 +142,7 @@
         <p>Internships in tax, audit and accounting. Finance internships and general programs are listed when they ask for accounting students or are mostly accounting work. New York City's college aides and federal student trainees count too. Boston area means a Massachusetts town within 30 miles of downtown Boston in a straight line. Work done from home is listed when the employer's office is in one of the three areas. A posting that is only in a suburb of New York City or Chicago isn't.</p>
         <p>A posting that has been up for more than six months without naming a closing date or a season goes under "Probably stale" at the end of the list.</p>
         <p>Pay, dates, duties and requirements are picked out of each posting automatically. Check them on the posting before you apply. A closing date is the last day to apply.</p>
-        <p>Your details, your list, your contacts and your filters are kept in this browser only. When you click a link to your mail, LinkedIn or Google Maps, it carries what it needs: your message, your school or your town.</p>
+        <p>Your details, your list, your contacts, your filters and which openings you have opened are kept in this browser only. When you click a link to your mail, LinkedIn or Google Maps, it carries what it needs: your message, your school or your town.</p>
       </section>
       <section>
         <h2>Where it comes from</h2>
@@ -219,5 +221,6 @@
   </div>
 </dialog>
 <div id="toast" class="toast" role="status" hidden></div>
+<p id="said" class="sr" role="status"></p>
 </body>
 </html>

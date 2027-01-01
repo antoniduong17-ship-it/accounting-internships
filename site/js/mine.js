@@ -10,7 +10,7 @@ const FOLLOW_UP = 10, FRESH = 4, FEW = 6;                   // days after applyi
 let act = {}, allSteps = false;
 export const wire = actions => { act = actions; };
 
-const since = t => Math.floor((Date.now() - t) / DAY);
+const since = t => -daysFrom(isoDay(new Date(t)));          // in days of the calendar, whatever the hour
 export const mineCount = () => new Set([...Object.keys(marks.saved), ...Object.keys(marks.applied)]).size;
 const mine = () => everything().filter(j => marks.saved[j.id] || marks.applied[j.id]);
 
@@ -37,12 +37,12 @@ function steps(jobs) {
   return [...out, ...peopleSteps()].sort((a, b) => a.when - b.when);
 }
 
-function card(j) {
+function card(j, column) {
   const stage = stageOf(j.id), m = markOf(j), left = j.deadline ? daysFrom(j.deadline) : null;
   const line = stage === "saved" ? (j.gone ? "No longer listed" : j.deadline ? closesText(j) : `Saved ${dayText(isoDay(new Date(m.at)))}`) : stage === "interview" && m.day ? weekday(m.day) : `Applied ${dayText(isoDay(new Date(m.at)))}`;
   return el("li", { class: "card", draggable: "true", "data-id": j.id, ondragstart: e => { e.dataTransfer.setData("text/plain", j.id); e.dataTransfer.effectAllowed = "move"; e.currentTarget.classList.add("moving"); }, ondragend: e => e.currentTarget.classList.remove("moving"),
-    onclick: e => { if (!e.target.closest("a, button, select")) act.open(j, e); } },
-    el("div", { class: "top" }, logo(j.company), el("div", null, el("a", { href: "#job=" + shortId(j.id), draggable: "false", "data-key": "job " + j.id, onclick: e => act.open(j, e) }, j.title), el("span", null, j.company))),
+    onclick: e => { if (!e.target.closest("a, button, select")) act.open(j, e, column); } },
+    el("div", { class: "top" }, logo(j.company), el("div", null, el("a", { href: "#job=" + shortId(j.id), draggable: "false", "data-key": "job " + j.id, onclick: e => act.open(j, e, column) }, j.title), el("span", null, j.company))),
     m.note && el("p", { class: "note" }, m.note),
     el("div", { class: "under" }, el("span", { class: stage === "saved" && left != null && left >= 0 && left <= 7 ? "soon" : "" }, line),
       el("select", { "aria-label": `Where ${j.title} at ${j.company} stands`, "data-key": "move " + j.id, onchange: e => setStage(j, e.target.value) }, Object.entries(STAGES).map(([k, t]) => el("option", { value: k, selected: k === stage }, t)))));
@@ -172,7 +172,7 @@ export function drawMine() {
       const here = jobs.filter(j => stageOf(j.id) === k).sort((a, b) => k === "saved" ? (a.deadline || "9999").localeCompare(b.deadline || "9999") : (marks.applied[b.id] || {}).at - (marks.applied[a.id] || {}).at);
       const col = el("section", { class: "stage-" + k + (here.length ? "" : " none"), ondragover: e => { e.preventDefault(); col.classList.add("over"); }, ondragleave: e => { if (!col.contains(e.relatedTarget)) col.classList.remove("over"); },
         ondrop: e => { e.preventDefault(); col.classList.remove("over"); const j = jobs.find(x => x.id === e.dataTransfer.getData("text/plain")); if (j && stageOf(j.id) !== k) setStage(j, k); } },
-        el("h2", null, name, el("span", { class: "n" }, String(here.length))), el("ul", null, here.map(card)));
+        el("h2", null, name, el("span", { class: "n" }, String(here.length))), el("ul", null, here.map(j => card(j, here))));
       return col;
     })));
     if (dated.length) kids.push(el("p", { class: "row" }, el("button", { type: "button", class: "button", "data-key": "dates", onclick: () => saveCalendar(dated.map(j => ({ title: `Last day to apply: ${j.title}, ${j.company}`, day: j.deadline, url: j.url, warn: 2 })), "closing-dates") }, icon("calendar"), `Add ${plural(dated.length, "closing date")} to a calendar`)));
