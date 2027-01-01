@@ -38,8 +38,7 @@
    "places": [
     "New York City, NY",
     "Charlotte, NC",
-    "North Carolina",
-    "New York"
+    "North Carolina"
    ],
    "posted": "2026-12-31",
    "read": true,
@@ -114,7 +113,6 @@
     "Illinois",
     "Los Angeles, CA",
     "California",
-    "New York",
     "San Francisco, CA"
    ],
    "posted": "2026-12-31",
@@ -340,6 +338,126 @@
     "Tax planning"
    ],
    "url": "https://evolvedtax.com/careers"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
+   "company": "BDO",
+   "deadline": "2027-01-31",
+   "does": [
+    "Test and document internal control systems in a variety of industries",
+    "Participate in the review of internal controls",
+    "Prepare work papers in accordance with BDO policy"
+   ],
+   "fields": [
+    "Audit"
+   ],
+   "firstSeen": "2027-01-01T06:11:11Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:14634",
+   "kind": "firm",
+   "majors": [
+    "Accounting",
+    "Information systems"
+   ],
+   "more": "14634",
+   "pay": "$36–40/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-31",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
+   "states": [
+    "IL"
+   ],
+   "title": "Assurance Intern, Third Party Attestation - Summer 2027 (Chicago)",
+   "tools": [
+    "Excel",
+    "PowerPoint",
+    "Word"
+   ],
+   "topic": "accounting",
+   "topics": [
+    "Internal controls",
+    "Internal audit",
+    "Workpapers"
+   ],
+   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/14634"
+  },
+  {
+   "abroad": false,
+   "also": [],
+   "board": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001",
+   "company": "BDO",
+   "cpa": true,
+   "deadline": "2027-01-31",
+   "does": [
+    "Assist in obtaining information, documents, and data from clients",
+    "Assist in documenting and analyzing the client’s processes",
+    "Maintain all documentation and work papers associated with client engagements"
+   ],
+   "fields": [
+    "Audit",
+    "Advisory"
+   ],
+   "firstSeen": "2027-01-01T06:11:11Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "oracle/ebqb.fa.us2.oraclecloud.com/CX_1001:14415",
+   "kind": "firm",
+   "majors": [
+    "Accounting",
+    "Finance"
+   ],
+   "more": "14415",
+   "pay": "$36–40/hr",
+   "places": [
+    "Chicago, IL"
+   ],
+   "posted": "2026-12-31",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "spots": {
+    "chicago": [
+     "Chicago, IL"
+    ]
+   },
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
+   "states": [
+    "IL"
+   ],
+   "title": "Assurance Intern, Risk Advisory Services - Summer 2027 (Chicago)",
+   "tools": [
+    "Excel",
+    "Word"
+   ],
+   "topic": "accounting",
+   "topics": [
+    "Internal audit",
+    "SOX",
+    "Forensic accounting",
+    "Workpapers"
+   ],
+   "url": "https://ebqb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/14415"
   },
   {
    "abroad": false,
