@@ -5477,68 +5477,6 @@
   },
   {
    "abroad": false,
-   "also": [],
-   "board": "workday/ardian.wd103/ArdianCareers",
-   "company": "Ardian",
-   "deadline": "",
-   "does": [
-    "Prepare reconciliations schedules for different accounts of the financial statements",
-    "Assist with bank reconciliations",
-    "Assist with interim and year-end Audits preparations"
-   ],
-   "fields": [
-    "Accounting",
-    "Finance"
-   ],
-   "firstSeen": "2026-12-29T22:47:53Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "workday/ardian.wd103/ArdianCareers:JR1002367",
-   "kind": "company",
-   "label": "New York",
-   "majors": [
-    "Accounting"
-   ],
-   "more": "/job/New-York/Corporate-Finance-Intern_JR1002367",
-   "needs": [
-    "Introductory accounting courses"
-   ],
-   "pay": "",
-   "places": [
-    "New York City, NY"
-   ],
-   "posted": "2026-12-09",
-   "read": true,
-   "seasons": [
-    "Spring 2027"
-   ],
-   "spots": {
-    "nyc": [
-     "New York City, NY"
-    ]
-   },
-   "starts": [
-    "2027-01-01/2027-01-31"
-   ],
-   "states": [
-    "NY"
-   ],
-   "suits": true,
-   "title": "Corporate Finance Intern - January 2027 | NYC",
-   "topic": "finance",
-   "topics": [
-    "Reconciliations",
-    "Financial statements",
-    "Audit support"
-   ],
-   "url": "https://ardian.wd103.myworkdayjobs.com/ArdianCareers/job/New-York/Corporate-Finance-Intern_JR1002367",
-   "work": [
-    "Accounting"
-   ]
-  },
-  {
-   "abroad": false,
    "agency": "Department of Financial Services",
    "also": [],
    "board": "nystate/statejobs.ny.gov",
