@@ -98,7 +98,8 @@
    "places": [
     "New York City, NY",
     "Charlotte, NC",
-    "North Carolina"
+    "North Carolina",
+    "New York"
    ],
    "posted": "2026-12-31",
    "read": true,
@@ -173,6 +174,7 @@
     "Illinois",
     "Los Angeles, CA",
     "California",
+    "New York",
     "San Francisco, CA"
    ],
    "posted": "2026-12-31",
@@ -4281,64 +4283,6 @@
     "Bookkeeping"
    ],
    "url": "https://marmon.wd501.myworkdayjobs.com/Marmon_Internships/job/Chicago-IL/Accounting-Intern_JR0000047582"
-  },
-  {
-   "abroad": false,
-   "also": [],
-   "anywhere": true,
-   "board": "workday/godirect.wd5/voya_jobs",
-   "company": "Voya",
-   "deadline": "",
-   "does": [
-    "Support finance and accounting operational work, including account reconciliations and journal entries",
-    "Work collaboratively with the team to prepare analysis and reports for internal management"
-   ],
-   "fields": [
-    "Finance"
-   ],
-   "firstSeen": "2026-12-30T04:23:53Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "workday/godirect.wd5/voya_jobs:JR0033183",
-   "kind": "company",
-   "label": "United States-Remote",
-   "majors": [
-    "Accounting",
-    "Finance",
-    "Economics"
-   ],
-   "more": "/job/United-States-Remote/Summer-2027-Finance-Intern_JR0033183",
-   "pay": "$23–27/hr",
-   "places": [
-    "Remote"
-   ],
-   "posted": "2026-12-16",
-   "read": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "setting": "Remote",
-   "spots": {},
-   "starts": [
-    "2027-05-01/2027-07-31"
-   ],
-   "states": [],
-   "suits": true,
-   "title": "Summer 2027 Finance Intern",
-   "tools": [
-    "Power BI",
-    "Tableau",
-    "Microsoft Office"
-   ],
-   "topic": "finance",
-   "topics": [
-    "Reconciliations",
-    "Journal entries",
-    "Consolidation",
-    "Data analysis"
-   ],
-   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/United-States-Remote/Summer-2027-Finance-Intern_JR0033183"
   },
   {
    "abroad": false,
@@ -12189,62 +12133,6 @@
    "title": "Tour de Withum Leadership Program 2027",
    "topic": "accounting",
    "url": "https://withum.wd108.myworkdayjobs.com/CR_Career_Site/job/East-Brunswick/Tour-de-Withum-Leadership-Program-2027_JR-100577"
-  },
-  {
-   "abroad": false,
-   "also": [],
-   "anywhere": true,
-   "board": "workday/godirect.wd5/voya_jobs",
-   "company": "Voya",
-   "deadline": "",
-   "does": [
-    "Assist with the preparation of various accounting entries and financial reports",
-    "Develop and utilize various analytical reports",
-    "Coordinate, conduct, and document work papers of financial reporting activities"
-   ],
-   "fields": [
-    "Accounting"
-   ],
-   "firstSeen": "2026-12-30T04:23:53Z",
-   "gpa": "",
-   "graduates": [],
-   "graduation": "",
-   "id": "workday/godirect.wd5/voya_jobs:JR0033188",
-   "kind": "company",
-   "label": "United States-Remote",
-   "majors": [
-    "Accounting"
-   ],
-   "more": "/job/United-States-Remote/Summer-2027-Accounting-Intern_JR0033188",
-   "pay": "$23–27/hr",
-   "places": [
-    "Remote"
-   ],
-   "posted": "2026-09-11",
-   "read": true,
-   "seasons": [
-    "Summer 2027"
-   ],
-   "setting": "Remote",
-   "spots": {},
-   "starts": [
-    "2027-05-01/2027-07-31"
-   ],
-   "states": [],
-   "title": "Summer 2027 Accounting Intern",
-   "tools": [
-    "Excel",
-    "Power BI",
-    "Tableau"
-   ],
-   "topic": "accounting",
-   "topics": [
-    "Financial reporting",
-    "Journal entries",
-    "Workpapers",
-    "Data analysis"
-   ],
-   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/United-States-Remote/Summer-2027-Accounting-Intern_JR0033188"
   },
   {
    "abroad": false,
