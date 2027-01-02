@@ -98,7 +98,8 @@
    "places": [
     "New York City, NY",
     "Charlotte, NC",
-    "North Carolina"
+    "North Carolina",
+    "New York"
    ],
    "posted": "2026-12-31",
    "read": true,
@@ -173,6 +174,7 @@
     "Illinois",
     "Los Angeles, CA",
     "California",
+    "New York",
     "San Francisco, CA"
    ],
    "posted": "2026-12-31",
@@ -5155,77 +5157,6 @@
    "title": "Corporate Accounting and Tax Internship (Year-Round, Part Time)",
    "topic": "accounting",
    "url": "https://careerservices.pace.edu/jobs/tax-technologies-inc-corporate-accounting-and-tax-internship-opportunity-year-round-part-time/"
-  },
-  {
-   "abroad": false,
-   "also": [],
-   "board": "talnet/jefferies.tal.net/vx/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/2/feed",
-   "company": "Jefferies",
-   "deadline": "",
-   "does": [
-    "Prepare tax returns and related reports to ensure compliance",
-    "Maintain state payments, refunds, and credit carryover workpaper",
-    "Analyze K-1s, 1099s and other tax forms",
-    "Perform research on various tax issues"
-   ],
-   "fields": [
-    "Accounting",
-    "Tax"
-   ],
-   "firstSeen": "2026-12-30T22:30:31Z",
-   "gpa": "",
-   "graduates": [
-    "2027-12",
-    "2029-06"
-   ],
-   "graduation": "Dec 2027 – Jun 2029",
-   "id": "talnet/jefferies.tal.net/vx/mobile-0/appcentre-1/brand-4/candidate/jobboard/vacancy/2/feed:2066",
-   "kind": "company",
-   "majors": [
-    "Accounting",
-    "Taxation"
-   ],
-   "more": "https://jefferies.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/2066-2027-Tax-Accounting-Internship-New-York/en-GB",
-   "note": "An internship outside the usual summer season. You can apply for one Jefferies program per recruiting cycle.",
-   "only": "Only for people who are local to New York City",
-   "pay": "$30/hr",
-   "picked": true,
-   "places": [
-    "New York City, NY"
-   ],
-   "posted": "2026-12-10",
-   "read": true,
-   "seasons": [
-    "2027"
-   ],
-   "setting": "Hybrid",
-   "spots": {
-    "nyc": [
-     "New York City, NY"
-    ]
-   },
-   "starts": [
-    "2027-01-01/2027-12-31"
-   ],
-   "states": [
-    "NY"
-   ],
-   "title": "2027 Tax Accounting Internship - New York",
-   "tools": [
-    "Microsoft Office"
-   ],
-   "topic": "accounting",
-   "topics": [
-    "Tax returns",
-    "Tax provision",
-    "Tax research",
-    "Tax audits",
-    "Financial statements",
-    "State and local tax",
-    "International tax",
-    "1099s"
-   ],
-   "url": "https://jefferies.tal.net/vx/mobile-0/appcentre-ext/brand-4/candidate/so/pm/1/pl/2/opp/2066-2027-Tax-Accounting-Internship-New-York/en-GB"
   },
   {
    "board": "hand",
