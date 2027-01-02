@@ -12063,6 +12063,62 @@
   {
    "abroad": false,
    "also": [],
+   "anywhere": true,
+   "board": "workday/godirect.wd5/voya_jobs",
+   "company": "Voya",
+   "deadline": "",
+   "does": [
+    "Assist with the preparation of various accounting entries and financial reports",
+    "Develop and utilize various analytical reports",
+    "Coordinate, conduct, and document work papers of financial reporting activities"
+   ],
+   "fields": [
+    "Accounting"
+   ],
+   "firstSeen": "2026-12-30T04:23:53Z",
+   "gpa": "",
+   "graduates": [],
+   "graduation": "",
+   "id": "workday/godirect.wd5/voya_jobs:JR0033188",
+   "kind": "company",
+   "label": "United States-Remote",
+   "majors": [
+    "Accounting"
+   ],
+   "more": "/job/United-States-Remote/Summer-2027-Accounting-Intern_JR0033188",
+   "pay": "$23–27/hr",
+   "places": [
+    "Remote"
+   ],
+   "posted": "2026-09-11",
+   "read": true,
+   "seasons": [
+    "Summer 2027"
+   ],
+   "setting": "Remote",
+   "spots": {},
+   "starts": [
+    "2027-05-01/2027-07-31"
+   ],
+   "states": [],
+   "title": "Summer 2027 Accounting Intern",
+   "tools": [
+    "Excel",
+    "Power BI",
+    "Tableau"
+   ],
+   "topic": "accounting",
+   "topics": [
+    "Financial reporting",
+    "Journal entries",
+    "Workpapers",
+    "Data analysis"
+   ],
+   "url": "https://godirect.wd5.myworkdayjobs.com/voya_jobs/job/United-States-Remote/Summer-2027-Accounting-Intern_JR0033188"
+  },
+  {
+   "abroad": false,
+   "also": [],
    "board": "oracle/fa-errt-saasfaprod1.fa.ocs.oraclecloud.com/CX_2001",
    "company": "SCOR",
    "deadline": "",
