@@ -40,6 +40,22 @@ export function payChart(jobs, open) {
   return el("div", { class: "pays" }, plot, axis, el("p", { class: "hint" }, "Each dot is a posting, placed at the middle of its pay an hour. Yearly, monthly and weekly pay is turned into an hourly rate for a 40-hour week."));
 }
 
+// What it comes to over the whole internship, when the posting tells how long it lasts.
+const MONTH = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+function weeksOf(job) {
+  const said = /^(\d+)(?:–(\d+))? weeks$/.exec(job.length || ""), days = /^([A-Z][a-z]{2}) (\d+) – ([A-Z][a-z]{2}) (\d+)$/.exec(job.dates || "");
+  if (said) return [+said[1], +(said[2] || said[1])];
+  if (!days) return null;
+  const [a, b] = [Date.UTC(2027, MONTH.indexOf(days[1]), days[2]), Date.UTC(2027, MONTH.indexOf(days[3]), days[4])], n = Math.ceil(((b - a) / 864e5 + (b < a ? 365 : 0) + 1) / 7);
+  return [n, n];
+}
+export function inAll(job) {
+  const rate = hourly(job), weeks = weeksOf(job), some = /^(\d+(?:\.\d+)?)(?:–(\d+(?:\.\d+)?))? hours a week$/.exec(job.hours || "");
+  if (!rate || !weeks || /^up to/i.test(job.pay) || job.hours && !some && !/^full-time$/i.test(job.hours)) return "";
+  const hours = some ? [+some[1], +(some[2] || some[1])] : [40, 40], at = i => "$" + (Math.round(rate[i] * hours[i] * weeks[i] / 100) * 100).toLocaleString("en-US"), [low, high] = [at(0), at(1)];
+  return `About ${low === high ? low : `${low} to ${high}`} over ${weeks[0] === weeks[1] ? weeks[0] : weeks.join("–")} weeks${some ? "" : " of 40 hours"}, before tax`;
+}
+
 // Where this posting's pay sits among all the others that give it.
 export function payAmong(job) {
   const mine = hourly(job), others = db.jobs.filter(j => j.id !== job.id).map(j => [j, hourly(j)]).filter(([, r]) => r);

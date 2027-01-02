@@ -1,9 +1,12 @@
 // Your own list: what to do next, and each posting by how far you are with it.
-import { $, el, fill, icon, plural, list, daysFrom, weekday, dayText, leftText, isoDay, localDay, shortId, copy, toast, store, saveFile, saveCalendar, openDialog, closeDialog, isLink, away, DAY } from "./util.js?v=dev";
-import { db, me, marks, keepMarks, written, known, keepKnown, everything, copyOf, saveMe, stepsAt } from "./data.js?v=dev";
-import { logo, closesText, setStage, stageOf, markOf } from "./parts.js?v=dev";
+import { $, el, fill, icon, plural, list, daysFrom, weekday, dayText, leftText, isoDay, localDay, shortId, capital, copy, toast, store, saveFile, saveCalendar, openDialog, closeDialog, isLink, DAY } from "./util.js?v=dev";
+import { db, me, kit, saveKit, letters, keepLetters, marks, keepMarks, written, known, keepKnown, everything, copyOf, saveMe, stepsAt, beenHere, isNew, isLooked } from "./data.js?v=dev";
+import { logo, closesText, setStage, stageOf, markOf, toPosting, filler, fills } from "./parts.js?v=dev";
 import { compose } from "./write.js?v=dev";
 import { peopleSteps, personLine } from "./known.js?v=dev";
+import { queue, filesOut, filesIn } from "./apply.js?v=dev";
+import { matching, pick, isDay } from "./filters.js?v=dev";
+import { hasDetails, verdict } from "./match.js?v=dev";
 
 export const STAGES = { saved: "Saved", applied: "Applied", interview: "Interview", offer: "Offer", closed: "Ended" };
 const FOLLOW_UP = 10, FRESH = 4, FEW = 6;                   // days after applying: until you follow up, and in which someone there is best asked for a call; steps shown at first
@@ -17,24 +20,38 @@ const mine = () => everything().filter(j => marks.saved[j.id] || marks.applied[j
 function steps(jobs) {
   const out = [];
   for (const j of jobs) {
-    const stage = stageOf(j.id), m = markOf(j), left = j.deadline ? daysFrom(j.deadline) : null, add = (when, glyph, text, ...more) => out.push({ when, job: j, glyph, text, more });
-    const posting = () => isLink(j.url) && el("a", { ...away(j.url), class: "button", "data-key": "step open " + j.id }, "Open the posting");
+    const stage = stageOf(j.id), m = markOf(j), left = j.deadline ? daysFrom(j.deadline) : null, firm = j.company.split(", ")[0], add = (when, glyph, text, brief, ...more) => out.push({ when, job: j, glyph, text, brief, more });
+    const posting = () => isLink(j.url) && el("a", { ...toPosting(j), class: "button", "data-key": "step open " + j.id }, "Open the posting");
     const write = (kind, text) => el("button", { type: "button", class: "button", "data-key": "step write " + j.id, onclick: () => compose({ job: j, kind }) }, text);
     const done = key => el("button", { type: "button", class: "link", "data-key": "step done " + j.id, onclick: () => { m[key] = Date.now(); keepMarks("applied"); act.draw(); } }, "Already done");
-    if (stage === "saved" && j.opens && daysFrom(j.opens) > 0) add(daysFrom(j.opens), "calendar", `You can apply from ${weekday(j.opens)}`, posting());
-    else if (stage === "saved" && left != null && left >= 0 && left <= 14) add(left, "clock", left === 0 ? "Apply today" : left === 1 ? "Apply by tomorrow" : `Apply by ${weekday(j.deadline)}`, posting());
-    if (stage === "saved" && j.gone && !(left < 0)) add(30, "ask", "It has left the employer's list. Check whether it's still open", posting());
-    if (stage === "applied" && since(m.at) <= FRESH && !m.looked && !((written[j.company] || {}).at >= m.at)) add(15, "guide", `You applied ${dayText(isoDay(new Date(m.at)))}. Look for someone there to talk to`, el("button", { type: "button", class: "button", "data-key": "step guide " + j.id, onclick: () => act.guide(j.company.split(", ")[0]) }, "What comes next"), done("looked"));
+    if (stage === "saved" && j.opens && daysFrom(j.opens) > 0) add(daysFrom(j.opens), "calendar", `You can apply from ${weekday(j.opens)}`, `${firm} opens ${weekday(j.opens)}`, posting());
+    else if (stage === "saved" && left != null && left >= 0 && left <= 14) add(left, "clock", left === 0 ? "Apply today" : left === 1 ? "Apply by tomorrow" : `Apply by ${weekday(j.deadline)}`, `Apply to ${firm} ${left === 0 ? "today" : left === 1 ? "by tomorrow" : "by " + weekday(j.deadline)}`, posting());
+    if (stage === "saved" && j.gone && !(left < 0)) add(30, "ask", "It has left the employer's list. Check whether it's still open", "", posting());
+    if (stage === "applied" && since(m.at) <= FRESH && !m.looked && !((written[j.company] || {}).at >= m.at)) add(15, "guide", `You applied ${dayText(isoDay(new Date(m.at)))}. Look for someone there to talk to`, `Find someone at ${firm}`, el("button", { type: "button", class: "button", "data-key": "step guide " + j.id, onclick: () => act.guide(j.company.split(", ")[0]) }, "What comes next"), done("looked"));
     const hear = (stepsAt(j.company) || {}).hear;             // how long the employer itself says it takes
-    if (stage === "applied" && !m.followed && since(m.at) >= (hear ? hear.days + 1 : FOLLOW_UP)) add(20 - since(m.at) / 100, "mail", `You applied ${plural(since(m.at), "day")} ago. ${hear ? hear.text + " " : ""}Time to follow up`, write("followup", "Write"), done("followed"));
+    if (stage === "applied" && !m.followed && since(m.at) >= (hear ? hear.days + 1 : FOLLOW_UP)) add(20 - since(m.at) / 100, "mail", `You applied ${plural(since(m.at), "day")} ago. ${hear ? hear.text + " " : ""}Time to follow up`, `Follow up with ${firm}`, write("followup", "Write"), done("followed"));
     if (stage === "interview" && m.day) {
       const n = daysFrom(m.day);
-      if (n >= 0) add(n, "calendar", `Interview ${n < 2 ? leftText(n) : "on " + weekday(m.day)}`, el("button", { type: "button", class: "button", "data-key": "step open " + j.id, onclick: e => act.open(j, e) }, "Get ready"));
-      else if (n >= -3 && !m.thanked) add(0, "mail", "Say thank you for the interview", write("thanks", "Write"), done("thanked"));
+      if (n >= 0) add(n, "calendar", `Interview ${n < 2 ? leftText(n) : "on " + weekday(m.day)}`, `Interview at ${firm} ${n < 2 ? leftText(n) : "on " + weekday(m.day)}`, el("button", { type: "button", class: "button", "data-key": "step open " + j.id, onclick: e => act.open(j, e) }, "Get ready"));
+      else if (n >= -3 && !m.thanked) add(0, "mail", "Say thank you for the interview", `Thank ${firm} for the interview`, write("thanks", "Write"), done("thanked"));
     }
-    if (stage === "offer" && m.answer && daysFrom(m.answer) >= 0) add(daysFrom(m.answer), "clock", `Answer the offer by ${weekday(m.answer)}`);
+    if (stage === "offer" && m.answer && daysFrom(m.answer) >= 0) add(daysFrom(m.answer), "clock", `Answer the offer by ${weekday(m.answer)}`, `Answer ${firm} by ${weekday(m.answer)}`);
   }
   return [...out, ...peopleSteps()].sort((a, b) => a.when - b.when);
+}
+// What today is about, at the top of the openings: a few words each, and a click leads there.
+const AHEAD = 20, ATMOST = 3;                               // follow-ups count as soon as they are due; what lies further off can wait
+export function drawDay() {
+  const fresh = beenHere() ? matching().filter(j => isNew(j) && !isLooked(j)) : [], fit = hasDetails() ? fresh.filter(j => verdict(j).state === "yes") : [], todo = steps(mine()).filter(s => s.brief && s.when <= AHEAD), line = queue();
+  const pill = (key, glyph, text, go) => el("li", null, el("button", { type: "button", class: "chip", "data-key": "day " + key, onclick: go }, icon(glyph), text));
+  const first = fit.length ? [...fit, ...fresh.filter(j => !fit.includes(j))] : fresh, rest = todo.length - ATMOST;
+  const pills = [
+    fresh.length > 0 && pill("new", "dot", `${fresh.length} new since your last visit${fit.length && fit.length < fresh.length ? `, ${fit.length} ${fit.length === 1 ? "fits" : "fit"} you` : ""}`, e => act.open(first[0], e, first)),
+    todo.slice(0, ATMOST).map(s => pill((s.person || s.job).id, s.glyph, s.brief, e => s.person ? act.people("known") : act.open(s.job, e))),
+    rest > 0 ? pill("more", "list", `${rest} more`, () => act.view("mine")) : line.length > 0 && !todo.some(s => line.includes(s.job)) && pill("queue", "save", `${plural(line.length, "saved opening")} to apply to`, () => act.view("mine")),
+  ].flat().filter(Boolean);
+  $("day").hidden = !pills.length;
+  fill($("day"), ...pills);
 }
 
 function card(j, column) {
@@ -114,8 +131,9 @@ function copyLink() {
 
 // ---------- a copy to keep, and to load again ----------
 const APP = "accounting-internships";
-function saveCopy() {
-  saveFile(JSON.stringify({ app: APP, made: new Date().toISOString(), saved: marks.saved, applied: marks.applied, hidden: marks.hidden, written, people: known, me }, null, 1), `accounting-internships-${isoDay(new Date())}.json`, "application/json");
+async function saveCopy() {
+  const files = await filesOut().catch(() => ({}));
+  saveFile(JSON.stringify({ app: APP, made: new Date().toISOString(), saved: marks.saved, applied: marks.applied, hidden: marks.hidden, written, people: known, me, kit, start: pick.start, letters, files }, null, 1), `accounting-internships-${isoDay(new Date())}.json`, "application/json");
   store.set("copied", Date.now());
   act.draw();
 }
@@ -124,7 +142,7 @@ async function loadCopy(file) {
   let data = null;
   try { data = JSON.parse(await file.text()); } catch { /* not a copy of ours */ }
   if (!data || data.app !== APP) { toast("That file isn't a copy from this page."); return; }
-  const when = m => m.changed || m.at || 0, good = m => m && typeof m === "object" && typeof m.at === "number" && m.job && typeof m.job.id === "string" && typeof m.job.title === "string" && typeof m.job.company === "string" && m.job.spots && typeof m.job.spots === "object" && (isLink(m.job.url) || m.job.own);
+  const before = JSON.stringify([me, kit]), when = m => m.changed || m.at || 0, good = m => m && typeof m === "object" && typeof m.at === "number" && m.job && typeof m.job.id === "string" && typeof m.job.title === "string" && typeof m.job.company === "string" && m.job.spots && typeof m.job.spots === "object" && (isLink(m.job.url) || m.job.own);
   let n = 0;
   for (const name of ["saved", "applied", "hidden"]) {
     for (const [id, m] of Object.entries(data[name] || {})) if (good(m) && m.job.id === id && (!marks[name][id] || when(marks[name][id]) < when(m))) { marks[name][id] = m; if (name !== "hidden") n++; }
@@ -136,8 +154,12 @@ async function loadCopy(file) {
   for (const [id, p] of Object.entries(data.people || {})) if (p && p.id === id && typeof p.name === "string" && !((known[id] || {}).changed >= (p.changed || 0))) { known[id] = p; met++; }
   keepKnown();
   for (const k in me) if (!me[k] && data.me && typeof data.me[k] === typeof me[k]) me[k] = data.me[k];
-  saveMe(); act.home(); act.draw();
-  toast(n || met ? `${list([n && plural(n, "posting"), met && plural(met, "contact")].filter(Boolean))} loaded.` : "Everything in that copy was here already.");
+  for (const k in kit) if (!kit[k].length && data.kit && typeof data.kit[k] === typeof kit[k] && Array.isArray(data.kit[k]) === Array.isArray(kit[k])) kit[k] = Array.isArray(kit[k]) ? data.kit[k].filter(x => x && typeof x.q === "string" && typeof x.a === "string") : data.kit[k];
+  for (const [id, l] of Object.entries(data.letters || {})) if (l && typeof l.text === "string" && typeof l.at === "number" && !((letters[id] || {}).at >= l.at)) letters[id] = l;
+  if (!pick.start && isDay(data.start)) pick.start = data.start;
+  saveKit(); keepLetters(); saveMe(); act.home(); act.draw();
+  const had = JSON.stringify([me, kit]) !== before, files = await filesIn(data.files);
+  toast(n || met || files || had ? `${capital(list([n && plural(n, "posting"), met && plural(met, "contact"), files && plural(files, "file"), had && "your details"].filter(Boolean)))} loaded.` : "Everything in that copy was here already.");
 }
 function sheet(jobs) {
   const cell = v => { const s = String(v ?? ""); return `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`; };        // a cell that starts with = would run as a formula
@@ -152,9 +174,9 @@ function keepPart(jobs) {
   const button = (key, glyph, text, go) => el("button", { type: "button", class: "button", "data-key": key, onclick: go }, icon(glyph), text);
   return el("section", { class: "keep" }, el("h2", null, "Keep it safe"),
     el("p", null, "Your list lives in this browser only.", (phone || safari) && ` ${safari && !phone ? "Safari" : "An iPhone or iPad"} can erase it when you haven't opened this page for seven days, so save a copy now and then.`, last ? ` You last saved one ${dayText(isoDay(new Date(last)))}.` : ""),
-    el("div", { class: "row" }, (jobs.length > 0 || Object.keys(known).length > 0) && button("copy save", "get", "Save a copy", saveCopy), button("copy load", "put", "Load a copy", () => pick.click()), pick,
+    el("div", { class: "row" }, (jobs.length > 0 || Object.keys(known).length > 0 || [...Object.values(kit), me.school, me.grad].some(v => v.length)) && button("copy save", "get", "Save a copy", saveCopy), button("copy load", "put", "Load a copy", () => pick.click()), pick,
       jobs.length > 0 && [button("copy link", "link", "Copy a link for another device", copyLink), button("copy sheet", "sheet", "Download as a spreadsheet", () => sheet(jobs))]),
-    jobs.length > 0 && el("p", { class: "hint" }, "A copy holds everything: your list, notes, contacts and details. The link carries the postings, how far you are and the dates, but no notes, no contacts and nothing you added yourself."));
+    jobs.length > 0 && el("p", { class: "hint" }, "A copy holds your list, notes, contacts, details, answers, letters and files. The link carries the postings, how far you are and the dates, but no notes, no contacts and nothing you added yourself."));
 }
 
 export function drawMine() {
@@ -163,6 +185,8 @@ export function drawMine() {
   if (todo.length) kids.push(el("section", { class: "todo" }, el("h2", null, "Next steps"),
     el("ul", null, (allSteps ? todo : todo.slice(0, FEW)).map(s => el("li", null, icon(s.glyph), el("div", null, el("b", null, s.text), s.person ? el("span", null, personLine(s.person)) : el("a", { href: "#job=" + shortId(s.job.id), "data-key": "step " + s.job.id, onclick: e => act.open(s.job, e) }, `${s.job.title}, ${s.job.company}`)), el("div", { class: "row" }, s.more)))),
     todo.length > FEW && !allSteps && el("button", { type: "button", class: "link", "data-key": "steps", onclick: () => { allSteps = true; act.draw(); } }, `Show ${todo.length - FEW} more`)));
+  const line = filler() ? queue() : [];
+  if (line.length) kids.push(el("div", { class: "notice row" }, el("p", null, el("b", null, `${plural(line.length, "saved opening")} to apply to. `), "The form filler takes you from one to the next."), el("a", { ...toPosting(line[0], fills(line[0])), class: "button main", "data-key": "queue" }, "Start with ", line[0].company.split(", ")[0])));
   if (!jobs.length) {
     kids.push(el("div", { class: "empty big" }, el("p", null, "Save a posting and it lands here, even after the employer takes it down."),
       el("ol", { class: "how" }, el("li", null, icon("save"), el("b", null, "Save"), "what looks good, and see what closes first"), el("li", null, icon("done"), el("b", null, "Mark as applied"), `and get a reminder to follow up after ${FOLLOW_UP} days`), el("li", null, icon("calendar"), el("b", null, "Move it along"), "to interview and offer, with your notes next to it")),

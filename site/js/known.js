@@ -36,7 +36,7 @@ const quietly = (p, text, facts) => el("button", { type: "button", class: "link"
 export function peopleSteps() {
   const out = [];
   for (const p of Object.values(known)) {
-    const step = stepOf(p), n = p.day ? daysFrom(p.day) : 0, add = (when, glyph, text, ...more) => out.push({ when, person: p, glyph, text, more });
+    const step = stepOf(p), n = p.day ? daysFrom(p.day) : 0, add = (when, glyph, text, ...more) => out.push({ when, person: p, glyph, text, brief: step === "wait" ? `Write to ${p.name} once more` : text, more });
     if (step === "talk" && n <= 14) add(n, "people", `Talk with ${p.name} ${n < 2 ? leftText(n) : "on " + weekday(p.day)}`, button(p, "Get ready", () => act.guide(p.firm, "chats")));
     if (step === "thank" && n >= -14) add(0, "mail", `Thank ${p.name} for the talk`, button(p, "Write", () => write(p, "thanks")), quietly(p, "Already done", () => ({ thanked: Date.now() })));
     if (step === "wait" && isDue(p, step)) add(16, "mail", `No answer from ${p.name} for ${plural(since(p.wrote), "day")}`, button(p, "Write once more", () => write(p, "again")), quietly(p, "Already done", () => ({ again: Date.now() })));

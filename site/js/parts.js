@@ -1,5 +1,5 @@
 // Pieces that several views share: logos, tags, places and the buttons for your marks.
-import { el, fill, icon, cityOf, plural, daysFrom, shortDate, leftText, dayText, away, isLink, store, toast } from "./util.js?v=dev";
+import { el, fill, icon, cityOf, plural, daysFrom, shortDate, leftText, dayText, away, isLink, shortId, store, toast } from "./util.js?v=dev";
 import { db, marks, keepMarks, home, AREAS, miles, trip, hasTrain, byMiles, isNew, postedOn, employer, boxesOf, shownAt, copyOf, areaOf, isRemote, look } from "./data.js?v=dev";
 import { placeName } from "./filters.js?v=dev";
 
@@ -126,4 +126,16 @@ export const source = (x, own) => isLink(x.from) && (own && x.by === own ? el("a
 // The steps from applying to an answer, like stops on a line. brief: only what they are and when. own: the employer whose steps they are.
 export const stepList = (steps, brief, own) => el("ol", { class: "way" + (brief ? " brief" : "") }, steps.map(s => el("li", null, el("b", null, s.name), s.when && el("span", { class: "when" }, s.when), !brief && el("p", null, s.text, " ", source(s, own)))));
 
-export const openLink = (job, wide) => isLink(job.url) && el("a", { ...away(job.url), class: wide ? "button main" : "round", title: wide ? null : "Open the posting", "aria-label": wide ? null : `Open the posting: ${job.title}, ${job.company}`, onclick: e => { e.stopPropagation(); look(job); } }, wide && "Open the posting", icon("out"));
+// ---------- the form filler ----------
+// It says in the page's own <html> that it is installed, which version, and on which servers it is at home, see extension/site.js.
+const told = document.documentElement.dataset;
+export const filler = () => told.filler || "";
+// Whether it can begin by itself on this posting's form. An address with gh_jid shows a Greenhouse form inside of the employer's own page.
+export const fills = job => filler() && isLink(job.url) && (/[?&]gh_jid=\d/.test(job.url) || (told.fillerOn || "").split(" ").some(p => {
+  const [, scheme, host, path] = /^(https?:)\/\/([^/]+)(\/.*)\*$/.exec(p) || [], to = new URL(job.url);
+  return scheme === to.protocol && (host.startsWith("*.") ? to.hostname.endsWith(host.slice(1)) : to.hostname === host) && to.pathname.startsWith(path);
+}));
+// data-posting tells it which posting you went to, and data-fill that it should fill in the form there without asking once more.
+export const toPosting = (job, fill) => ({ ...away(job.url), "data-posting": shortId(job.id), "data-fill": Boolean(fill) });
+export const openAndFill = job => el("a", { ...toPosting(job, true), class: "button main", "data-key": "fill " + job.id, onclick: () => look(job) }, "Open and fill in", icon("out"));
+export const openLink = (job, wide, second) => isLink(job.url) && el("a", { ...toPosting(job), class: wide ? `button${second ? "" : " main"}` : "round", title: wide ? null : "Open the posting", "aria-label": wide ? null : `Open the posting: ${job.title}, ${job.company}`, onclick: e => { e.stopPropagation(); look(job); } }, wide && "Open the posting", icon("out"));

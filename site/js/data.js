@@ -23,12 +23,31 @@ if (!store.get("me", null)) {                       // carry over what the page 
   if (/^20\d\d-\d\d$/.test(old.grad || "")) me.grad = old.grad;
   if (old.visa === true) me.visa = true;
 }
-export const saveMe = () => store.set("me", me);
+// What the form filler takes along has changed.
+let firm = /firefox/i.test(navigator.userAgent);           // asks the browser once to keep what is yours, also when space runs short. Firefox would put a question on the screen for that
+export const tell = () => { dispatchEvent(new Event("ai:changed")); if (!firm) { firm = true; navigator.storage?.persist?.().catch(() => {}); } };
+export const saveMe = () => { store.set("me", me); tell(); };
+// What application forms ask for beyond that. The form filler (extension/) reads it under the same names.
+// work, sponsor, adult, before and move are "yes", "no" or "" for not said. self is "decline" or "" for the voluntary questions about gender, race and the like.
+const FORMS = { first: "", last: "", email: "", phone: "", street: "", city: "", state: "", zip: "", linkedin: "", site: "", degree: "", minor: "", began: "", until: "", pay: "", heard: "",
+  work: "", sponsor: "", adult: "", before: "", move: "", self: "", experience: "", why: "", answers: [] };
+const storedKit = () => { const kept = store.get("kit", {}) || {}; return Object.fromEntries(Object.keys(FORMS).filter(k => Array.isArray(FORMS[k]) ? Array.isArray(kept[k]) : typeof kept[k] === "string").map(k => [k, k === "answers" ? kept[k].filter(x => x && typeof x.q === "string" && typeof x.a === "string") : kept[k]])); };
+export const kit = { ...FORMS, answers: [], ...storedKit() };
+export const saveKit = () => { store.set("kit", kit); tell(); };
+export const forgetKit = () => { const old = { ...kit }; Object.assign(kit, FORMS, { answers: [] }); saveKit(); return old; };
+export const letters = store.get("letters", {});   // cover letters, by the short id of the posting: { text, at, title, company }
+export const keepLetters = () => { store.set("letters", letters); tell(); };
+// Forms want the name in two parts. What comes last is the last name, unless you say otherwise.
+export function nameParts() {
+  const all = me.name.trim().split(/\s+/).filter(Boolean);
+  return { first: kit.first || all.slice(0, -1).join(" ") || all[0] || "", last: kit.last || (all.length > 1 ? all[all.length - 1] : "") };
+}
 // What another tab has changed since: called when it says so, and before this one writes.
 export function reread() {
   for (const k in marks) marks[k] = readMarks(k);
-  for (const [kept, key] of [[written, "written"], [known, "people"]]) { for (const k in kept) delete kept[k]; Object.assign(kept, store.get(key, {})); }
+  for (const [kept, key] of [[written, "written"], [known, "people"], [letters, "letters"]]) { for (const k in kept) delete kept[k]; Object.assign(kept, store.get(key, {})); }
   Object.assign(me, BLANK, stored());
+  Object.assign(kit, FORMS, { answers: [] }, storedKit());
 }
 export const forgetMe = () => { const old = { ...me }; Object.assign(me, BLANK); saveMe(); return old; };
 export const home = () => db.towns[me.from] ? me.from : "";
@@ -42,7 +61,7 @@ function readMarks(name) {
   for (const [id, m] of Object.entries(kept)) { if (typeof m === "number") out[id] = { at: m }; else if (m && typeof m.at === "number") out[id] = m; }
   return out;
 }
-export const keepMarks = name => store.set("my." + name, marks[name]);
+export const keepMarks = name => { store.set("my." + name, marks[name]); tell(); };
 for (const k in marks) marks[k] = readMarks(k);
 export const written = store.get("written", {});     // employer: when you last wrote to it
 // People whom you wrote down yourself, each with what happened between you: { id, name, firm, role, email, phone, met, link, note, added, wrote, again, day, thanked, touched }.
@@ -82,6 +101,7 @@ const visit = { ...store.get("visit", {}) };
 if (!visit.now || Date.now() - visit.now > HOUR / 2) visit.before = visit.now || null;
 visit.now = Date.now();
 store.set("visit", visit);
+export const beenHere = () => visit.before;
 export const isNew = j => Boolean(visit.before && new Date(j.firstSeen) > visit.before);
 
 // ---------- places ----------
@@ -198,11 +218,14 @@ export const pageFor = url => /student|intern(?!a)|campus|early|universit|colleg
 // ---------- loading ----------
 // early.js has asked for the first files already, while the scripts were still on their way.
 const early = globalThis.early || {};
+// With sw.js, the first answer is what it has kept, so that the page is there at once. Whoever asks again wants the newest, and has to say so.
+const again = { cache: "no-cache", headers: { "x-newest": "1" } };
 const get = async path => {
   const asked = early[path];
   delete early[path];
-  const r = asked && await asked || await fetch(path, { cache: "no-cache" });
+  const r = asked && await asked || await fetch(path, db.ready && path.startsWith("data/") ? again : { cache: "no-cache" });
   if (!r.ok) throw new Error(r.status);
+  if (path === "data/jobs.json") db.from = r.headers.get("x-from") || "";      // "kept" or "offline" when sw.js had to help out, see there
   return r.json();
 };
 const quiet = (path, fallback) => get(path).catch(() => fallback);
@@ -220,7 +243,7 @@ export async function load() {
 }
 // When each employer's job list was last read, by its name. It is a large file, so it comes when something asks for it.
 let lists = null;
-export const readings = () => lists = lists || fetch("data/sources.json", { cache: "no-cache" }).then(r => r.json()).then(all => {
+export const readings = () => lists = lists || fetch("data/sources.json", again).then(r => r.json()).then(all => {
   const out = new Map();
   for (const b of Object.values(all)) { const r = out.get(b.name); out.set(b.name, r ? { ...r, open: r.open + b.open, ok: r.ok > b.ok ? r.ok : b.ok, error: r.error && b.error } : { ...b }); }
   return db.readings = out;

@@ -1,9 +1,9 @@
 // Messages to recruiters, alumni and small firms: templates, filled in from your details, that you send from your own mail.
 import { $, el, fill, icon, away, isLink, copy, toast, store, openDialog, closeDialog, monthYear, isoDay, localDay, dayText, cityOf, capital, list } from "./util.js?v=dev";
-import { me, marks, keepMarks, written, boxesOf, shownAt, pageFor, inbox, home, employer, byMiles, isRemote, knownAt, startsFrom, dayKnown } from "./data.js?v=dev";
+import { me, kit, marks, keepMarks, written, boxesOf, shownAt, pageFor, inbox, home, employer, byMiles, isRemote, knownAt, startsFrom, dayKnown } from "./data.js?v=dev";
 import { pick, shownIn, placesIn, placeName } from "./filters.js?v=dev";
 import { classYear } from "./match.js?v=dev";
-import { ownPeople, peopleSearch } from "./parts.js?v=dev";
+import { ownPeople, peopleSearch, setMark } from "./parts.js?v=dev";
 
 const an = word => (/^[aeiou]/i.test(word) ? "an " : "a ") + word;
 // The office that a message is about: the only one, the one you picked or the one nearest to you. Otherwise a blank with all of them.
@@ -28,6 +28,7 @@ function firstDay(job) {
   return !known.length ? `The posting doesn't give a first day. Could you tell me when it starts? ${mine}`
     : `The posting says that it starts ${given}. ${mine} ${pick.start && known.every(([, last]) => last < pick.start) ? "Could I start then, or is there a later group?" : "Is the day fixed, or is there a later group?"}`;
 }
+export const team = firm => firm.split(", ")[0].replace(/,? (LLP|LLC|Inc\.?|P\.?C\.?|CPAs?)$/i, "");
 // "Dana" of "Dana Smith, CPA", and the whole name where it starts with an initial.
 const firstName = name => /^[A-Z]\.?\s/.test(name) ? name.replace(/,.*$/, "") : name.split(/[\s,]/)[0];
 // Your details where they are known, and a [blank] where they aren't.
@@ -38,7 +39,7 @@ function facts(job, firm, person) {
     me: me.name || "[your name]", school: me.school || "[your school]", major: me.major ? me.major.toLowerCase().replace(/\b(english|spanish|french)\b/g, capital) : "accounting",
     student: year ? an(year === "first-year" ? "first-year student" : year) : "a student", grad: me.grad ? `, graduating in ${monthYear(me.grad)}` : "",
     first: person ? firstName(person.name) : "[first name]", hello: person ? firstName(person.name) : "",
-    firm: firm || "[employer]", team: firm ? firm.replace(/,? (LLP|LLC|Inc\.?|P\.?C\.?|CPAs?)$/i, "") : "[employer]", role: job ? job.title : "[position]", thing: job ? spoken(job) : "", where: place ? " in " + place : "",
+    firm: firm || "[employer]", team: firm ? team(firm) : "[employer]", files: list(["my resume", ...(job ? job.send : []).filter(s => !/resume/i.test(s)).map(s => /^(cover letter|transcript|writing sample)/i.test(s) ? "my " + s.toLowerCase() : s.toLowerCase())]), gpa: parseFloat(me.gpa) >= 3.3 ? `, with a ${me.gpa} GPA` : "", role: job ? job.title : "[position]", thing: job ? spoken(job) : "", where: place ? " in " + place : "",
     season: season ? season.replace(/^[A-Z]/, c => c.toLowerCase()) : next, link: job && job.url ? job.url : "", applied: Boolean(applied), on: applied ? new Date(applied.at).toLocaleDateString("en-US", { month: "long", day: "numeric" }) : "[date]", town: home(), day: firstDay(job),
   };
 }
@@ -52,6 +53,10 @@ export const TEMPLATES = {
     subject: f => `First day: ${f.role}`,
     body: f => `Hello ${f.hello || f.team + " recruiting team"},\n\nI'm ${f.me}, ${f.student} at ${f.school} studying ${f.major}${f.grad}. I'd like to apply for this position${f.where}: ${f.role}.\n\n${f.day}${sign(f)}${f.link ? "\n\nThe posting: " + f.link : ""}`,
     tips: ["Some employers have a second group that starts later in June.", "A reason helps, such as exams or another job that ends then.", "If it closes soon, apply first and ask right after."] },
+  apply: { name: "Apply by email", when: "When the posting asks for applications by email, or a small firm has no form.", inbox: true, attach: true,
+    subject: f => `Application: ${f.role}${f.me === "[your name]" ? "" : ", " + f.me}`,
+    body: f => `Hello ${f.hello || f.team + " recruiting team"},\n\nI'd like to apply for this position${f.where}: ${f.role}. Attached you'll find ${f.files}.\n\nI'm ${f.student} at ${f.school} studying ${f.major}${f.grad}${f.gpa}. ${kit.experience || "[One or two sentences about what you have done that is closest to this work.]"}\n\n${pick.start ? `I can start on ${localDay(pick.start).toLocaleDateString("en-US", { month: "long", day: "numeric" })}. ` : ""}I'd be glad to talk by phone${kit.phone ? `. My number is ${kit.phone}` : ""}.${sign(f)}${f.link ? "\n\nThe posting: " + f.link : ""}`,
+    tips: ["Attach PDFs, and put your name into the file names.", "If the posting asks for something in the subject line, such as a job number, use exactly that.", "Send it on a weekday morning. Then mark it as applied, and My list reminds you to follow up."] },
   alumni: { name: "Ask someone for a 15-minute call", when: "To a person who works there, best one who went to your school.", find: true,
     subject: f => `${f.school === "[your school]" ? "Student" : f.school + " student"} with a question about ${f.team}`,
     body: f => `Hi ${f.first},\n\nI'm ${f.me}, ${f.student} at ${f.school} studying ${f.major}. I found you through [our alumni page, LinkedIn or a professor], and ${f.applied ? `I've applied for the ${f.thing}` : `I'm thinking about applying${f.thing ? ` for the ${f.thing}` : ""}`} at ${f.team}.\n\nWould you have 15 minutes for a call in the next two weeks? I'd like to hear what your work is like and what you'd do in my place. I'm free [two or three days and times], and I can work around your schedule.${sign(f)}`,
@@ -83,7 +88,7 @@ export const TEMPLATES = {
     tips: ["Start with what you did with their advice. It's what people like to hear most.", "Good moments: the start of a term, after April 15, and the day you accept an offer."] },
 };
 // What a message changes for the person it goes to.
-export const DONE = { alumni: "wrote", question: "wrote", start: "wrote", firm: "wrote", again: "again", thanks: "thanked", later: "touched", referral: "touched", followup: "touched" };
+export const DONE = { alumni: "wrote", question: "wrote", start: "wrote", apply: "wrote", firm: "wrote", again: "again", thanks: "thanked", later: "touched", referral: "touched", followup: "touched" };
 
 let now = {};
 const NOTE = 200;                                           // LinkedIn cuts a note on an invitation at this many characters
@@ -127,7 +132,7 @@ export function compose({ job, firm, kind, person }) {
 const title = () => { $("write-title").textContent = now.person ? `Write to ${now.person.name}` : now.firm ? `Write to ${now.firm}` : "Write a message"; };
 function draw() {
   const t = TEMPLATES[now.kind], f = facts(now.job, now.firm, now.person), to = now.person ? now.person.email || "" : t.inbox && now.boxes[0] ? now.boxes[0].to : "", friends = now.firm ? knownAt(now.firm).filter(p => p !== now.person) : [], inner = $("write").querySelector(".body"), scroller = getComputedStyle(inner).overflowY === "visible" ? inner.parentElement : inner;
-  fill($("write-kinds"), ...Object.entries(TEMPLATES).map(([k, { name }]) => el("button", { type: "button", class: "chip", "aria-pressed": String(k === now.kind), onclick: () => { now.kind = k; draw(); $("write-kinds").querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); } }, name)));
+  fill($("write-kinds"), ...Object.entries(TEMPLATES).filter(([k]) => now.job || !["apply", "start"].includes(k)).map(([k, { name }]) => el("button", { type: "button", class: "chip", "aria-pressed": String(k === now.kind), onclick: () => { now.kind = k; draw(); $("write-kinds").querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); } }, name)));
   $("write-kinds").querySelector('[aria-pressed="true"]').scrollIntoView({ block: "nearest", inline: "center" });
   const subject = el("input", { type: "text", id: "write-subject", value: t.subject(f), autocomplete: "off" }), body = el("textarea", { id: "write-body", rows: "10", spellcheck: "true", value: t.body(f) });
   const address = el("input", { type: "email", id: "write-to", value: to, placeholder: t.inbox ? "Their address" : "The person's address, if you have it", autocomplete: "off", spellcheck: "false" });
@@ -173,6 +178,7 @@ function draw() {
       const step = { followup: "followed", thanks: "thanked" }[now.kind], m = now.job && marks.applied[now.job.id];
       if (step && m) { m[step] = m.changed = Date.now(); keepMarks("applied"); }
       if (now.person) sent(now.person, DONE[now.kind], address.value.trim());
+      if (now.kind === "apply" && !m) { closeDialog($("write")); setMark("applied", now.job); return; }
       closeDialog($("write")); toast(`Noted that you wrote to ${now.person ? now.person.name : now.firm}.`); changed();
     } }, icon("done"), "Mark as sent"), el("span", { class: "hint" }, "Only this browser remembers it.")),
     !(me.name && me.school) && el("p", { class: "hint" }, "Add your name and school to ", el("button", { type: "button", class: "link", onclick: () => { closeDialog($("write")); $("me-open").click(); } }, "your details"), " and they fill themselves in."),

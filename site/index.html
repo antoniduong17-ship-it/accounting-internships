@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Accounting internships</title>
 <meta name="description" content="Open tax, audit and accounting internships around Boston, in New York City and in Chicago, read from employers' own job boards, with train times, pay and people to write to.">
 <link rel="canonical" href="https://antoniduong17-ship-it.github.io/accounting-internships/">
@@ -22,6 +22,8 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Internships">
 <link rel="alternate" type="application/atom+xml" title="New accounting internships" href="data/new-all.xml">
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=dev">
@@ -44,6 +46,8 @@
 <link rel="modulepreload" href="js/guide.js?v=dev">
 <link rel="modulepreload" href="js/ask.js?v=dev">
 <link rel="modulepreload" href="js/you.js?v=dev">
+<link rel="modulepreload" href="js/apply.js?v=dev">
+<link rel="modulepreload" href="js/pdf.js?v=dev">
 <script type="module" src="js/app.js?v=dev"></script>
 </head>
 <body data-view="open">
@@ -109,6 +113,7 @@
   <section id="hero" class="hero">
     <h1 id="title" tabindex="-1"><span id="count">Accounting internships, open now</span></h1>
     <p class="intro"><span id="read">Read from employers' own job boards.</span> <span id="checked"></span></p>
+    <ul id="day" class="today" aria-label="For you today" hidden></ul>
     <div id="areas" class="areas" role="group" aria-label="Area"></div>
     <p id="invite" class="invite" hidden>Want to see what fits you, and how long the train takes? <button id="invite-open" class="link" type="button">Add your details</button></p>
   </section>
@@ -143,7 +148,7 @@
         <p>Internships in tax, audit and accounting. Finance internships and general programs are listed when they ask for accounting students or are mostly accounting work. New York City's college aides and federal student trainees count too. Boston area means a Massachusetts town within 30 miles of downtown Boston in a straight line. Work done from home is listed when the employer's office is in one of the three areas. A posting that is only in a suburb of New York City or Chicago isn't.</p>
         <p>A posting that has been up for more than six months without naming a closing date or a season goes under "Probably stale" at the end of the list.</p>
         <p>Pay, dates, duties and requirements are picked out of each posting automatically. Check them on the posting before you apply. A closing date is the last day to apply.</p>
-        <p>Your details, your list, your contacts, your filters and which openings you have opened are kept in this browser only. When you click a link to your mail, LinkedIn or Google Maps, it carries what it needs: your message, your school or your town.</p>
+        <p>Your details, your answers and files for application forms, your letters, your list, your contacts, your filters and which openings you have opened are kept in this browser only. When you click a link to your mail, LinkedIn or Google Maps, it carries what it needs: your message, your school or your town.</p>
       </section>
       <section>
         <h2>Where it comes from</h2>
@@ -192,6 +197,20 @@
     <header><h2 id="write-title">Write a message</h2><button class="round" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-hide"/></svg></button></header>
     <div class="body"><div id="write-kinds" class="chips" role="group" aria-label="Kind of message"></div><div id="write-body-box"></div></div>
     <footer id="write-foot"></footer>
+  </div>
+</dialog>
+<dialog id="kit" aria-labelledby="kit-title">
+  <div class="sheet">
+    <header><h2 id="kit-title">Your answers for forms</h2><button class="round" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-hide"/></svg></button></header>
+    <div id="kit-body" class="body"></div>
+    <footer><button id="kit-forget" class="button plain" type="button">Clear all of it</button><button class="button main" type="button" data-close>Done</button></footer>
+  </div>
+</dialog>
+<dialog id="letter" aria-labelledby="letter-title">
+  <div class="sheet">
+    <header><h2 id="letter-title">Cover letter</h2><button class="round" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-hide"/></svg></button></header>
+    <div id="letter-body" class="body"></div>
+    <footer id="letter-foot"></footer>
   </div>
 </dialog>
 <dialog id="own" aria-labelledby="own-title">

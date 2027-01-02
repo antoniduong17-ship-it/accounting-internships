@@ -10,6 +10,7 @@ import * as you from "./you.js?v=dev";
 import * as ask from "./ask.js?v=dev";
 import * as contacts from "./known.js?v=dev";
 import * as guide from "./guide.js?v=dev";
+import * as applying from "./apply.js?v=dev";
 import { onMark, setMark } from "./parts.js?v=dev";
 import { onWrote } from "./write.js?v=dev";
 
@@ -68,7 +69,7 @@ function draw(whole = true) {
   setAddress(writeAddress(current));
   drawNav();
   if (!db.ready && pick.view !== "mine") { if (pick.view !== "open") fill($(pick.view), el("h1", { tabindex: "-1" }, pick.view === "people" ? "Meet people" : "After you apply"), el("p", { class: "empty" }, "This didn't load. Check your connection.")); return; }
-  if (pick.view === "open") { list.drawHero(); list.drawSoon(); list.drawBar(); list.drawList(); keepUp(); }
+  if (pick.view === "open") { list.drawHero(); mine.drawDay(); list.drawSoon(); list.drawBar(); list.drawList(); keepUp(); }
   else if (pick.view === "mine") mine.drawMine();
   else if (pick.view === "guide") guide.drawGuide();
   else people.drawPeople();
@@ -282,7 +283,7 @@ function close() {
 // ---------- what a click does ----------
 const actions = {
   draw: () => draw(), beside: () => draw(false), soon: later, open, close, way, step, current: () => job()?.id, hasInbox: j => inbox(j).length > 0 || shownAt(j.company).length > 0,
-  me: () => you.openMe(), home: () => { people.forget(); map?.setHome(home() || null); if (current) showRoute(detail.routeOf(job())); },
+  me: () => you.openMe(), kit: goal => applying.openKit(goal), firstDay: day => { pick.start = day; draw(); }, home: () => { people.forget(); map?.setHome(home() || null); if (current) showRoute(detail.routeOf(job())); },
   hover: j => { if (!current && !narrow.matches) map?.point?.(j ? Object.values(j.near).flat() : null); },
   route: place => showRoute(place),
   clear: () => { clearFilters(); $("q").value = ""; draw(); },
@@ -305,13 +306,14 @@ const actions = {
   people: (tab, more) => { people.show.tab = tab; Object.assign(people.show, more); actions.view("people"); },
   search: text => { pick.view = "open"; clearFilters(); pick.q = text; draw(); scrollTo(0, 0); layoutMap(); heading().focus({ preventScroll: true }); },
 };
-for (const part of [list, detail, mine, people, you, ask, contacts, guide]) part.wire(actions);
+for (const part of [list, detail, mine, people, you, ask, contacts, guide, applying]) part.wire(actions);
 onMark(marked); onWrote(() => draw());
 
 for (const b of document.querySelectorAll("[data-nav] [data-view]")) b.addEventListener("click", () => actions.view(b.dataset.view));
 $("me-open").addEventListener("click", actions.me);
 $("invite-open").addEventListener("click", actions.me);
 $("me-forget").addEventListener("click", you.forget);
+$("kit-forget").addEventListener("click", applying.forgetAnswers);
 $("updates-open").addEventListener("click", you.openUpdates);
 $("more").addEventListener("click", () => { openDialog($("filters")); list.drawFilters(); });
 $("filters-clear").addEventListener("click", () => { const { q, area, stop } = pick; clearFilters(); Object.assign(pick, { q, area, stop }); draw(); });
@@ -357,7 +359,7 @@ let told = "";
 addEventListener("popstate", () => { told = location.href; arrived(); });
 addEventListener("hashchange", e => { if (e.newURL !== told && location.hash !== shownAddress) arrived(); });
 // Another tab saved, applied or changed your details.
-addEventListener("storage", e => { if (/^ai:(my\.(saved|applied|hidden)|written|people|me)$/.test(e.key || "")) { reread(); people.forget(); if (db.ready) draw(document.activeElement?.tagName !== "TEXTAREA"); } });
+addEventListener("storage", e => { if (/^ai:(my\.(saved|applied|hidden)|written|people|me|kit|letters)$/.test(e.key || "")) { reread(); people.forget(); if (db.ready) draw(document.activeElement?.tagName !== "TEXTAREA"); } });
 
 const resized = () => { guard(); if (!narrow.matches && db.ready) startMap(); layoutMap(); };
 narrow.addEventListener ? narrow.addEventListener("change", resized) : narrow.addListener(resized);
@@ -395,6 +397,7 @@ function findPlace() {
 let lastLoad = 0, known = new Set(), unseen = 0, again;
 async function refresh() {
   lastLoad = Date.now();
+  const kept = db.from === "kept";
   let changed;
   try { changed = await load(); }
   catch {
@@ -404,6 +407,7 @@ async function refresh() {
   if (begun && !Object.keys(db.employers).length) { await loadMore(); forgetWords(); changed = true; }      // these didn't come the first time
   forgetReadings();
   if (begun && !map && !narrow.matches) startMap();
+  applying.share();
   if (!changed) { if (drawnOn !== isoDay(new Date())) draw(); else list.drawChecked(); return; }
   reread(); moveMarks();
   for (const j of db.jobs) for (const p of j.spots.mass || []) farTowns.add(p);
@@ -413,19 +417,30 @@ async function refresh() {
   const fresh = known.size ? db.jobs.filter(j => !known.has(j.id) && !marks.hidden[j.id]).length : 0;
   known = new Set(db.jobs.map(j => j.id));
   people.forget(); draw(); drawMaybe();
-  if (fresh) { toast(`${plural(fresh, "new posting")} just came in.`); if (document.hidden) { unseen += fresh; document.title = `(${unseen}) ${TITLE}`; } }
+  if (fresh) { toast(`${plural(fresh, "new posting")} ${kept ? "since your last visit" : "just came in"}.`); if (document.hidden) countNew(unseen + fresh); }
   if (!begun) await begin();
+}
+// How many came in while you were away: in the tab's title, and on the icon if you have this as an app.
+function countNew(n) {
+  unseen = n;
+  if (n || !current) document.title = n ? `(${n}) ${TITLE}` : TITLE;
+  const told = n ? navigator.setAppBadge?.(n) : navigator.clearAppBadge?.();
+  if (told) told.catch(() => {});
 }
 let begun = false, asked = {};
 async function start() {
+  const goal = (/^#(answers|mine)$/.exec(location.hash) || [])[1];      // where the form filler sends you. It leaves your filters as they are.
+  if (goal) history.replaceState(history.state, "", location.pathname + location.search);
   asked = readAddress();
   const { keep } = asked;
+  if (goal === "mine") pick.view = "mine";
   saveMe();                                                      // what the older page knew about you is kept from now on
   if (keep) { mine.carry(keep); pick.view = "mine"; }
   $("q").value = pick.q;
   fill($("map-areas"), ...[["boston", "Boston"], ["nyc", "New York"], ["chicago", "Chicago"]].map(([a, name]) => el("button", { type: "button", "data-area": a, "aria-pressed": String(a === area), onclick: () => showArea(a) }, name)));
   if (!narrow.matches) mapParts().catch(() => {});
   await refresh();
+  if (goal === "answers") applying.openKit();
 }
 // What needs the postings, once they are here. After a failed start that can be a minute later.
 async function begin() {
@@ -444,12 +459,28 @@ async function begin() {
   if (late) findPlace();
 }
 start();
+// sw.js keeps the page and the lists, so that both are there at once and without a connection. It stays off while someone works on the page.
+if ("serviceWorker" in navigator && !/=dev$/.test(import.meta.url)) {
+  const own = navigator.serviceWorker, had = own.controller;
+  let soon, looked = Date.now();
+  const keep = () => { looked = Date.now(); own.register("sw.js").then(r => r.active && r.update()).catch(() => {}); };
+  setTimeout(keep, 4000);                                        // the page itself comes first
+  const newer = () => { if (begun) refresh(); else soon = setTimeout(newer, 300); };
+  own.addEventListener("message", e => {
+    const { path, news } = e.data || {};
+    if (news === "new" && /^data\/(jobs|status)\.json$/.test(path)) { clearTimeout(soon); soon = setTimeout(newer, 150); }
+    else if (path === "data/jobs.json") { db.from = news === "offline" ? news : ""; if (begun) list.drawChecked(); }
+  });
+  own.addEventListener("controllerchange", () => { if (had) toast("There is a newer version of this page.", "Load it", () => location.reload()); });
+  addEventListener("online", newer);
+  setInterval(() => { if (Date.now() - looked > 36e5) keep(); }, 6e4);
+}
 // A page that comes back from the browser's memory missed what other tabs did.
 addEventListener("pageshow", e => { if (e.persisted && db.ready) { reread(); draw(); refresh(); } });
 // Pick up new postings while the page is open, and count them in the tab's title while you're away.
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return;
-  if (unseen) { unseen = 0; if (!current) document.title = TITLE; }
+  if (unseen) countNew(0);
   if (db.ready && drawnOn !== isoDay(new Date())) draw();
   if (Date.now() - lastLoad > 5 * 6e4) refresh();
 });

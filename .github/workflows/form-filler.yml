@@ -1,0 +1,20 @@
+name: Check the form filler
+
+# Runs the questions and answers in extension/test through the form filler's rules. It stands apart from the updates, so that nothing in here can hold up the list.
+on:
+  push:
+    branches: [main]
+    paths: ["extension/**", ".github/workflows/form-filler.yml"]
+  pull_request:
+    paths: ["extension/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node extension/test/know.test.js

@@ -9,18 +9,49 @@ GitHub Actions checks for new postings about every 10 minutes and republishes th
 ## What the page does
 
 - **A map** of Greater Boston, New York City and Chicago with the openings on it. Pick your Massachusetts town, and it draws the train trip to each office and says how long it takes.
-- **Every posting opened up:** pay next to similar jobs, dates, duties, what to send, and questions to expect in the interview.
+- **Every posting opened up:** pay next to similar jobs and for the whole internship, dates, duties, what to send, and questions to expect in the interview.
 - **One opening after the other.** Open one and go on with the arrows, or with J and K on a keyboard: S saves it, A marks it as applied, H hides it, O opens the posting. The page remembers which ones you have opened, so next time you can go through the others only.
 - **A first day of your own.** Under "Filters", say from when you can work. What surely starts earlier then leaves the list, and the rest comes in the order of its first day, with what doesn't give one marked as such. For those there is a message that asks for it.
-- **A match check.** Enter your graduation date and GPA, and paste your resume if you like. The page then shows which postings you fit and which of the skills they name your resume lacks.
+- **A match check.** Enter your graduation date and GPA, or choose your resume and the page reads them from it. It then shows which postings you fit, which of the skills they name your resume lacks, and what a program reads in your resume.
+- **Application forms that fill themselves in.** You enter your answers once and keep your resume and transcript with them. [The form filler](#the-form-filler) puts them into the employers' forms, and you check them and press Submit. Without it, a click copies each answer.
+- **A cover letter for each posting,** from a draft that takes what it can from the posting and your details and marks what only you can say. It is saved as a PDF.
 - **Your list:** saved and applied postings, stages, notes, and a reminder to follow up. It downloads as a spreadsheet or a calendar, and a link carries it to another browser.
 - **People to write to:** addresses that employers publish for applicants, links to their recruiters' pages, small firms to ask, student events, and messages to start from.
 - **A guide for after you apply:** what comes next at each employer, with a link to where it says so, where to look an employer up, how to find a person and their real address, how a coffee chat goes, and what to do about an offer, a no or silence.
 - **Your contacts:** the people you met or wrote to. My list reminds you to write once more, to say thank you and to stay in touch.
 - **An answer when nothing is open.** Search for a firm that has no internship posted, and the page says when it usually starts taking applications, with a reminder for your calendar and the address to write to. All the dates are under "Meet people", "Opening dates".
+- **What today is about,** at the top of the page: what is new since your last visit, what closes soon, and whom to write to.
+- **It opens at once,** also without a connection, and you can install it as an app.
 - **Updates** as feeds and as calendars of closing dates, and [every new posting on Discord](#alerts-on-discord) for whoever runs the site.
 
-Your details, your list, your contacts, your resume and which openings you have opened stay in your browser. The page sends them nowhere, and there is nothing to sign up for.
+Your details, your answers and files, your list, your contacts and which openings you have opened stay in your browser. The page sends them nowhere, and there is nothing to sign up for.
+
+## The form filler
+
+The folder `extension/` is a small extension for Chrome, Edge, Brave and other browsers made from Chromium, on a computer. To install it:
+
+1. On the page, open **Your details**, then **Answers and files for application forms**. Choose your resume, and enter what it doesn't say. Under "Let forms fill themselves in" is the download. Open the file, so that you have a folder.
+2. Go to `chrome://extensions` and turn on **Developer mode** at the upper right.
+3. Choose **Load unpacked** and pick the folder. Then load the page again.
+
+On a posting, press **Open and fill in**. As soon as its application form is there, the form filler puts in what it knows and attaches your files. A small window at the lower right lists what is left for you, which answers to read once more, and everything that went in. Once you have sent the application, it notes that on the page and takes you to the next opening that you have saved. On an employer's own site, click its button in the toolbar once the form is open.
+
+**You press Submit, not the form filler.** Job boards such as LinkedIn forbid programs that apply on their own, some application systems are reported to turn such applications away, and a wrong answer is hard to take back once it is sent. So it also
+
+- presses no other button that goes on, agrees or sends. The only ones it does press are "Add" and "Save" for your school, because some forms show those fields only after that;
+- ticks no box that agrees to something or says that all of it is true, and signs nothing;
+- leaves questions to you that only you should answer, such as those about relatives at the firm, a criminal record, agreements with an employer, your date of birth or your Social Security number;
+- says nothing about gender, race, disability or service in the military, unless you chose "I don't wish to answer" for all of them;
+- changes nothing that you have entered yourself, and touches no field that can't be seen;
+- never goes around a check for robots, and creates no account for you.
+
+**It starts only where you ask for it:** on the posting that you opened with "Open and fill in", on the later pages of an application that has begun, and after a click on "Fill in this form" or on its button in the toolbar. The address decides, and not what a page says of itself. So a frame that nobody sees gets nothing, and neither does a page that lays our button under something else to catch a click. A cover letter goes only to the employer that it is for, and not at all while it still has a [blank].
+
+It is at home on 25 application systems. It was tried out on rebuilt forms of Workday, Greenhouse (the newer and the older one), Lever, Ashby, Oracle, ADP, iCIMS, SmartRecruiters, Jobvite and Dayforce, and on a small firm's own form. Its rules were checked against the questions of 154 real Greenhouse forms. Nothing was ever sent to an employer for that. The other systems it treats like any form it doesn't know, so look more closely there.
+
+**Where your answers are:** in your browser, once with the page and once in the extension. They go from there into the form in front of you, and nowhere else. But some forms pass a file on to the employer as soon as it is chosen, before you press Submit. "Clear all of it", at the end of your answers, clears both copies. The extension's own is also under **Options**, with a right click on its button. A browser keeps what belongs to a page by its web address, so any other page that is ever published under the same `github.io` name could read the page's copy. Keep that name for pages that you trust.
+
+`know.js` decides what a question asks and which answer fits, `fields.js` finds the fields and fills them in, `form.js` is the small window, `where.js` tells which posting an address belongs to, `background.js` keeps your answers, and `site.js` links it to the page. `node extension/test/know.test.js` runs the questions, answers and addresses in `extension/test` through the rules. The workflow packs the folder into `form-filler.zip` each time it publishes the page.
 
 ## What it covers
 
@@ -45,7 +76,7 @@ A posting that has been up for three months says so. One that has been up for mo
 4. The list goes to `site/data/jobs.json`. The workflow commits that file only when it changes, then publishes the `site` folder to GitHub Pages.
 5. `scraper/feeds.py` writes the feeds (`new-all.xml`, `new-ma.xml`, `new-nyc.xml`, `new-chicago.xml`) and the calendars of closing dates (`closing-all.ics` and so on) into `site/data/` for each area.
 
-The page is plain HTML, CSS and JavaScript modules in `site/js/`, without a framework or a build step. `app.js` puts it together. Its files are loaded with `?v=dev`, which the workflow replaces with a code made from their contents, so that nobody gets an old script with a new page.
+The page is plain HTML, CSS and JavaScript modules in `site/js/`, without a framework or a build step. `app.js` puts it together. Its files are loaded with `?v=dev`, which the workflow replaces with a code made from their contents, so that nobody gets an old script with a new page. `sw.js` keeps the page and its list in the browser, shows them at once the next time, and fetches the newest version behind it. `apply.js` holds the answers, files and cover letters, `resume.js` reads a resume (PDF, Word or text), and `pdf.js` writes a letter as a PDF, all of it in the browser.
 
 If a board can't be read, its last known postings stay up for two weeks, and the page says when it was last read. A list that is suddenly empty is only believed after two hours.
 
@@ -270,6 +301,7 @@ python3 -m unittest discover scraper      # tests
 python3 scraper/scrape.py                 # check everyone except Workday, then update the list
 python3 scraper/scrape.py --workday       # check some of the Workday employers
 python3 -m http.server -d site 8000       # then open http://localhost:8000
+node extension/test/know.test.js          # tests of the form filler, with Node.js
 ```
 
 ## Copy it to another repository
@@ -277,6 +309,8 @@ python3 -m http.server -d site 8000       # then open http://localhost:8000
 In Settings, set Pages to deploy from GitHub Actions. Under Environments, create `next-check` with a wait timer of 10 minutes. Without the timer, checks run back to back until they reach a limit of 20 an hour.
 
 To cover other cities, change the areas in `scraper/near.py`, `site/js/data.js` and `site/js/map.js`. The map's shapes are in `site/geo.json`.
+
+For the form filler, put the address of your page into `extension/manifest.json`, under `homepage_url` and in the first entry of `content_scripts`.
 
 ## Limits
 

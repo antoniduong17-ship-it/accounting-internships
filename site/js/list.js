@@ -25,11 +25,12 @@ export function drawHero() {
   $("invite").hidden = hasDetails() || Boolean(home());
 }
 export function drawChecked() {
-  const s = db.status, late = s.checked && Date.now() - new Date(s.checked) > 3 * HOUR;
+  const s = db.status, off = db.from === "offline", waiting = db.from === "kept", late = s.checked && Date.now() - new Date(s.checked) > 3 * HOUR;
   $("read").textContent = s.employers ? `Read from ${s.employers.toLocaleString("en-US")} employers' own job boards.` : "Read from employers' own job boards.";
-  $("checked").textContent = s.checked ? `Checked ${ago(s.checked)}.` : "";
-  $("notice").hidden = !late;
-  if (late) $("notice").textContent = `The last check was ${ago(s.checked)}, so some postings may have closed since then.`;
+  $("checked").textContent = s.checked ? `Checked ${ago(s.checked)}.${waiting ? " Looking for newer ones…" : ""}` : "";
+  $("notice").hidden = !(off || late && !waiting);
+  if (off) $("notice").textContent = `There's no connection right now. This is the list from ${s.checked ? ago(s.checked) : "your last visit"}, and it updates itself as soon as it can.`;
+  else if (late) $("notice").textContent = `The last check was ${ago(s.checked)}, so some postings may have closed since then.`;
 }
 export function drawSoon() {
   const show = matching().filter(j => j.deadline && daysFrom(j.deadline) <= 21).sort((a, b) => a.deadline.localeCompare(b.deadline)).slice(0, 12);

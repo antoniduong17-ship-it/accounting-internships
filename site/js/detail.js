@@ -1,14 +1,15 @@
 // Everything about one posting: the facts, what you'd do, how you match, how to get there and who to write to.
 import { $, el, fill, icon, sr, styled, away, isLink, plural, list, cityOf, daysFrom, shortDate, weekday, leftText, dayText, isoDay, localDay, shortId, copy, saveCalendar, capital, DAY } from "./util.js?v=dev";
 import { db, me, marks, home, miles, trip, hasTrain, byMiles, employer, inbox, boxesOf, shownAt, pageFor, stillOpen, stale, isRemote, anHour, opensText, postedOn, rightAway, runOf, startsFrom, dayKnown, knownAt, stepsAt } from "./data.js?v=dev";
-import { logo, bullet, tagsOf, closesText, opensLater, markButton, openLink, setMark, markOf, stageOf, setStage, setFacts, drop, peopleSearch, ownPeople, upFor, upText, siteSearch, stepList } from "./parts.js?v=dev";
+import { logo, bullet, tagsOf, closesText, opensLater, markButton, openLink, openAndFill, fills, setMark, markOf, stageOf, setStage, setFacts, drop, peopleSearch, ownPeople, upFor, upText, siteSearch, stepList } from "./parts.js?v=dev";
 import { form } from "./ask.js?v=dev";
 import { verdict, hasDetails, skills } from "./match.js?v=dev";
-import { payAmong } from "./pay.js?v=dev";
+import { payAmong, inAll } from "./pay.js?v=dev";
 import { compose, lastWrote } from "./write.js?v=dev";
 import { pick, placeName } from "./filters.js?v=dev";
 import { STAGES, openOwn } from "./mine.js?v=dev";
 import { openPerson, writeFirst, stepOf } from "./known.js?v=dev";
+import { applyPart } from "./apply.js?v=dev";
 
 let act = {}, route = 0;
 export const wire = actions => { act = actions; };
@@ -153,27 +154,26 @@ export function drawDetail(job, fresh) {
   const askDay = !job.own && !job.gone && !rightAway(job) && !suits && el("button", { type: "button", class: "link", "data-key": "ask day", onclick: () => compose({ job, firm: job.company, kind: "start" }) }, pick.start && job.starts.length && !starts.length ? "Ask for a later start" : "Ask for the first day");
   const when = [job.seasons.length > 0 && days(), askDay].filter(Boolean);
   const given = (text, none) => text || !job.own && none;                                  // of your own entries, only what you filled in
-  const sentIt = !["", "saved"].includes(stageOf(job.id));
+  const sentIt = !["", "saved"].includes(stageOf(job.id)), auto = !sentIt && !job.own && !job.gone && !opensLater(job) && fills(job);
   const kids = [
     el("div", { class: "head" },
       el("div", { class: "title" }, logo(job.company, "big"), el("div", null, el("h2", { id: "detail-title", tabindex: "-1" }, job.title), el("p", null, isLink(e.site) ? el("a", away(e.site), job.company) : el("b", null, job.company), e.about && el("span", { class: "about" }, e.about)))),
       el("p", { class: "where" }, places, tagsOf(job))),
-    el("div", { class: "actions" }, openLink(job, true), !job.own && markButton("saved", job, true), !job.own && markButton("applied", job, true), small("top")),
+    el("div", { class: "actions" }, auto && openAndFill(job), openLink(job, true, auto), !job.own && markButton("saved", job, true), !job.own && markButton("applied", job, true), small("top")),
     job.gone && el("p", { class: "notice" }, "This posting has left the employer's list. What you see is a copy from before.", e.opens && ` ${job.company}: ${opensText(e.opens).replace(/^[A-Z]/, c => c.toLowerCase())}.`),
     !job.gone && !job.own && stale(job) && el("p", { class: "notice" }, `It has been up for ${upText(upFor(job))} and names no closing date and no season. Ask whether it's still meant before you spend time on it.`),
     opensLater(job) && el("p", { class: "notice" }, `You can apply from ${weekday(job.opens)}. Save it, and My list reminds you.`),
     job.note && el("p", { class: "notice" }, job.note),
     minePart(job), sentIt && afterPart(job),
     el("section", null, pairs([
-      ["Pay", given(job.pay, "Not given"), anHour(job)], ["Starts", given(job.seasons.join(", ") || job.dates, "Not given"), when.length > 0 && when.map(x => el("span", null, x))], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
+      ["Pay", given(job.pay, "Not given"), [anHour(job), inAll(job)].filter(Boolean).join(". ")], ["Starts", given(job.seasons.join(", ") || job.dates, "Not given"), when.length > 0 && when.map(x => el("span", null, x))], ["Closes", given(job.deadline && weekday(job.deadline), "No date given"), left == null ? "" : left < 0 ? "Closed" : capital(leftText(left))],
       ["Length", job.length], ["Hours", job.hours], ["Setting", job.setting], ["Graduating", job.graduation], ["Class", job.graduation ? "" : job.standing], ["GPA", job.gpa], ["Visa", job.visa === "No visa sponsorship" ? "No sponsorship" : job.visa],
       ["Who can apply", job.only], ["You need", job.needs.length > 0 && capital(list(job.needs.map(s => s.charAt(0).toLowerCase() + s.slice(1))))],
       ["Work", !job.own && job.fields.join(", ")], [job.posted ? "Posted" : "First seen", !job.own && capital(dayText(postedOn(job)))]])),
     part("What you'd do", job.does.length > 0 && el("ul", { class: "bullets" }, job.does.map(t => el("li", null, t))), (job.tools.length > 0 || job.topics.length > 0) && !me.resume && el("div", { class: "words" }, [...job.tools, ...job.topics].map(w => el("span", { class: "word" }, w)))),
-    !job.own && matchPart(job),
+    !job.own && matchPart(job), !sentIt && part("Apply", applyPart(job)),
     part("Getting there", gettingThere(job)),
     part("Who to write to", whoToWrite(job.company, job)),
-    part("What to send", (job.send.length > 0 || job.write) && el("p", null, job.send.length ? capital(list(job.send.map(s => s.toLowerCase()))) + "." : "", job.write ? ` The posting gives ${job.write} for applications or questions.` : "")),
     part("Good to know", job.perks.length > 0 && el("ul", { class: "bullets" }, job.perks.map(t => el("li", null, t)))),
     !sentIt && afterPart(job), prepPart(job),
     part("How the pay compares", payAmong(job)),

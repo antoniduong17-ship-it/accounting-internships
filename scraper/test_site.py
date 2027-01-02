@@ -42,6 +42,37 @@ class Files(unittest.TestCase):
         made = set(re.findall(r'\bid: "([\w-]+)"', scripts))
         self.assertEqual(set(re.findall(r'\$\("([\w-]+)"\)', scripts)) - set(re.findall(r'\bid="([\w-]+)"', page)) - made, set())
 
+    def test_what_the_page_keeps_for_later_is_there(self):
+        worker, made = read("sw.js"), {"data/status.json", "data/links.json"}          # those two come with each run
+        self.assertEqual(worker.count("?v=dev"), 1)
+        for name in re.findall(r'"([^"]+)"', re.search(r"const LISTS = \[(.*?)\]", worker).group(1)):
+            self.assertTrue(name in made or os.path.exists(os.path.join(SITE, name)), name)
+        app = json.loads(read("app.webmanifest"))
+        for icon in app["icons"]:
+            self.assertTrue(os.path.exists(os.path.join(SITE, icon["src"])), icon)
+        with open(os.path.join(HERE, "..", ".github", "workflows", "update.yml"), encoding="utf-8") as f:
+            stamped = re.search(r"sed -i \"s/\?v=dev/.*", f.read()).group(0)
+        self.assertIn("site/sw.js", stamped)
+
+    def test_the_form_filler_fits_the_page(self):
+        folder = os.path.join(HERE, "..", "extension")
+        with open(os.path.join(folder, "manifest.json"), encoding="utf-8") as f:
+            filler = json.load(f)
+        page = re.search(r'<link rel="canonical" href="([^"]+)"', read("index.html")).group(1)
+        self.assertEqual(filler["homepage_url"], page)
+        self.assertEqual(filler["content_scripts"][0]["matches"], [page + "*"])
+        self.assertEqual(re.search(r'const NEWEST = "([\d.]+)"', read("js", "apply.js")).group(1), filler["version"])
+        self.assertNotIn("host_permissions", filler)                                      # it sees only the pages that it names, and others when you click its button
+        with open(os.path.join(folder, filler["background"]["service_worker"]), encoding="utf-8") as f:
+            more = re.findall(r'importScripts\("([^"]+)"\)', f.read())
+        with open(os.path.join(folder, filler["options_ui"]["page"]), encoding="utf-8") as f:
+            more += re.findall(r'(?:src|href)="([^"]+)"', f.read())
+        for name in [s for c in filler["content_scripts"] for s in c["js"]] + list(filler["icons"].values()) + [filler["background"]["service_worker"], filler["options_ui"]["page"]] + more:
+            self.assertTrue(os.path.exists(os.path.join(folder, name)), name)
+        for site in filler["content_scripts"][1]["matches"]:                              # a server that many use for other things would let strangers' pages in
+            self.assertRegex(site, r"^https://(\*\.)?[\w-]+(\.[\w-]+)+/")
+        self.assertNotIn("https://*.oraclecloud.com/*", filler["content_scripts"][1]["matches"])
+
     def test_the_page_runs_no_inline_code(self):
         self.assertNotRegex(read("index.html"), r"<script>|\son\w+=|\sstyle=")
 
