@@ -475,7 +475,7 @@ globalThis.aiFields ??= (() => {
   }
   async function answer(f, data, count) {
     const { me } = data, { node, key, kind, label } = f, half = f.piece ? [0, 0, f.piece] : /\b(date|graduation|start|end) (year|month)$/.exec(plain(label)), hint = half ? (half[2] === "month" && (node.maxLength === 2 || /^mm?$/i.test(f.placeholder)) ? "mm" : half[2]) : [f.placeholder, label, node.pattern && /\\?\//.test(node.pattern) ? "mm/dd/yyyy" : "", /date|calendar/i.test(`${node.className} ${node.id} ${node.name}`) && node.localName === "input" ? "mm/dd/yyyy" : ""].join(" ");
-    if (key === "" || key === "before" && !K.aboutThem(label, data.job && data.job.company)) return ["left"];
+    if (key === "" || key === "before" && !K.aboutThem(label, data.job && data.job.company) || key === "office" && !K.there(label, data.job)) return ["left"];
     if (kind === "tick") { if (K.choose(key, ["Yes", "No"], me, label) !== 0) return ["left"]; node.click(); await wait(60); return [!node.isConnected || isOn(node) ? "done" : "left", "Yes"]; }
     if (kind === "file") { const files = fileFor(f, count, me).filter(k => legible(f, k)).map(k => data.files[k]).filter(Boolean); return files.length && attach(node, files) ? ["done", files.map(x => x.name).join(", ")] : ["left"]; }
     const fits = f => names => { const i = f.key ? K.choose(f.key, names, me, f.label) : -1; if (i >= 0) return i; const a = plain(words(f, data, true)); return a ? names.findIndex(n => plain(n) === a) : -1; }, which = fits(f);
@@ -576,7 +576,7 @@ globalThis.aiFields ??= (() => {
   // Some pages load again once they have the resume, and come back with what they read from it. So note hears beforehand what was still empty, and data.was brings that back: such a field isn't yours yet.
   const nameOfField = f => `${f.label || f.placeholder} (${f.kind})`;
   async function fill(data, tell = () => {}, note = () => {}) {
-    const unread = new Set(data.was || []), had = new Set(scan().filter(f => f.filled() && !unread.has(nameOfField(f))).map(f => f.node)), me = { ...data.me, position: data.job ? data.job.title : "" };
+    const unread = new Set(data.was || []), had = new Set(scan().filter(f => f.filled() && !unread.has(nameOfField(f))).map(f => f.node)), me = { ...data.me, position: data.job ? data.job.title : "", employer: data.job ? data.job.company : "" };
     const was = document.activeElement, idle = new Set(working()), twice = new WeakSet(), pace = find(PACED).length ? 600 : 0;
     const start = location.href, moved = () => location.href !== start;      // the address can be another job's now, so form.js has to ask first whose it is
     let out = [], uploads = false, patience = 15000;
@@ -605,7 +605,7 @@ globalThis.aiFields ??= (() => {
             if (!f.node.isConnected) continue;
             let result;
             if (f.filled() && (had.has(f.node) || touched.has(f.node) || f.kind !== "text" && !f.mates.length && !twice.has(f.node))) result = ["kept"];
-            else if (ONCE.has(f.key) && used.has(f.key) && !/confirm|verify|re-?(enter|type)|again|repeat/i.test(f.label)) result = ["left"];      // a second name or phone in the same form is someone else's
+            else if (ONCE.has(f.key) && used.has(f.key) && !/confirm|verify|re-?(enter|type)|again|repeat|\byour?\b|\blegal\b/i.test(f.label)) result = ["left"];      // a second name or phone in the same form is someone else's, unless it says "your legal first name" or "where are you located"
             else { if (files) await note(now.filter(x => !x.filled()).map(nameOfField)); result = await one(f, { ...data, me }, count); }
             if (result[0] !== "left") used.set(f.key, f.node);
             [f.state, f.value] = result; out.push(f); sent ||= files && f.state === "done"; tell(f);

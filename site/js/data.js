@@ -28,9 +28,9 @@ let firm = /firefox/i.test(navigator.userAgent);           // asks the browser o
 export const tell = () => { dispatchEvent(new Event("ai:changed")); if (!firm) { firm = true; navigator.storage?.persist?.().catch(() => {}); } };
 export const saveMe = () => { store.set("me", me); tell(); };
 // What application forms ask for beyond that. The form filler (extension/) reads it under the same names.
-// work, sponsor, adult, before and move are "yes", "no" or "" for not said. self is "decline" or "" for the voluntary questions about gender, race and the like.
+// work, sponsor, adult, before and move are "yes", "no" or "" for not said, and office is "yes" or "". self is "decline" or "" for the voluntary questions about gender, race and the like.
 const FORMS = { first: "", last: "", email: "", phone: "", street: "", city: "", state: "", zip: "", linkedin: "", site: "", degree: "", minor: "", began: "", until: "", pay: "", heard: "",
-  work: "", sponsor: "", adult: "", before: "", move: "", self: "", experience: "", why: "", answers: [] };
+  work: "", sponsor: "", adult: "", before: "", move: "", office: "", self: "", experience: "", why: "", answers: [] };
 const storedKit = () => { const kept = store.get("kit", {}) || {}; return Object.fromEntries(Object.keys(FORMS).filter(k => Array.isArray(FORMS[k]) ? Array.isArray(kept[k]) : typeof kept[k] === "string").map(k => [k, k === "answers" ? kept[k].filter(x => x && typeof x.q === "string" && typeof x.a === "string") : kept[k]])); };
 export const kit = { ...FORMS, answers: [], ...storedKit() };
 export const saveKit = () => { store.set("kit", kit); tell(); };

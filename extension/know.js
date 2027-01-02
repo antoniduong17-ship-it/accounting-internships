@@ -6,6 +6,9 @@ globalThis.aiKnow ??= (() => {
 
   // ---------- what it asks ----------
   // The first rule that fits decides. "" means: not for a program, the person answers that.
+  // "Can you be in the office four days a week?" One answer settles these, unless the question also asks for dates, hours, a move or the like.
+  const OFFICE = "(on.?site|in.?(the |an? |our )?office|in.?person|hybrid|commut|office location|(from|to|into) (the |an? |our )?(\\S+ ){0,4}offices?\\b|at the office)";
+  const OFFICE_AND = /relocat|stipend|housing|own (expense|cost)|\bweeks\b|\d.?week\b|months?\b|\bterm\b|duration|\bdates?\b|\b(january|february|march|april|may|june|july|august|september|october|november|december)\b|\b20\d\d\b|hours|full program|overtime|travel|weekend|evening|remote|reside|\b(live|local|living)\b|understand|i confirm|busy season|client|offered a|after the|\bcar\b|driv|licen[cs]e|vaccin|lift|pounds|\bif\b|without|\bnot\b|n't\b|keep you|conflict|concern|issue|reason/;
   const RULES = [
     ["", /leave (this|it)?.{0,20}(blank|empty)|(do not|don't) (fill|enter|complete)|are you (a )?(human|robot)|honey ?pot/],
     ["", /\bi declare\b|^by (typing|signing|entering|checking|clicking|submitting|selecting)\b|\bif (it is |it's )?(different|other than)\b|\breferences\b|home ?town|where (are|were) you (from|born|raised)/],
@@ -32,6 +35,7 @@ globalThis.aiKnow ??= (() => {
     ["", /pronoun/],
     ["self", /religio|gender|\bsex\b|\braces?\b|racial|ethnic|hispanic|latin[oax]|veteran|military|armed forces|disabilit|disabled|sexual orientation|transgender|lgbt|identify as/],
     ["position", /\b(position|job|role|internship)\b.{0,24}\b(apply|applied|desired|of interest|interested in|seeking)|\b(apply(ing)?|applied|interested in|desired)\b.{0,24}\b(position|job|role|internship)\b|^(position|job title)$/, /why|how|hear|salary|pay|start|when|current|previous|before|qualif|experience|willing|relocat|what (interests|attracts)|^(are|do|have|will|would|did|can) you/],
+    ["office", new RegExp(`${OFFICE}.*\\b(can|could|will|would|are|do) you\\b.{0,50}\\b(able|willing|comfortable|available|meet|commit|work|follow|okay?)\\b|^(can|could|will|would|are|do) you\\b.{0,60}\\b(able|willing|comfortable|available|commit|work|come|commute|follow|okay?)\\b.{0,90}${OFFICE}|please confirm (that )?you (can|are able to|will) (work|come|commute).{0,30}${OFFICE}`)],
     ["", /(travel|commut|overtime|weekend|on.?site|in.?(the )?office|in.?person|hybrid|busy season|hours per week).{0,80}/, /when|how did/],
     ["school", /^(what|which) (school|university|college)( or (university|college|school))? (are|do|did|were) you\b/, /when|year|date/],
     ["", /\b(school|university|college|institution|campus|employer|company|work|job)('s)? (location|city|state|country|address|phone|zip)\b|location of (the |your )?(school|university|college)/],
@@ -56,7 +60,7 @@ globalThis.aiKnow ??= (() => {
     ["pay", /salary|compensation|\bpay\b.{0,15}(rate|expect|range|require|desire)|(desired|expected|hourly|minimum|requested|target).{0,12}(pay|rate|wage)|\bwages?\b|remuneration/, /current|previous|last|history|ending|starting|agree|acknowledge|understand/],
     ["heard", /how (did|have) you (first )?(hear|find|learn|discover|come|become|get)|where (did|have) you (first )?(hear|find|see|learn|discover)|(referral|application|candidate|applicant|job|recruit(ing|ment)|lead|hiring)('s)? source|^source$|^source\b.{0,20}$|hear about|how were you introduced/, /which|specif|other|please (list|name|provide|enter)|if you|name/],
     // Who they are.
-    ["", /(reference|supervisor|manager|advis[oe]r|professor|faculty|coach|counsel(l)?or|teacher|mentor|emergency|guardian|parent|employer|company|recruiter|contact person|friend)('s)?\b.{0,20}(name|phone|e-?mail|number|address|contact|title)|(name|phone|e-?mail|address|title) of (your |the )?(reference|supervisor|manager|employer|company|last|previous|current)/],
+    ["", /(reference|supervisor|manager|advis[oe]r|professor|faculty|coach|counsel(l)?or|teacher|mentor|emergency|guardian|parent|spouse|partner|representative|relative|roommate|colleague|employer|company|recruiter|contact person|friend)('s)?\b.{0,20}(name|phone|e-?mail|number|address|contact|title)|(name|phone|e-?mail|address|title|number) of (your |the |an? )?((last|previous|current|former|most recent|academic|faculty|campus) )*(reference|supervisor|manager|advis[oe]r|professor|counsel(l)?or|representative|relative|employer|company|last|previous|current)\b|\breferr(er|al|ed)\b.{0,60}(name|phone|e-?mail)|(name|phone|e-?mail)\b.{0,40}\breferr(er|al|ed)\b|\bemergency\b|(can ?not|can'?t|unable to) reach you/],
     ["", /middle|maiden|\bsuffix\b|\bprefix\b|salutation|^title$|^mr|other names|also known|former name|previous name|alias|pronounc|phonetic|local (given|family|first|last)/],
     ["preferred", /(preferred|chosen|nick) ?(first )?name|nickname|goes by|prefer to be called|like to be called/],
     ["first", /\b(first|given|fore) ?names?\b|^first$|^legal first/, /last|family|sur|and/],
@@ -76,10 +80,10 @@ globalThis.aiKnow ??= (() => {
     ["zip", /\bzip\b|postal|post ?code/],
     ["city", /\bcity\b|\btown\b|municipality|suburb|locality/, /prefer|desired|office|interested|which|willing/],
     ["country", /\bcountry\b/, /other than|outside|from which|code/],
-    ["state", /^((home|current|your|us|u\.s\.?|mailing|permanent|address) )?(state|province|region)\b|state ?(\/|or|,) ?(province|region|territory)|province|state of residence|which (u\.?s\.? )?state (do|are) you/, /united states/],
+    ["state", /^((home|current|your|us|u\.s\.?|mailing|permanent|address) )?(state|province|region)\b|state ?(\/|or|,) ?(province|region|territory)|province|state of residence|(which|what) (u\.?s\.? )?state (do|are) you/, /united states/],
     ["street", /\b(street|mailing|home|permanent|current|residential|postal|physical|present)?\b ?\baddress\b( ?line)?( ?(1|one))?( \(.{0,30}\))?$|^(street|address)\b|street (name|number)/, /web|url|ip |same|different|lived|how long/],
   ];
-  const YES_NO_KEYS = new Set("work sponsor free adult before move enrolled finished self".split(" "));
+  const YES_NO_KEYS = new Set("work sponsor free adult before move office enrolled finished self".split(" "));
   const NAMED = new Set("school degree major minor position year street city state zip country where first last full preferred email phone resume transcript letter pay grad began gpa".split(" "));
   // What agrees, allows, signs or admits something is for the person alone, whatever else is in it: "I am 18 or older and agree to a background check".
   const OATH = /\b(agree(ing)?|consent(ing)?|acknowledg(e|ing|e?ment)|accept|certify(ing)?|attest(ing)?|swear|waive|hereby|understand)\b|\bi (do )?affirm\b|\b(authori[sz]e|allow|release)\b|\bpermission\b(?! to work\b)|\b(may|can|could|are|should) we\b/;
@@ -88,7 +92,8 @@ globalThis.aiKnow ??= (() => {
   const KIN = /\b(household|mother|father|parents?|guardian|brother|sister|siblings?|child(ren)?|sons?|daughters?|husband|wife|spouse|partner|friends?|relatives?|family|any(one|body)|some(one|body))\b/;
   const TWIST = /\b(under|below|younger|less than|a minor|since|until|after|convict\w*|arrest\w*|denied|refused|revoked|expir\w*|renew\w*|temporary|prevent\w*|prohibit\w*|barred|bound|dismissed|disciplin\w*|fired|terminated|laid off|contact|overtime|rehire|expense|reimburs\w*|repay\w*|based on|subject to|non.?compete|drug|background)\b|(?<!\bwithout\b.{0,40})\b(restrict|limit)/;
   const ANOTHER = /^(are|is|do|does|did|have|has|will|would|can|could|were|was|may)\b(?!(,? (now|currently|also|both|either))*,? (you|i)\b)/;      // "Does your father work here?"
-  const twisted = (key, t) => key !== "self" && KIN.test(t) || !/^(enrolled|finished|self|sponsor)$/.test(key) && (TWIST.test(t) || ANOTHER.test(t)) || key === "sponsor" && /\b(denied|refused|revoked|ever been|referred)\b/.test(t);
+  const NOT_ABLE = /\b(unable|unwilling|uncomfortable|unavailable|ineligible|not (be )?(currently |legally )?(able|willing|comfortable|available|authori[sz]ed|eligible|permitted))\b/;      // "Are you unable to relocate?"
+  const twisted = (key, t) => key !== "self" && (KIN.test(t) || NOT_ABLE.test(t)) || !/^(enrolled|finished|self|sponsor)$/.test(key) && (TWIST.test(key === "office" ? t.replace(/\bsince\b/g, "") : t) || ANOTHER.test(t)) || key === "sponsor" && /\b(denied|refused|revoked|ever been|referred)\b/.test(t);
   const ABROAD = /\b(united kingdom|u\.?k|great britain|england|scotland|ireland|canada|netherlands|germany|france|spain|italy|poland|switzerland|sweden|denmark|norway|belgium|austria|portugal|european union|e\.?u|europe|india|singapore|hong kong|china|japan|korea|taiwan|australia|new zealand|mexico|brazil|israel|dubai|u\.?a\.?e|emirates|south africa)\b/i, HERE = /\b(United States|U\.S|USA?|America)\b/;
   // "If yes, what type?" belongs to the answer before it.
   const FOLLOWS = /^if (yes|so|no)\b|^if (you )?(selected|chose|choose|answered|checked|marked|other|["“'])|^if .{0,40}\b(not listed|isn't listed|not (on|in) the list|other)\b/;
@@ -99,7 +104,8 @@ globalThis.aiKnow ??= (() => {
     if (!plain(whole)) return null;
     if (FOLLOWS.test(plain(whole))) return "";
     const keys = [...new Set(whole.split(SENTENCE).filter(x => x.includes("?") && !FOLLOWS.test(plain(x))).map(one).filter(k => k !== null))];
-    return keys.length > 1 ? "" : keys.length ? keys[0] : one(whole);
+    const key = keys.length > 1 ? "" : keys.length ? keys[0] : one(whole);
+    return key === "office" && OFFICE_AND.test(plain(whole)) ? "" : key;
   }
   function one(text) {
     const t = plain(text);
@@ -211,6 +217,7 @@ globalThis.aiKnow ??= (() => {
       case "sponsor": { if (!me.sponsor) return -1; const at = yesNo(texts, me.sponsor); return at >= 0 ? at : only(texts, t => /require|need|sponsor/.test(t) && (me.sponsor === "no") === /\b(not|n't|never|without|no)\b/.test(t)); }
       case "free": return me.sponsor === "yes" || me.work === "no" ? yesNo(texts, "no") : me.sponsor === "no" && me.work === "yes" ? yesNo(texts, "yes") : -1;
       case "move": return me.move && texts.some(t => /^(yes|no)\b/.test(t)) ? yesNo(texts, me.move) : -1;
+      case "office": return me.office === "yes" && texts.some(t => /^yes\b/.test(t)) ? yesNo(texts, "yes") : -1;
       case "adult": return me.adult === "yes" || me.adult === "no" && /\b18\b/.test(label) && !/\bby\b|when|time|start/i.test(label) ? yesNo(texts, me.adult) : -1;
       case "before": return me[key] ? yesNo(texts, me[key]) : -1;
       case "enrolled": return studying(me) && suits(plain(label), me) && here(label, me) ? yesNo(texts, "yes") : -1;
@@ -240,8 +247,8 @@ globalThis.aiKnow ??= (() => {
       case "city": { const at = choose("where", options, me); if (at >= 0) return at; const i = inside(texts, me.city); return i >= 0 && texts[i].includes(",") && me.state ? -1 : i; }      // a town of that name in another state is not yours
       case "zip": { const zip = (me.zip || "").slice(0, 5), all = zip ? texts.map((t, i) => t.startsWith(zip) ? i : -1).filter(i => i >= 0) : [], city = all.find(i => bare(texts[i]).includes(bare(me.city))); return city ?? (all.length === 1 ? all[0] : -1); }
       case "minor": case "school": return inside(texts, me[key]);
-      case "where": { const us = texts.length < 8 && !texts.some(t => t.includes(",")) ? texts.findIndex(t => /^(the )?united states( of america)?$|^u\.?s\.?a?\.?$/.test(t)) : -1; if (us >= 0 && me.state) return us; const name = STATES[me.state] || "", city = plain(me.city), is = t => !me.state || t.includes(name) || new RegExp(`\\b${me.state.toLowerCase()}\\b`).test(t); if (!city) return -1; const at = texts.findIndex(t => t.startsWith(city + ",") && is(t)); return at >= 0 ? at : texts.findIndex(t => t.startsWith(city) && is(t)); }
-      case "heard": { const at = inside(texts, me.heard); if (at >= 0 || !me.heard) return at; return /site|career/i.test(me.heard) ? texts.findIndex(t => /\b(company|corporate|our|careers?|firm|employer)\b.{0,16}\b(web ?site|page|site|portal)|^web ?site$/.test(t) && !/university|school|college|campus|student/.test(t)) : -1; }
+      case "where": { const us = (texts.length < 8 || texts.some(t => /^(canada|united kingdom|mexico|germany|india)$/.test(t))) && !texts.some(t => t.includes(",")) ? texts.findIndex(t => /^(the )?united states( of america)?$|^u\.?s\.?a?\.?$/.test(t)) : -1; if (us >= 0 && me.state) return us; const name = STATES[me.state] || "", city = plain(me.city), is = t => !me.state || t.includes(name) || new RegExp(`\\b${me.state.toLowerCase()}\\b`).test(t); if (!city) return -1; const at = texts.findIndex(t => t.startsWith(city + ",") && is(t)); if (at >= 0) return at; const near = texts.findIndex(t => t.startsWith(city) && is(t)); return near >= 0 || !me.state ? near : texts.findIndex(t => t === name || t === me.state.toLowerCase()); }      // some lists have only states
+      case "heard": { const at = inside(texts, me.heard); if (at >= 0 || !me.heard) return at; const its = /site|career/i.test(me.heard) ? texts.findIndex(t => (/\b(company|corporate|our|careers?|firm|employer)\b.{0,16}\b(web ?site|page|site|portal)|^web ?site$/.test(t) || me.employer && /\b(web ?site|careers? (page|site))$/.test(t) && aboutThem(t, me.employer)) && !/university|school|college|campus|student/.test(t)) : -1; return its >= 0 ? its : texts.findIndex(t => /^other\b(?!.*(job|web|board|site|employee|person|school))/.test(t)); }      // what you said isn't among them, so "Other" is true
       default: return -1;
     }
   }
@@ -270,7 +277,7 @@ globalThis.aiKnow ??= (() => {
       case "code": return "+1";
       case "phonetype": return "Mobile";
       case "grad": case "began": case "start": case "until": return me[key] ? dated(me[key], hint, type) : "";
-      case "work": case "sponsor": case "adult": case "before": case "move": return me[key] === "no" && /\bn\/?a\b/i.test(hint) ? "N/A" : YES_NO[me[key]] || "";
+      case "work": case "sponsor": case "adult": case "before": case "move": case "office": return me[key] === "no" && /\bn\/?a\b/i.test(hint) ? "N/A" : YES_NO[me[key]] || "";
       case "free": return me.sponsor === "yes" || me.work === "no" ? "No" : me.sponsor === "no" && me.work === "yes" ? "Yes" : "";
       case "enrolled": return studying(me) && suits(plain(hint), me) && here(hint, me) ? "Yes" : "";
       case "finished": return !/^20\d\d-\d\d$/.test(me.grad || "") ? "" : studying(me) ? "No" : "Yes";
@@ -299,7 +306,7 @@ globalThis.aiKnow ??= (() => {
     return best;
   }
   // "Have you worked for us before?" is about this employer. "Have you worked for the government?" is not.
-  const LEGAL = new Set("work sponsor free adult before move enrolled finished within above".split(" "));      // statements about yourself, that you should read once more
+  const LEGAL = new Set("work sponsor free adult before move office enrolled finished within above".split(" "));      // statements about yourself, that you should read once more
   // Does a page speak of this employer? Its whole name in the text, or the first word of it that says something in the title or the address.
   const TAIL = /( (and|inc|incorporated|llc|llp|lp|ltd|limited|plc|pc|pllc|corp|corporation|co|company|companies|group|holdings|usa|us|the))+$/, COMMON = new Set("the and for inc llc llp ltd corp group company first new american national united general international global boston chicago york massachusetts bank university college city state public capital financial management services partners department office".split(" "));
   function speaksOf(company, { text = "", title = "", url = "" }) {
@@ -325,5 +332,12 @@ globalThis.aiKnow ??= (() => {
     return text.replace(/\[employer\]( ?\(?\[employer\]\)?)+/g, "[employer]").replace(/\[employer\],? ((&|and) co\b\.?|(inc|llc|llp|ltd|corp)\b\.?)/gi, "[employer]");
   }
   const aboutThem = (label, company) => { const t = plain(label), name = bare(company || "").trim().split(" ").find(w => w.length > 2 && !/^(the|and|inc|llc|llp|corp|group|company)$/.test(w)); return /\b(us|our|ours|here|(this|the|its|any) (company|firm|employer|organi[sz]ation|bank|agency|affiliate|subsidiar)\w*)\b/.test(t) || Boolean(name) && bare(t).includes(` ${name} `); };
-  return { can, monthIn, LEGAL, speaksOf, nameless, aboutThem, isSelf, squeeze, plain, asks, token, byName, span, dated, choose, write, search, own, meaning, isEmpty, two, YES, NO };
+  // "Can you come to our Boston office three days a week?" Your answer holds for the places of the posting, and not for another one that the question names.
+  const ORDINARY = /^((mon|tues|wednes|thurs|fri|satur|sun)days?|the|our|a|an|and|or|of|this|please|are|is|will|can|do|hq|headquarters?|offices?|hybrid|on-?site|onsite|in-?office|in-?person|internships?|interns?|co-?ops?|programs?|roles?|summer|fall|winter|spring|work|workplace|environment|schedule|policy|yes|no|i|we|you|employees?|note|early|careers?|team|company)$/;
+  function there(label, job) {
+    const places = ((job && job.places) || []).join(" ").toLowerCase(), ours = new Set(`${places} ${/\bny\b|new york/.test(places) ? "new york city ny nyc manhattan" : ""} ${Object.keys(STATES).filter(s => places.includes(", " + s.toLowerCase())).map(s => STATES[s]).join(" ")} ${bare(job ? job.company : "")}`.split(/[^a-z0-9]+/));
+    const named = squeeze(label).split(/(?<=[.!?:;])\s+/).flatMap(s => s.replace(/^\W*\S+/, "").match(/(?<![\w.])[A-Z][\w.'’-]*/g) || []).map(w => w.toLowerCase().replace(/[.'’-]+$|['’]s$/g, "")).filter(w => !ORDINARY.test(w));
+    return named.every(w => w.split(/[^a-z0-9]+/).every(x => ours.has(x)));
+  }
+  return { can, there, monthIn, LEGAL, speaksOf, nameless, aboutThem, isSelf, squeeze, plain, asks, token, byName, span, dated, choose, write, search, own, meaning, isEmpty, two, YES, NO };
 })();
