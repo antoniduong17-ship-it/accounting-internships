@@ -98,7 +98,8 @@
    "places": [
     "New York City, NY",
     "Charlotte, NC",
-    "North Carolina"
+    "North Carolina",
+    "New York"
    ],
    "posted": "2026-12-31",
    "read": true,
@@ -173,6 +174,7 @@
     "Illinois",
     "Los Angeles, CA",
     "California",
+    "New York",
     "San Francisco, CA"
    ],
    "posted": "2026-12-31",
@@ -5392,7 +5394,6 @@
     "Information systems"
    ],
    "more": "/job/Cambridge-MA/Co-op--IT-SOX-and-Audit_REQ24681",
-   "partial": true,
    "pay": "$23–29/hr",
    "places": [
     "Cambridge, MA"
@@ -5400,9 +5401,6 @@
    "posted": "2026-12-09",
    "read": true,
    "seasons": [],
-   "send": [
-    "Resume"
-   ],
    "spots": {
     "boston": [
      "Cambridge, MA"
