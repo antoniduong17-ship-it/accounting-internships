@@ -8728,6 +8728,7 @@
    "also": [],
    "board": "workday/entegris.wd1/EntegrisCareers",
    "company": "Entegris",
+   "dates": "June – August",
    "deadline": "",
    "does": [
     "Support operational risk-based audits across manufacturing sites, shared services and supply chain",
@@ -8772,7 +8773,7 @@
     ]
    },
    "starts": [
-    "2027-05-01/2027-07-31"
+    "2027-06-01/2027-06-30"
    ],
    "states": [
     "MA"
