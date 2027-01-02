@@ -8,3 +8,5 @@ site/data/*
 # What each run learns. GitHub Actions keeps it in its cache.
 scraper/state/
 tools/dl/
+# Tests of the form filler and of the page that need this computer's Chrome. They are not part of the site.
+tests-local/

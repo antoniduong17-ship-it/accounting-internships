@@ -213,7 +213,7 @@ globalThis.aiKnow ??= (() => {
   function choose(key, options, me, label = "") {
     const texts = options.map(plain), years = texts.filter(t => !isEmpty(t)).every(t => /^(19|20)\d\d$/.test(t));
     switch (key) {
-      case "work": { const at = me.work ? yesNo(texts, me.work) : -1; if (at >= 0 || me.work !== "yes" || me.sponsor !== "no") return at; const free = only(texts, t => /any employer|without (restriction|sponsor)|(do|will) not (require|need)/.test(t)); return free >= 0 ? free : only(texts, t => /\bauthori[sz]ed to work\b/.test(t) && !/\b(not|n't|require|need|visa|temporar|student|opt|cpt|h-?1b|ead|future|limited)\b|sponsor/.test(t)); }
+      case "work": { const at = me.work ? yesNo(texts, me.work) : -1; if (at >= 0 || me.work !== "yes" || me.sponsor !== "no") return at; const free = only(texts, t => !/^no\b|\bnot (currently |legally )*authori/.test(t) && /any employer|without (restriction|sponsor)|\bno restrictions?\b|(do|will) not (require|need)/.test(t)); return free >= 0 ? free : only(texts, t => /\bauthori[sz]ed to work\b/.test(t) && !/\b(not|n't|require|need|visa|temporar|student|opt|cpt|h-?1b|ead|future|limited)\b|sponsor/.test(t)); }
       case "sponsor": { if (!me.sponsor) return -1; const at = yesNo(texts, me.sponsor); return at >= 0 ? at : only(texts, t => /require|need|sponsor/.test(t) && (me.sponsor === "no") === /\b(not|n't|never|without|no)\b/.test(t)); }
       case "free": return me.sponsor === "yes" || me.work === "no" ? yesNo(texts, "no") : me.sponsor === "no" && me.work === "yes" ? yesNo(texts, "yes") : -1;
       case "move": return me.move && texts.some(t => /^(yes|no)\b/.test(t)) ? yesNo(texts, me.move) : -1;
