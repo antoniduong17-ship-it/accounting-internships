@@ -38,7 +38,7 @@ globalThis.aiFields ??= (() => {
   const sideways = () => [document.documentElement, document.body].some(n => n && /hidden|clip/.test(getComputedStyle(n).overflowX)) ? 0 : document.documentElement.scrollWidth;
   const TEXT = "input:not([type]), input[type=''], input[type=text], input[type=email], input[type=tel], input[type=url], input[type=number], input[type=date], input[type=month], textarea";
   const PROMPT = "input[data-automation-id=searchBox], input[data-uxi-widget-type=selectinput]";      // Workday's box: it searches with Enter, and what was chosen stands beside it
-  const LIST = `[role=combobox], button[aria-haspopup=listbox], [role=button][aria-haspopup=listbox], .trigger-button[role=button][aria-expanded], ${PROMPT}`;
+  const LIST = `[role=combobox], button[aria-haspopup=listbox], [role=button][aria-haspopup=listbox], .trigger-button[role=button][aria-expanded], [aria-haspopup=listbox] input[aria-autocomplete=list], ${PROMPT}`;
   const CONTROL = `${TEXT}, ${LIST}, input[type=radio], input[type=checkbox], input[type=file], select, [role=radio], [role=checkbox], [role=spinbutton]`;
   const DRAWN = ".select2-container, .chosen-container";      // what Select2 and Chosen draw beside the real field
   const ELSEWHERE = `nav, footer, header:not(main header, form header), [role=navigation], [role=banner], [role=search], [role=contentinfo], [inert], [aria-disabled=true], ${MINE}`;
@@ -56,7 +56,7 @@ globalThis.aiFields ??= (() => {
   }
 
   // ---------- reading labels ----------
-  const QUIET = `select, option, datalist, textarea, input, button, script, style, noscript, template, svg, [role=listbox], [role=option], [role=alert], [role=tooltip], [aria-live], [hidden], ${DRAWN}`;
+  const QUIET = `select, option, datalist, textarea, input, button, script, style, noscript, template, svg, [role=listbox], [role=option], [role=alert], [role=tooltip], [aria-live], [aria-haspopup=listbox], [hidden], ${DRAWN}`;
   const shows = n => n.checkVisibility() || getComputedStyle(n).display === "contents";      // a slot has no box of its own, what is in it has
   function spoken(node, ok) {
     let out = "";
@@ -147,6 +147,8 @@ globalThis.aiFields ??= (() => {
   const common = nodes => { let n = nodes[0]; while (n && !nodes.every(x => holds(n, x))) n = up(n); return n || nodes[0]; };
   // What one of several answers is called.
   function choiceName(node) {
+    const ids = (node.getAttribute("aria-labelledby") || "").split(/\s+/).filter(Boolean), its = ids.length > 1 ? (node.closest("[role=radiogroup], [role=group], fieldset")?.getAttribute("aria-labelledby") || "").split(/\s+/) : [], own = ids.filter(id => !its.includes(id));      // "Are you 18? Yes": only the "Yes" is the answer
+    if (own.length && own.length < ids.length) { const t = squeeze(own.map(id => node.getRootNode().getElementById?.(id)).filter(Boolean).map(text).join(" ")); if (t) return t; }
     const t = named(node) || (node.localName === "input" ? "" : text(node)); if (t) return t;
     let after = "";
     for (let s = node.nextSibling; s && !(s.nodeType === 1 && (s.matches(CONTROL) || s.querySelector(CONTROL))); s = s.nextSibling) after += " " + (s.nodeType === 3 ? s.data : s.nodeType === 1 ? text(s) : "");
@@ -289,6 +291,7 @@ globalThis.aiFields ??= (() => {
   function askedBy(f) {
     const { node } = f, label = f.ask, last = f.in[f.in.length - 1], near = [f.row, f.in[0], last].filter(Boolean), is = r => near.some(x => r.test(x)), where = f.in.join(" | "), texts = [label, label ? "" : f.placeholder, label ? "" : f.title].filter(Boolean);
     if (f.kind === "file") return (WHICH.find(([, r]) => r.test(label)) || [null])[0];
+    f.help = [...new Set((node.getAttribute("aria-describedby") || "").split(/\s+/))].map(id => id && node.getRootNode().getElementById?.(id)).filter(Boolean).map(text).join(" ").slice(0, 300);
     if (f.kind === "tick") return /^(i('m| am)? )?(a )?(current|present|still)(ly)?( an?)? ?(attend|enrol|study|student|here|in (school|college))/.test(plain(label)) && SCHOOL.test(where) ? "enrolled" : "";
     let key = null;
     for (const t of texts) { key = K.asks(t); if (key !== null) break; }
@@ -305,6 +308,7 @@ globalThis.aiFields ??= (() => {
     if (key === "full" && SIGNED.test(where)) return "";
     if (key === "phone" && /^(list|select)$/.test(f.kind)) return "code";                            // the list beside a number
     if (key === "where" && /^(select|choice|buttons)$/.test(f.kind) && t === "location") return "";      // which office, and not where you live
+    if (key === "street" && f.kind === "text" && /\bcity\b.{0,24}\b(state|region|province|country)\b/i.test(f.help) && !/street/i.test(`${label} ${f.help}`)) return "where";      // "Address", and below it "Include your city, region, and country"
     return key;
   }
 
@@ -350,13 +354,15 @@ globalThis.aiFields ??= (() => {
   // ---------- lists that the page draws itself ----------
   const OPTION = "[role=option], [role=gridcell], [role=menuitemradio], [data-automation-id=promptOption], .ant-select-item-option, .select2-result-label, .select2-results__option, .chosen-results .active-result";
   const optionsNow = () => { const all = find(OPTION).filter(o => o.getAttribute("aria-disabled") !== "true" && !o.closest("[data-automation-id=selectedItemList]") && drawnAt(o)); return all.filter(o => !all.some(x => x !== o && o.contains(x))); };
+  const frameOf = node => node.closest("[aria-haspopup=listbox]");
   function offered(node, old) {
-    const ids = ["aria-controls", "aria-owns"].flatMap(a => [node, up(node)].flatMap(n => (n?.getAttribute(a) || "").split(/\s+/))).filter(Boolean), lists = ids.map(id => node.getRootNode().getElementById?.(id) || document.getElementById(id)).filter(Boolean), now = optionsNow(), mine = now.filter(o => lists.some(l => holds(l, o)));
-    return mine.length ? mine : now.filter(o => !old.has(o));
+    const ids = ["aria-controls", "aria-owns"].flatMap(a => [node, up(node), frameOf(node)].flatMap(n => (n?.getAttribute(a) || "").split(/\s+/))).filter(Boolean), lists = ids.map(id => node.getRootNode().getElementById?.(id) || document.getElementById(id)).filter(Boolean), now = optionsNow(), mine = now.filter(o => lists.some(l => holds(l, o)));
+    const rows = mine.length ? mine : lists.filter(l => l.matches("[role=list]")).flatMap(l => [...l.querySelectorAll("[role=listitem]")]).filter(drawnAt);      // some call their answers "items"
+    return rows.length ? rows : now.filter(o => !old.has(o));
   }
   const spot = node => { const frame = node.closest(DRAWN), face = frame && frame.querySelector(".select2-choice, .select2-selection, .chosen-single"); if (face) return face; if (seen(node, 8)) return node; for (let p = up(node), i = 0; p && i < 6; p = up(p), i++) if (seen(p, 16)) return p; return node; };
   const LOADING = /^(loading|searching|please wait)/i, BUSY = /^(loading|searching|please wait|no (options|results|matches|items|data)|type to search|start typing|please enter|nothing found).*/i;      // what a list says instead of an answer
-  const open = node => node.getAttribute("aria-expanded") === "true", nameOf = o => squeeze(o.getAttribute("aria-label")) || text(o) || squeeze(o.textContent);
+  const open = node => (node.getAttribute("aria-expanded") ?? frameOf(node)?.getAttribute("aria-expanded")) === "true", nameOf = o => squeeze(o.getAttribute("aria-label")) || text(o) || squeeze(o.textContent);
   const folder = o => Boolean(o.closest("[data-uxi-multiselectlistitem-type=folder], [data-uxi-multiselectlistitem-hassidecharm=true]"));
   // Long lists draw only the rows in view. So read them from top to bottom, before one decides.
   async function readList(again) {
@@ -462,19 +468,26 @@ globalThis.aiFields ??= (() => {
       if (calendar) hit(node, "Enter", 13);      // closes the calendar, which would else read the field once more
       done(node); await wait(60);
       if (!node.isConnected) return [state, v];
-      const is = K.monthIn(node.value);
-      if (squeeze(node.value) && (!is || is[0] === +y && is[1] === +m)) return [state, node.value];
+      const is = K.monthIn(node.value), digits = s => s.replace(/\D/g, "");      // a box for "MM/YYYY" makes "09/0120" of "09/01/2025"
+      if (squeeze(node.value) && (is ? is[0] === +y && is[1] === +m : digits(node.value) === digits(v))) return [state, node.value];
     }
     type(node, ""); done(node);
     return ["left"];
   }
+  // Straight above it, or on the same line. In two columns, what comes before a field can belong to the other one.
+  const above = (a, b) => { const x = a.box.getBoundingClientRect(), y = b.box.getBoundingClientRect(); return x.left < y.right && y.left < x.right || x.top < y.bottom && y.top < x.bottom; };
+  // What a field with choices says now.
+  const given = f => squeeze(f.kind === "select" ? f.node.selectedOptions[0]?.text : f.kind === "choice" ? f.own.filter(isOn).map(choiceName).join(", ") : f.kind === "list" ? shown(f.node) : f.kind === "buttons" ? pressed.get(f.node) || f.own.filter(isOn).map(n => n.textContent).join(", ") : "");
   // Each comes back as [what happened, what was put in]: "done", "check" when a person should read it once, "left" when it is theirs.
   async function one(f, data, count) {
     const [state, value] = await answer(f, data, count);
     return [state === "done" && K.LEGAL.has(f.key) ? "check" : state, value];
   }
   async function answer(f, data, count) {
-    const { me } = data, { node, key, kind, label } = f, half = f.piece ? [0, 0, f.piece] : /\b(date|graduation|start|end) (year|month)$/.exec(plain(label)), hint = half ? (half[2] === "month" && (node.maxLength === 2 || /^mm?$/i.test(f.placeholder)) ? "mm" : half[2]) : [f.placeholder, label, node.pattern && /\\?\//.test(node.pattern) ? "mm/dd/yyyy" : "", /date|calendar/i.test(`${node.className} ${node.id} ${node.name}`) && node.localName === "input" ? "mm/dd/yyyy" : ""].join(" ");
+    const { me } = data, { node, key, kind, label } = f, half = f.piece ? [0, 0, f.piece] : /\b(date|graduation|start|end) (year|month)$/.exec(plain(label)), hint = half ? (half[2] === "month" && (node.maxLength === 2 || /^mm?$/i.test(f.placeholder)) ? "mm" : half[2]) : [f.placeholder, label, node.pattern && /\\?\//.test(node.pattern) ? "mm/dd/yyyy" : "", /date|calendar/i.test(`${node.className} ${node.id} ${node.name}`) && node.localName === "input" && !/\bmm? ?[\/.-] ?(dd? ?[\/.-] ?)?yy/i.test(`${f.placeholder} ${label}`) ? "mm/dd/yyyy" : "", f.help].join(" ");
+    // A required "If yes, please explain" after a "No" gets "N/A", and so does "If you selected Other" after another answer.
+    const on = kind === "text" && f.need && (node.localName === "textarea" || node.type === "text") ? K.depends(label) : "";
+    if (on) { const all = scan(), said = all.slice(0, Math.max(0, all.findIndex(x => x.node === node))).reverse().find(x => !K.depends(x.label)); if (said && said.filled() && above(said, f) && K.ruledOut(on, given(said))) { type(node, "N/A"); done(node); await wait(20); return squeeze(node.value) ? ["done", node.value] : ["left"]; } }
     if (key === "" || key === "before" && !K.aboutThem(label, data.job && data.job.company) || key === "office" && !K.there(label, data.job)) return ["left"];
     if (kind === "tick") { if (K.choose(key, ["Yes", "No"], me, label) !== 0) return ["left"]; node.click(); await wait(60); return [!node.isConnected || isOn(node) ? "done" : "left", "Yes"]; }
     if (kind === "file") { const files = fileFor(f, count, me).filter(k => legible(f, k)).map(k => data.files[k]).filter(Boolean); return files.length && attach(node, files) ? ["done", files.map(x => x.name).join(", ")] : ["left"]; }
@@ -491,13 +504,17 @@ globalThis.aiFields ??= (() => {
     if (kind === "choice" || kind === "buttons") {
       const names = f.own.map(kind === "buttons" ? n => n.textContent : choiceName), at = which(names), theirs = kind === "choice" && preset(f);
       if (at < 0) return [theirs ? "check" : "left"];
-      const n = f.own[at]; kind === "buttons" ? press(n) : n.click(); pressed.set(node, names[at]);
+      const n = f.own[at], real = n.localName === "input" ? null : n.querySelector("input[type=radio], input[type=checkbox]"); kind === "buttons" ? press(n) : (real && real.type === "radio" ? real : n).click(); pressed.set(node, names[at]);
       const on = () => !n.isConnected || isOn(n);
-      if (kind === "choice" && !await until(on, 350)) { const l = n.labels?.[0] || up(n); if (l) press(l); if (!await until(on, 350)) return ["left"]; }
+      if (kind === "choice" && !await until(on, 350)) { const l = real || n.labels?.[0] || up(n); if (l) l === real ? l.click() : press(l); if (!await until(on, 350)) return ["left"]; }
       return [theirs && at ? "check" : "done", names[at]];
     }
     if (kind === "list") {
       if (!(key && K.can(key, me)) && !words(f, data, true)) return ["left"];
+      if (/^(street|address)$/.test(key) && node.localName === "input" && !node.readOnly) {      // it offers addresses, and most keep what one types
+        const own = suited(node, K.write(key, me, hint), key);
+        if (own) { type(node, own); await wait(60); done(node); await wait(250); if (squeeze(node.value) === own) return ["done", own]; }
+      }
       if (key === "state" && /\bcountry\b/i.test(`${text(node)} ${node.placeholder || ""}`)) await country(f, me);
       const q = key ? K.search(key, me) : "", ok = await choose(f, which, key === "where" ? [[me.city, me.state].filter(Boolean).join(", "), me.city] : key === "city" ? [me.city, [me.city, me.state].filter(Boolean).join(", ")] : q);
       return ok ? ["done", f.chose] : ["left"];
@@ -528,12 +545,15 @@ globalThis.aiFields ??= (() => {
   async function suggestion(f, which) {
     const { node } = f, old = new Set([...optionsNow(), ...find(SUGGESTED).filter(drawnAt)]), offers = node.getAttribute("autocomplete") === "off" || node.hasAttribute("aria-autocomplete") || node.hasAttribute("aria-controls") || /location|autocomplete|typeahead|suggest|lookup|places/i.test(`${node.className} ${node.id}`);
     if (!offers) return;
-    const all = await until(() => { const now = [...optionsNow(), ...find(SUGGESTED).filter(drawnAt)].filter(n => !old.has(n)); return now.length && which(now.map(n => squeeze(n.textContent))) >= 0 ? now : null; }, 1600);
-    if (all) { press(all[which(all.map(n => squeeze(n.textContent)))]); await wait(80); }
+    const fit = () => { const now = [...optionsNow(), ...find(SUGGESTED).filter(drawnAt)].filter(n => !old.has(n)); return now.length && which(now.map(n => squeeze(n.textContent))) >= 0 ? now : null; };
+    const near = around(f), asks = () => [...near.querySelectorAll("*")].some(n => !n.children.length && LOADING.test(squeeze(n.textContent)) && seen(n));
+    const all = await until(fit, 1600) || asks() && await until(() => fit() || !asks() && "none", 8000);      // as long as the page says that it is looking
+    if (all && all !== "none") { press(all[which(all.map(n => squeeze(n.textContent)))]); await wait(80); }
   }
 
   // Some forms ask about school only after one has pressed "Add". This presses it once, where no school is entered yet, and saves the entry when it is complete. It presses no other button by itself.
   const ADD = /^[+\s]*add( an?| your| new)?( education| school| degree)?( entry| entries| history| details| information)?[+\s]*$/i, SAVE = /^(save|update|done)( (the|this|your))?( (education|school|degree|entry|record|changes|details|history|information))*( \d+( of \d+)?)?$/i, added = new WeakSet();
+  const CANCEL = /^(cancel|discard)( (the|this|your))?( (education|school|degree|entry|record|changes|edit|editing|details|history|information))*$/i;
   let entry = null, waiting = null;                          // the fields that "Add" brought, and the button that still has to be pressed for them
   const buttons = (root = null) => (root ? [...root.querySelectorAll("button, [role=button], input[type=button], input[type=submit]")] : find("button, [role=button], input[type=button]")).filter(b => !b.disabled && seen(b) && !b.closest(ELSEWHERE)), called = b => [squeeze(b.getAttribute("aria-label")), b.localName === "input" ? squeeze(b.value) : text(b)].filter(t => /[a-z]/i.test(t));
   const says = (names, is) => names.length > 0 && names.every(t => is.test(t));      // both what a person reads on it and what it is called
@@ -559,7 +579,7 @@ globalThis.aiFields ??= (() => {
     const fields = scan().filter(f => mine.includes(f.node)), own = fields.flatMap(f => f.own); if (!own.length) return;
     const whole = fields.some(f => f.key === "school" && f.filled()) && !fields.some(f => f.need && !f.filled());
     for (let p = common(own), i = 0; p && p !== document.body && i < 4 && !others(p, own); p = up(p), i++) {
-      const b = [p, ...[...p.querySelectorAll("*")].map(n => n.shadowRoot).filter(Boolean)].flatMap(buttons).find(x => says(called(x), SAVE) && !(x.form && others(x.form, own)));
+      const b = [p, ...[...p.querySelectorAll("*")].map(n => n.shadowRoot).filter(Boolean)].flatMap(buttons).find((x, _, all) => says(called(x), SAVE) && (!(x.form && others(x.form, own)) || x.type === "button" && all.some(y => y !== x && says(called(y), CANCEL))));      // in a form with more in it, "Save" could mean all of it. With "Cancel" beside it, it means this entry
       if (b) { if (whole) { press(b); await quiet(250, 2500); } waiting = b; return; }
     }
   }
@@ -577,6 +597,8 @@ globalThis.aiFields ??= (() => {
   const nameOfField = f => `${f.label || f.placeholder} (${f.kind})`;
   async function fill(data, tell = () => {}, note = () => {}) {
     const unread = new Set(data.was || []), had = new Set(scan().filter(f => f.filled() && !unread.has(nameOfField(f))).map(f => f.node)), me = { ...data.me, position: data.job ? data.job.title : "", employer: data.job ? data.job.company : "" };
+    // Some pages write in where they think you are. Where they know nothing else about you, that is a guess and not your address.
+    if (!scan().some(f => /^(first|last|full|email)$/.test(f.key) && f.filled())) for (const f of scan()) if (f.kind === "text" && /^(where|address|street|city|state|zip)$/.test(f.key) && !touched.has(f.node)) had.delete(f.node);
     const was = document.activeElement, idle = new Set(working()), twice = new WeakSet(), pace = find(PACED).length ? 600 : 0;
     const start = location.href, moved = () => location.href !== start;      // the address can be another job's now, so form.js has to ask first whose it is
     let out = [], uploads = false, patience = 15000;

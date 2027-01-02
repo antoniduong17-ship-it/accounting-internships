@@ -270,7 +270,7 @@ globalThis.aiKnow ??= (() => {
     switch (key) {
       case "full": return [me.first, me.last].filter(Boolean).join(" ");
       case "preferred": return me.first;
-      case "where": return [me.city, [me.state, /\bzip|postal/i.test(hint) && me.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+      case "where": return [me.city, [me.state, /\bzip|postal/i.test(hint) && me.zip].filter(Boolean).join(" "), /\bcountry\b/i.test(hint) && me.city && "United States"].filter(Boolean).join(", ");
       case "major": return me.degree && me.major && /\bdegree ?(and|&|\/|,|\+)|(and|&|\/|,|\+) ?degree\b(?! (program|subject))/i.test(hint) ? `${me.degree} in ${me.major}` : me.major || "";
       case "stay": return me.start && me.until ? `${dated(me.start)} to ${dated(me.until)}` : "";
       case "country": return me.state || me.city ? "United States" : "";
@@ -333,11 +333,18 @@ globalThis.aiKnow ??= (() => {
   }
   const aboutThem = (label, company) => { const t = plain(label), name = bare(company || "").trim().split(" ").find(w => w.length > 2 && !/^(the|and|inc|llc|llp|corp|group|company)$/.test(w)); return /\b(us|our|ours|here|(this|the|its|any) (company|firm|employer|organi[sz]ation|bank|agency|affiliate|subsidiar)\w*)\b/.test(t) || Boolean(name) && bare(t).includes(` ${name} `); };
   // "Can you come to our Boston office three days a week?" Your answer holds for the places of the posting, and not for another one that the question names.
-  const ORDINARY = /^((mon|tues|wednes|thurs|fri|satur|sun)days?|the|our|a|an|and|or|of|this|please|are|is|will|can|do|hq|headquarters?|offices?|hybrid|on-?site|onsite|in-?office|in-?person|internships?|interns?|co-?ops?|programs?|roles?|summer|fall|winter|spring|work|workplace|environment|schedule|policy|yes|no|i|we|you|employees?|note|early|careers?|team|company)$/;
+  const ORDINARY = /^((mon|tues|wednes|thurs|fri|satur|sun)days?|the|our|a|an|and|or|of|this|please|are|is|will|can|do|hq|headquarters?|offices?|hybrid|on-?site|onsite|in-?office|in-?person|internships?|interns?|co-?ops?|programs?|roles?|summer|fall|winter|spring|work|workplace|environment|schedule|policy|yes|no|i|we|you|employees?|note|early|careers?|team|company|managers?|supervisors?|hr)$/;
   function there(label, job) {
     const places = ((job && job.places) || []).join(" ").toLowerCase(), ours = new Set(`${places} ${/\bny\b|new york/.test(places) ? "new york city ny nyc manhattan" : ""} ${Object.keys(STATES).filter(s => places.includes(", " + s.toLowerCase())).map(s => STATES[s]).join(" ")} ${bare(job ? job.company : "")}`.split(/[^a-z0-9]+/));
     const named = squeeze(label).split(/(?<=[.!?:;])\s+/).flatMap(s => s.replace(/^\W*\S+/, "").match(/(?<![\w.])[A-Z][\w.'’-]*/g) || []).map(w => w.toLowerCase().replace(/[.'’-]+$|['’]s$/g, "")).filter(w => !ORDINARY.test(w));
     return named.every(w => w.split(/[^a-z0-9]+/).every(x => ours.has(x)));
   }
-  return { can, there, monthIn, LEGAL, speaksOf, nameless, aboutThem, isSelf, squeeze, plain, asks, token, byName, span, dated, choose, write, search, own, meaning, isEmpty, two, YES, NO };
+  // "If yes, please explain", "If you selected Other, which one?": such a box matters only after a certain answer to the question before it. This says after which.
+  function depends(label) {
+    const t = squeeze(label).replace(/[“”]/g, '"').replace(/[’‘]/g, "'").toLowerCase(), named = /^if ["'](.{2,40}?)["'] (?:was|is) (?:selected|chosen|checked)\b/.exec(t); if (named) return named[1];
+    const m = /^if (?:you )?(?:(?:have )?(?:selected|chose|chosen|answered|responded|said|checked|marked|picked) )?["']?(yes|no|other|so)["']?(?![\w'])(?! (?:than|longer|one)\b)/.exec(t);
+    return m ? m[1] === "so" ? "yes" : m[1] : "";
+  }
+  const ruledOut = (on, answer) => { const a = plain(answer); return Boolean(on && a) && (on === "yes" ? NO.test(a) && !YES.test(a) : on === "no" ? YES.test(a) && !NO.test(a) : !a.includes(on) && !/other|not listed|none|n\/a/.test(a)); };
+  return { can, there, depends, ruledOut, monthIn, LEGAL, speaksOf, nameless, aboutThem, isSelf, squeeze, plain, asks, token, byName, span, dated, choose, write, search, own, meaning, isEmpty, two, YES, NO };
 })();

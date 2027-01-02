@@ -38,7 +38,7 @@ On a posting, press **Open and fill in**. As soon as its application form is the
 
 **You press Submit, not the form filler.** Job boards such as LinkedIn forbid programs that apply on their own, some application systems are reported to turn such applications away, and a wrong answer is hard to take back once it is sent. So it also
 
-- presses no other button that goes on, agrees or sends. The only ones it does press are "Add" and "Save" for your school, because some forms show those fields only after that;
+- presses no other button that goes on, agrees or sends. The only ones it does press are "Add" and "Save" (or "Update") for your school, because some forms show or keep those fields only then;
 - ticks no box that agrees to something or says that all of it is true, and signs nothing;
 - leaves questions to you that only you should answer, such as those about relatives at the firm, a criminal record, agreements with an employer, your date of birth or your Social Security number;
 - says nothing about gender, race, disability or service in the military, unless you chose "I don't wish to answer" for all of them;
@@ -47,7 +47,13 @@ On a posting, press **Open and fill in**. As soon as its application form is the
 
 **It starts only where you ask for it:** on the posting that you opened with "Open and fill in", on the later pages of an application that has begun, and after a click on "Fill in this form" or on its button in the toolbar. The address decides, and not what a page says of itself. So a frame that nobody sees gets nothing, and neither does a page that lays our button under something else to catch a click. A cover letter goes only to the employer that it is for, and not at all while it still has a [blank].
 
-It is at home on 25 application systems. It was tried out on rebuilt forms of Workday, Greenhouse (the newer and the older one), Lever, Ashby, Oracle, ADP, iCIMS, SmartRecruiters, Jobvite and Dayforce, and on a small firm's own form. Its rules were checked against the questions of 154 real Greenhouse forms. Nothing was ever sent to an employer for that. The other systems it treats like any form it doesn't know, so look more closely there.
+It is at home on 25 application systems. It was tried out
+
+- on real forms: 17 on Greenhouse, and one each on Lever, Jobvite, Workable and Paylocity. That was done with made-up answers and without files, and the browser stopped everything that would have sent something. No employer received an application;
+- on rebuilt forms of these systems, files included, and of Workday, Ashby, Oracle, ADP, iCIMS, SmartRecruiters and Dayforce. Most of those want an account or a check for robots before they show the form, so it has never seen the real ones;
+- on the questions of 154 real Greenhouse forms.
+
+The other systems it treats like any form it doesn't know, so look more closely there.
 
 **Where your answers are:** in your browser, once with the page and once in the extension. They go from there into the form in front of you, and nowhere else. But some forms pass a file on to the employer as soon as it is chosen, before you press Submit. "Clear all of it", at the end of your answers, clears both copies. The extension's own is also under **Options**, with a right click on its button. A browser keeps what belongs to a page by its web address, so any other page that is ever published under the same `github.io` name could read the page's copy. Keep that name for pages that you trust.
 
